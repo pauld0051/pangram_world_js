@@ -41,42 +41,35 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const SIZE_MAP = {
-    small: {
-      previewFontSize: "1.15rem",
-      exportFontSize: "1.15rem",
-      exportPadding: "12px 16px",
-    },
-    normal: {
-      previewFontSize: "1.55rem",
-      exportFontSize: "1.55rem",
-      exportPadding: "16px 20px",
-    },
-    large: {
-      previewFontSize: "2rem",
-      exportFontSize: "2rem",
-      exportPadding: "20px 24px",
-    },
-    "very-large": {
-      previewFontSize: "2.6rem",
-      exportFontSize: "2.6rem",
-      exportPadding: "24px 30px",
-    },
-    huge: {
-      previewFontSize: "3.3rem",
-      exportFontSize: "3.3rem",
-      exportPadding: "28px 36px",
-    },
-    tiny: {
-      previewFontSize: "0.9rem",
-      exportFontSize: "0.9rem",
-      exportPadding: "10px 14px",
-    },
-    massive: {
-      previewFontSize: "4.2rem",
-      exportFontSize: "4.2rem",
-      exportPadding: "32px 40px",
-    },
+    const SIZE_MAP = {
+      tiny: {
+        previewFontSize: "12px",
+        padding: "2px 3px",
+      },
+      small: {
+        previewFontSize: "15px",
+        padding: "3px 4px",
+      },
+      normal: {
+        previewFontSize: "20px",
+        padding: "4px 5px",
+      },
+      large: {
+        previewFontSize: "26.5px",
+        padding: "5px 7px",
+      },
+      "very-large": {
+        previewFontSize: "33px",
+        padding: "6px 8px",
+      },
+      huge: {
+        previewFontSize: "40px",
+        padding: "7px 10px",
+      },
+      massive: {
+        previewFontSize: "53px",
+        padding: "9px 12px",
+      },
     };
     
     const BACKGROUND_MAP = {
@@ -194,7 +187,9 @@ document.addEventListener("DOMContentLoaded", () => {
       function updatePreviewSize() {
         const sizeKey = renderSizeSelect.value;
         const sizeConfig = SIZE_MAP[sizeKey] || SIZE_MAP.normal;
+
         latexRenderSurface.style.fontSize = sizeConfig.previewFontSize;
+        latexRenderSurface.style.padding = sizeConfig.padding;
       }
 
   function clearPreview() {
@@ -642,7 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return {
           cacheBust: true,
-          pixelRatio: 2,
+          pixelRatio: 1,
           backgroundColor: selectedBackgroundColour || undefined,
           style: {
             color: colourSelect.value,
