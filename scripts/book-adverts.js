@@ -9,6 +9,8 @@
 
   const page = location.pathname.split("/").pop();
 
+  const isFontPage = /^\/font_pages\/[^/]+\.html$/i.test(location.pathname);
+
   const enabledPages = [
     "fonts_and_styles.html",
     "symbols.html",
@@ -18,7 +20,8 @@
     "physics_calculators.html",
   ];
 
-  if (!enabled || !enabledPages.includes(page)) return;
+  if (!enabled) return;
+  if (!enabledPages.includes(page) && !isFontPage) return;
 
   // ========================================
   // BOOK CATALOGUE
@@ -135,6 +138,7 @@
 
   // ========================================
   // RESPONSIVE GRID PLACEMENT
+  // CATEGORY LANDING PAGES
   // ========================================
 
   function placeGridAdverts(mode) {
@@ -172,19 +176,15 @@
       const columns = xl.matches ? 4 : lg.matches ? 3 : sm.matches ? 2 : 1;
 
       if (mode === "tools") {
-        // Below all tool cards
         insertAfterCard(firstAdvert, cards.length);
       } else if (mode === "alphabets") {
-        // First advert after three desktop rows
         const firstPosition = columns === 1 ? 6 : columns * 3;
 
-        // Second advert approximately halfway down
         const secondPosition = Math.ceil(32 / columns) * columns;
 
         insertAfterCard(firstAdvert, firstPosition);
         insertAfterCard(secondAdvert, secondPosition);
       } else {
-        // Fonts and symbols: preserve trial layout
         const position = columns === 1 ? 3 : columns * 2;
 
         insertAfterCard(firstAdvert, position);
@@ -200,6 +200,7 @@
 
   // ========================================
   // SECTION-BASED PLACEMENT
+  // PHYSICS LANDING PAGES
   // ========================================
 
   function placeSectionAdvert(headingText) {
@@ -223,12 +224,53 @@
   }
 
   // ========================================
+  // FONT AND TEXT GENERATOR ADVERTS
+  // ========================================
+
+  function placeFontAdvert() {
+    const container = document.querySelector(
+      "main .outer-container > .container",
+    );
+
+    if (!container) return;
+
+    // Find every row containing generated text.
+
+    const outputRows = Array.from(container.children).filter(
+      (row) =>
+        row.classList.contains("row") && row.querySelector(".output-box"),
+    );
+
+    if (!outputRows.length) return;
+
+    // Place the advert after the final output row.
+
+    const lastOutputRow = outputRows[outputRows.length - 1];
+
+    const advert = createAdvert(chooseBook());
+
+    advert.classList.add("my-4");
+
+    lastOutputRow.after(advert);
+  }
+
+  // ========================================
   // PAGE-SPECIFIC RULES
   // ========================================
 
   function initialiseAdverts() {
-    // Prevent duplicate advertising
+    // Prevent duplicate advertising.
+
     if (document.querySelector(".pw-book-ad-slot")) return;
+
+    // Individual font and text generators.
+
+    if (isFontPage) {
+      placeFontAdvert();
+      return;
+    }
+
+    // Category landing pages.
 
     switch (page) {
       case "fonts_and_styles.html":
