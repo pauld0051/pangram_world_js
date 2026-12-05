@@ -233,6 +233,23 @@
     margin-bottom: 1rem;
 }
 
+/* Book series and author subtitles */
+
+.book-subtitle {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #6c757d;
+    margin-top: -4px;
+    margin-bottom: 12px;
+}
+
+.book-cover-home-narrow {
+    width: 210px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
 .book-cta {
     background: #ffdd57;
     color: #222;
