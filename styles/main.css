@@ -559,6 +559,11 @@ select[disabled] {
     border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
+.dropdown-author-cover {
+    object-fit: cover;
+    object-position: center;
+}
+
 .header-inner {
     max-width: 1720px;
     margin: 0 auto;
