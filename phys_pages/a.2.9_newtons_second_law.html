@@ -1,84 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World" />
+
+    <title>Newton's Second Law Calculator | Force, Mass, Acceleration and Momentum | Pangram-World</title>
+
+    <meta name="description"
+        content="Calculate net force, mass, acceleration, momentum change and time using Newton's second law. Free physics calculator with unit conversions and significant figures.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Pangram World">
+    <meta name="theme-color" content="#7b2d39">
+
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.9_newtons_second_law.html">
+
+    <!-- Social media metadata -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Newton's Second Law Calculator">
+
     <meta property="og:description"
-        content="For all your Physics needs with some extra social media helpers to really get your game on!" />
-    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
-    <meta property="og:url" content="https://www.pangram-world.com" />
-    <title>Pangram World - Newton's Second Law</title>
-    <!-- ... Bootstrap CSS ... -->
+        content="Explore the relationships between net force, mass, acceleration, momentum change and time with this free interactive physics calculator.">
+
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.2.9_newtons_second_law.html">
+
+    <meta property="og:site_name" content="Pangram-World">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Newton's Second Law Calculator">
+
+    <meta name="twitter:description"
+        content="Free force, mass, acceleration and momentum calculator with significant figures and automatic unit conversions.">
+
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+
+    <!-- Existing website styles -->
+
     <link rel="stylesheet" href="../styles/bootstrap.css">
+
     <link rel="stylesheet" href="../styles/katex.css">
+
     <link rel="stylesheet" href="../styles/main.css">
+
     <link rel="stylesheet" href="../styles/calculators.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <!-- ... other head elements ... -->
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <!-- Favicons -->
+
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
-    <!-- ... Head Scripts ... -->
-    <script src="../scripts/handlebars/dist/handlebars.min.js"></script> <!--Must Come First-->
+
+    <!-- Scripts -->
+
+    <script src="../scripts/handlebars/dist/handlebars.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
         integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
         crossorigin="anonymous"></script>
+
     <script src="../scripts/bootstrap.bundle.js"></script>
+
     <script defer src="../scripts/katex.js"></script>
+
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
-    <script src="../scripts/main.js" defer></script>
-    <script src="../scripts/utils/sig_fig_util.js" defer></script>
-    <script type="module" src="../scripts/utils/units.js"></script>
+
+    <script defer src="../scripts/main.js"></script>
+
     <script type="module" src="../scripts/calculators/a_0/a.2.9_newtons_second_law.js"></script>
+
 </head>
-<!-- ... Body ... -->
+
 <body>
-    <!-- ... Header Content ... -->
+
     <div id="header-container"></div>
+
     <main>
-        <!-- Container for the Gravity Calculator -->
+
         <div class="outer-container mx-auto my-5">
+
             <div class="container my-4">
+
                 <div class="row d-flex">
-                    <!-- Left Column for the Calculator -->
+
+                    <!-- CALCULATOR -->
+
                     <div class="col-lg-6 d-flex">
-                        <div class="form-font-style bg-white p-4 shadow-sm">
+
+                        <div class="form-font-style bg-white p-4 shadow-sm w-100">
+
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h2 class="mb-0">A.2.6 Force Due To Gravity</h2>
-                                <button type="button" class="btn btn-help" data-bs-toggle="popover"
-                                    data-bs-title="A.2.6 Force Due To Gravity Calculator" data-bs-content="<p>Welcome to the Force Due To Gravity Calculator. This tool allows you to compute the gravitational force, mass, or gravitational field strength (gravity) based on two inputs:</p>
-        <ul>
-            <li><strong>Force (F):</strong> The gravitational force in Newtons (N). Leave blank if you have mass and gravity.</li>
-            <li><strong>Mass (m):</strong> The mass of the object in kilograms (kg). Leave blank if you have force and gravity.</li>
-            <li><strong>Gravity (g):</strong> The gravitational field strength in meters per second squared (ms<sup>-2</sup>). Leave blank if you have force and mass.</li>
-        </ul>
-        <p>Select the appropriate units from the dropdown menus. The calculator automatically computes the missing value. Enable '<em>Use significant figures</em>' for more precise answers.</p>
-        <p>Use the 'Clear' button to reset all fields and start a new calculation.</p>">
+
+                                <h1 class="h2 mb-0">
+                                    A.2.9 Newton's Second Law
+                                </h1>
+
+                                <button type="button" class="btn btn-help" aria-label="Calculator help"
+                                    data-bs-toggle="popover" data-bs-title="Newton's Second Law Calculator"
+                                    data-bs-content="<p>Enter known quantities and leave unknown quantities blank. The calculator determines all possible results using Newton's second law and the impulse-momentum relationship.</p>
+                                    <ul>
+                                        <li><strong>Force:</strong> The resultant or net force.</li>
+                                        <li><strong>Mass:</strong> The object's mass.</li>
+                                        <li><strong>Acceleration:</strong> The object's acceleration along the chosen axis.</li>
+                                        <li><strong>Momentum change:</strong> Final momentum minus initial momentum.</li>
+                                        <li><strong>Time:</strong> The elapsed time.</li>
+                                    </ul>
+                                    <p>Force, acceleration and momentum change may be positive or negative. Mass and elapsed time must be positive.</p>
+                                    <p>Planet presets represent approximate free-fall accelerations. They are appropriate when gravity determines the net acceleration.</p>
+                                    <p>Enable significant figures to round results according to the least precise original input.</p>
+                                    <p>Changing an input unit reinterprets the entered number. Changing an output unit converts the calculated result.</p>
+                                    <p>Click a calculated value to copy it. Use Clear to start again.</p>">
+
                                     <span class="material-symbols-outlined help">
                                         help_outline
                                     </span>
-                                </button>
-                            </div>
-                            <form id="gravityForm">
-                                <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
-                                <label class="form-check-label" for="sigFigCheckbox">
-                                    Use significant figures
-                                </label>
 
-                                <!-- Force (F) Input -->
+                                </button>
+
+                            </div>
+
+                            <p class="text-muted">
+                                Enter your known quantities.
+                                The calculator will determine
+                                all possible unknowns automatically.
+                            </p>
+
+                            <form id="gravityForm" novalidate>
+
+                                <!-- SIGNIFICANT FIGURES -->
+
+                                <div class="form-check mb-3">
+
+                                    <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
+
+                                    <label class="form-check-label" for="sigFigCheckbox">
+                                        Use significant figures
+                                    </label>
+
+                                </div>
+
+                                <!-- NET FORCE -->
+
                                 <div class="input-group mb-3 bg-light p-2 rounded">
-                                    <label for="inputF" class="input-group-text label-col">Force&nbsp;<span
-                                            class="d-none d-md-inline">(F<sub>g</sub>)</span>:</label>
-                                    <input type="number" class="form-control" id="inputF" name="force">
+
+                                    <label for="inputF" class="input-group-text label-col">
+
+                                        Force&nbsp;<span class="d-none d-md-inline">
+                                            (F)
+                                        </span>:
+
+                                    </label>
+
+                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                                        class="form-control" id="inputF" name="force" placeholder="Net force">
+
                                     <select class="form-select" id="unitForce" name="unit_force"
                                         aria-label="Select unit of force">
+
                                         <option value="N" selected>N (Newtons)</option>
                                         <option value="kN">kN (Kilonewtons)</option>
                                         <option value="mN">mN (Millinewtons)</option>
@@ -89,171 +186,438 @@
                                         <option value="lbf">lbf (Pound-force)</option>
                                         <option value="kgf">kgf (Kilogram-force)</option>
                                         <option value="gf">gf (Gram-force)</option>
-                                        <option value="tf">tf (Ton-force, metric)</option>
-                                        <option value="kip">kip (Kip force)</option>
+                                        <option value="tf">tf (Metric tonne-force)</option>
+                                        <option value="kip">kip (Kip-force)</option>
                                         <option value="ozf">ozf (Ounce-force)</option>
+
                                     </select>
+
                                 </div>
 
-                                <!-- Mass (m) Input -->
+                                <!-- MASS -->
+
                                 <div class="input-group mb-3 bg-light p-2 rounded">
-                                    <label for="inputM" class="input-group-text label-col">Mass&nbsp;<span
-                                            class="d-none d-md-inline">(m)</span>:</label>
-                                    <input type="number" class="form-control" id="inputM" name="mass">
+
+                                    <label for="inputM" class="input-group-text label-col">
+
+                                        Mass&nbsp;<span class="d-none d-md-inline">
+                                            (m)
+                                        </span>:
+
+                                    </label>
+
+                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                                        class="form-control" id="inputM" name="mass" placeholder="Mass">
+
                                     <select class="form-select" id="unitMass" name="unit_mass"
                                         aria-label="Select unit of mass">
-                                        <option value="kg">kg (kilograms)</option>
+
+                                        <option value="kg" selected>kg (Kilograms)</option>
                                         <option value="g">g (Grams)</option>
                                         <option value="mg">mg (Milligrams)</option>
                                         <option value="μg">μg (Micrograms)</option>
                                         <option value="lb">lb (Pounds)</option>
                                         <option value="oz">oz (Ounces)</option>
-                                        <option value="t">t (Metric tons)</option>
+                                        <option value="t">t (Metric tonnes)</option>
                                         <option value="st">st (Stones)</option>
-                                        <option value="cwt">cwt (Hundredweights)</option>
-                                        <option value="ton">ton (US tons / Short tons)</option>
-                                        <option value="long_ton">long_ton (Long tons)</option>
+                                        <option value="cwt">cwt (Imperial hundredweight)</option>
+                                        <option value="ton">ton (US short tons)</option>
+                                        <option value="long_ton">Long tons</option>
                                         <option value="gr">gr (Grains)</option>
                                         <option value="dwt">dwt (Pennyweights)</option>
                                         <option value="carat">carat (Carats)</option>
                                         <option value="amu">amu (Atomic mass units)</option>
                                         <option value="slug">slug (Slugs)</option>
+
                                     </select>
+
                                 </div>
 
-                                <!-- Acceleration (a) Input -->
+                                <!-- ACCELERATION -->
+
                                 <div class="input-group mb-3 bg-light p-2 rounded">
-                                    <label for="inputG" class="input-group-text label-col">Acceleration&nbsp;<span
-                                            class="d-none d-md-inline">(a)</span>:</label>
-                                    <input type="number" class="form-control" id="inputG" name="gravity">
-                                    <select class="form-select" id="unitGravity" name="unit_gravity"
-                                        aria-label="Select gravity">
-                                        <option value="g" selected>g (ms⁻²)</option>
-                                        <option value="e">Earth (9.807 ms⁻²)</option>
-                                        <option value="me">Mercury (3.70 ms⁻²)</option>
-                                        <option value="ve">Venus (8.87 ms⁻²)</option>
-                                        <option value="ma">Mars (3.71 ms⁻²)</option>
-                                        <option value="ju">Jupiter (24.79 ms⁻²)</option>
-                                        <option value="sa">Saturn (10.44 ms⁻²)</option>
-                                        <option value="ur">Uranus (8.69 ms⁻²)</option>
-                                        <option value="ne">Neptune (11.15 ms⁻²)</option>
-                                        <option value="pl">Pluto (0.620 ms⁻²)</option>
-                                        <option value="mo">Moon (1.625 ms⁻²)</option>
-                                        <option value="su">Sun (274 ms⁻²)</option>
-                                        <option value="io">Io (Jupiter's moon) (1.796 ms⁻²)</option>
-                                        <option value="eu">Europa (Jupiter's moon) (1.314 ms⁻²)</option>
-                                        <option value="ga">Ganymede (Jupiter's moon) (1.428 ms⁻²)</option>
-                                        <option value="ca">Callisto (Jupiter's moon) (1.235 ms⁻²)</option>
-                                        <option value="ti">Titan (Saturn's moon) (1.352 ms⁻²)</option>
-                                        <option value="tr">Triton (Neptune's moon) (0.779 ms⁻²)</option>
-                                        <option value="gal">Gal (Galileos)</option>
-                                        <option value="fts2">fts⁻² (feet per second squared)</option>
-                                        <option value="kmh2">kmh⁻² (kilometers per hour squared)</option>
-                                        <option value="mih2">mih⁻² (miles per hour squared)</option>
+
+                                    <label for="inputG" class="input-group-text label-col">
+
+                                        Acceleration&nbsp;<span class="d-none d-md-inline">
+                                            (a)
+                                        </span>:
+
+                                    </label>
+
+                                    <input type="text" autocomplete="off" spellcheck="false" class="form-control"
+                                        id="inputG" name="acceleration" placeholder="Value or planet">
+
+                                    <select class="form-select" id="unitGravity" name="unit_acceleration"
+                                        aria-label="Select acceleration unit or celestial body">
+
+                                        <optgroup label="Acceleration units">
+
+                                            <option value="ms2" selected>
+                                                m s⁻²
+                                            </option>
+
+                                            <option value="g">
+                                                g (Standard gravity)
+                                            </option>
+
+                                            <option value="gal">
+                                                Gal (Galileos)
+                                            </option>
+
+                                            <option value="fts2">
+                                                ft s⁻²
+                                            </option>
+
+                                            <option value="kmh2">
+                                                km h⁻²
+                                            </option>
+
+                                            <option value="mih2">
+                                                mi h⁻²
+                                            </option>
+
+                                        </optgroup>
+
+                                        <optgroup label="Free-fall acceleration: Planets">
+
+                                            <option value="e">Earth (9.807 m s⁻²)</option>
+                                            <option value="me">Mercury (3.70 m s⁻²)</option>
+                                            <option value="ve">Venus (8.87 m s⁻²)</option>
+                                            <option value="ma">Mars (3.71 m s⁻²)</option>
+                                            <option value="ju">Jupiter (24.79 m s⁻²)</option>
+                                            <option value="sa">Saturn (10.44 m s⁻²)</option>
+                                            <option value="ur">Uranus (8.69 m s⁻²)</option>
+                                            <option value="ne">Neptune (11.15 m s⁻²)</option>
+                                            <option value="pl">Pluto (0.620 m s⁻²)</option>
+
+                                        </optgroup>
+
+                                        <optgroup label="Free-fall acceleration: Moons and Sun">
+
+                                            <option value="mo">Moon (1.625 m s⁻²)</option>
+                                            <option value="su">Sun (274 m s⁻²)</option>
+                                            <option value="io">Io (1.796 m s⁻²)</option>
+                                            <option value="eu">Europa (1.314 m s⁻²)</option>
+                                            <option value="ga">Ganymede (1.428 m s⁻²)</option>
+                                            <option value="ca">Callisto (1.235 m s⁻²)</option>
+                                            <option value="ti">Titan (1.352 m s⁻²)</option>
+                                            <option value="tr">Triton (0.779 m s⁻²)</option>
+
+                                        </optgroup>
+
                                     </select>
+
                                 </div>
 
-                                <!-- Change in Momentum (Δp) Input -->
+                                <!-- CHANGE IN MOMENTUM -->
+
                                 <div class="input-group mb-3 bg-light p-2 rounded">
-                                    <label for="inputDeltaP" class="input-group-text label-col">Δ Momentum&nbsp;<span
-                                            class="d-none d-md-inline">(Δp)</span>:</label>
-                                    <input type="number" class="form-control" id="inputDeltaP" name="momentum">
+
+                                    <label for="inputDeltaP" class="input-group-text label-col">
+
+                                        Δ Momentum&nbsp;<span class="d-none d-md-inline">
+                                            (Δp)
+                                        </span>:
+
+                                    </label>
+
+                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                                        class="form-control" id="inputDeltaP" name="momentum"
+                                        placeholder="Momentum change">
+
                                     <select class="form-select" id="unitMomentum" name="unit_momentum"
                                         aria-label="Select unit of momentum">
-                                        <!-- Metric Units -->
-                                        <option value="kg_m_s">kg·m·s⁻¹ (Kilogram metre per second)</option>
-                                        <option value="g_cm_s">g·cm·s⁻¹ (Gram centimetre per second)</option>
-                                        <option value="mg_mm_s">mg·mm·s⁻¹ (Milligram millimetre per second)</option>
-                                        <option value="N_s">N·s (Newton second)</option>
-                                        <!-- Imperial Units -->
-                                        <option value="slug_ft_s">slug·ft·s⁻¹ (Slug foot per second)</option>
-                                        <option value="lb_ft_s">lb·ft·s⁻¹ (Pound foot per second)</option>
-                                        <option value="oz_in_s">oz·in·s⁻¹ (Ounce inch per second)</option>
-                                        <!-- Other Units -->
-                                        <option value="dyne_s">dyne·s (Dyne second)</option>
-                                        <option value="gf_cm_s">gf·cm·s⁻¹ (Gram-force centimetre per second)</option>
+
+                                        <option value="kg_m_s" selected>
+                                            kg m s⁻¹
+                                        </option>
+
+                                        <option value="g_cm_s">
+                                            g cm s⁻¹
+                                        </option>
+
+                                        <option value="mg_mm_s">
+                                            mg mm s⁻¹
+                                        </option>
+
+                                        <option value="N_s">
+                                            N s (Newton seconds)
+                                        </option>
+
+                                        <option value="slug_ft_s">
+                                            slug ft s⁻¹
+                                        </option>
+
+                                        <option value="lb_ft_s">
+                                            lb ft s⁻¹
+                                        </option>
+
+                                        <option value="oz_in_s">
+                                            oz in s⁻¹
+                                        </option>
+
+                                        <option value="dyne_s">
+                                            dyn s (Dyne seconds)
+                                        </option>
+
                                     </select>
+
                                 </div>
+
+                                <!-- TIME INTERVAL -->
 
                                 <div class="input-group mb-3 bg-light p-2 rounded">
-                                    <label for="inputT" class="input-group-text label-col">Δ Time&nbsp;<span
-                                            class="d-none d-md-inline">(t)</span>:</label>
-                                    <input type="number" class="form-control" id="inputT" name="time">
+
+                                    <label for="inputT" class="input-group-text label-col">
+
+                                        Δ Time&nbsp;<span class="d-none d-md-inline">
+                                            (Δt)
+                                        </span>:
+
+                                    </label>
+
+                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                                        class="form-control" id="inputT" name="time" placeholder="Elapsed time">
+
                                     <select class="form-select" id="unitTime" name="unit_time"
                                         aria-label="Select unit of time">
-                                        <option value="s">s (seconds)</option>
-                                        <option value="min">min (minutes)</option>
-                                        <option value="hr">hr (hours)</option>
-                                        <option value="day">days</option>
-                                        <option value="yr">years</option>
-                                        <option value="ms">ms (milliseconds)</option>
-                                        <option value="micros">µs (microseconds)</option>
-                                        <option value="ns">ns (nanoseconds)</option>
+
+                                        <option value="s" selected>s (Seconds)</option>
+                                        <option value="min">min (Minutes)</option>
+                                        <option value="hr">h (Hours)</option>
+                                        <option value="day">Days</option>
+                                        <option value="yr">Years</option>
+                                        <option value="ms">ms (Milliseconds)</option>
+                                        <option value="micros">µs (Microseconds)</option>
+                                        <option value="ns">ns (Nanoseconds)</option>
+
                                     </select>
+
                                 </div>
+
+                                <!-- CALCULATION STATUS -->
+
+                                <p id="newtonStatus" class="small text-muted mb-3" role="status" aria-live="polite">
+
+                                    Enter known values.
+                                    Leave unknown quantities blank.
+
+                                </p>
+
+                                <!-- CLEAR BUTTON -->
 
                                 <div class="row">
-                                    <!-- Clear Button -->
+
                                     <div class="col text-center">
-                                        <button type="button" class="btn copy-button" id="clearButton">Clear</button>
+
+                                        <button type="button" class="btn copy-button" id="clearButton">
+
+                                            Clear
+
+                                        </button>
+
                                     </div>
+
                                 </div>
+
                             </form>
+
                         </div>
+
                     </div>
 
-                    <!-- Right Column for Equations -->
+                    <!-- EQUATIONS -->
+
                     <div class="col-lg-6 d-flex">
+
                         <div class="equations-container bg-white p-4 shadow-sm flex-fill">
-                            <h3 class="text-center mb-3">Equations Used</h3>
-                            <!-- Equation Containers -->
+
+                            <h2 class="h3 text-center mb-3">
+                                Equations Used
+                            </h2>
+
                             <div id="equation1" class="equation mb-3"></div>
+
                             <div id="equation2" class="equation mb-3"></div>
+
                             <div id="equation3" class="equation mb-3"></div>
+
                             <div id="equation4" class="equation mb-3"></div>
+
                             <div id="equation5" class="equation mb-3"></div>
+
+                            <div class="mt-4">
+
+                                <p>
+                                    <strong>F<sub>net</sub></strong> =
+                                    Resultant force (N)
+                                </p>
+
+                                <p>
+                                    <strong>m</strong> =
+                                    Mass (kg)
+                                </p>
+
+                                <p>
+                                    <strong>a</strong> =
+                                    Acceleration (m s⁻²)
+                                </p>
+
+                                <p>
+                                    <strong>Δp</strong> =
+                                    Change in momentum (kg m s⁻¹)
+                                </p>
+
+                                <p>
+                                    <strong>Δt</strong> =
+                                    Time interval (s)
+                                </p>
+
+                            </div>
+
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- Additional Content Section -->
+                <!-- ADDITIONAL EDUCATIONAL CONTENT -->
+
                 <div class="col-12 mt-3">
+
                     <div class="card">
+
                         <div class="card-body">
-                            <h5 class="card-title">Understanding Gravity</h5>
+
+                            <h2 class="h5 card-title">
+                                Understanding Newton's Second Law
+                            </h2>
+
                             <p class="card-text">
-                                Dive into the dynamics of force, mass, and acceleration with our comprehensive tool.
-                                This calculator illustrates the
-                                intricate relationship between an object's mass, the acceleration it undergoes, and the
-                                change in momentum over
-                                time. Whether you're exploring the impact of varying forces or analyzing momentum
-                                shifts, this tool sheds light on
-                                the fundamental principles that govern motion and interaction in our physical world.
+                                Newton's second law describes
+                                how the resultant force acting
+                                on an object changes its momentum.
+                                For an object of constant mass,
+                                the resultant force equals the
+                                product of its mass and acceleration.
                             </p>
+
+                            <h3 class="h6">
+                                Force, mass and acceleration
+                            </h3>
+
+                            <p class="card-text">
+                                A greater resultant force produces
+                                a greater acceleration for the
+                                same mass. Increasing the mass
+                                while keeping the force constant
+                                reduces the acceleration.
+                                The resultant force and acceleration
+                                act in the same direction.
+                            </p>
+
+                            <h3 class="h6">
+                                Impulse and momentum
+                            </h3>
+
+                            <p class="card-text">
+                                The impulse acting on an object
+                                equals its change in momentum.
+                                For a constant resultant force,
+                                impulse is the product of force
+                                and elapsed time. The same
+                                relationship can be used with
+                                the average resultant force
+                                over a time interval.
+                            </p>
+
+                            <h3 class="h6">
+                                Direction and sign conventions
+                            </h3>
+
+                            <p class="card-text">
+                                This calculator considers motion
+                                along one axis. Positive and
+                                negative values represent opposite
+                                directions along that axis.
+                                Mass and elapsed time must
+                                be positive.
+                            </p>
+
+                            <h3 class="h6">
+                                Using planetary acceleration
+                            </h3>
+
+                            <p class="card-text">
+                                Select Earth, Mars, the Moon
+                                or another celestial body to
+                                use its approximate free-fall
+                                acceleration. These presets are
+                                appropriate when gravity is
+                                responsible for the net acceleration,
+                                such as free fall with negligible
+                                air resistance.
+                            </p>
+
+                            <h3 class="h6">
+                                Significant figures
+                            </h3>
+
+                            <p class="card-text">
+                                Enable significant figures to
+                                round each calculated result
+                                according to the least precise
+                                original quantity used in
+                                that calculation.
+                            </p>
+
+                            <p class="card-text">
+                                For example, an object with a
+                                mass of 2.50 kg accelerating
+                                at 3.00 m s⁻² experiences a
+                                resultant force of 7.50 N.
+                                If that force acts for 4.00 s,
+                                the momentum changes by
+                                30.0 kg m s⁻¹.
+                            </p>
+
+                            <p class="card-text mb-0">
+                                Calculations retain unrounded
+                                intermediate values to avoid
+                                accumulating rounding errors.
+                                Scientific notation, such as
+                                1.20e3, is also supported.
+                                The calculator assumes constant
+                                mass and uses constant or average
+                                force and acceleration over
+                                the specified time interval.
+                            </p>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
-            <!-- Modal -->
-            <div class="modal fade" id="massWarningModal" tabindex="-1" role="dialog"
-                aria-labelledby="massWarningModalLabel" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content speech-bubble">
-                        <div class="modal-body">
-                            Negative mass is not physically possible. Please enter a positive value for mass.
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- ... Scroll Button ... -->
-            <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-                    class="material-symbols-outlined">
+
+            <!-- SCROLL TO TOP -->
+
+            <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top">
+
+                <span class="material-symbols-outlined">
                     arrow_upward
-                </span></button>
+                </span>
+
+            </button>
+
         </div>
+
     </main>
-    <!-- ... Footer Content ... -->
+
     <div id="footer-container"></div>
-    <!-- ... Other Required Scripts-->
+
 </body>
+
 </html>

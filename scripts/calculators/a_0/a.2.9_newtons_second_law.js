@@ -1,527 +1,515 @@
 import {
-  getGravityConstant,
   convertForce,
-  convertGravity,
   convertMass,
+  convertAcceleration,
   convertMomentum,
   convertTime,
-} from "/scripts/utils/units.js";
+} from "../../utils/units.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const forceInput = document.getElementById("inputF");
-  const gravityInput = document.getElementById("inputG");
-  const massInput = document.getElementById("inputM");
-  const momentumInput = document.getElementById("inputDeltaP");
-  const timeInput = document.getElementById("inputT");
-  const unitForceSelect = document.getElementById("unitForce");
-  const unitGravitySelect = document.getElementById("unitGravity");
-  const unitMassSelect = document.getElementById("unitMass");
-  const unitMomentumSelect = document.getElementById("unitMomentum");
-  const unitTimeSelect = document.getElementById("unitTime");
-  const clearButton = document.getElementById("clearButton");
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  let calculatedField = null;
+import {
+  calculateSigFigs,
+  findLeastSigFigs,
+  formatToSigFigs,
+  formatPlainNumber,
+} from "../../utils/sig_fig_util.js";
 
-  // Function to disable or enable specific options in the dropdown
-  function disablePredefinedOptions(disable) {
-    const predefinedOptions = [
-      "e",
-      "me",
-      "ve",
-      "ma",
-      "ju",
-      "sa",
-      "ur",
-      "ne",
-      "pl",
-      "mo",
-      "su",
-      "io",
-      "eu",
-      "ga",
-      "ca",
-      "ti",
-      "tr",
-    ];
-    predefinedOptions.forEach((optionValue) => {
-      const option = unitGravitySelect.querySelector(
-        `option[value="${optionValue}"]`
-      );
-      if (option) {
-        option.disabled = disable;
-      }
-    });
+// ========================================
+// CELESTIAL BODY PRESETS
+// ========================================
+// Approximate free-fall accelerations in m/s².
+// Strings preserve significant figures.
+
+const planets = {
+  e: ["Earth", "9.807"],
+  me: ["Mercury", "3.70"],
+  ve: ["Venus", "8.87"],
+  ma: ["Mars", "3.71"],
+  ju: ["Jupiter", "24.79"],
+  sa: ["Saturn", "10.44"],
+  ur: ["Uranus", "8.69"],
+  ne: ["Neptune", "11.15"],
+  pl: ["Pluto", "0.620"],
+  mo: ["Moon", "1.625"],
+  su: ["Sun", "274"],
+  io: ["Io", "1.796"],
+  eu: ["Europa", "1.314"],
+  ga: ["Ganymede", "1.428"],
+  ca: ["Callisto", "1.235"],
+  ti: ["Titan", "1.352"],
+  tr: ["Triton", "0.779"],
+};
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+function initialise() {
+  const byId = (id) => document.getElementById(id);
+
+  const fields = {
+    F: byId("inputF"),
+    m: byId("inputM"),
+    a: byId("inputG"),
+    p: byId("inputDeltaP"),
+    t: byId("inputT"),
+  };
+
+  const units = {
+    F: byId("unitForce"),
+    m: byId("unitMass"),
+    a: byId("unitGravity"),
+    p: byId("unitMomentum"),
+    t: byId("unitTime"),
+  };
+
+  const base = {
+    F: "N",
+    m: "kg",
+    a: "ms2",
+    p: "kg_m_s",
+    t: "s",
+  };
+
+  const converters = {
+    F: convertForce,
+    m: convertMass,
+    a: convertAcceleration,
+    p: convertMomentum,
+    t: convertTime,
+  };
+
+  const names = {
+    F: "Net force",
+    m: "Mass",
+    a: "Acceleration",
+    p: "Change in momentum",
+    t: "Time interval",
+  };
+
+  const keys = Object.keys(fields);
+
+  const sig = byId("sigFigCheckbox");
+  const status = byId("newtonStatus");
+
+  const calculated = new Set();
+
+  const isPlanet = () => Object.hasOwn(planets, units.a.value);
+
+  const read = (key) => fields[key].value.trim();
+
+  let previousUnit = units.a.value;
+
+  // ========================================
+  // STATUS MESSAGES
+  // ========================================
+
+  function message(text, error = false) {
+    status.textContent = text;
+
+    status.classList.toggle("text-danger", error);
+
+    status.classList.toggle("text-muted", !error);
   }
 
-  function clearAll() {
-    forceInput.value = "";
-    massInput.value = "";
-    gravityInput.value = "";
-    momentumInput.value = ""; // Clear momentum input
-    timeInput.value = ""; // Clear time input
+  // ========================================
+  // CLEAR PREVIOUS CALCULATED RESULTS
+  // ========================================
 
-    // Reset the gravity unit to the default "g (ms⁻²)"
-    unitGravitySelect.value = "g";
-
-    // Make the gravity input editable again
-    gravityInput.readOnly = false;
-
-    disablePredefinedOptions(false); // Enable all options in the dropdown
-    calculatedField = null;
-    unlockAllInputs();
-  }
-
-  function unlockAllInputs() {
-    forceInput.readOnly = false;
-    massInput.readOnly = false;
-    gravityInput.readOnly = false;
-    momentumInput.readOnly = false; // Unlock momentum input
-    timeInput.readOnly = false; // Unlock time input
-
-    gravityInput.disabled = false;
-    unitGravitySelect.disabled = false;
-    disablePredefinedOptions(false); // Enable all options in the dropdown
-    calculatedField = null;
-  }
-
-  function lockInput(input, fieldName) {
-    if (fieldName === "Gravity" || fieldName === "Acceleration") {
-      input.readOnly = true; // Set gravity/acceleration input to read-only
-      disablePredefinedOptions(true); // Disable predefined options in the dropdown
-      unitGravitySelect.disabled = false; // Allow changing to non-predefined units
-    } else if (fieldName === "Momentum") {
-      input.readOnly = true; // Set momentum input to read-only
-    } else if (fieldName === "Time") {
-      input.readOnly = true; // Set time input to read-only
-    } else {
-      input.readOnly = true;
+  function clearResults() {
+    for (const key of calculated) {
+      fields[key].value = "";
+      fields[key].readOnly = false;
     }
-    calculatedField = fieldName;
+
+    calculated.clear();
+
+    fields.a.readOnly = isPlanet();
   }
 
-  function clearLockedInput() {
-    if (calculatedField) {
-      const inputField = document.getElementById(
-        `input${calculatedField.charAt(0)}`
-      );
-      inputField.value = "";
-      inputField.readOnly = false; // Allow the input to be editable again
-      inputField.disabled = false;
-      calculatedField = null;
-    }
+  // ========================================
+  // UNIT CONVERSIONS
+  // ========================================
+
+  function convert(key, value, toSI) {
+    const unit = key === "a" && isPlanet() ? "ms2" : units[key].value;
+
+    return converters[key](
+      value,
+      toSI ? unit : base[key],
+      toSI ? base[key] : unit,
+    );
   }
+
+  // ========================================
+  // NUMERIC VALIDATION
+  // ========================================
+
+  function parse(raw) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) {
+      return NaN;
+    }
+
+    return Number(raw);
+  }
+
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  function format(value, raws) {
+    if (value === 0) return "0";
+
+    if (!sig.checked) {
+      return formatPlainNumber(value);
+    }
+
+    const digits = Math.min(15, findLeastSigFigs(raws));
+
+    if (!digits) {
+      return formatPlainNumber(value);
+    }
+
+    const text = formatToSigFigs(value, digits);
+
+    return calculateSigFigs(text) === digits
+      ? text
+      : value.toExponential(digits - 1);
+  }
+
+  // ========================================
+  // MAIN CALCULATION ENGINE
+  // ========================================
 
   function calculate() {
-    if (checkForInvalidValues()) {
-      return; // Stop calculation if there are invalid values
+    clearResults();
+
+    const values = {};
+    const sources = {};
+    const raw = {};
+
+    const has = (key) => Object.hasOwn(values, key);
+
+    try {
+      // Read and validate all known inputs.
+
+      for (const key of keys) {
+        if (!read(key)) continue;
+
+        raw[key] = read(key);
+
+        const n = parse(raw[key]);
+
+        if (!Number.isFinite(n)) {
+          throw Error(`${names[key]} must be a valid number.`);
+        }
+
+        if ((key === "m" || key === "t") && n <= 0) {
+          throw Error(`${names[key]} must be greater than zero.`);
+        }
+
+        const si = convert(key, n, true);
+
+        if (!Number.isFinite(si) || (n !== 0 && si === 0)) {
+          throw Error("Value outside the supported numeric range.");
+        }
+
+        values[key] = si;
+        sources[key] = [key];
+      }
+
+      // Store a newly derived quantity.
+      // Keep track of its original input sources
+      // for significant figure calculations.
+
+      function derive(key, value, parents) {
+        if (!Number.isFinite(value)) {
+          throw Error("Result outside the supported numeric range.");
+        }
+
+        if ((key === "m" || key === "t") && value <= 0) {
+          throw Error(
+            `${names[key]} must be greater than zero. Check the signs and values.`,
+          );
+        }
+
+        if (value === 0 && parents.every((k) => values[k] !== 0)) {
+          throw Error("Result outside the supported numeric range.");
+        }
+
+        values[key] = value;
+
+        sources[key] = [...new Set(parents.flatMap((k) => sources[k]))];
+      }
+
+      // ====================================
+      // GENERAL PRODUCT SOLVER
+      // ====================================
+      //
+      // Solves z = x × y.
+      //
+      // x is always strictly positive:
+      // either mass or elapsed time.
+
+      function product(z, x, y) {
+        if (has(x) && has(y)) {
+          const expected = values[x] * values[y];
+
+          if (
+            !Number.isFinite(expected) ||
+            (expected === 0 && values[y] !== 0)
+          ) {
+            throw Error("Result outside the supported numeric range.");
+          }
+
+          if (!has(z)) {
+            derive(z, expected, [x, y]);
+          } else if (
+            Math.abs(values[z] - expected) >
+            1e-9 * Math.max(Math.abs(values[z]), Math.abs(expected))
+          ) {
+            throw Error(
+              `Inconsistent values: check ${names[z]}, ${names[x]} and ${names[y]}.`,
+            );
+          }
+        } else if (has(z) && has(x)) {
+          derive(y, values[z] / values[x], [z, x]);
+        } else if (has(z) && has(y)) {
+          if (values[y] === 0) {
+            if (values[z] !== 0) {
+              throw Error(
+                `Non-zero ${names[z].toLowerCase()} is inconsistent with zero ${names[y].toLowerCase()}.`,
+              );
+            }
+
+            // 0 = x × 0
+            // x cannot be uniquely determined.
+          } else {
+            derive(x, values[z] / values[y], [z, y]);
+          }
+        } else if (has(y) && values[y] === 0) {
+          derive(z, 0, [y]);
+        } else if (has(z) && values[z] === 0) {
+          derive(y, 0, [z]);
+        }
+      }
+
+      // ====================================
+      // SOLVE BOTH PHYSICAL EQUATIONS
+      // ====================================
+      //
+      // F = ma
+      // Δp = FΔt
+      //
+      // Repeat until no new quantity
+      // can be calculated.
+      //
+      // Intermediate values are not rounded.
+
+      let count;
+
+      do {
+        count = Object.keys(values).length;
+
+        product("F", "m", "a");
+        product("p", "t", "F");
+      } while (Object.keys(values).length > count);
+
+      // ====================================
+      // PREPARE CALCULATED RESULTS
+      // ====================================
+
+      const outputs = {};
+
+      for (const key of keys) {
+        if (!has(key) || Object.hasOwn(raw, key)) {
+          continue;
+        }
+
+        const display = convert(key, values[key], false);
+
+        if (!Number.isFinite(display) || (values[key] !== 0 && display === 0)) {
+          throw Error("Result outside the supported numeric range.");
+        }
+
+        outputs[key] = format(
+          display,
+          sources[key].map((k) => raw[k]),
+        );
+      }
+
+      // Only lock quantities that have
+      // actually been determined.
+
+      for (const [key, text] of Object.entries(outputs)) {
+        fields[key].value = text;
+        fields[key].readOnly = true;
+
+        calculated.add(key);
+      }
+
+      const remaining = keys.filter((k) => !has(k));
+
+      message(
+        remaining.length
+          ? (calculated.size ? "Calculated what is possible. " : "") +
+              "Enter more independent values if needed. Undetermined fields remain editable."
+          : "All quantities determined. Edit a known value to recalculate.",
+      );
+    } catch (error) {
+      message(error.message, true);
     }
+  }
 
-    let force = parseFloat(forceInput.value);
-    let mass = parseFloat(massInput.value);
-    let gravity = parseFloat(gravityInput.value);
-    let momentum = parseFloat(momentumInput.value);
-    let time = parseFloat(timeInput.value);
+  // ========================================
+  // CELESTIAL BODY SELECTION
+  // ========================================
 
-    const massUnit = unitMassSelect.value;
-    mass = convertMass(mass, massUnit, "kg"); // Convert mass to kg for calculation
+  function selectPlanet(key) {
+    clearResults();
 
-    const forceUnit = unitForceSelect.value;
-    force = convertForce(force, forceUnit, "N"); // Convert force to N for calculation
+    units.a.value = key;
+    previousUnit = key;
 
-    const gravityUnit = unitGravitySelect.value; // Check current gravity unit
-    const momentumUnit = unitMomentumSelect.value;
-    momentum = convertMomentum(momentum, momentumUnit, "kg_m_s"); // Convert momentum to base unit
+    fields.a.value = planets[key][1];
+    fields.a.readOnly = true;
 
-    const timeUnit = unitTimeSelect.value;
-    time = convertTime(time, timeUnit, "s"); // Convert time to seconds for calculation
+    calculate();
+  }
 
-    const inputsFilled = [
-      !isNaN(force),
-      !isNaN(mass),
-      !isNaN(gravity),
-      !isNaN(momentum),
-      !isNaN(time),
-    ];
-    const filledCount = inputsFilled.filter(Boolean).length;
+  // ========================================
+  // INPUT EVENTS
+  // ========================================
 
-    if (filledCount < 2 && calculatedField) {
-      clearLockedInput();
+  for (const key of keys) {
+    fields[key].addEventListener("input", () => {
+      // Recognise planet names typed
+      // directly into acceleration.
+
+      if (key === "a") {
+        const word = read("a").toLowerCase();
+
+        const match = Object.keys(planets).find(
+          (p) => planets[p][0].toLowerCase() === word,
+        );
+
+        if (match) {
+          selectPlanet(match);
+          return;
+        }
+      }
+
+      calculate();
+    });
+
+    // Click a calculated value to copy it.
+
+    fields[key].addEventListener("click", async () => {
+      if (!fields[key].readOnly || !read(key)) return;
+
+      try {
+        await navigator.clipboard.writeText(fields[key].value);
+
+        message(`${names[key]} copied to clipboard.`);
+      } catch {
+        fields[key].select();
+
+        message("Value selected. Press Ctrl+C to copy.");
+      }
+    });
+
+    if (key !== "a") {
+      units[key].addEventListener("change", calculate);
+    }
+  }
+
+  // ========================================
+  // ACCELERATION UNIT EVENTS
+  // ========================================
+
+  units.a.addEventListener("change", () => {
+    if (isPlanet()) {
+      selectPlanet(units.a.value);
       return;
     }
 
-    if (filledCount === 2 && !calculatedField) {
-      // F = ma scenario
-      if (!isNaN(force) && !isNaN(mass)) {
-        let calculatedG = force / mass;
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-        lockInput(gravityInput, "Gravity"); // Lock gravity input if it's being calculated
-
-        // Calculate Δp and Δt using F and a
-        let calculatedP = force * time;
-        momentumInput.value = formatResult(calculatedP, [force, time]);
-        lockInput(momentumInput, "Momentum");
-
-        let calculatedT = momentum / force;
-        timeInput.value = formatResult(calculatedT, [momentum, force]);
-        lockInput(timeInput, "Time");
-      } else if (!isNaN(force) && !isNaN(gravity)) {
-        // m = F/a scenario
-        let calculatedM = force / gravity;
-        calculatedM = convertMass(calculatedM, "kg", massUnit); // Convert the calculated mass back to the selected unit
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-        lockInput(massInput, "Mass");
-
-        // Calculate Δp and Δt using F and a
-        let calculatedP = force * time;
-        momentumInput.value = formatResult(calculatedP, [force, time]);
-        lockInput(momentumInput, "Momentum");
-
-        let calculatedT = momentum / force;
-        timeInput.value = formatResult(calculatedT, [momentum, force]);
-        lockInput(timeInput, "Time");
-      } else if (!isNaN(mass) && !isNaN(gravity)) {
-        // F = ma scenario
-        let calculatedF = mass * gravity;
-        calculatedF = convertForce(calculatedF, "N", forceUnit); // Convert the calculated force back to the selected unit
-        forceInput.value = formatResult(calculatedF, [mass, gravity]);
-        lockInput(forceInput, "Force");
-
-        // Calculate Δp and Δt using F and a
-        let calculatedP = force * time;
-        momentumInput.value = formatResult(calculatedP, [force, time]);
-        lockInput(momentumInput, "Momentum");
-
-        let calculatedT = momentum / force;
-        timeInput.value = formatResult(calculatedT, [momentum, force]);
-        lockInput(timeInput, "Time");
-      } else if (!isNaN(force) && !isNaN(time)) {
-        // Δp = F * Δt scenario
-        let calculatedP = force * time;
-        calculatedP = convertMomentum(calculatedP, "kg_m_s", momentumUnit); // Convert back to the selected momentum unit
-        momentumInput.value = formatResult(calculatedP, [force, time]);
-        lockInput(momentumInput, "Momentum");
-
-        // Calculate m and a using F and Δt
-        let calculatedG = force / mass;
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-        lockInput(gravityInput, "Gravity");
-
-        let calculatedM = force / gravity;
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-        lockInput(massInput, "Mass");
-      } else if (!isNaN(momentum) && !isNaN(time)) {
-        // F = Δp/Δt scenario
-        let calculatedF = momentum / time;
-        calculatedF = convertForce(calculatedF, "N", forceUnit); // Convert force back to the selected unit
-        forceInput.value = formatResult(calculatedF, [momentum, time]);
-        lockInput(forceInput, "Force");
-
-        // Calculate m and a using Δp and Δt
-        let calculatedG = force / mass;
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-        lockInput(gravityInput, "Gravity");
-
-        let calculatedM = force / gravity;
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-        lockInput(massInput, "Mass");
-      } else if (!isNaN(momentum) && !isNaN(gravity)) {
-        // Δt = Δp/F scenario
-        let calculatedT = momentum / force;
-        calculatedT = convertTime(calculatedT, "s", timeUnit); // Convert time back to the selected unit
-        timeInput.value = formatResult(calculatedT, [momentum, gravity]);
-        lockInput(timeInput, "Time");
-
-        // Calculate m and F using Δp and a
-        let calculatedM = momentum / gravity;
-        massInput.value = formatResult(calculatedM, [momentum, gravity]);
-        lockInput(massInput, "Mass");
-
-        let calculatedF = mass * gravity;
-        forceInput.value = formatResult(calculatedF, [mass, gravity]);
-        lockInput(forceInput, "Force");
-      }
-
-      disablePredefinedOptions(true); // Ensure predefined options remain disabled
-    } else if (calculatedField) {
-      // Logic for recalculating the locked field
-      if (calculatedField === "Gravity" && !isNaN(force) && !isNaN(mass)) {
-        let calculatedG = force / mass;
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-      } else if (
-        calculatedField === "Mass" &&
-        !isNaN(force) &&
-        !isNaN(gravity)
-      ) {
-        let calculatedM = force / gravity;
-        calculatedM = convertMass(calculatedM, "kg", massUnit); // Convert mass back to the selected unit
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-      } else if (
-        calculatedField === "Force" &&
-        !isNaN(mass) &&
-        !isNaN(gravity)
-      ) {
-        let calculatedF = mass * gravity;
-        calculatedF = convertForce(calculatedF, "N", forceUnit); // Convert force back to the selected unit
-        forceInput.value = formatResult(calculatedF, [mass, gravity]);
-      } else if (
-        calculatedField === "Momentum" &&
-        !isNaN(force) &&
-        !isNaN(time)
-      ) {
-        let calculatedP = force * time;
-        calculatedP = convertMomentum(calculatedP, "kg_m_s", momentumUnit); // Convert back to the selected momentum unit
-        momentumInput.value = formatResult(calculatedP, [force, time]);
-      } else if (
-        calculatedField === "Time" &&
-        !isNaN(momentum) &&
-        !isNaN(force)
-      ) {
-        let calculatedT = momentum / force;
-        calculatedT = convertTime(calculatedT, "s", timeUnit); // Convert time back to the selected unit
-        timeInput.value = formatResult(calculatedT, [momentum, force]);
-      }
-
-      disablePredefinedOptions(true); // Ensure predefined options remain disabled
+    if (Object.hasOwn(planets, previousUnit)) {
+      fields.a.value = "";
     }
-  }
 
-  // Add this event listener for the checkbox
-  sigFigCheckbox.addEventListener("change", function () {
-    calculate(); // Recalculate when the significant figures checkbox is toggled
+    previousUnit = units.a.value;
+
+    fields.a.readOnly = false;
+
+    calculate();
   });
 
-  function formatResult(value, inputs) {
-    if (sigFigCheckbox.checked) {
-      const leastSigFigs = findLeastSigFigs(inputs);
-      return Number(value.toPrecision(leastSigFigs));
+  sig.addEventListener("change", calculate);
+
+  byId("gravityForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    calculate();
+  });
+
+  // ========================================
+  // CLEAR CALCULATOR
+  // ========================================
+
+  byId("clearButton").addEventListener("click", () => {
+    calculated.clear();
+
+    for (const key of keys) {
+      fields[key].value = "";
+      fields[key].readOnly = false;
+      units[key].value = base[key];
     }
-    return value.toFixed(10);
-  }
 
-  function countSigFigs(number) {
-    const sigFigs = calculateSigFigs(number.toString());
-    return sigFigs; // Return the number of significant figures
-  }
+    previousUnit = base.a;
 
-  // Event Listeners for inputs
-  [forceInput, massInput, gravityInput, momentumInput, timeInput].forEach(
-    (input) => {
-      input.addEventListener("input", () => {
-        handleInputChange(input);
-        calculate();
+    calculate();
+
+    fields.F.focus();
+  });
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  const equations = [
+    String.raw`F_{\mathrm{net}} = ma = \frac{\Delta p}{\Delta t}`,
+    String.raw`m = \frac{F_{\mathrm{net}}}{a}`,
+    String.raw`a = \frac{F_{\mathrm{net}}}{m}`,
+    String.raw`\Delta p = F_{\mathrm{net}}\Delta t`,
+    String.raw`\Delta t = \frac{\Delta p}{F_{\mathrm{net}}}`,
+  ];
+
+  equations.forEach((equation, i) => {
+    const el = byId(`equation${i + 1}`);
+
+    if (window.katex) {
+      window.katex.render(equation, el, {
+        displayMode: true,
+        throwOnError: false,
       });
-    }
-  );
-
-  function handleInputChange(input) {
-    if (input.value.trim() === "") {
-      clearLockedInput();
     } else {
-      if (calculatedField === "Gravity") {
-        disablePredefinedOptions(true); // Keep predefined options disabled if Gravity was calculated
-      }
-    }
-  }
-
-  // Handle changes in the unit selection for force
-  unitForceSelect.addEventListener("change", function () {
-    let force = parseFloat(forceInput.value);
-    const currentUnit = unitForceSelect.value;
-    force = convertForce(force, currentUnit, "N"); // Convert the displayed force to Newtons
-
-    // Recalculate and format the result with significant figures if applicable
-    forceInput.value = formatResult(force, [
-      force,
-      massInput.value,
-      gravityInput.value,
-      momentumInput.value,
-      timeInput.value,
-    ]);
-  });
-
-  // Event Listener for Gravity (Acceleration) Unit Select
-  unitGravitySelect.addEventListener("change", function () {
-    const selectedValue = unitGravitySelect.value;
-    let gravity = getGravityConstant(selectedValue);
-
-    if (gravity !== undefined) {
-      // Predefined gravity constant (e.g., for planets)
-      gravityInput.readOnly = true;
-      gravityInput.value = gravity.toFixed(10); // Display the gravity value, formatted to 10 decimal places
-      disablePredefinedOptions(true); // Disable predefined options if gravity is being calculated
-    } else {
-      // Non-predefined gravity unit selected
-      gravityInput.readOnly = false; // Ensure the input is editable
-      let currentGravityValue = parseFloat(gravityInput.value);
-      if (!isNaN(currentGravityValue)) {
-        gravity = convertGravity(currentGravityValue, selectedValue); // Convert the gravity value to the selected unit
-        gravityInput.value = gravity.toFixed(10); // Update the input with the converted value
-      } else {
-        gravityInput.value = ""; // Clear the input field if no valid gravity value is present
-      }
-      disablePredefinedOptions(false); // Allow switching to non-predefined units
-    }
-
-    if (calculatedField === "Gravity") {
-      calculate(); // Recalculate if gravity is the calculated field
+      el.textContent = equation;
     }
   });
 
-  // Handle changes in the unit selection for mass
-  unitMassSelect.addEventListener("change", function () {
-    let mass = parseFloat(massInput.value);
-    const currentUnit = unitMassSelect.value;
-    mass = convertMass(mass, currentUnit, "kg"); // Convert the displayed mass to kilograms
+  // Initial calculator state.
 
-    // Recalculate and format the result with significant figures if applicable
-    massInput.value = formatResult(mass, [
-      forceInput.value,
-      massInput.value,
-      gravityInput.value,
-      momentumInput.value,
-      timeInput.value,
-    ]);
-  });
-
-  // Handle changes in the unit selection for momentum
-  unitMomentumSelect.addEventListener("change", function () {
-    let momentum = parseFloat(momentumInput.value);
-    const currentUnit = unitMomentumSelect.value;
-    momentum = convertMomentum(momentum, currentUnit, "kg_m_s"); // Convert the displayed momentum to base unit (kg·m/s)
-
-    // Recalculate and format the result with significant figures if applicable
-    momentumInput.value = formatResult(momentum, [
-      forceInput.value,
-      massInput.value,
-      gravityInput.value,
-      momentumInput.value,
-      timeInput.value,
-    ]);
-  });
-
-  // Handle changes in the unit selection for time
-  unitTimeSelect.addEventListener("change", function () {
-    let time = parseFloat(timeInput.value);
-    const currentUnit = unitTimeSelect.value;
-    time = convertTime(time, currentUnit, "s"); // Convert the displayed time to seconds
-
-    // Recalculate and format the result with significant figures if applicable
-    timeInput.value = formatResult(time, [
-      forceInput.value,
-      massInput.value,
-      gravityInput.value,
-      momentumInput.value,
-      timeInput.value,
-    ]);
-  });
-
-  // Function to copy text to clipboard
-  function copyToClipboard(text) {
-    navigator.clipboard.writeText(text).then(() => {
-      // Text successfully copied, no need for console logs
-    });
+  if (isPlanet()) {
+    selectPlanet(units.a.value);
+  } else {
+    calculate();
   }
+}
 
-  // Function to show a tooltip
-  function showCopyTooltip(inputElement) {
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = "Copied";
+// ========================================
+// START CALCULATOR
+// ========================================
 
-    document.body.appendChild(tooltip);
-
-    const rect = inputElement.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
-
-    setTimeout(() => {
-      document.body.removeChild(tooltip);
-    }, 1500);
-  }
-
-  // Event Listeners for clicking on readonly inputs
-  [forceInput, massInput, gravityInput, momentumInput, timeInput].forEach(
-    (input) => {
-      input.addEventListener("click", () => {
-        if (input.readOnly) {
-          // Change to check if input is readonly
-          copyToClipboard(input.value);
-          showCopyTooltip(input);
-        }
-      });
-    }
-  );
-
-  function showPositionedModal(modalId, targetElement) {
-    var modal = document.getElementById(modalId);
-    var targetRect = targetElement.getBoundingClientRect();
-
-    // Positioning the modal
-    var modalDialog = modal.querySelector(".modal-dialog");
-    modalDialog.style.position = "absolute";
-    modalDialog.style.top = targetRect.bottom + window.scrollY + "px"; // Adjust the position
-    modalDialog.style.left = targetRect.left + window.scrollX + "px"; // Adjust the position
-
-    // Show the modal
-    var bsModal = new bootstrap.Modal(modal);
-    bsModal.show();
-  }
-
-  function showTooltipModal(message) {
-    const tooltipModal = new bootstrap.Modal(
-      document.getElementById("errorTooltipModal")
-    );
-    document.getElementById("errorTooltipText").innerText = message; // Set the error message dynamically
-    tooltipModal.show();
-
-    // Auto-hide the modal after a few seconds
-    setTimeout(() => {
-      tooltipModal.hide();
-    }, 5000); // Adjust timing as necessary
-  }
-
-  function checkForInvalidValues() {
-    if (parseFloat(massInput.value) < 0) {
-      showPositionedModal("massWarningModal", massInput);
-      return true; // Return true if a negative mass is found
-    }
-    return false; // Return false if no invalid values
-  }
-
-  // Clear button resets the form
-  clearButton.addEventListener("click", clearAll);
-});
-
-// KaTeX Rendering
-// Render equations with custom options
-const options = {
-  displayMode: true,
-  throwOnError: false,
-  colorIsTextColor: true,
-};
-
-katex.render(
-  "\\large \\color{#333}{F = ma = \\frac{\\Delta p}{\\Delta t}}",
-  document.getElementById("equation1"),
-  options
-);
-katex.render(
-  "\\large \\color{#333}{m = \\frac{F}{a} = \\frac{\\Delta p}{a \\cdot \\Delta t}}",
-  document.getElementById("equation2"),
-  options
-);
-katex.render(
-  "\\large \\color{#333}{a = \\frac{F}{m} = \\frac{\\Delta p}{m \\cdot \\Delta t}}",
-  document.getElementById("equation3"),
-  options
-);
-katex.render(
-  "\\large \\color{#333}{\\Delta p = F \\cdot \\Delta t = ma \\cdot \\Delta t}",
-  document.getElementById("equation4"),
-  options
-);
-katex.render(
-  "\\large \\color{#333}{\\Delta t = \\frac{\\Delta p}{F} = \\frac{\\Delta p}{ma}}",
-  document.getElementById("equation5"),
-  options
-);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialise, { once: true });
+} else {
+  initialise();
+}

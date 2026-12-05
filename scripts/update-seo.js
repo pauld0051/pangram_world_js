@@ -15,8 +15,6 @@ const APPLY = process.argv.includes("--apply");
 // Calculators awaiting repairs.
 const hold = new Set([
   "/phys_pages/a.2.1c_forces_on_slope.html",
-  "/phys_pages/a.2.6_force_due_to_gravity.html",
-  "/phys_pages/a.2.9_newtons_second_law.html",
   "/phys_pages/x0_sig_fig.html",
 ]);
 
