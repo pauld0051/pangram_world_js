@@ -7,13 +7,24 @@
 
   const enabled = true;
 
-  const page = location.pathname.split("/").pop();
+  const pathname = location.pathname;
+  const page = pathname.split("/").pop();
 
-  const isFontPage = /^\/font_pages\/[^/]+\.html$/i.test(location.pathname);
+  // ========================================
+  // PAGE FAMILY DETECTION
+  // ========================================
 
-  const isSymbolPage = /^\/symbols_pages\/[^/]+\.html$/i.test(
-    location.pathname,
-  );
+  const isFontPage = /^\/font_pages\/[^/]+\.html$/i.test(pathname);
+
+  const isSymbolPage = /^\/symbols_pages\/[^/]+\.html$/i.test(pathname);
+
+  const isAlphabetPage = /^\/alphabet_pages\/[^/]+\.html$/i.test(pathname);
+
+  const isEquationPage = /^\/equations\/[^/]+\.html$/i.test(pathname);
+
+  const isCalculatorPage = /^\/phys_pages\/[^/]+\.html$/i.test(pathname);
+
+  const isToolPage = /^\/tools_pages\/[^/]+\.html$/i.test(pathname);
 
   const enabledPages = [
     "fonts_and_styles.html",
@@ -26,7 +37,16 @@
 
   if (!enabled) return;
 
-  if (!enabledPages.includes(page) && !isFontPage && !isSymbolPage) return;
+  if (
+    !enabledPages.includes(page) &&
+    !isFontPage &&
+    !isSymbolPage &&
+    !isAlphabetPage &&
+    !isEquationPage &&
+    !isCalculatorPage &&
+    !isToolPage
+  )
+    return;
 
   // ========================================
   // BOOK CATALOGUE
@@ -142,8 +162,27 @@
   }
 
   // ========================================
-  // RESPONSIVE GRID PLACEMENT
-  // CATEGORY LANDING PAGES
+  // STANDARD ADVERT INSERTION
+  // ========================================
+
+  function insertAdvert(anchor, position = "after") {
+    if (!anchor) return;
+
+    if (document.querySelector(".pw-book-ad-slot")) return;
+
+    const advert = createAdvert(chooseBook());
+
+    advert.classList.add("my-4");
+
+    if (position === "before") {
+      anchor.before(advert);
+    } else {
+      anchor.after(advert);
+    }
+  }
+
+  // ========================================
+  // CATEGORY LANDING PAGE GRID PLACEMENT
   // ========================================
 
   function placeGridAdverts(mode) {
@@ -204,8 +243,7 @@
   }
 
   // ========================================
-  // SECTION-BASED PLACEMENT
-  // PHYSICS LANDING PAGES
+  // PHYSICS LANDING PAGE PLACEMENT
   // ========================================
 
   function placeSectionAdvert(headingText) {
@@ -229,7 +267,7 @@
   }
 
   // ========================================
-  // FONT AND TEXT GENERATOR ADVERTS
+  // FONT AND TEXT GENERATORS
   // ========================================
 
   function placeFontAdvert() {
@@ -246,22 +284,15 @@
 
     if (!outputRows.length) return;
 
-    const lastOutputRow = outputRows[outputRows.length - 1];
-
-    const advert = createAdvert(chooseBook());
-
-    advert.classList.add("my-4");
-
-    lastOutputRow.after(advert);
+    insertAdvert(outputRows[outputRows.length - 1]);
   }
 
   // ========================================
-  // SYMBOL AND EMOJI PAGE ADVERTS
+  // SYMBOLS, EMOJIS AND ALPHABETS
   // ========================================
 
-  function placeSymbolAdvert() {
-    // The Fraction Generator uses output boxes
-    // rather than symbol collection cards.
+  function placeCharacterAdvert() {
+    // The Fraction Generator uses text output boxes.
 
     if (page === "fraction_gen.html") {
       placeFontAdvert();
@@ -274,29 +305,116 @@
 
     if (!container) return;
 
-    // Identify rows containing symbol or emoji cards.
-
-    const symbolRows = Array.from(container.children).filter(
+    const characterRows = Array.from(container.children).filter(
       (row) =>
         row.classList.contains("row") && row.querySelector(".alphabet-card"),
     );
 
-    if (!symbolRows.length) return;
+    if (!characterRows.length) return;
 
-    // Place the advert after the final collection,
-    // before the explanatory instructions.
+    // Never interrupt the character collection.
 
-    const lastSymbolRow = symbolRows[symbolRows.length - 1];
-
-    const advert = createAdvert(chooseBook());
-
-    advert.classList.add("my-4");
-
-    lastSymbolRow.after(advert);
+    insertAdvert(characterRows[characterRows.length - 1]);
   }
 
   // ========================================
-  // PAGE-SPECIFIC RULES
+  // PHYSICS EQUATIONS AND REFERENCES
+  // ========================================
+
+  function placeEquationAdvert() {
+    const shell = document.querySelector("main .constants-page-shell");
+
+    if (!shell) return;
+
+    // Standard equation pages:
+    // between the equation cards and LaTeX generator.
+
+    const latexGenerator = shell.querySelector(".latex-inline-card");
+
+    if (latexGenerator) {
+      insertAdvert(latexGenerator, "before");
+      return;
+    }
+
+    // Constants, booklet references and electrical symbols:
+    // before the final explanatory section.
+
+    const explanation = shell.querySelector(".seo-card");
+
+    if (explanation) {
+      insertAdvert(explanation, "before");
+      return;
+    }
+
+    // Graph shapes and linearisation:
+    // before the final tips section.
+
+    if (page === "graph_shapes_and_linearisation.html") {
+      const sections = Array.from(shell.children).filter(
+        (element) => element.tagName === "SECTION",
+      );
+
+      if (sections.length) {
+        insertAdvert(sections[sections.length - 1], "before");
+      }
+    }
+  }
+
+  // ========================================
+  // PHYSICS CALCULATORS
+  // ========================================
+
+  function placeCalculatorAdvert() {
+    // Modern calculator layouts.
+
+    const modernCalculator = document.querySelector(
+      "main .calculator-page-shell > .calculator-layout, " +
+        "main .calculator-page-shell > section.row",
+    );
+
+    if (modernCalculator) {
+      insertAdvert(modernCalculator);
+      return;
+    }
+
+    // Older calculator layouts.
+
+    const legacyContainer = document.querySelector(
+      "main .outer-container > .container",
+    );
+
+    if (!legacyContainer) return;
+
+    const calculatorRows = Array.from(legacyContainer.children).filter(
+      (row) =>
+        row.classList.contains("row") &&
+        row.querySelector("input, select, textarea"),
+    );
+
+    if (!calculatorRows.length) return;
+
+    insertAdvert(calculatorRows[calculatorRows.length - 1]);
+  }
+
+  // ========================================
+  // STANDALONE TOOLS
+  // ========================================
+
+  function placeToolAdvert() {
+    // LaTeX Renderer, Pangram Generator
+    // and Roman Numeral Converter.
+
+    const tool = document.querySelector(
+      "main .outer-container > .container > .row.align-items-stretch",
+    );
+
+    if (tool) {
+      insertAdvert(tool);
+    }
+  }
+
+  // ========================================
+  // PAGE-SPECIFIC ROUTING
   // ========================================
 
   function initialiseAdverts() {
@@ -304,17 +422,28 @@
 
     if (document.querySelector(".pw-book-ad-slot")) return;
 
-    // Individual font and text generators.
-
     if (isFontPage) {
       placeFontAdvert();
       return;
     }
 
-    // Individual symbols and emoji pages.
+    if (isSymbolPage || isAlphabetPage) {
+      placeCharacterAdvert();
+      return;
+    }
 
-    if (isSymbolPage) {
-      placeSymbolAdvert();
+    if (isEquationPage) {
+      placeEquationAdvert();
+      return;
+    }
+
+    if (isCalculatorPage) {
+      placeCalculatorAdvert();
+      return;
+    }
+
+    if (isToolPage) {
+      placeToolAdvert();
       return;
     }
 
