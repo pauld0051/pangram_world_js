@@ -30,8 +30,6 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
     <script type="module" src="../scripts/calculators/a_0/a.2.1a_static_friction_horizontal.js"></script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.1a_static_friction_horizontal.html">
     <meta name="description" content="Calculate limiting static friction and the friction needed to resist an applied force. A free online physics tool for students and teachers.">
@@ -54,7 +52,7 @@
                             <p class="eyebrow mb-2">Physics calculator</p>
                             <h1 class="mb-3">A.2.1a Static friction on a horizontal surface</h1>
                             <p class="lead mb-3">
-                                Check whether static friction can hold a block at rest and find the minimum horizontal force needed to start motion.
+                                Check whether static friction can hold a block at rest and find the threshold horizontal force for limiting equilibrium.
                             </p>
                             <p class="mb-0 hero-note">
                                 Enter the setup, and optionally an applied force, to test whether the block stays at rest, reaches limiting equilibrium, or begins to move.
@@ -86,12 +84,12 @@
                             <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                                 <div>
                                     <h2 class="h4 mb-1">Inputs and outputs</h2>
-                                    <p class="text-muted mb-0">Mass and normal force stay linked by <span class="text-nowrap">N = mg</span>. The applied force is optional.</p>
+                                    <p class="text-muted mb-0">Edit either mass or normal force; the other is calculated using <span class="text-nowrap">N = mg</span>. The applied force is optional. A blank field means unknown, not zero.</p>
                                 </div>
                                 <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                     data-bs-html="true"
                                     data-bs-title="Static friction calculator"
-                                    data-bs-content="<p>Use this page for horizontal-surface questions where the object starts from rest.</p><ul><li>Enter either mass or normal force.</li><li>Enter <strong>&mu;<sub>s</sub></strong> and gravity.</li><li>The calculator always finds the maximum static friction and the minimum force needed to start motion.</li><li>If you also enter an applied force, it will tell you whether the block stays at rest or starts to move.</li></ul><p>If motion begins, static friction has reached its limit. Switch to the kinetic-friction calculator for what happens next.</p>">
+                                    data-bs-content="<p>Use this page for horizontal-surface questions where the object starts from rest.</p><ul><li>Enter either mass or normal force.</li><li>Enter <strong>&mu;<sub>s</sub></strong> and gravity.</li><li>The calculator always finds the maximum static friction and the threshold force for limiting equilibrium.</li><li>If you also enter an applied force, it will tell you whether the block stays at rest or starts to move.</li></ul><p>If the applied force exceeds the threshold, the object slips. Actual static friction is no longer applicable. Switch to the kinetic-friction calculator for what happens next. Type Earth, Moon or Mars into the gravity input to use a preset.</p>">
                                     <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                     Help
                                 </button>
@@ -153,7 +151,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputMuS" class="input-group-text label-col">Static friction coefficient(&mu;s)</label>
+                                        <label for="inputMuS" class="input-group-text label-col">Static friction coefficient (μₛ)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputMuS">
                                         <select class="form-select" disabled aria-hidden="true">
                                             <option selected>unitless</option>
@@ -162,20 +160,21 @@
 
                                     <div class="input-group input-group-calculator">
                                         <label for="inputG" class="input-group-text label-col">Gravity(g)</label>
-                                        <input type="text" inputmode="decimal" class="form-control" id="inputG" value="9.81">
+                                        <input type="text" class="form-control" id="inputG" list="gravityPlanets" value="9.81">
                                         <select class="form-select" id="unitGravity" aria-label="Select unit of gravity">
-                                            <option value="ms2" selected>m s⁻²</sup></option>
-                                            <option value="g">g</option>
+                                            <option value="ms2" selected>m s⁻²</option>
+                                            <option value="g">g (standard gravity)</option>
                                             <option value="gal">Gal</option>
-                                            <option value="fts2">ft s⁻²</sup></option>
+                                            <option value="fts2">ft s⁻²</option>
                                         </select>
                                     </div>
                                 </div>
 
+                                <datalist id="gravityPlanets"></datalist>
                                 <div class="mt-4 mb-4">
                                     <div class="calculator-toggle d-block rounded-4" id="motionStateWrapper" style="background:#f4f5fa; border-radius: 1.5rem; padding: 1rem 1.25rem; border:1px solid #e8e8ee;">
                                         <h3 class="h5 mb-2">Motion state</h3>
-                                        <p class="mb-0" id="motionState">Awaiting inputs.</p>
+                                        <p class="mb-0" id="motionState" role="status" aria-live="polite">Awaiting inputs.</p>
                                     </div>
                                 </div>
 
@@ -217,7 +216,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="outputFMin" class="input-group-text label-col">Minimum force to start motion(Fmin)</label>
+                                        <label for="outputFMin" class="input-group-text label-col">Threshold applied force</label>
                                         <input type="text" class="form-control" id="outputFMin" readonly>
                                         <select class="form-select" id="unitFMin" aria-label="Select unit of threshold force output">
                                             <option value="N" selected>N</option>
@@ -229,6 +228,15 @@
                                     </div>
                                 </div>
 
+                                <div class="calculator-inputs mt-3">
+                                    <div class="input-group input-group-calculator">
+                                        <label for="outputMinimumMu" class="input-group-text label-col">Minimum coefficient (μₛ)</label>
+                                        <input type="text" class="form-control" id="outputMinimumMu" readonly>
+                                        <select class="form-select" disabled aria-hidden="true"><option>unitless</option></select>
+                                    </div>
+                                </div>
+                                <p id="frictionDirection" class="small text-muted mt-2" aria-live="polite"></p>
+                                <p class="small text-muted">At the threshold the object can still remain at rest. Sliding begins when the applied force exceeds the maximum static friction. For motion after slipping, use the <a href="/phys_pages/a.2.1b_kinetic_friction_horizontal.html">kinetic friction calculator</a>.</p>
                                 <div class="calculator-actions mt-4">
                                     <button type="button" class="bulk-btn" id="clearButton">
                                         <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
@@ -251,6 +259,9 @@
                                 <span class="selected-tag">Static</span>
                             </div>
 
+                            <h3 class="h5 mt-2">Force diagram</h3>
+                            <svg id="forceDiagram" viewBox="0 0 360 215" width="100%" role="img" aria-label="Forces acting on a block on a horizontal surface"></svg>
+                            <p class="small text-muted">W = weight, N = normal force, F = applied force, fₛ = static friction. Only known non-zero forces are drawn, with a common scale. Once sliding starts, kinetic friction is not calculated on this page.</p>
                             <div class="equations-stage flex-grow-1">
                                 <div id="equation1" class="equation calculator-equation"></div>
                                 <div id="equation2" class="equation calculator-equation"></div>
@@ -261,7 +272,7 @@
                             <div class="mt-4">
                                 <h3 class="h5">Best for questions like</h3>
                                 <p class="mb-2">"Will the object move?"</p>
-                                <p class="mb-2">"What is the minimum force needed to start motion?"</p>
+                                <p class="mb-2">"What is the threshold force for limiting equilibrium?"</p>
                                 <p class="mb-0">"What is the actual static friction before slipping begins?"</p>
                             </div>
                         </div>

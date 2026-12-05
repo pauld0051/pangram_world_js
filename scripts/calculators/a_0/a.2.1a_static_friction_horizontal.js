@@ -5,562 +5,753 @@ import {
 } from "../../utils/units.js";
 
 import {
+  calculateSigFigs,
   findLeastSigFigs,
-  formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-import {
-  parseNumericInput,
-  getInvalidNumericFields,
-} from "../../utils/number_input.js";
+// ========================================
+// CELESTIAL BODY PRESETS
+// ========================================
 
-document.addEventListener("DOMContentLoaded", function () {
-  const massInput = document.getElementById("inputM");
-  const normalInput = document.getElementById("inputN");
-  const appliedForceInput = document.getElementById("inputFApp");
-  const directionSelect = document.getElementById("inputDirection");
-  const muSInput = document.getElementById("inputMuS");
-  const gravityInput = document.getElementById("inputG");
+const planets = {
+  Earth: "9.807",
+  Mercury: "3.70",
+  Venus: "8.87",
+  Mars: "3.71",
+  Jupiter: "24.79",
+  Saturn: "10.44",
+  Uranus: "8.69",
+  Neptune: "11.15",
+  Pluto: "0.620",
+  Moon: "1.625",
+  Sun: "274",
+  Io: "1.796",
+  Europa: "1.314",
+  Ganymede: "1.428",
+  Callisto: "1.235",
+  Titan: "1.352",
+  Triton: "0.779",
+};
 
-  const weightOutput = document.getElementById("outputW");
-  const fsMaxOutput = document.getElementById("outputFsMax");
-  const fsActualOutput = document.getElementById("outputFsActual");
-  const fMinOutput = document.getElementById("outputFMin");
-  const motionState = document.getElementById("motionState");
+// ========================================
+// STATIC FRICTION PHYSICS ENGINE
+// ========================================
+// All forces are magnitudes in newtons.
+// F = null means the applied force is unknown.
 
-  const unitMassSelect = document.getElementById("unitMass");
-  const unitNormalSelect = document.getElementById("unitNormal");
-  const unitAppliedForceSelect = document.getElementById("unitAppliedForce");
-  const unitGravitySelect = document.getElementById("unitGravity");
-  const unitWeightSelect = document.getElementById("unitWeight");
-  const unitFsMaxSelect = document.getElementById("unitFsMax");
-  const unitFsActualSelect = document.getElementById("unitFsActual");
-  const unitFMinSelect = document.getElementById("unitFMin");
-
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  const clearButton = document.getElementById("clearButton");
-
-  const editableFieldMap = {
-    m: massInput,
-    N: normalInput,
-    Fapp: appliedForceInput,
-    muS: muSInput,
-    g: gravityInput,
-  };
-
-  const editableUnitMap = {
-    m: unitMassSelect,
-    N: unitNormalSelect,
-    Fapp: unitAppliedForceSelect,
-    g: unitGravitySelect,
-  };
-
-  const outputFieldMap = {
-    W: weightOutput,
-    FsMax: fsMaxOutput,
-    FsActual: fsActualOutput,
-    Fmin: fMinOutput,
-  };
-
-  const outputUnitMap = {
-    W: unitWeightSelect,
-    FsMax: unitFsMaxSelect,
-    FsActual: unitFsActualSelect,
-    Fmin: unitFMinSelect,
-  };
-
-  const convertToBase = {
-    m: (value, unit) => convertMass(value, unit, "kg"),
-    N: (value, unit) => convertForce(value, unit, "N"),
-    Fapp: (value, unit) => convertForce(value, unit, "N"),
-    g: (value, unit) => convertAcceleration(value, unit, "ms2"),
-    W: (value, unit) => convertForce(value, unit, "N"),
-    FsMax: (value, unit) => convertForce(value, unit, "N"),
-    FsActual: (value, unit) => convertForce(value, unit, "N"),
-    Fmin: (value, unit) => convertForce(value, unit, "N"),
-  };
-
-  const convertFromBase = {
-    m: (value, unit) => convertMass(value, "kg", unit),
-    N: (value, unit) => convertForce(value, "N", unit),
-    Fapp: (value, unit) => convertForce(value, "N", unit),
-    g: (value, unit) => convertAcceleration(value, "ms2", unit),
-    W: (value, unit) => convertForce(value, "N", unit),
-    FsMax: (value, unit) => convertForce(value, "N", unit),
-    FsActual: (value, unit) => convertForce(value, "N", unit),
-    Fmin: (value, unit) => convertForce(value, "N", unit),
-  };
-
-  let rawInputStrings = {
-    m: "",
-    N: "",
-    Fapp: "",
-    muS: "",
-    g: gravityInput.value,
-  };
-
-  let calculatedValuesBase = null;
-  let linkedSource = null;
-
-  clearButton.addEventListener("click", clearAll);
-
-  function clearAll() {
-    massInput.value = "";
-    normalInput.value = "";
-    appliedForceInput.value = "";
-    muSInput.value = "";
-    gravityInput.value = "9.81";
-    unitGravitySelect.value = "ms2";
-    directionSelect.value = "right";
-
-    Object.keys(editableUnitMap).forEach((key) => {
-      editableFieldMap[key].dataset.unit = editableUnitMap[key].value;
-    });
-
-    massInput.dataset.autofilled = "false";
-    normalInput.dataset.autofilled = "false";
-    linkedSource = null;
-
-    rawInputStrings = {
-      m: "",
-      N: "",
-      Fapp: "",
-      muS: "",
-      g: gravityInput.value,
-    };
-
-    calculatedValuesBase = null;
-    removeExistingTooltips();
-    clearOutputs();
-    calculate();
+export function solveStatic(N, mu, F) {
+  for (const [name, value] of Object.entries({ N, mu, F })) {
+    if (value !== null && (!Number.isFinite(value) || value < 0)) {
+      throw Error(`Invalid ${name}.`);
+    }
   }
+
+  if (N <= 0) {
+    throw Error("Normal force must be positive.");
+  }
+
+  const limit = mu === null ? null : mu * N;
+
+  const minimumMu = F === null ? null : F / N;
+
+  if ([limit, minimumMu].some((x) => x !== null && !Number.isFinite(x))) {
+    throw Error("Result outside the supported numeric range.");
+  }
+
+  if ((mu > 0 && limit === 0) || (F > 0 && minimumMu === 0)) {
+    throw Error("Result outside the supported numeric range.");
+  }
+
+  const r = {
+    limit,
+    minimumMu,
+    actual: null,
+    state: "unknown",
+  };
+
+  // Applied force is not known.
+
+  if (F === null) return r;
+
+  // No applied horizontal force.
+
+  if (F === 0) {
+    return {
+      ...r,
+      actual: 0,
+      state: "rest",
+    };
+  }
+
+  // Friction coefficient is not known.
+
+  if (limit === null) return r;
+
+  // Floating-point tolerance for equality.
+
+  const tol = 32 * Number.EPSILON * Math.max(F, limit);
+
+  // Limiting equilibrium.
+
+  if (Math.abs(F - limit) <= tol) {
+    return {
+      ...r,
+      actual: F,
+      state: "limit",
+    };
+  }
+
+  // Static friction maintains equilibrium.
+
+  if (F < limit) {
+    return {
+      ...r,
+      actual: F,
+      state: "rest",
+    };
+  }
+
+  // Static friction is no longer applicable
+  // after sliding begins.
+
+  return {
+    ...r,
+    state: "slip",
+  };
+}
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("staticFrictionForm");
+  const sig = $("sigFigCheckbox");
+
+  const fields = {
+    m: $("inputM"),
+    N: $("inputN"),
+    F: $("inputFApp"),
+    mu: $("inputMuS"),
+    g: $("inputG"),
+  };
+
+  const units = {
+    m: $("unitMass"),
+    N: $("unitNormal"),
+    F: $("unitAppliedForce"),
+    g: $("unitGravity"),
+  };
+
+  const base = {
+    m: "kg",
+    N: "N",
+    F: "N",
+    g: "ms2",
+  };
+
+  const converters = {
+    m: convertMass,
+    N: convertForce,
+    F: convertForce,
+    g: convertAcceleration,
+  };
+
+  const names = {
+    m: "Mass",
+    N: "Normal force",
+    F: "Applied force",
+    mu: "Static friction coefficient",
+    g: "Gravity",
+  };
+
+  const outputs = [
+    "outputW",
+    "outputFsMax",
+    "outputFsActual",
+    "outputFMin",
+    "outputMinimumMu",
+  ];
+
+  // Preserve original input precision.
+
+  const cache = {};
+
+  // Determines whether mass or normal force
+  // is the independently entered quantity.
+
+  let source = null;
+
+  // ========================================
+  // STATUS MESSAGES
+  // ========================================
+
+  function message(text, error = false) {
+    $("motionState").textContent = text;
+
+    $("motionState").classList.toggle("text-danger", error);
+  }
+
+  // ========================================
+  // NUMERIC RANGE VALIDATION
+  // ========================================
+
+  function checked(n, original = n) {
+    if (!Number.isFinite(n) || (original !== 0 && n === 0)) {
+      throw Error("Value outside the supported numeric range.");
+    }
+
+    return n;
+  }
+
+  // ========================================
+  // UNIT CONVERSIONS
+  // ========================================
+
+  function convert(k, n, from, to) {
+    return checked(converters[k](n, from, to), n);
+  }
+
+  // ========================================
+  // READ AND VALIDATE INPUT
+  // ========================================
+
+  function read(k) {
+    const text = fields[k].value.trim().replace(/−/g, "-");
+
+    const unit = units[k]?.value ?? "";
+
+    if (!text) {
+      delete cache[k];
+
+      return null;
+    }
+
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
+    }
+
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
+
+    const n = Number(text);
+
+    if (
+      !Number.isFinite(n) ||
+      n < 0 ||
+      (n === 0 &&
+        (/[1-9]/.test(text.split(/[eE]/)[0]) || ["m", "N", "g"].includes(k)))
+    ) {
+      throw Error(
+        `${names[k]} must be ${["m", "N", "g"].includes(k) ? "positive" : "non-negative"} and within the supported numeric range.`,
+      );
+    }
+
+    const si = units[k] ? convert(k, n, unit, base[k]) : n;
+
+    return (cache[k] = {
+      text,
+      unit,
+      si,
+      raw: text,
+    });
+  }
+
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  function format(n, sources) {
+    if (n === null) return "";
+
+    if (n === 0) return "0";
+
+    const digits = Math.min(15, findLeastSigFigs(sources));
+
+    if (!sig.checked || !digits) {
+      return formatPlainNumber(n);
+    }
+
+    const text = n.toPrecision(digits);
+
+    // Preserve unambiguous trailing zeros.
+
+    return calculateSigFigs(text) === digits
+      ? text
+      : n.toExponential(digits - 1);
+  }
+
+  // ========================================
+  // CLEAR OLD RESULTS
+  // ========================================
 
   function clearOutputs() {
-    Object.values(outputFieldMap).forEach((field) => {
-      field.value = "";
-    });
-    motionState.textContent = "Awaiting inputs.";
+    for (const id of outputs) {
+      $(id).value = "";
+    }
+
+    $("frictionDirection").textContent = "";
+
+    $("forceDiagram").replaceChildren();
   }
 
-  function removeExistingTooltips() {
-    document.querySelectorAll(".copy-tooltip").forEach((tooltip) => tooltip.remove());
-  }
+  // ========================================
+  // DYNAMIC FORCE DIAGRAM
+  // ========================================
 
-  function showTooltip(message, element) {
-    removeExistingTooltips();
+  function draw(N, F, actual, right) {
+    const svg = $("forceDiagram");
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(255, 0, 0, 0.8)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
+    const ns = "http://www.w3.org/2000/svg";
 
-    document.body.appendChild(tooltip);
+    function add(tag, attrs, text) {
+      const el = document.createElementNS(ns, tag);
 
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        tooltip.remove();
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
       }
-    }, 5000);
-  }
 
-  function parseInputValue(str) {
-    return parseNumericInput(str);
-  }
+      if (text) el.textContent = text;
 
-  function getLeastSigFigsFromKnownInputs() {
-    const derivedKey = linkedSource === "m" ? "N" : linkedSource === "N" ? "m" : null;
+      svg.append(el);
+    }
 
-    const knownRawInputs = Object.entries(rawInputStrings)
-      .filter(([key, value]) => key !== derivedKey && value.trim() !== "")
-      .map(([, value]) => value);
+    // Horizontal surface.
 
-    return findLeastSigFigs(knownRawInputs);
-  }
+    add("line", {
+      x1: 20,
+      y1: 129,
+      x2: 340,
+      y2: 129,
+      stroke: "#64748b",
+      "stroke-width": 2,
+    });
 
-  function formatOutput(value, key) {
-    if (!Number.isFinite(value)) return "";
+    // Block.
 
-    const selectedUnit = outputUnitMap[key].value;
-    const convertedValue = convertFromBase[key](value, selectedUnit);
-    const leastSigFigs = getLeastSigFigsFromKnownInputs();
+    add("rect", {
+      x: 150,
+      y: 89,
+      width: 60,
+      height: 40,
+      rx: 4,
+      fill: "#7b2d39",
+    });
 
-    return sigFigCheckbox.checked && leastSigFigs > 0
-      ? formatToSigFigs(convertedValue, leastSigFigs)
-      : formatPlainNumber(convertedValue);
-  }
+    // All force arrows use the same scale.
 
-  function formatLinkedValue(value, key, sourceKeys) {
-    if (!Number.isFinite(value)) return "";
+    const maxForce = Math.max(N, F ?? 0, actual ?? 0);
 
-    const selectedUnit = editableUnitMap[key].value;
-    const convertedValue = convertFromBase[key](value, selectedUnit);
-    const sourceInputs = sourceKeys
-      .map((sourceKey) => rawInputStrings[sourceKey])
-      .filter((entry) => entry && entry.trim() !== "");
+    const scaled = (n) => 75 * (n / maxForce);
 
-    const leastSigFigs = findLeastSigFigs(sourceInputs);
+    function arrow(dx, dy, label, colour) {
+      const length = Math.hypot(dx, dy);
 
-    return sigFigCheckbox.checked && leastSigFigs > 0
-      ? formatToSigFigs(convertedValue, leastSigFigs)
-      : formatPlainNumber(convertedValue);
-  }
+      if (length < 0.1) return;
 
-  function updateLinkedInputs(valuesBase) {
-    if (!Number.isFinite(valuesBase.g) || valuesBase.g <= 0) return;
+      const ux = dx / length;
+      const uy = dy / length;
 
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      const normalBase = valuesBase.m * valuesBase.g;
-      valuesBase.N = normalBase;
-      normalInput.value = formatLinkedValue(normalBase, "N", ["m", "g"]);
-      normalInput.dataset.autofilled = "true";
-      massInput.dataset.autofilled = "false";
-    } else if (linkedSource === "N" && Number.isFinite(valuesBase.N)) {
-      const massBase = valuesBase.N / valuesBase.g;
-      valuesBase.m = massBase;
-      massInput.value = formatLinkedValue(massBase, "m", ["N", "g"]);
-      massInput.dataset.autofilled = "true";
-      normalInput.dataset.autofilled = "false";
-    } else {
-      massInput.dataset.autofilled = "false";
-      normalInput.dataset.autofilled = "false";
+      const x = 180;
+      const y = 109;
+
+      const x2 = x + dx;
+      const y2 = y + dy;
+
+      const h = Math.min(7, length / 2);
+
+      add("line", {
+        x1: x,
+        y1: y,
+        x2,
+        y2,
+        stroke: colour,
+        "stroke-width": 3,
+      });
+
+      // Arrowhead.
+
+      add("path", {
+        d: `M${x2} ${y2} L${x2 - h * ux - h * 0.5 * uy} ${y2 - h * uy + h * 0.5 * ux} L${x2 - h * ux + h * 0.5 * uy} ${y2 - h * uy - h * 0.5 * ux} Z`,
+        fill: colour,
+      });
+
+      // Force label.
+
+      add(
+        "text",
+        {
+          x: x2 + 12 * ux,
+          y: y2 + 12 * uy + 4,
+          fill: colour,
+          "font-size": 12,
+          "font-weight": 700,
+          "text-anchor": "middle",
+        },
+        label,
+      );
+    }
+
+    // Normal force.
+
+    arrow(0, -scaled(N), "N", "#2563eb");
+
+    // Weight.
+
+    arrow(0, scaled(N), "W", "#334155");
+
+    // Applied force.
+
+    if (F !== null) {
+      arrow((right ? 1 : -1) * scaled(F), 0, "F", "#b45309");
+    }
+
+    // Actual static friction.
+    // Do not draw after slipping begins.
+
+    if (actual !== null) {
+      arrow((right ? -1 : 1) * scaled(actual), 0, "fₛ", "#16805c");
     }
   }
 
-  function syncLinkedPair(valuesBase) {
-    if (!Number.isFinite(valuesBase.g) || valuesBase.g <= 0) {
-      return valuesBase;
-    }
-
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      valuesBase.N = valuesBase.m * valuesBase.g;
-      return valuesBase;
-    }
-
-    if (linkedSource === "N" && Number.isFinite(valuesBase.N)) {
-      valuesBase.m = valuesBase.N / valuesBase.g;
-      return valuesBase;
-    }
-
-    if (Number.isFinite(valuesBase.m) && !Number.isFinite(valuesBase.N)) {
-      linkedSource = "m";
-      valuesBase.N = valuesBase.m * valuesBase.g;
-      return valuesBase;
-    }
-
-    if (!Number.isFinite(valuesBase.m) && Number.isFinite(valuesBase.N)) {
-      linkedSource = "N";
-      valuesBase.m = valuesBase.N / valuesBase.g;
-      return valuesBase;
-    }
-
-    return valuesBase;
-  }
-
-  function solve(valuesBase) {
-    const solved = {
-      m: valuesBase.m,
-      N: valuesBase.N,
-      Fapp: valuesBase.Fapp,
-      muS: valuesBase.muS,
-      g: valuesBase.g,
-      direction: valuesBase.direction,
-      W: NaN,
-      FsMax: NaN,
-      FsActual: NaN,
-      Fmin: NaN,
-      state: "Enter mass or normal force to begin.",
-    };
-
-    if (!Number.isFinite(solved.g)) {
-      solved.state = "Enter gravity to continue.";
-      return solved;
-    }
-
-    if (Number.isFinite(solved.m) && !Number.isFinite(solved.N)) {
-      solved.N = solved.m * solved.g;
-    }
-
-    if (!Number.isFinite(solved.m) && Number.isFinite(solved.N)) {
-      solved.m = solved.N / solved.g;
-    }
-
-    if (Number.isFinite(solved.N)) {
-      solved.W = solved.N;
-    } else if (Number.isFinite(solved.m)) {
-      solved.W = solved.m * solved.g;
-      solved.N = solved.W;
-    }
-
-    if (!Number.isFinite(solved.N)) {
-      solved.state = "Enter mass or normal force to calculate static friction.";
-      return solved;
-    }
-
-    if (!Number.isFinite(solved.muS)) {
-      solved.state = "Enter μs to calculate the static-friction limit.";
-      return solved;
-    }
-
-    solved.FsMax = solved.muS * solved.N;
-    solved.Fmin = solved.FsMax;
-
-    if (!Number.isFinite(solved.Fapp)) {
-      solved.state = "Static friction can provide up to the maximum value shown. Enter an applied force to test whether motion begins.";
-      return solved;
-    }
-
-    if (solved.Fapp === 0) {
-      solved.FsActual = 0;
-      solved.state = "At rest. No applied force is acting, so static friction is not needed.";
-      return solved;
-    }
-
-    const tol = 1e-10;
-    const oppositeDirection = solved.direction === "right" ? "left" : "right";
-
-    if (solved.Fapp < solved.FsMax - tol) {
-      solved.FsActual = solved.Fapp;
-      solved.state = `At rest. Static friction has magnitude ${formatPlainNumber(solved.Fapp)} N and acts to the ${oppositeDirection}.`;
-      return solved;
-    }
-
-    if (Math.abs(solved.Fapp - solved.FsMax) <= tol) {
-      solved.FsActual = solved.FsMax;
-      solved.state = `At limiting equilibrium. Static friction is at its maximum and acts to the ${oppositeDirection}. Any larger force will start motion.`;
-      return solved;
-    }
-
-    solved.FsActual = solved.FsMax;
-    solved.state = `Static friction cannot hold. The block will start moving to the ${solved.direction}. Use the kinetic-friction calculator for the motion after slipping begins.`;
-    return solved;
-  }
-
-  function checkValidity(valuesBase) {
-    if (Number.isFinite(valuesBase.m) && valuesBase.m < 0) {
-      showTooltip("Mass cannot be negative.", massInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.N) && valuesBase.N < 0) {
-      showTooltip("Normal force cannot be negative.", normalInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.Fapp) && valuesBase.Fapp < 0) {
-      showTooltip("Applied force magnitude cannot be negative.", appliedForceInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.muS) && valuesBase.muS < 0) {
-      showTooltip("The static friction coefficient cannot be negative.", muSInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.g) && valuesBase.g <= 0) {
-      showTooltip("Gravity must be greater than zero.", gravityInput);
-      return false;
-    }
-
-    return true;
-  }
-
-  function displayCalculatedValues() {
-    if (!calculatedValuesBase) {
-      clearOutputs();
-      return;
-    }
-
-    updateLinkedInputs(calculatedValuesBase);
-
-    weightOutput.value = formatOutput(calculatedValuesBase.W, "W");
-    fsMaxOutput.value = formatOutput(calculatedValuesBase.FsMax, "FsMax");
-    fsActualOutput.value = formatOutput(calculatedValuesBase.FsActual, "FsActual");
-    fMinOutput.value = formatOutput(calculatedValuesBase.Fmin, "Fmin");
-    motionState.textContent = calculatedValuesBase.state;
-  }
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    removeExistingTooltips();
+    clearOutputs();
 
-    const entered = {
-      m: massInput.value,
-      N: normalInput.value,
-      Fapp: appliedForceInput.value,
-      muS: muSInput.value,
-      g: gravityInput.value,
-    };
+    const derived = source === "m" ? "N" : source === "N" ? "m" : null;
 
-    const invalidFields = getInvalidNumericFields(entered);
-    if (invalidFields.length > 0) {
-      invalidFields.forEach((key) => {
-        if (editableFieldMap[key]) {
-          showTooltip("Please enter a valid number.", editableFieldMap[key]);
-        }
-      });
-      calculatedValuesBase = null;
-      clearOutputs();
-      return;
+    if (derived) {
+      fields[derived].value = "";
+
+      delete cache[derived];
     }
 
-    rawInputStrings = { ...entered };
+    try {
+      // Read only independently entered
+      // mass or normal force.
 
-    const values = {
-      m: parseInputValue(entered.m),
-      N: parseInputValue(entered.N),
-      Fapp: parseInputValue(entered.Fapp),
-      muS: parseInputValue(entered.muS),
-      g: parseInputValue(entered.g),
-    };
+      const m = source === "m" ? read("m") : null;
 
-    const valuesBase = {
-      m: Number.isFinite(values.m) ? convertToBase.m(values.m, unitMassSelect.value) : NaN,
-      N: Number.isFinite(values.N) ? convertToBase.N(values.N, unitNormalSelect.value) : NaN,
-      Fapp: Number.isFinite(values.Fapp) ? convertToBase.Fapp(values.Fapp, unitAppliedForceSelect.value) : NaN,
-      muS: values.muS,
-      g: Number.isFinite(values.g) ? convertToBase.g(values.g, unitGravitySelect.value) : NaN,
-      direction: directionSelect.value,
-    };
+      const normal = source === "N" ? read("N") : null;
 
-    syncLinkedPair(valuesBase);
+      const g = read("g");
+      const mu = read("mu");
+      const force = read("F");
 
-    if (!checkValidity(valuesBase)) {
-      calculatedValuesBase = null;
-      clearOutputs();
-      return;
-    }
+      const F = force?.si ?? null;
 
-    calculatedValuesBase = solve(valuesBase);
-    displayCalculatedValues();
-  }
-
-  function handleEditableUnitChange(key) {
-    const input = editableFieldMap[key];
-    const raw = input.value.trim();
-    const oldUnit = input.dataset.unit || editableUnitMap[key].value;
-    const newUnit = editableUnitMap[key].value;
-
-    if (oldUnit === newUnit) {
-      calculate();
-      return;
-    }
-
-    if (input.dataset.autofilled === "true") {
-      input.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
-
-    if (raw === "") {
-      input.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
-
-    const numericValue = parseNumericInput(raw);
-    if (!Number.isFinite(numericValue)) {
-      calculate();
-      return;
-    }
-
-    const baseValue = convertToBase[key](numericValue, oldUnit);
-    const convertedValue = convertFromBase[key](baseValue, newUnit);
-
-    input.value = formatPlainNumber(convertedValue);
-    input.dataset.unit = newUnit;
-    calculate();
-  }
-
-  function handleLinkedInputChange(changedKey) {
-    const otherKey = changedKey === "m" ? "N" : "m";
-    const changedField = editableFieldMap[changedKey];
-    const otherField = editableFieldMap[otherKey];
-    const changedValue = changedField.value.trim();
-    const otherWasAutofilled = otherField.dataset.autofilled === "true";
-
-    if (changedValue === "") {
-      if (linkedSource === changedKey && otherWasAutofilled) {
-        otherField.value = "";
-        otherField.dataset.autofilled = "false";
+      if (!m && !normal) {
+        return message("Enter mass or normal force to begin.");
       }
-      linkedSource = null;
-      changedField.dataset.autofilled = "false";
-      calculate();
-      return;
-    }
 
-    linkedSource = changedKey;
-    changedField.dataset.autofilled = "false";
-    otherField.dataset.autofilled = "true";
-    calculate();
+      if (m && !g) {
+        return message("Enter gravity to calculate the normal force.");
+      }
+
+      // Normal force equals weight for
+      // this horizontal-surface model.
+
+      const N = normal ? normal.si : checked(m.si * g.si, 1);
+
+      const nSources = normal ? [normal.raw] : [m.raw, g.raw];
+
+      // ====================================
+      // LINK MASS AND NORMAL FORCE
+      // ====================================
+
+      if (source === "m") {
+        fields.N.value = format(
+          convert("N", N, "N", units.N.value),
+
+          nSources,
+        );
+      } else if (g) {
+        const mass = checked(N / g.si, N);
+
+        fields.m.value = format(
+          convert("m", mass, "kg", units.m.value),
+
+          [normal.raw, g.raw],
+        );
+      }
+
+      // ====================================
+      // SOLVE THE PHYSICAL SITUATION
+      // ====================================
+
+      const r = solveStatic(N, mu?.si ?? null, F);
+
+      const right = $("inputDirection").value === "right";
+
+      const way = right ? "right" : "left";
+
+      const opposite = right ? "left" : "right";
+
+      // ====================================
+      // FORMAT OUTPUTS
+      // ====================================
+
+      function out(id, n, unit, raws) {
+        if (n !== null) {
+          $(id).value = format(
+            convert("N", n, "N", $(unit).value),
+
+            raws,
+          );
+        }
+      }
+
+      // Weight.
+
+      out("outputW", N, "unitWeight", nSources);
+
+      // Maximum static friction.
+
+      out("outputFsMax", r.limit, "unitFsMax", [...nSources, mu?.raw]);
+
+      // Threshold applied force.
+
+      out("outputFMin", r.limit, "unitFMin", [...nSources, mu?.raw]);
+
+      // Actual static friction is equal
+      // to the applied force in equilibrium.
+
+      out("outputFsActual", r.actual, "unitFsActual", [force?.raw]);
+
+      // Minimum coefficient for equilibrium.
+
+      $("outputMinimumMu").value = format(r.minimumMu, [
+        ...nSources,
+        force?.raw,
+      ]);
+
+      // Friction direction.
+
+      if (r.actual !== null) {
+        $("frictionDirection").textContent =
+          r.actual === 0
+            ? "No horizontal friction required."
+            : `Acts to the ${opposite}.`;
+      }
+
+      // ====================================
+      // DISPLAY MOTION STATE
+      // ====================================
+
+      if (r.state === "rest") {
+        message(
+          "At rest: static friction balances the applied force. Resultant force and acceleration are zero.",
+        );
+      } else if (r.state === "limit") {
+        message(
+          "Limiting equilibrium: static friction is at its maximum. Any greater applied force causes slipping.",
+        );
+      } else if (r.state === "slip") {
+        message(
+          `Static friction cannot hold. The object begins sliding to the ${way}. Actual static friction is no longer applicable; kinetic friction is needed to calculate the acceleration.`,
+        );
+
+        $("frictionDirection").textContent =
+          "Not applicable after slipping begins.";
+      } else if (F === null) {
+        message(
+          mu
+            ? "Static-friction threshold calculated. Enter an applied force to test equilibrium."
+            : "Enter the static friction coefficient to calculate the threshold, or an applied force to find the required coefficient.",
+        );
+      } else {
+        message(
+          "Minimum coefficient calculated. Enter the actual static friction coefficient to test equilibrium.",
+        );
+      }
+
+      // Update the force diagram.
+
+      draw(N, F, r.actual, right);
+    } catch (e) {
+      clearOutputs();
+
+      message(e.message, true);
+    }
   }
 
-  Object.keys(editableUnitMap).forEach((key) => {
-    editableFieldMap[key].dataset.unit = editableUnitMap[key].value;
+  // ========================================
+  // INPUT EVENTS
+  // ========================================
+
+  for (const k of Object.keys(fields)) {
+    fields[k].addEventListener("input", () => {
+      delete cache[k];
+
+      // Editing either linked quantity
+      // makes it the independent input.
+
+      if (k === "m" || k === "N") {
+        source = k;
+
+        const other = k === "m" ? "N" : "m";
+
+        fields[other].value = "";
+
+        delete cache[other];
+      }
+
+      // Recognise celestial body names.
+
+      if (k === "g") {
+        const p = Object.keys(planets).find(
+          (p) => p.toLowerCase() === fields.g.value.trim().toLowerCase(),
+        );
+
+        if (p) {
+          fields.g.value = planets[p];
+
+          units.g.value = "ms2";
+        }
+      }
+
+      calculate();
+    });
+  }
+
+  // ========================================
+  // INPUT UNIT CHANGE EVENTS
+  // ========================================
+  // Preserve the actual physical quantity
+  // and its original significant figures.
+
+  for (const k of Object.keys(units)) {
+    units[k].addEventListener("change", () => {
+      const entry = cache[k];
+
+      if (entry && fields[k].value.trim().replace(/−/g, "-") === entry.text) {
+        try {
+          const n = convert(k, entry.si, base[k], units[k].value);
+
+          fields[k].value = formatPlainNumber(n);
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (e) {
+          units[k].value = entry.unit;
+
+          return message(e.message, true);
+        }
+      }
+
+      calculate();
+    });
+  }
+
+  // ========================================
+  // OUTPUT UNIT AND OPTION EVENTS
+  // ========================================
+
+  for (const id of [
+    "unitWeight",
+    "unitFsMax",
+    "unitFsActual",
+    "unitFMin",
+    "inputDirection",
+    "sigFigCheckbox",
+  ]) {
+    $(id).addEventListener("change", calculate);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    calculate();
   });
 
-  massInput.dataset.autofilled = "false";
-  normalInput.dataset.autofilled = "false";
+  // ========================================
+  // CLEAR CALCULATOR
+  // ========================================
 
-  massInput.addEventListener("input", () => handleLinkedInputChange("m"));
-  normalInput.addEventListener("input", () => handleLinkedInputChange("N"));
+  $("clearButton").addEventListener("click", () => {
+    form.reset();
 
-  [appliedForceInput, muSInput, gravityInput].forEach((input) => {
-    input.addEventListener("input", calculate);
+    source = null;
+
+    for (const k of Object.keys(cache)) {
+      delete cache[k];
+    }
+
+    calculate();
+
+    fields.m.focus();
   });
 
-  directionSelect.addEventListener("change", calculate);
+  // ========================================
+  // CLICK TO COPY
+  // ========================================
 
-  Object.keys(editableUnitMap).forEach((key) => {
-    editableUnitMap[key].addEventListener("change", () => handleEditableUnitChange(key));
+  for (const id of outputs) {
+    $(id).addEventListener("click", async () => {
+      if (!$(id).value) return;
+
+      try {
+        await navigator.clipboard.writeText($(id).value);
+      } catch {
+        $(id).select();
+      }
+    });
+  }
+
+  // ========================================
+  // PLANET AUTOCOMPLETE OPTIONS
+  // ========================================
+
+  $("gravityPlanets").replaceChildren(
+    ...Object.keys(planets).map((p) => new Option(p, p)),
+  );
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  const equations = [
+    String.raw`N=W=mg`,
+
+    String.raw`|f_s|\leq \mu_s N`,
+
+    String.raw`f_{s,\max}=\mu_s N`,
+
+    String.raw`\mu_{s,\min}=\frac{|F_{\mathrm{app}}|}{N}`,
+  ];
+
+  equations.forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
+
+    if (window.katex) {
+      window.katex.render(eq, el, {
+        displayMode: true,
+        throwOnError: false,
+      });
+    } else {
+      el.textContent = eq;
+    }
   });
-
-  Object.values(outputUnitMap).forEach((select) => {
-    select.addEventListener("change", displayCalculatedValues);
-  });
-
-  sigFigCheckbox.addEventListener("change", calculate);
 
   calculate();
-});
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof katex !== "undefined") {
-    const options = {
-      throwOnError: false,
-      displayMode: true,
-    };
+// ========================================
+// START CALCULATOR
+// ========================================
 
-    katex.render(
-      "\\Large \\color{#333}{N = m g}",
-      document.getElementById("equation1"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{F_s \\leq \\mu_s N}",
-      document.getElementById("equation2"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{F_{s,\\max} = \\mu_s N}",
-      document.getElementById("equation3"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{F_{\\min} = F_{s,\\max}}",
-      document.getElementById("equation4"),
-      options,
-    );
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise, { once: true });
   } else {
-    console.error("KaTeX is not defined. Ensure KaTeX is loaded before rendering equations.");
+    initialise();
   }
-});
+}
