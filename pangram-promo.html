@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pangram-World | Promotional graphic</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/styles/bootstrap.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/about.css">
+    <link rel="stylesheet" href="/styles/index.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap">
+    <style>
+        /* Screenshot-only layout. Existing site styles are not modified. */
+        body { min-height: 100vh; height: auto; }
+        .promo-stage { display: grid; place-items: start center; padding: 18px; }
+        .promo-poster {
+            width: min(900px, 100%);
+            max-width: none;
+            aspect-ratio: 1 / 1;
+            padding: 22px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 18px;
+            box-sizing: border-box;
+        }
+        .promo-hero { padding: 30px 34px 32px; }
+        .promo-hero .hero-kicker { font-size: 15px; margin-bottom: 12px; }
+        .promo-hero h1 { font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.035em; margin: 0 0 10px; }
+        .promo-hero .hero-lead { font-size: 25px; line-height: 1.35; margin: 0; }
+        .promo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .promo-poster .quick-start-card {
+            padding: 20px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .promo-poster .quick-start-card:hover { transform: none; }
+        .promo-symbol {
+            display: grid;
+            place-items: center;
+            min-height: 54px;
+            width: 100%;
+            margin: 0 0 12px;
+            padding: 7px 4px;
+            background: #eef5ff;
+            border-radius: .65rem;
+            color: #0d6efd;
+            font: 700 30px/1.2 'Roboto', 'Segoe UI Symbol', 'Cambria Math', sans-serif;
+            white-space: nowrap;
+        }
+        .promo-poster .quick-start-card h2 { font-size: 21px; line-height: 1.18; margin: 0 0 7px; color: #1f2937; }
+        .promo-poster .quick-start-card p { font-size: 17px; line-height: 1.35; margin: 0; }
+        .promo-bottom { height: auto; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .promo-stat { color: #1f2937; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; }
+        .promo-bottom p { font-size: 17px; margin: 7px 0 0; line-height: 1.35; }
+        .promo-brand { color: #1f2937; border-left: 1px solid #e1e5eb; padding-left: 22px; text-align: center; flex-shrink: 0; }
+        .promo-logo { width: 150px; height: 62px; position: relative; overflow: hidden; margin: -4px auto 0; }
+        .promo-logo img { position: absolute; width: 245px; max-width: none; height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .promo-brand span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+        @media (max-width: 700px) {
+            .promo-stage { padding: 10px; }
+            .promo-poster { aspect-ratio: auto; padding: 12px; gap: 12px; }
+            .promo-hero { padding: 22px; }
+            .promo-hero .hero-lead { font-size: 19px; }
+            .promo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .promo-poster .quick-start-card { padding: 14px 8px; }
+            .promo-poster .quick-start-card h2 { font-size: 18px; }
+            .promo-poster .quick-start-card p { font-size: 15px; }
+            .promo-symbol { font-size: clamp(18px, 5.4vw, 25px); }
+            .promo-bottom { flex-wrap: wrap; padding: 18px; }
+            .promo-stat { font-size: 27px; }
+            .promo-brand { border-left: 0; padding-left: 0; }
+        }
+        @media print {
+            body { background: white; }
+            .promo-stage { padding: 0; }
+            .promo-poster { break-inside: avoid; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <main class="promo-stage">
+        <!-- Screenshot this entire square panel. No site navigation or adverts are loaded. -->
+        <article class="outer-container promo-poster" id="promo-poster" aria-label="Pangram-World promotional graphic">
+            <section class="hero-panel promo-hero">
+                <div class="hero-content">
+                    <div class="hero-kicker">Free online tools and resources</div>
+                    <h1>Pangram-World</h1>
+                    <p class="hero-lead">A little something for curious minds.</p>
+                </div>
+            </section>
+            <section class="promo-grid" aria-label="Explore our resources">
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">𝕬𝖇𝖈 &nbsp; 𝒜𝒷𝒸</div>
+                    <h2>Fonts and Styles</h2>
+                    <p>Creative text for posts, messages and documents.</p>
+                </div>
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">♔ &nbsp; ∞ &nbsp; ♫</div>
+                    <h2>Symbols and Emojis</h2>
+                    <p>Thousands of characters, ready to copy and paste.</p>
+                </div>
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">Ω &nbsp; あ &nbsp; Ж</div>
+                    <h2>Alphabets</h2>
+                    <p>Explore writing systems from around the world.</p>
+                </div>
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">XIV &nbsp; ƒ(x)</div>
+                    <h2>Online Tools</h2>
+                    <p>LaTeX, pangrams, Roman numerals and more.</p>
+                </div>
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">E = mc²</div>
+                    <h2>Physics Equations</h2>
+                    <p>Copyable equations for learning and teaching.</p>
+                </div>
+                <div class="quick-start-card">
+                    <div class="promo-symbol" aria-hidden="true">√ &nbsp; π &nbsp; ÷</div>
+                    <h2>Physics Calculators</h2>
+                    <p>Interactive tools to make physics a little easier.</p>
+                </div>
+            </section>
+            <section class="about-section-card promo-bottom">
+                <div>
+                    <div class="promo-stat">150+ pages. Completely free.</div>
+                    <p>And we're only getting started.</p>
+                </div>
+                <div class="promo-brand">
+                    <div class="promo-logo"><img src="/images/pangram-world-title-trsp.png" alt="Pangram-World logo"></div>
+                    <span>PANGRAM-WORLD.COM</span>
+                </div>
+            </section>
+        </article>
+    </main>
+</body>
+</html>
