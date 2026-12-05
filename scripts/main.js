@@ -103,3 +103,24 @@ function scrollToTop() {
     behavior: "smooth",
   });
 }
+
+// ========================================
+// PANGRAM-WORLD ADVERTISING SYSTEM
+// ========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (!document.querySelector('link[href="/styles/book-adverts.css"]')) {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = "/styles/book-adverts.css";
+        document.head.appendChild(stylesheet);
+    }
+
+    if (!document.querySelector('script[src="/scripts/book-adverts.js"]')) {
+        const script = document.createElement("script");
+        script.src = "/scripts/book-adverts.js";
+        document.head.appendChild(script);
+    }
+
+});
