@@ -5,721 +5,967 @@ import {
 } from "../../utils/units.js";
 
 import {
+  calculateSigFigs,
   findLeastSigFigs,
-  formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-import {
-  parseNumericInput,
-  getInvalidNumericFields,
-} from "../../utils/number_input.js";
+// ========================================
+// CELESTIAL BODY PRESETS
+// ========================================
 
-document.addEventListener("DOMContentLoaded", function () {
-  const massInput = document.getElementById("inputM");
-  const weightInput = document.getElementById("inputW");
-  const thetaInput = document.getElementById("inputTheta");
-  const appliedForceInput = document.getElementById("inputFApp");
-  const appliedForceDirection = document.getElementById("inputFAppDirection");
-  const muInput = document.getElementById("inputMu");
-  const gravityInput = document.getElementById("inputG");
-  const accelerationInput = document.getElementById("inputA");
-  const accelerationDirection = document.getElementById("inputADirection");
-  const motionModeInputs = Array.from(document.querySelectorAll('input[name="motionMode"]'));
+const planets = {
+  Earth: "9.807",
+  Mercury: "3.70",
+  Venus: "8.87",
+  Mars: "3.71",
+  Jupiter: "24.79",
+  Saturn: "10.44",
+  Uranus: "8.69",
+  Neptune: "11.15",
+  Pluto: "0.620",
+  Moon: "1.625",
+  Sun: "274",
+  Io: "1.796",
+  Europa: "1.314",
+  Ganymede: "1.428",
+  Callisto: "1.235",
+  Titan: "1.352",
+  Triton: "0.779",
+};
 
-  const unitMass = document.getElementById("unitMass");
-  const unitWeight = document.getElementById("unitWeight");
-  const unitTheta = document.getElementById("unitTheta");
-  const unitAppliedForce = document.getElementById("unitAppliedForce");
-  const unitGravity = document.getElementById("unitGravity");
-  const unitAcceleration = document.getElementById("unitAcceleration");
+// ========================================
+// INCLINED PLANE PHYSICS ENGINE
+// ========================================
+// All calculations use SI units.
+// Positive direction is uphill.
+//
+// m = mass
+// W = weight
+// theta = angle in radians
+// F = signed applied force
+// s = static friction coefficient
+// k = kinetic friction coefficient
+// a = target acceleration
 
-  const outputNormal = document.getElementById("outputNormal");
-  const outputParallel = document.getElementById("outputParallel");
-  const outputFrictionMax = document.getElementById("outputFrictionMax");
-  const outputFriction = document.getElementById("outputFriction");
-  const outputFrictionDirection = document.getElementById("outputFrictionDirection");
-  const outputNetForce = document.getElementById("outputNetForce");
-  const outputNetForceDirection = document.getElementById("outputNetForceDirection");
-  const outputAcceleration = document.getElementById("outputAcceleration");
-  const outputAccelerationDirection = document.getElementById("outputAccelerationDirection");
+export function solveSlope({ m, W, theta, F, s, k, a, mode, target }) {
+  const N = W * Math.cos(theta);
+  const P = W * Math.sin(theta);
 
-  const unitNormalOut = document.getElementById("unitNormalOut");
-  const unitParallelOut = document.getElementById("unitParallelOut");
-  const unitFrictionMaxOut = document.getElementById("unitFrictionMaxOut");
-  const unitFrictionOut = document.getElementById("unitFrictionOut");
-  const unitNetForceOut = document.getElementById("unitNetForceOut");
-  const unitAccelerationOut = document.getElementById("unitAccelerationOut");
+  const close = (x, y) =>
+    Math.abs(x - y) <= 32 * Number.EPSILON * Math.max(Math.abs(x), Math.abs(y));
 
-  const solutionState = document.getElementById("solutionState");
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  const clearButton = document.getElementById("clearButton");
+  const difference = (x, y) => (close(x, y) ? 0 : x - y);
 
-  const rawInputStrings = {
-    m: "",
-    W: "",
-    theta: "",
-    Fapp: "",
-    mu: "",
-    g: gravityInput.value,
-    a: "",
+  const verge = mode.startsWith("verge_");
+  const moving = mode.startsWith("moving_");
+  const free = mode === "frictionless";
+
+  const direction = mode.endsWith("_up") ? 1 : -1;
+
+  const r = {
+    N,
+    P,
+    F,
+    s,
+    k,
+    a: null,
+    f: null,
+    net: null,
+    status: "",
   };
 
-  let linkedSource = null;
-
-  function currentMode() {
-    const checked = motionModeInputs.find((input) => input.checked);
-    return checked ? checked.value : "static";
+  if (!Number.isFinite(N) || !Number.isFinite(P) || N <= 0) {
+    throw Error("Normal force outside the supported numeric range.");
   }
 
-  function angleToRadians(value, unit) {
-    return unit === "rad" ? value : (value * Math.PI) / 180;
+  // ========================================
+  // REVERSE CALCULATIONS
+  // ========================================
+
+  if (target === "force") {
+    const coefficient = verge ? s : k;
+
+    if (!free && coefficient === null) {
+      r.status = "Enter the relevant friction coefficient.";
+
+      return r;
+    }
+
+    if (!verge && a === null) {
+      r.status = "Enter the required acceleration.";
+
+      return r;
+    }
+
+    F = P + (verge ? 0 : m * a) + (free ? 0 : direction * coefficient * N);
+
+    r.F = F;
+  } else if (target === "coefficient") {
+    if (!verge && a === null) {
+      r.status = "Enter the required acceleration.";
+
+      return r;
+    }
+
+    const coefficient =
+      (direction * difference(F, P + (verge ? 0 : m * a))) / N;
+
+    if (!Number.isFinite(coefficient) || coefficient < 0) {
+      throw Error(
+        "The requested motion requires a negative coefficient. Check the force, acceleration and motion direction.",
+      );
+    }
+
+    if (verge) {
+      r.s = s = coefficient;
+    } else {
+      r.k = k = coefficient;
+    }
   }
 
-  function angleFromRadians(value, unit) {
-    return unit === "rad" ? value : (value * 180) / Math.PI;
+  // ========================================
+  // VALIDATION
+  // ========================================
+
+  if (!Number.isFinite(F)) {
+    throw Error("Applied force outside the supported numeric range.");
   }
 
-  const convertToBase = {
-    m: (value, unit) => convertMass(value, unit, "kg"),
-    W: (value, unit) => convertForce(value, unit, "N"),
-    F: (value, unit) => convertForce(value, unit, "N"),
-    g: (value, unit) => convertAcceleration(value, unit, "ms2"),
-    a: (value, unit) => convertAcceleration(value, unit, "ms2"),
-    theta: (value, unit) => angleToRadians(value, unit),
+  if (s !== null && k !== null && k > s && !close(k, s)) {
+    throw Error(
+      "For this classroom model, kinetic friction must not exceed static friction.",
+    );
+  }
+
+  // Resultant force before friction.
+
+  const D = difference(F, P);
+
+  r.minimum = Math.abs(D) / N;
+  r.limit = s === null ? null : s * N;
+
+  if (
+    !Number.isFinite(r.minimum) ||
+    (r.limit !== null && !Number.isFinite(r.limit))
+  ) {
+    throw Error("Friction outside the supported numeric range.");
+  }
+
+  function finish(f, status, equilibrium = false) {
+    r.f = f;
+
+    r.net = equilibrium ? 0 : difference(D, -f);
+
+    r.a = r.net / m;
+    r.status = status;
+
+    return r;
+  }
+
+  // ========================================
+  // FRICTIONLESS MOTION
+  // ========================================
+
+  if (free) {
+    return finish(0, "Frictionless motion.");
+  }
+
+  // ========================================
+  // OBJECT INITIALLY AT REST
+  // ========================================
+
+  if (mode === "static") {
+    if (D === 0) {
+      return finish(0, "Equilibrium: no friction is required.", true);
+    }
+
+    // Without static friction coefficient,
+    // report the minimum required value.
+
+    if (s === null) {
+      r.status =
+        "Enter μs to test equilibrium. The minimum μs required is shown below.";
+
+      return r;
+    }
+
+    // Static friction is sufficient.
+
+    if (Math.abs(D) < r.limit || close(Math.abs(D), r.limit)) {
+      return finish(
+        -D,
+
+        close(Math.abs(D), r.limit)
+          ? "Limiting equilibrium: static friction is at its maximum."
+          : "Remains at rest: static friction balances the other forces.",
+
+        true,
+      );
+    }
+
+    // Static friction is insufficient.
+
+    const way = D > 0 ? "up" : "down";
+
+    // Do not assume kinetic friction.
+
+    if (k === null) {
+      r.status = `Static friction is insufficient. The object begins sliding ${way} the slope. Enter μk to calculate friction and acceleration.`;
+
+      return r;
+    }
+
+    // Kinetic friction opposes sliding.
+
+    return finish(
+      -Math.sign(D) * k * N,
+      `Begins sliding ${way} the slope. Kinetic friction now acts.`,
+    );
+  }
+
+  // ========================================
+  // LIMITING EQUILIBRIUM
+  // ========================================
+
+  if (verge) {
+    if (s === null) {
+      r.status = "Enter μs or choose Solve for friction coefficient.";
+
+      return r;
+    }
+
+    if (
+      target !== "force" &&
+      !close(D, direction * r.limit) &&
+      !close(F, P + direction * r.limit)
+    ) {
+      r.status =
+        "These inputs do not describe the selected limiting equilibrium. Choose Solve for applied force to find the threshold.";
+
+      return r;
+    }
+
+    return finish(
+      -direction * r.limit,
+      "Limiting equilibrium at the selected threshold.",
+      true,
+    );
+  }
+
+  // ========================================
+  // OBJECT ALREADY MOVING
+  // ========================================
+
+  if (moving) {
+    if (k === null) {
+      r.status = "Enter μk for an object already sliding.";
+
+      return r;
+    }
+
+    return finish(
+      -direction * k * N,
+
+      `Object currently moving ${direction > 0 ? "up" : "down"} the slope. Friction opposes its velocity, not necessarily its acceleration.`,
+    );
+  }
+
+  throw Error("Unknown motion case.");
+}
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+function initialise() {
+  const $ = (id) => document.getElementById(id);
+  const form = $("slopeForm");
+
+  // ========================================
+  // UNIT SELECTIONS
+  // ========================================
+
+  const forceUnits = {
+    N: "N",
+    mN: "mN",
+    μN: "μN",
+    kN: "kN",
+    dyn: "dyn",
   };
 
-  const convertFromBase = {
-    m: (value, unit) => convertMass(value, "kg", unit),
-    W: (value, unit) => convertForce(value, "N", unit),
-    F: (value, unit) => convertForce(value, "N", unit),
-    g: (value, unit) => convertAcceleration(value, "ms2", unit),
-    a: (value, unit) => convertAcceleration(value, "ms2", unit),
-    theta: (value, unit) => angleFromRadians(value, unit),
+  const accelerationUnits = {
+    ms2: "m s⁻²",
+    g: "g (standard gravity)",
+    gal: "Gal",
+    fts2: "ft s⁻²",
+    kmh2: "km h⁻²",
+    mih2: "mi h⁻²",
   };
 
-  function setSolved(field, solved) {
-    field.dataset.solved = solved ? "true" : "false";
+  const unitSets = {
+    unitMass: {
+      kg: "kg",
+      g: "g",
+      mg: "mg",
+      lb: "lb",
+      oz: "oz",
+      t: "t",
+    },
+
+    unitWeight: forceUnits,
+
+    unitTheta: {
+      deg: "degrees",
+      rad: "radians",
+    },
+
+    unitAppliedForce: forceUnits,
+    unitGravity: accelerationUnits,
+    unitAcceleration: accelerationUnits,
+
+    unitNormalOut: forceUnits,
+    unitParallelOut: forceUnits,
+    unitFrictionMaxOut: forceUnits,
+    unitFrictionOut: forceUnits,
+    unitNetForceOut: forceUnits,
+    unitAccelerationOut: accelerationUnits,
+  };
+
+  for (const [id, options] of Object.entries(unitSets)) {
+    $(id).replaceChildren(
+      ...Object.entries(options).map(([v, label]) => new Option(label, v)),
+    );
   }
 
-  function isSolved(field) {
-    return field.dataset.solved === "true";
-  }
+  $("planetNames").replaceChildren(
+    ...Object.keys(planets).map((p) => new Option(p, p)),
+  );
 
-  function removeExistingTooltips() {
-    document.querySelectorAll(".copy-tooltip").forEach((tooltip) => tooltip.remove());
-  }
+  // ========================================
+  // NUMERIC VALIDATION
+  // ========================================
 
-  function showTooltip(message, element) {
-    removeExistingTooltips();
+  const raw = (id) => $(id).value.trim().replace(/−/g, "-");
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(255, 0, 0, 0.8)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
+  const num = (id, label, min = -Infinity, strict = false) => {
+    const text = raw(id);
 
-    document.body.appendChild(tooltip);
+    if (!text) return null;
 
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
+    const value = Number(text);
 
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        tooltip.remove();
-      }
-    }, 5000);
-  }
+    if (
+      !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ||
+      !Number.isFinite(value) ||
+      value < min ||
+      (strict && value === min) ||
+      (value === 0 && /[1-9]/.test(text.split(/[eE]/)[0]))
+    ) {
+      throw Error(`Invalid ${label}. Check the value and units.`);
+    }
 
-  function formatValueFromBase(value, type, unit, sources = []) {
-    if (!Number.isFinite(value)) return "";
+    return value;
+  };
 
-    const converted = convertFromBase[type](value, unit);
-    const sigSources = sources.filter((entry) => entry && entry.trim() !== "");
-    const sigFigs = findLeastSigFigs(sigSources);
+  // ========================================
+  // UNIT CONVERSIONS
+  // ========================================
 
-    return sigFigCheckbox.checked && sigFigs > 0
-      ? formatToSigFigs(converted, sigFigs)
-      : formatPlainNumber(converted);
-  }
+  const convert = (n, id, fn, base, reverse = false) => {
+    if (n === null) return null;
 
-  function directionTextFromSigned(value, zeroText = "Zero") {
-    if (!Number.isFinite(value)) return "";
-    if (Math.abs(value) < 1e-12) return zeroText;
-    return value > 0 ? "Up slope" : "Down slope";
-  }
+    const value = reverse ? fn(n, base, $(id).value) : fn(n, $(id).value, base);
+
+    if (!Number.isFinite(value) || (n !== 0 && value === 0)) {
+      throw Error("Value outside the supported numeric range.");
+    }
+
+    return value;
+  };
+
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  const fmt = (n, sources) => {
+    if (n === null || n === undefined) return "";
+
+    if (!Number.isFinite(n)) {
+      throw Error("Result outside the supported numeric range.");
+    }
+
+    if (n === 0) return "0";
+
+    const digits = Math.min(15, findLeastSigFigs(sources));
+
+    if (!$("sigFigCheckbox").checked || !digits) {
+      return formatPlainNumber(n);
+    }
+
+    const text = n.toPrecision(digits);
+
+    return calculateSigFigs(text) === digits
+      ? text
+      : n.toExponential(digits - 1);
+  };
+
+  // ========================================
+  // DIRECTION AND OUTPUT FIELDS
+  // ========================================
+
+  const direction = (n) =>
+    n == null ? "" : n === 0 ? "Zero" : n > 0 ? "Up slope" : "Down slope";
+
+  const outputs = [
+    "outputNormal",
+    "outputParallel",
+    "outputFrictionMax",
+    "outputFriction",
+    "outputNetForce",
+    "outputAcceleration",
+    "outputMinimumMu",
+    "outputApplied",
+    "outputMu",
+    "outputFrictionDirection",
+    "outputNetForceDirection",
+    "outputAccelerationDirection",
+  ];
+
+  const status = (text, error = false) => {
+    $("solutionState").textContent = text;
+
+    $("solutionState").classList.toggle("text-danger", error);
+  };
 
   function clearOutputs() {
-    [
-      outputNormal,
-      outputParallel,
-      outputFrictionMax,
-      outputFriction,
-      outputNetForce,
-      outputAcceleration,
-    ].forEach((field) => {
-      field.value = "";
+    for (const id of outputs) {
+      $(id).value = "";
+    }
+
+    $("slopeDiagram").replaceChildren();
+  }
+
+  // ========================================
+  // CONFIGURE AVAILABLE INPUTS
+  // ========================================
+
+  function configure() {
+    const mode = $("motionMode").value;
+    const target = $("solveTarget");
+
+    const auto = mode === "static";
+    const free = mode === "frictionless";
+    const verge = mode.startsWith("verge_");
+
+    target.options[1].disabled = auto;
+    target.options[2].disabled = auto || free;
+
+    if (target.selectedOptions[0].disabled) {
+      target.value = "forward";
+    }
+
+    $("inputM").readOnly = $("massSource").value === "weight";
+
+    $("inputW").readOnly = !$("inputM").readOnly;
+
+    $("inputFApp").disabled = target.value === "force";
+
+    $("inputFAppDirection").disabled = target.value === "force";
+
+    $("inputMu").disabled = free || (verge && target.value === "coefficient");
+
+    $("inputMuK").disabled =
+      free || verge || (!auto && target.value === "coefficient");
+
+    $("accelerationRow").hidden = target.value === "forward" || verge;
+
+    $("inputA").disabled = $("accelerationRow").hidden;
+
+    $("outputAppliedRow").hidden = target.value !== "force";
+
+    $("outputMuRow").hidden = target.value !== "coefficient";
+  }
+
+  // ========================================
+  // DYNAMIC FORCE DIAGRAM
+  // ========================================
+
+  function draw(theta, W, result) {
+    const svg = $("slopeDiagram");
+
+    const c = Math.cos(theta);
+    const s = Math.sin(theta);
+
+    const x = 70 + 90 * c - 18 * s;
+    const y = 200 - 90 * s - 18 * c;
+
+    // Label, horizontal force component,
+    // vertical component, colour and offset.
+
+    const vectors = [
+      ["W", 0, W, "#334155", 0],
+
+      ["N", -s * result.N, -c * result.N, "#2563eb", 0],
+
+      ["F", c * (result.F ?? 0), -s * (result.F ?? 0), "#b45309", -9],
+
+      ["f", c * (result.f ?? 0), -s * (result.f ?? 0), "#16805c", 9],
+    ];
+
+    const scale =
+      66 / Math.max(W, ...vectors.map((v) => Math.hypot(v[1], v[2])));
+
+    const ns = "http://www.w3.org/2000/svg";
+
+    function add(tag, attrs, text) {
+      const el = document.createElementNS(ns, tag);
+
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+
+      if (text) el.textContent = text;
+
+      svg.append(el);
+
+      return el;
+    }
+
+    // Draw inclined plane.
+
+    add("path", {
+      d: `M70 200 L${70 + 180 * c} ${200 - 180 * s} L${70 + 180 * c} 200 Z`,
+
+      fill: "#e5e7eb",
+      stroke: "#64748b",
     });
-    outputFrictionDirection.value = "";
-    outputNetForceDirection.value = "";
-    outputAccelerationDirection.value = "";
-  }
 
-  function clearAll() {
-    massInput.value = "";
-    weightInput.value = "";
-    thetaInput.value = "";
-    appliedForceInput.value = "";
-    appliedForceDirection.value = "up";
-    muInput.value = "";
-    gravityInput.value = "9.81";
-    unitGravity.value = "ms2";
-    accelerationInput.value = "";
-    accelerationDirection.value = "up";
-    document.getElementById("modeStatic").checked = true;
+    // Draw object.
 
-    [massInput, weightInput, appliedForceInput, muInput, accelerationInput].forEach((field) => {
-      setSolved(field, false);
+    add("rect", {
+      x: -23,
+      y: -18,
+      width: 46,
+      height: 36,
+      rx: 3,
+      fill: "#7b2d39",
+
+      transform: `translate(${x} ${y}) rotate(${(-theta * 180) / Math.PI})`,
     });
 
-    linkedSource = null;
-    solutionState.textContent = "Choose a motion case and enter the values you know.";
-    removeExistingTooltips();
-    clearOutputs();
-    updateModeUI();
-  }
+    // Draw force arrows.
 
-  function parseSignedMagnitude(magnitudeStr, directionValue, type, unit) {
-    const magnitude = parseNumericInput(magnitudeStr);
-    if (!Number.isFinite(magnitude)) return NaN;
-    const signed = directionValue === "up" ? magnitude : -magnitude;
-    return convertToBase[type](signed, unit);
-  }
+    for (const [label, dx, dy, color, offset] of vectors) {
+      const length = Math.hypot(dx, dy) * scale;
 
-  function readEditableNumeric(field, type, unitSelect, directionSelect = null) {
-    if (isSolved(field)) return NaN;
+      if (length < 0.01) continue;
 
-    const raw = field.value.trim();
-    if (raw === "") return NaN;
+      const ux = dx / Math.hypot(dx, dy);
+      const uy = dy / Math.hypot(dx, dy);
 
-    if (directionSelect) {
-      return parseSignedMagnitude(raw, directionSelect.value, type, unitSelect.value);
-    }
+      const x1 = x - s * offset;
+      const y1 = y - c * offset;
 
-    const numeric = parseNumericInput(raw);
-    if (!Number.isFinite(numeric)) return NaN;
-    return convertToBase[type](numeric, unitSelect.value);
-  }
+      const x2 = x1 + dx * scale;
+      const y2 = y1 + dy * scale;
 
-  function sanitiseTinySignedValue(value, tolerance = 1e-10) {
-    if (!Number.isFinite(value)) return value;
-    return Math.abs(value) < tolerance ? 0 : value;
-  }
+      const head = Math.min(7, length / 2);
 
-  function syncMassWeight(valuesBase) {
-    if (!Number.isFinite(valuesBase.g) || valuesBase.g <= 0) {
-      return valuesBase;
-    }
+      add("line", {
+        x1,
+        y1,
+        x2,
+        y2,
 
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      valuesBase.W = valuesBase.m * valuesBase.g;
-    } else if (linkedSource === "W" && Number.isFinite(valuesBase.W)) {
-      valuesBase.m = valuesBase.W / valuesBase.g;
-    } else if (Number.isFinite(valuesBase.m) && !Number.isFinite(valuesBase.W)) {
-      linkedSource = "m";
-      valuesBase.W = valuesBase.m * valuesBase.g;
-    } else if (!Number.isFinite(valuesBase.m) && Number.isFinite(valuesBase.W)) {
-      linkedSource = "W";
-      valuesBase.m = valuesBase.W / valuesBase.g;
-    }
+        stroke: color,
+        "stroke-width": 2.5,
+      });
 
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      const formatted = formatValueFromBase(valuesBase.W, "W", unitWeight.value, [massInput.value, gravityInput.value]);
-      if (weightInput.value.trim() === "" || isSolved(weightInput)) {
-        weightInput.value = formatted;
-        setSolved(weightInput, true);
-      }
-      setSolved(massInput, false);
-    }
+      add("path", {
+        d: `M${x2} ${y2} L${x2 - head * ux - head * 0.5 * uy} ${y2 - head * uy + head * 0.5 * ux} L${x2 - head * ux + head * 0.5 * uy} ${y2 - head * uy - head * 0.5 * ux} Z`,
 
-    if (linkedSource === "W" && Number.isFinite(valuesBase.W)) {
-      const formatted = formatValueFromBase(valuesBase.m, "m", unitMass.value, [weightInput.value, gravityInput.value]);
-      if (massInput.value.trim() === "" || isSolved(massInput)) {
-        massInput.value = formatted;
-        setSolved(massInput, true);
-      }
-      setSolved(weightInput, false);
-    }
+        fill: color,
+      });
 
-    return valuesBase;
-  }
+      add(
+        "text",
+        {
+          x: x2 + 10 * ux,
+          y: y2 + 10 * uy + 4,
 
-  function readValues() {
-    return {
-      entered: {
-        m: massInput.value,
-        W: weightInput.value,
-        theta: thetaInput.value,
-        Fapp: appliedForceInput.value,
-        mu: muInput.value,
-        g: gravityInput.value,
-        a: accelerationInput.value,
-      },
-      valuesBase: {
-        m: readEditableNumeric(massInput, "m", unitMass),
-        W: readEditableNumeric(weightInput, "W", unitWeight),
-        theta: readEditableNumeric(thetaInput, "theta", unitTheta),
-        Fapp: readEditableNumeric(appliedForceInput, "F", unitAppliedForce, appliedForceDirection),
-        mu: isSolved(muInput) ? NaN : parseNumericInput(muInput.value),
-        g: readEditableNumeric(gravityInput, "g", unitGravity),
-        a: readEditableNumeric(accelerationInput, "a", unitAcceleration, accelerationDirection),
-      },
-    };
-  }
-
-  function validate(valuesBase) {
-    if (Number.isFinite(valuesBase.m) && valuesBase.m <= 0) {
-      showTooltip("Mass must be greater than zero.", massInput);
-      return false;
-    }
-    if (Number.isFinite(valuesBase.W) && valuesBase.W <= 0) {
-      showTooltip("Weight must be greater than zero.", weightInput);
-      return false;
-    }
-    if (Number.isFinite(valuesBase.theta) && (valuesBase.theta < 0 || valuesBase.theta >= Math.PI / 2)) {
-      showTooltip("For this calculator, the slope angle must be at least 0 and less than 90 degrees.", thetaInput);
-      return false;
-    }
-    if (Number.isFinite(valuesBase.mu) && valuesBase.mu < 0) {
-      showTooltip("The coefficient of friction cannot be negative.", muInput);
-      return false;
-    }
-    if (Number.isFinite(valuesBase.g) && valuesBase.g <= 0) {
-      showTooltip("Gravity must be greater than zero.", gravityInput);
-      return false;
-    }
-    return true;
-  }
-
-  function applySolvedInput(field, value, type, unit, directionSelect = null, signedValue = null, sources = []) {
-    if (!Number.isFinite(value)) return;
-    if (field.value.trim() !== "" && !isSolved(field)) return;
-
-    field.value = formatValueFromBase(value, type, unit, sources);
-    setSolved(field, true);
-
-    if (directionSelect && Number.isFinite(signedValue)) {
-      if (Math.abs(signedValue) < 1e-12) {
-        directionSelect.value = "up";
-      } else {
-        directionSelect.value = signedValue > 0 ? "up" : "down";
-      }
+          fill: color,
+          "font-size": 12,
+          "font-weight": 700,
+          "text-anchor": "middle",
+        },
+        label,
+      );
     }
   }
 
-  function solveSlope(valuesBase, entered) {
-    const mode = currentMode();
-    const result = {
-      normal: NaN,
-      parallel: NaN,
-      frictionMax: NaN,
-      friction: NaN,
-      net: NaN,
-      acceleration: NaN,
-      frictionDirection: "",
-      netDirection: "",
-      accelerationDirection: "",
-      status: "",
-    };
-
-    if (!Number.isFinite(valuesBase.m) || !Number.isFinite(valuesBase.g) || !Number.isFinite(valuesBase.theta)) {
-      result.status = "Enter mass or weight, gravity, and the slope angle to analyse the slope.";
-      return result;
-    }
-
-    const m = valuesBase.m;
-    const g = valuesBase.g;
-    const theta = valuesBase.theta;
-    let mu = valuesBase.mu;
-    let Fapp = valuesBase.Fapp;
-    let aKnown = valuesBase.a;
-
-    const W = m * g;
-    const normal = W * Math.cos(theta);
-    const parallel = W * Math.sin(theta);
-    const weightAlongSlope = -parallel;
-
-    result.normal = normal;
-    result.parallel = parallel;
-    result.frictionMax = Number.isFinite(mu) ? mu * normal : NaN;
-
-    if (mode === "frictionless") {
-      if (!Number.isFinite(Fapp) && Number.isFinite(aKnown)) {
-        Fapp = m * aKnown - weightAlongSlope;
-        applySolvedInput(appliedForceInput, Math.abs(Fapp), "F", unitAppliedForce.value, appliedForceDirection, Fapp, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, accelerationInput.value]);
-      } else if (Number.isFinite(Fapp) && !Number.isFinite(aKnown)) {
-        aKnown = (Fapp + weightAlongSlope) / m;
-        applySolvedInput(accelerationInput, Math.abs(aKnown), "a", unitAcceleration.value, accelerationDirection, aKnown, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, appliedForceInput.value]);
-      }
-
-      result.friction = 0;
-      result.net = Number.isFinite(Fapp) ? Fapp + weightAlongSlope : Number.isFinite(aKnown) ? m * aKnown : NaN;
-      result.acceleration = Number.isFinite(aKnown) ? aKnown : Number.isFinite(result.net) ? result.net / m : NaN;
-      result.net = sanitiseTinySignedValue(result.net);
-      result.acceleration = sanitiseTinySignedValue(result.acceleration);
-      result.frictionDirection = "No friction";
-      result.netDirection = directionTextFromSigned(result.net, "Zero");
-      result.accelerationDirection = directionTextFromSigned(result.acceleration, "Zero");
-      result.status = Number.isFinite(result.acceleration)
-        ? "Solved the motion on a frictionless slope."
-        : "Enter either an applied force or a known acceleration for the frictionless case.";
-      return result;
-    }
-
-    if (mode === "static") {
-      aKnown = NaN;
-      const appliedForStatic = Number.isFinite(Fapp) ? Fapp : 0;
-      const requiredFriction = -(appliedForStatic + weightAlongSlope);
-      const muRequired = normal > 0 ? Math.abs(requiredFriction) / normal : NaN;
-
-      if (!Number.isFinite(mu) && Number.isFinite(muRequired)) {
-        mu = muRequired;
-        applySolvedInput(muInput, mu, "g", "ms2", null, null, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, appliedForceInput.value]);
-        result.frictionMax = mu * normal;
-        result.status = "Solved the minimum coefficient of friction required to keep the object at rest.";
-      } else if (Number.isFinite(mu)) {
-        result.frictionMax = mu * normal;
-        if (Math.abs(requiredFriction) <= result.frictionMax + 1e-10) {
-          result.status = Number.isFinite(valuesBase.Fapp)
-            ? "The object can remain at rest. Static friction adjusts to balance the forces."
-            : "The object can remain at rest on the slope. Static friction balances the down-slope component of weight.";
-        } else {
-          result.status = `Static friction is insufficient. The minimum coefficient needed is ${formatPlainNumber(muRequired)}.`;
-        }
-      } else {
-        result.status = "Enter a coefficient of friction, or leave it blank and the calculator will solve the minimum value needed for rest.";
-      }
-
-      result.friction = sanitiseTinySignedValue(requiredFriction);
-      result.net = 0;
-      result.acceleration = 0;
-      result.frictionDirection = directionTextFromSigned(requiredFriction, "No friction needed");
-      result.netDirection = "Zero";
-      result.accelerationDirection = "Zero";
-      return result;
-    }
-
-    const movingUpLike = mode === "verge_up" || mode === "moving_up";
-    const movingDownLike = mode === "verge_down" || mode === "moving_down";
-    const isVerge = mode === "verge_up" || mode === "verge_down";
-
-    if (isVerge) {
-      aKnown = NaN;
-    }
-
-    if (!Number.isFinite(mu)) {
-      if (!Number.isFinite(Fapp) || (!Number.isFinite(aKnown) && !isVerge)) {
-        result.status = "Enter μ, or leave only μ blank while providing the other needed motion values.";
-        return result;
-      }
-
-      if (movingUpLike) {
-        const targetA = isVerge ? 0 : aKnown;
-        mu = (Fapp + weightAlongSlope - m * targetA) / normal;
-      } else {
-        const targetA = isVerge ? 0 : aKnown;
-        mu = (m * targetA - Fapp - weightAlongSlope) / normal;
-      }
-
-      if (!Number.isFinite(mu) || mu < 0) {
-        result.status = "The entered values do not produce a valid positive coefficient of friction.";
-        return result;
-      }
-
-      applySolvedInput(muInput, mu, "g", "ms2", null, null, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, appliedForceInput.value, accelerationInput.value]);
-    }
-
-    result.frictionMax = mu * normal;
-    const friction = movingUpLike ? -mu * normal : mu * normal;
-
-    if (!Number.isFinite(Fapp) && Number.isFinite(aKnown)) {
-      Fapp = m * aKnown - weightAlongSlope - friction;
-      applySolvedInput(appliedForceInput, Math.abs(Fapp), "F", unitAppliedForce.value, appliedForceDirection, Fapp, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, muInput.value, accelerationInput.value]);
-    } else if (Number.isFinite(Fapp) && !Number.isFinite(aKnown)) {
-      aKnown = (Fapp + weightAlongSlope + friction) / m;
-      applySolvedInput(accelerationInput, Math.abs(aKnown), "a", unitAcceleration.value, accelerationDirection, aKnown, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, muInput.value, appliedForceInput.value]);
-    } else if (!Number.isFinite(Fapp) && isVerge) {
-      Fapp = -(weightAlongSlope + friction);
-      applySolvedInput(appliedForceInput, Math.abs(Fapp), "F", unitAppliedForce.value, appliedForceDirection, Fapp, [massInput.value || weightInput.value, thetaInput.value, gravityInput.value, muInput.value]);
-      aKnown = 0;
-    }
-
-    result.friction = sanitiseTinySignedValue(friction);
-    result.net = Number.isFinite(Fapp) ? Fapp + weightAlongSlope + friction : Number.isFinite(aKnown) ? m * aKnown : NaN;
-    result.acceleration = Number.isFinite(aKnown) ? aKnown : Number.isFinite(result.net) ? result.net / m : NaN;
-    result.net = sanitiseTinySignedValue(result.net);
-    result.acceleration = sanitiseTinySignedValue(result.acceleration);
-    result.frictionDirection = directionTextFromSigned(friction, "No friction");
-    result.netDirection = directionTextFromSigned(result.net, "Zero");
-    result.accelerationDirection = directionTextFromSigned(result.acceleration, "Zero");
-
-    if (isVerge) {
-      result.status = mode === "verge_up"
-        ? "Solved the threshold case for motion up the slope."
-        : "Solved the threshold case for motion down the slope.";
-    } else {
-      result.status = mode === "moving_up"
-        ? "Solved the moving-up-slope case."
-        : "Solved the moving-down-slope case.";
-    }
-
-    return result;
-  }
-
-  function displayOutputs(result) {
-    outputNormal.value = Number.isFinite(result.normal)
-      ? formatValueFromBase(result.normal, "F", unitNormalOut.value, [massInput.value || weightInput.value, gravityInput.value, thetaInput.value])
-      : "";
-
-    outputParallel.value = Number.isFinite(result.parallel)
-      ? formatValueFromBase(result.parallel, "F", unitParallelOut.value, [massInput.value || weightInput.value, gravityInput.value, thetaInput.value])
-      : "";
-
-    outputFrictionMax.value = Number.isFinite(result.frictionMax)
-      ? formatValueFromBase(result.frictionMax, "F", unitFrictionMaxOut.value, [muInput.value, massInput.value || weightInput.value, gravityInput.value, thetaInput.value])
-      : "";
-
-    outputFriction.value = Number.isFinite(result.friction)
-      ? formatValueFromBase(Math.abs(result.friction), "F", unitFrictionOut.value, [muInput.value, massInput.value || weightInput.value, gravityInput.value, thetaInput.value])
-      : "";
-
-    outputFrictionDirection.value = result.frictionDirection || "";
-
-    outputNetForce.value = Number.isFinite(result.net)
-      ? formatValueFromBase(Math.abs(result.net), "F", unitNetForceOut.value, [massInput.value || weightInput.value, gravityInput.value, thetaInput.value, appliedForceInput.value, muInput.value])
-      : "";
-
-    outputNetForceDirection.value = result.netDirection || "";
-
-    outputAcceleration.value = Number.isFinite(result.acceleration)
-      ? formatValueFromBase(Math.abs(result.acceleration), "a", unitAccelerationOut.value, [massInput.value || weightInput.value, gravityInput.value, thetaInput.value, appliedForceInput.value, muInput.value])
-      : "";
-
-    outputAccelerationDirection.value = result.accelerationDirection || "";
-    solutionState.textContent = result.status;
-  }
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    removeExistingTooltips();
+    configure();
+    clearOutputs();
 
-    const entered = {
-      m: massInput.value,
-      W: weightInput.value,
-      theta: thetaInput.value,
-      Fapp: appliedForceInput.value,
-      mu: muInput.value,
-      g: gravityInput.value,
-      a: accelerationInput.value,
-    };
+    const weightSource = $("massSource").value === "weight";
 
-    const fieldLookup = {
-      m: massInput,
-      W: weightInput,
-      theta: thetaInput,
-      Fapp: appliedForceInput,
-      mu: muInput,
-      g: gravityInput,
-      a: accelerationInput,
-    };
+    $(weightSource ? "inputM" : "inputW").value = "";
 
-    const invalidFields = getInvalidNumericFields(
-      Object.fromEntries(
-        Object.entries(entered).filter(([key]) => !isSolved(fieldLookup[key])),
-      ),
+    const mode = $("motionMode").value;
+    const target = $("solveTarget").value;
+
+    try {
+      // Gravity.
+
+      const g = convert(
+        num("inputG", "gravity", 0, true),
+        "unitGravity",
+        convertAcceleration,
+        "ms2",
+      );
+
+      // Incline angle.
+
+      const thetaRaw = num("inputTheta", "incline angle", 0);
+
+      const theta =
+        thetaRaw === null
+          ? null
+          : $("unitTheta").value === "deg"
+            ? (thetaRaw * Math.PI) / 180
+            : thetaRaw;
+
+      if (theta !== null && theta >= Math.PI / 2) {
+        throw Error("Incline angle must be at least 0° and less than 90°.");
+      }
+
+      // Mass or weight.
+
+      let m = weightSource
+        ? null
+        : convert(
+            num("inputM", "mass", 0, true),
+            "unitMass",
+            convertMass,
+            "kg",
+          );
+
+      let W = weightSource
+        ? convert(
+            num("inputW", "weight", 0, true),
+            "unitWeight",
+            convertForce,
+            "N",
+          )
+        : null;
+
+      if (g === null || (m === null && W === null)) {
+        return status("Enter mass or weight, and gravity.");
+      }
+
+      const wg = [raw(weightSource ? "inputW" : "inputM"), raw("inputG")];
+
+      // Calculate mass from weight,
+      // or weight from mass.
+
+      if (weightSource) {
+        m = W / g;
+
+        $("inputM").value = fmt(
+          convert(m, "unitMass", convertMass, "kg", true),
+
+          wg,
+        );
+      } else {
+        W = m * g;
+
+        $("inputW").value = fmt(
+          convert(W, "unitWeight", convertForce, "N", true),
+
+          wg,
+        );
+      }
+
+      if (!Number.isFinite(m) || !Number.isFinite(W) || m <= 0 || W <= 0) {
+        throw Error("Mass or weight outside the supported numeric range.");
+      }
+
+      if (theta === null) {
+        return status("Enter the incline angle.");
+      }
+
+      // Read friction coefficients.
+
+      const s = $("inputMu").disabled
+        ? null
+        : num("inputMu", "static coefficient", 0);
+
+      const k = $("inputMuK").disabled
+        ? null
+        : num("inputMuK", "kinetic coefficient", 0);
+
+      // Applied force.
+      // A blank force field means zero
+      // unless force is the requested unknown.
+
+      const F =
+        target === "force"
+          ? null
+          : (convert(
+              num("inputFApp", "applied force", 0),
+              "unitAppliedForce",
+              convertForce,
+              "N",
+            ) ?? 0) * ($("inputFAppDirection").value === "up" ? 1 : -1);
+
+      // Target acceleration for reverse
+      // calculations.
+
+      const a = $("inputA").disabled
+        ? null
+        : convert(
+            num("inputA", "target acceleration"),
+            "unitAcceleration",
+            convertAcceleration,
+            "ms2",
+          );
+
+      // Solve the physical situation.
+
+      const r = solveSlope({
+        m,
+        W,
+        theta,
+        F,
+        s,
+        k,
+        a,
+        mode,
+        target,
+      });
+
+      // ====================================
+      // TRACK SIGNIFICANT-FIGURE SOURCES
+      // ====================================
+
+      const geometry = [
+        ...(weightSource ? [raw("inputW")] : wg),
+
+        raw("inputTheta"),
+      ];
+
+      const verge = mode.startsWith("verge_");
+      const free = mode === "frictionless";
+
+      const motionInput = verge ? raw("inputMu") : raw("inputMuK");
+
+      const accelSources = verge ? [] : [...wg, raw("inputA")];
+
+      const forceSources =
+        target === "force"
+          ? [...geometry, ...accelSources, ...(free ? [] : [motionInput])]
+          : [raw("inputFApp")];
+
+      const driveSources = [...geometry, ...forceSources];
+
+      const coefficientSources =
+        target === "coefficient"
+          ? [...driveSources, ...accelSources]
+          : [motionInput];
+
+      const staticSources =
+        verge && target === "coefficient"
+          ? coefficientSources
+          : [raw("inputMu")];
+
+      const frictionSources = free
+        ? []
+        : mode === "static" && r.net === 0
+          ? driveSources
+          : [...geometry, ...coefficientSources];
+
+      const motionSources = [...driveSources, ...frictionSources];
+
+      // ====================================
+      // DISPLAY CALCULATED RESULTS
+      // ====================================
+
+      function out(id, n, unit, fn, base, sources) {
+        $(id).value = fmt(
+          convert(n ?? null, unit, fn, base, true),
+
+          sources,
+        );
+      }
+
+      out("outputNormal", r.N, "unitNormalOut", convertForce, "N", geometry);
+
+      out(
+        "outputParallel",
+        r.P,
+        "unitParallelOut",
+        convertForce,
+        "N",
+        geometry,
+      );
+
+      out(
+        "outputFrictionMax",
+        r.limit,
+        "unitFrictionMaxOut",
+        convertForce,
+        "N",
+        [...geometry, ...staticSources],
+      );
+
+      out(
+        "outputFriction",
+        r.f == null ? null : Math.abs(r.f),
+        "unitFrictionOut",
+        convertForce,
+        "N",
+        frictionSources,
+      );
+
+      out(
+        "outputNetForce",
+        r.net == null ? null : Math.abs(r.net),
+        "unitNetForceOut",
+        convertForce,
+        "N",
+        motionSources,
+      );
+
+      out(
+        "outputAcceleration",
+        r.a == null ? null : Math.abs(r.a),
+        "unitAccelerationOut",
+        convertAcceleration,
+        "ms2",
+        [...motionSources, ...wg],
+      );
+
+      $("outputMinimumMu").value = fmt(r.minimum, driveSources);
+
+      if (target === "force" && r.F !== null) {
+        $("outputApplied").value = fmt(
+          convert(r.F, "unitAppliedForce", convertForce, "N", true),
+
+          forceSources,
+        );
+      }
+
+      if (target === "coefficient") {
+        $("outputMu").value = fmt(verge ? r.s : r.k, coefficientSources);
+      }
+
+      $("outputFrictionDirection").value = direction(r.f);
+
+      $("outputNetForceDirection").value = direction(r.net);
+
+      $("outputAccelerationDirection").value = direction(r.a);
+
+      draw(theta, W, r);
+
+      status(r.status);
+    } catch (e) {
+      clearOutputs();
+
+      status(e.message, true);
+    }
+  }
+
+  // ========================================
+  // PLANET NAME INPUT
+  // ========================================
+
+  $("inputG").addEventListener("input", () => {
+    const name = Object.keys(planets).find(
+      (p) => p.toLowerCase() === raw("inputG").toLowerCase(),
     );
 
-    if (invalidFields.length > 0) {
+    if (name) {
+      $("inputG").value = planets[name];
 
-      invalidFields.forEach((key) => showTooltip("Please enter a valid number.", fieldLookup[key]));
-      clearOutputs();
-      solutionState.textContent = "One or more entries are not valid numbers.";
-      return;
+      $("unitGravity").value = "ms2";
     }
+  });
 
-    const { valuesBase } = readValues();
-    syncMassWeight(valuesBase);
+  // ========================================
+  // MASS OR WEIGHT INPUT
+  // ========================================
 
-    if (!validate(valuesBase)) {
-      clearOutputs();
-      solutionState.textContent = "Please correct the highlighted issue.";
-      return;
-    }
+  $("massSource").addEventListener("change", () => {
+    $("inputM").value = "";
+    $("inputW").value = "";
+  });
 
-    const result = solveSlope(valuesBase, entered);
-    displayOutputs(result);
-  }
+  // ========================================
+  // GENERAL INPUT EVENTS
+  // ========================================
 
-  function handleUnitChange(inputField, type, unitSelect) {
-    const raw = inputField.value.trim();
-    const oldUnit = inputField.dataset.unit || unitSelect.value;
-    const newUnit = unitSelect.value;
+  form.addEventListener("input", calculate);
 
-    if (oldUnit === newUnit) {
-      calculate();
-      return;
-    }
+  form.addEventListener("change", calculate);
 
-    if (raw === "") {
-      inputField.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-    const numeric = parseNumericInput(raw);
-    if (!Number.isFinite(numeric)) {
-      inputField.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
-
-    const base = convertToBase[type](numeric, oldUnit);
-    const converted = convertFromBase[type](base, newUnit);
-    inputField.value = formatPlainNumber(converted);
-    inputField.dataset.unit = newUnit;
     calculate();
-  }
-
-  function updateModeUI() {
-    const mode = currentMode();
-    const staticLike = mode === "static";
-    const vergeLike = mode === "verge_up" || mode === "verge_down";
-    const frictionless = mode === "frictionless";
-
-    accelerationInput.disabled = staticLike || vergeLike;
-    accelerationDirection.disabled = staticLike || vergeLike;
-    muInput.disabled = frictionless;
-
-    if ((staticLike || vergeLike) && isSolved(accelerationInput)) {
-      accelerationInput.value = "";
-      setSolved(accelerationInput, false);
-    }
-
-    if (frictionless && isSolved(muInput)) {
-      muInput.value = "";
-      setSolved(muInput, false);
-    }
-  }
-
-  function attachSourceFieldBehaviour(field, sourceKey) {
-    field.addEventListener("input", () => {
-      setSolved(field, false);
-      if (sourceKey === "m") {
-        if (field.value.trim() === "") {
-          if (isSolved(weightInput)) {
-            weightInput.value = "";
-            setSolved(weightInput, false);
-          }
-          linkedSource = null;
-        } else {
-          linkedSource = "m";
-        }
-      }
-      if (sourceKey === "W") {
-        if (field.value.trim() === "") {
-          if (isSolved(massInput)) {
-            massInput.value = "";
-            setSolved(massInput, false);
-          }
-          linkedSource = null;
-        } else {
-          linkedSource = "W";
-        }
-      }
-      calculate();
-    });
-  }
-
-  clearButton.addEventListener("click", clearAll);
-
-  massInput.dataset.unit = unitMass.value;
-  weightInput.dataset.unit = unitWeight.value;
-  thetaInput.dataset.unit = unitTheta.value;
-  appliedForceInput.dataset.unit = unitAppliedForce.value;
-  gravityInput.dataset.unit = unitGravity.value;
-  accelerationInput.dataset.unit = unitAcceleration.value;
-
-  attachSourceFieldBehaviour(massInput, "m");
-  attachSourceFieldBehaviour(weightInput, "W");
-
-  [thetaInput, muInput, gravityInput, appliedForceInput, accelerationInput].forEach((field) => {
-    field.addEventListener("input", () => {
-      setSolved(field, false);
-      calculate();
-    });
   });
 
-  [appliedForceDirection, accelerationDirection].forEach((select) => {
-    select.addEventListener("change", calculate);
-  });
+  // ========================================
+  // CLEAR CALCULATOR
+  // ========================================
 
-  motionModeInputs.forEach((input) => input.addEventListener("change", () => {
-    updateModeUI();
+  $("clearButton").addEventListener("click", () => {
+    form.reset();
+
+    for (const id of Object.keys(unitSets)) {
+      $(id).selectedIndex = 0;
+    }
+
     calculate();
-  }));
 
-  unitMass.addEventListener("change", () => handleUnitChange(massInput, "m", unitMass));
-  unitWeight.addEventListener("change", () => handleUnitChange(weightInput, "W", unitWeight));
-  unitTheta.addEventListener("change", () => handleUnitChange(thetaInput, "theta", unitTheta));
-  unitAppliedForce.addEventListener("change", () => handleUnitChange(appliedForceInput, "F", unitAppliedForce));
-  unitGravity.addEventListener("change", () => handleUnitChange(gravityInput, "g", unitGravity));
-  unitAcceleration.addEventListener("change", () => handleUnitChange(accelerationInput, "a", unitAcceleration));
-
-  [unitNormalOut, unitParallelOut, unitFrictionMaxOut, unitFrictionOut, unitNetForceOut, unitAccelerationOut].forEach((select) => {
-    select.addEventListener("change", calculate);
+    $("inputM").focus();
   });
 
-  sigFigCheckbox.addEventListener("change", calculate);
+  // ========================================
+  // CLICK TO COPY
+  // ========================================
 
-  clearAll();
+  form.addEventListener("click", async (e) => {
+    const el = e.target;
+
+    if (el.tagName !== "INPUT" || !el.readOnly || !el.value) return;
+
+    try {
+      await navigator.clipboard.writeText(el.value);
+
+      status("Value copied.");
+    } catch {
+      el.select();
+
+      status("Value selected. Press Ctrl+C to copy.");
+    }
+  });
+
   calculate();
-});
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof katex !== "undefined") {
-    const options = {
-      throwOnError: false,
-      displayMode: true,
-    };
+// ========================================
+// START CALCULATOR
+// ========================================
 
-    katex.render(
-      "\\Large \\color{#333}{N = m g \\cos \\theta}",
-      document.getElementById("equation1"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{W_{\\parallel} = m g \\sin \\theta}",
-      document.getElementById("equation2"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{F_f = \\mu N}",
-      document.getElementById("equation3"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{\\Sigma F = F_{app} - m g \\sin \\theta \\pm F_f}",
-      document.getElementById("equation4"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{a = \\frac{\\Sigma F}{m}}",
-      document.getElementById("equation5"),
-      options,
-    );
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise, { once: true });
+  } else {
+    initialise();
   }
-});
+}

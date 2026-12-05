@@ -3,369 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World" />
-    <meta property="og:description"
-        content="For all your Physics needs with some extra social media helpers to really get your game on!" />
-    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
-    <meta property="og:url" content="https://www.pangram-world.com" />
-    <title>Pangram World - Forces on a Slope</title>
-
+    <title>Forces on an Incline Calculator | Static and Kinetic Friction | Pangram-World</title>
+    <meta name="description" content="Calculate normal force, friction, resultant force and acceleration on an inclined plane. Includes static and kinetic friction, applied forces and limiting equilibrium.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Pangram World">
+    <meta name="theme-color" content="#7b2d39">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.1c_forces_on_slope.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Forces on an Incline Calculator">
+    <meta property="og:description" content="Explore equilibrium, static and kinetic friction, and acceleration on a slope with this free interactive physics calculator.">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.2.1c_forces_on_slope.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Forces on an Incline Calculator">
+    <meta name="twitter:description" content="Calculate friction, equilibrium and acceleration on a slope with significant figures and unit conversions.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
     <link rel="stylesheet" href="../styles/bootstrap.css">
     <link rel="stylesheet" href="../styles/katex.css">
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/equations/equations.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
-    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
-
     <script src="../scripts/handlebars/dist/handlebars.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
     <script src="../scripts/bootstrap.bundle.js"></script>
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
-    <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
+    <script defer src="../scripts/main.js"></script>
     <script type="module" src="../scripts/calculators/a_0/a.2.1c_forces_on_slope.js"></script>
+    <style>
+        #slopeForm [hidden] { display: none !important; }
+        #slopeForm .input-group-calculator { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .8fr); }
+        #slopeForm .input-group-calculator > * { width: 100%; min-width: 0; margin: 0; }
+        #slopeForm .input-group-text { white-space: normal; }
+        #slopeForm .input-group-calculator.two-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        #slopeDiagram { width: 100%; max-height: 340px; }
+        @media (max-width: 991px) {
+            #slopeForm .input-group-calculator, #slopeForm .input-group-calculator.two-fields { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <div id="header-container"></div>
-
     <main>
         <div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
             <section class="constants-hero card shadow-sm border-0 mb-4">
                 <div class="card-body p-4 p-lg-5">
-                    <div class="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-4">
-                        <div>
-                            <p class="eyebrow mb-2">Physics calculator</p>
-                            <h1 class="mb-3">A.2.1c Forces on a slope calculator</h1>
-                            <p class="lead mb-3">
-                                Analyse forces on an inclined plane with clear motion cases for rest, verge of motion, motion up the slope, motion down the slope, and frictionless motion.
-                            </p>
-                            <p class="mb-0 hero-note">
-                                Enter the setup, choose the motion case, and the calculator will solve the slope forces and fill one missing key quantity when the physics gives a unique answer.
-                            </p>
-                        </div>
-
-                        <div class="hero-badges" aria-label="Page features">
-                            <span class="hero-badge">
-                                <span class="material-symbols-outlined">calculate</span>
-                                Motion-case aware
-                            </span>
-                            <span class="hero-badge">
-                                <span class="material-symbols-outlined">swap_horiz</span>
-                                Unit conversion built in
-                            </span>
-                            <span class="hero-badge">
-                                <span class="material-symbols-outlined">functions</span>
-                                Significant figures option
-                            </span>
-                        </div>
-                    </div>
+                    <p class="eyebrow mb-2">Physics calculator</p>
+                    <h1 class="mb-3">A.2.1c Forces on an Incline</h1>
+                    <p class="lead mb-0">Resolve forces on an inclined plane, test static equilibrium and calculate acceleration with kinetic friction.</p>
                 </div>
             </section>
-
-            <section class="controls-grid calculator-layout mb-4" aria-label="Forces on a slope calculator and equations">
+            <section class="controls-grid calculator-layout mb-4" aria-label="Incline calculator and equations">
                 <div class="card shadow-sm border-0 control-card">
-                    <div class="card-body p-4 p-lg-5">
-                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
-                            <div>
-                                <h2 class="h4 mb-1">Inputs and outputs</h2>
-                                <p class="text-muted mb-0">Pick the motion case first, then enter enough information to solve the slope.</p>
-                            </div>
-                            <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
-                                data-bs-html="true"
-                                data-bs-title="A.2.1c Forces on a Slope Calculator"
-                                data-bs-content="<p>This calculator uses a clear sign convention:</p><ul><li><strong>Positive direction:</strong> up the slope</li><li><strong>Weight component:</strong> acts down the slope</li><li><strong>Friction:</strong> always opposes motion or impending motion</li></ul><p>Choose the motion case carefully:</p><ul><li><strong>At rest</strong>: static friction adjusts as needed, up to its limit</li><li><strong>On verge moving up/down</strong>: friction is at its maximum value</li><li><strong>Moving up/down</strong>: friction has magnitude μN opposite the motion</li><li><strong>Frictionless</strong>: friction is zero</li></ul><p>You may leave one key quantity blank and the calculator will solve it when the information is sufficient.</p>">
-                                <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
-                                Help
-                            </button>
-                        </div>
-
-                        <form id="slopeForm" class="calculator-form">
-                            <div class="calculator-toggle mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">Inputs and outputs</h2>
+                        <form id="slopeForm" class="calculator-form" novalidate>
+                            <div class="calculator-toggle mb-3">
                                 <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
-                                <label class="form-check-label" for="sigFigCheckbox">
-                                    Use significant figures
-                                </label>
+                                <label for="sigFigCheckbox" class="form-check-label">Use significant figures</label>
                             </div>
-
-                            <div class="rounded-4 border bg-light-subtle p-3 p-lg-4 mb-4" aria-live="polite">
-                                <h3 class="h5 mb-2">Motion case</h3>
-                                <div class="btn-group d-flex flex-wrap gap-2" role="group" aria-label="Motion mode selection">
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeStatic" value="static" checked>
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeStatic">At rest</label>
-
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeVergeUp" value="verge_up">
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeVergeUp">On verge moving up</label>
-
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeVergeDown" value="verge_down">
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeVergeDown">On verge moving down</label>
-
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeMovingUp" value="moving_up">
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeMovingUp">Moving up slope</label>
-
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeMovingDown" value="moving_down">
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeMovingDown">Moving down slope</label>
-
-                                    <input type="radio" class="btn-check" name="motionMode" id="modeFrictionless" value="frictionless">
-                                    <label class="btn btn-outline-secondary rounded-pill" for="modeFrictionless">Frictionless</label>
-                                </div>
-                            </div>
-
-                            <div class="rounded-4 border bg-light-subtle p-3 p-lg-4 mb-4" aria-live="polite">
-                                <h3 class="h5 mb-2">Solution status</h3>
-                                <p class="mb-0" id="solutionState">Choose a motion case and enter the values you know.</p>
-                            </div>
-
+                            <label for="motionMode" class="form-label fw-bold">Motion case</label>
+                            <select class="form-select mb-3" id="motionMode">
+                                <option value="static">Initially at rest (automatic)</option>
+                                <option value="verge_up">On verge of moving uphill</option>
+                                <option value="verge_down">On verge of moving downhill</option>
+                                <option value="moving_up">Already moving uphill</option>
+                                <option value="moving_down">Already moving downhill</option>
+                                <option value="frictionless">Frictionless</option>
+                            </select>
+                            <label for="solveTarget" class="form-label fw-bold">Calculate</label>
+                            <select class="form-select mb-3" id="solveTarget">
+                                <option value="forward">Forces and acceleration</option>
+                                <option value="force">Applied force</option>
+                                <option value="coefficient">Friction coefficient</option>
+                            </select>
+                            <label for="massSource" class="form-label">Known quantity</label>
+                            <select class="form-select mb-2" id="massSource">
+                                <option value="mass">Mass</option>
+                                <option value="weight">Weight</option>
+                            </select>
+                            <p class="small text-muted">Switching between mass and weight clears both fields. Leave applied force blank for zero, unless solving for applied force.</p>
                             <div class="calculator-inputs">
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputM" class="input-group-text label-col">Mass <span class="d-none d-md-inline">(m)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputM" name="mass">
-                                    <select class="form-select" id="unitMass" name="unit_mass" aria-label="Select unit of mass">
-                                        <option value="kg" selected>kg</option>
-                                        <option value="g">g</option>
-                                        <option value="mg">mg</option>
-                                        <option value="lb">lb</option>
-                                        <option value="oz">oz</option>
-                                        <option value="t">t</option>
-                                    </select>
+                                    <label for="inputM" class="input-group-text label-col">Mass (m)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputM" autocomplete="off">
+                                    <select class="form-select" id="unitMass" aria-label="Mass unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputW" class="input-group-text label-col">Weight <span class="d-none d-md-inline">(W)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputW" name="weight">
-                                    <select class="form-select" id="unitWeight" name="unit_weight" aria-label="Select unit of weight">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="inputW" class="input-group-text label-col">Weight (W)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputW" autocomplete="off" readonly>
+                                    <select class="form-select" id="unitWeight" aria-label="Weight unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputTheta" class="input-group-text label-col">Slope angle <span class="d-none d-md-inline">(θ)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputTheta" name="angle">
-                                    <select class="form-select" id="unitTheta" name="unit_theta" aria-label="Select unit of angle">
-                                        <option value="deg" selected>degrees</option>
-                                        <option value="rad">radians</option>
-                                    </select>
+                                    <label for="inputTheta" class="input-group-text label-col">Angle (θ)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputTheta" autocomplete="off" value="30.0"
+                                        placeholder="Enter angle">
+                                    <select class="form-select" id="unitTheta" aria-label="Angle unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputFApp" class="input-group-text label-col">Applied force magnitude <span class="d-none d-md-inline">(|F<sub>app</sub>|)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputFApp" name="applied_force">
-                                    <select class="form-select" id="unitAppliedForce" name="unit_applied_force" aria-label="Select unit of applied force">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="inputG" class="input-group-text label-col">Gravity (g)</label>
+                                    <input type="text" class="form-control" id="inputG" list="planetNames" value="9.81" autocomplete="off">
+                                    <datalist id="planetNames"></datalist>
+                                    <select class="form-select" id="unitGravity" aria-label="Gravity unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputFAppDirection" class="input-group-text label-col">Applied force direction</label>
-                                    <select class="form-select" id="inputFAppDirection" name="applied_force_direction" aria-label="Select direction of applied force">
-                                        <option value="up" selected>Up slope</option>
+                                    <label for="inputFApp" class="input-group-text label-col">Applied force</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputFApp" autocomplete="off" placeholder="0">
+                                    <select class="form-select" id="unitAppliedForce" aria-label="Applied force unit"></select>
+                                </div>
+                                <div class="input-group input-group-calculator two-fields">
+                                    <label for="inputFAppDirection" class="input-group-text label-col">Applied direction</label>
+                                    <select class="form-select" id="inputFAppDirection">
+                                        <option value="up">Up slope</option>
                                         <option value="down">Down slope</option>
                                     </select>
-                                    <select class="form-select" aria-label="Direction field" disabled>
-                                        <option selected>direction</option>
-                                    </select>
                                 </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="inputMu" class="input-group-text label-col">Coefficient of friction <span class="d-none d-md-inline">(μ)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputMu" name="coefficient_friction">
-                                    <select class="form-select" aria-label="Unitless coefficient" disabled>
-                                        <option selected>unitless</option>
-                                    </select>
+                                <div class="input-group input-group-calculator two-fields">
+                                    <label for="inputMu" class="input-group-text label-col">Static coefficient (μₛ)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputMu" autocomplete="off" placeholder="Optional">
                                 </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="inputG" class="input-group-text label-col">Gravity <span class="d-none d-md-inline">(g)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputG" name="gravity" value="9.81">
-                                    <select class="form-select" id="unitGravity" name="unit_gravity" aria-label="Select unit of gravity">
-                                        <option value="ms2" selected>m s⁻²</option>
-                                        <option value="g">g</option>
-                                        <option value="gal">Gal</option>
-                                        <option value="fts2">ft s⁻²</option>
-                                        <option value="kmh2">km h⁻²</option>
-                                        <option value="mih2">mi h⁻²</option>
-                                    </select>
+                                <div class="input-group input-group-calculator two-fields">
+                                    <label for="inputMuK" class="input-group-text label-col">Kinetic coefficient (μₖ)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputMuK" autocomplete="off" placeholder="Optional until sliding">
                                 </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="inputA" class="input-group-text label-col">Known acceleration magnitude <span class="d-none d-md-inline">(|a|)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputA" name="acceleration">
-                                    <select class="form-select" id="unitAcceleration" name="unit_acceleration" aria-label="Select unit of acceleration">
-                                        <option value="ms2" selected>m s⁻²</option>
-                                        <option value="g">g</option>
-                                        <option value="gal">Gal</option>
-                                        <option value="fts2">ft s⁻²</option>
-                                        <option value="kmh2">km h⁻²</option>
-                                        <option value="mih2">mi h⁻²</option>
-                                    </select>
-                                </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="inputADirection" class="input-group-text label-col">Acceleration direction</label>
-                                    <select class="form-select" id="inputADirection" name="acceleration_direction" aria-label="Select direction of acceleration">
-                                        <option value="up" selected>Up slope</option>
-                                        <option value="down">Down slope</option>
-                                    </select>
-                                    <select class="form-select" aria-label="Direction field" disabled>
-                                        <option selected>direction</option>
-                                    </select>
+                                <div class="input-group input-group-calculator" id="accelerationRow" hidden>
+                                    <label for="inputA" class="input-group-text label-col">Target a (signed)</label>
+                                    <input type="text" class="form-control" id="inputA" autocomplete="off" placeholder="+ uphill, − downhill">
+                                    <select class="form-select" id="unitAcceleration" aria-label="Target acceleration unit"></select>
                                 </div>
                             </div>
-
-                            <hr class="my-4">
-
+                            <div class="rounded-4 border bg-light p-3 mt-4 mb-4" role="status" aria-live="polite">
+                                <h3 class="h5">Solution status</h3>
+                                <p id="solutionState" class="mb-0">Enter the known values.</p>
+                            </div>
+                            <h3 class="h5 mb-3">Calculated results</h3>
                             <div class="calculator-inputs">
                                 <div class="input-group input-group-calculator">
-                                    <label for="outputNormal" class="input-group-text label-col">Normal force <span class="d-none d-md-inline">(N)</span></label>
-                                    <input type="text" class="form-control" id="outputNormal" readonly>
-                                    <select class="form-select" id="unitNormalOut" aria-label="Select unit of normal force">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="outputNormal" class="input-group-text label-col">Normal force (N)</label>
+                                    <input class="form-control" id="outputNormal" readonly>
+                                    <select class="form-select" id="unitNormalOut" aria-label="Normal force unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="outputParallel" class="input-group-text label-col">Down-slope weight component <span class="d-none d-md-inline">(W∥)</span></label>
-                                    <input type="text" class="form-control" id="outputParallel" readonly>
-                                    <select class="form-select" id="unitParallelOut" aria-label="Select unit of parallel force component">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="outputParallel" class="input-group-text label-col">Downhill weight component</label>
+                                    <input class="form-control" id="outputParallel" readonly>
+                                    <select class="form-select" id="unitParallelOut" aria-label="Weight component unit"></select>
                                 </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="outputFrictionMax" class="input-group-text label-col">Maximum friction <span class="d-none d-md-inline">(μN)</span></label>
-                                    <input type="text" class="form-control" id="outputFrictionMax" readonly>
-                                    <select class="form-select" id="unitFrictionMaxOut" aria-label="Select unit of maximum friction">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                <div class="input-group input-group-calculator two-fields">
+                                    <label for="outputMinimumMu" class="input-group-text label-col">Minimum μₛ for equilibrium</label>
+                                    <input class="form-control" id="outputMinimumMu" readonly>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="outputFriction" class="input-group-text label-col">Actual friction force</label>
-                                    <input type="text" class="form-control" id="outputFriction" readonly>
-                                    <select class="form-select" id="unitFrictionOut" aria-label="Select unit of friction force">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="outputFrictionMax" class="input-group-text label-col">Maximum static friction</label>
+                                    <input class="form-control" id="outputFrictionMax" readonly>
+                                    <select class="form-select" id="unitFrictionMaxOut" aria-label="Maximum static friction unit"></select>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
+                                    <label for="outputFriction" class="input-group-text label-col">Actual friction</label>
+                                    <input class="form-control" id="outputFriction" readonly>
+                                    <select class="form-select" id="unitFrictionOut" aria-label="Friction unit"></select>
+                                </div>
+                                <div class="input-group input-group-calculator two-fields">
                                     <label for="outputFrictionDirection" class="input-group-text label-col">Friction direction</label>
-                                    <input type="text" class="form-control" id="outputFrictionDirection" readonly>
-                                    <select class="form-select" aria-label="Direction field" disabled>
-                                        <option selected>direction</option>
-                                    </select>
+                                    <input class="form-control" id="outputFrictionDirection" readonly>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="outputNetForce" class="input-group-text label-col">Net force along slope <span class="d-none d-md-inline">(ΣF)</span></label>
-                                    <input type="text" class="form-control" id="outputNetForce" readonly>
-                                    <select class="form-select" id="unitNetForceOut" aria-label="Select unit of net force">
-                                        <option value="N" selected>N</option>
-                                        <option value="mN">mN</option>
-                                        <option value="μN">μN</option>
-                                        <option value="kN">kN</option>
-                                        <option value="dyn">dyn</option>
-                                    </select>
+                                    <label for="outputNetForce" class="input-group-text label-col">Resultant force</label>
+                                    <input class="form-control" id="outputNetForce" readonly>
+                                    <select class="form-select" id="unitNetForceOut" aria-label="Resultant force unit"></select>
                                 </div>
-
-                                <div class="input-group input-group-calculator">
-                                    <label for="outputNetForceDirection" class="input-group-text label-col">Net force direction</label>
-                                    <input type="text" class="form-control" id="outputNetForceDirection" readonly>
-                                    <select class="form-select" aria-label="Direction field" disabled>
-                                        <option selected>direction</option>
-                                    </select>
+                                <div class="input-group input-group-calculator two-fields">
+                                    <label for="outputNetForceDirection" class="input-group-text label-col">Resultant direction</label>
+                                    <input class="form-control" id="outputNetForceDirection" readonly>
                                 </div>
-
                                 <div class="input-group input-group-calculator">
-                                    <label for="outputAcceleration" class="input-group-text label-col">Acceleration magnitude <span class="d-none d-md-inline">(|a|)</span></label>
-                                    <input type="text" class="form-control" id="outputAcceleration" readonly>
-                                    <select class="form-select" id="unitAccelerationOut" aria-label="Select unit of acceleration output">
-                                        <option value="ms2" selected>m s⁻²</option>
-                                        <option value="g">g</option>
-                                        <option value="gal">Gal</option>
-                                        <option value="fts2">ft s⁻²</option>
-                                        <option value="kmh2">km h⁻²</option>
-                                        <option value="mih2">mi h⁻²</option>
-                                    </select>
+                                    <label for="outputAcceleration" class="input-group-text label-col">Acceleration magnitude</label>
+                                    <input class="form-control" id="outputAcceleration" readonly>
+                                    <select class="form-select" id="unitAccelerationOut" aria-label="Acceleration unit"></select>
                                 </div>
-
-                                <div class="input-group input-group-calculator">
+                                <div class="input-group input-group-calculator two-fields">
                                     <label for="outputAccelerationDirection" class="input-group-text label-col">Acceleration direction</label>
-                                    <input type="text" class="form-control" id="outputAccelerationDirection" readonly>
-                                    <select class="form-select" aria-label="Direction field" disabled>
-                                        <option selected>direction</option>
-                                    </select>
+                                    <input class="form-control" id="outputAccelerationDirection" readonly>
+                                </div>
+                                <div class="input-group input-group-calculator two-fields" id="outputAppliedRow" hidden>
+                                    <label for="outputApplied" class="input-group-text label-col">Applied force (signed, selected unit)</label>
+                                    <input class="form-control" id="outputApplied" readonly>
+                                </div>
+                                <div class="input-group input-group-calculator two-fields" id="outputMuRow" hidden>
+                                    <label for="outputMu" class="input-group-text label-col">Calculated friction coefficient</label>
+                                    <input class="form-control" id="outputMu" readonly>
                                 </div>
                             </div>
-
                             <div class="calculator-actions mt-4">
-                                <button type="button" class="bulk-btn" id="clearButton">
-                                    <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
-                                    Clear
-                                </button>
+                                <button type="button" class="bulk-btn" id="clearButton">Clear</button>
                             </div>
                         </form>
                     </div>
                 </div>
-
                 <div class="card shadow-sm border-0 selected-card">
-                    <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
-                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
-                            <div>
-                                <h2 class="h4 mb-1">Equations used</h2>
-                                <p class="text-muted mb-0">These are the key relationships used by the calculator.</p>
-                            </div>
-                            <span class="selected-tag">Inclined plane</span>
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3">Force diagram</h2>
+                        <svg id="slopeDiagram" viewBox="-35 0 360 285" role="img" aria-label="Force diagram of an object on an inclined plane"></svg>
+                        <p class="small text-muted">W = weight, N = normal force, F = applied force, f = friction. Only known, non-zero forces are drawn; arrows are scaled together. Very small arrows may be omitted.</p>
+                        <h2 class="h4 mt-4">Equations used</h2>
+                        <div class="equations-stage">
+                            <div class="equation calculator-equation">\[W=mg\]</div>
+                            <div class="equation calculator-equation">\[N=mg\cos\theta\]</div>
+                            <div class="equation calculator-equation">\[W_{\parallel}=mg\sin\theta\]</div>
+                            <div class="equation calculator-equation">\[|f_s|\leq\mu_s N\]</div>
+                            <div class="equation calculator-equation">\[f_k=\mu_k N\]</div>
+                            <div class="equation calculator-equation">\[\mu_{s,\min}=\frac{|F-W_{\parallel}|}{N}\]</div>
+                            <div class="equation calculator-equation">\[\sum F=F-W_{\parallel}+f\]</div>
+                            <div class="equation calculator-equation">\[a=\frac{\sum F}{m}\]</div>
                         </div>
-
-                        <div class="equations-stage flex-grow-1">
-                            <div id="equation1" class="equation calculator-equation"></div>
-                            <div id="equation2" class="equation calculator-equation"></div>
-                            <div id="equation3" class="equation calculator-equation"></div>
-                            <div id="equation4" class="equation calculator-equation"></div>
-                            <div id="equation5" class="equation calculator-equation"></div>
-                        </div>
+                        <h3 class="h5 mt-4">Static friction</h3>
+                        <p>Static friction adjusts to balance the forces along the incline, up to its maximum value. At limiting equilibrium, static friction reaches that maximum. If the required friction exceeds the limit, an object initially at rest begins sliding.</p>
+                        <p>For an unforced block, the minimum static coefficient is \(\mu_{s,\min}=\tan\theta\). The critical angle is \(\theta_c=\tan^{-1}\mu_s\).</p>
+                        <h3 class="h5 mt-4">Kinetic friction</h3>
+                        <p>Kinetic friction acts opposite the direction of sliding, not necessarily opposite the acceleration. If the object is already moving uphill, friction acts downhill even if the resultant force points uphill.</p>
+                        <h3 class="h5 mt-4">Worked example</h3>
+                        <p>A 5.00 kg object on a 30.0° incline has a downhill weight component of 24.5 N and a normal force of 42.5 N when g = 9.81 m s⁻². With μₛ = 0.600 it remains at rest. With μₛ = 0.350 it starts sliding; if μₖ = 0.250, the acceleration is 2.78 m s⁻² downhill.</p>
+                        <h3 class="h5 mt-4">Using the calculator</h3>
+                        <p>Type Earth, Moon, Mars or another available celestial body into the gravity field to load its approximate reference value. Changing a known input unit reinterprets the number; changing an output unit converts the result. Click a result to copy it. Significant figures are based on the original inputs, not rounded intermediate values.</p>
+                        <h3 class="h5 mt-4">Assumptions</h3>
+                        <p class="mb-0">Positive is uphill. The slope is fixed, with 0° ≤ θ &lt; 90°. The object remains in contact with the surface, and the applied force is parallel to the slope. The model assumes μₖ ≤ μₛ when both are given. It ignores air resistance, rotation and tipping. For an already sliding object, the results describe the current direction of motion, not what happens after it stops.</p>
                     </div>
                 </div>
             </section>
         </div>
     </main>
-
     <div id="footer-container"></div>
 </body>
 </html>
