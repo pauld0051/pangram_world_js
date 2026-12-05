@@ -11,6 +11,10 @@
 
   const isFontPage = /^\/font_pages\/[^/]+\.html$/i.test(location.pathname);
 
+  const isSymbolPage = /^\/symbols_pages\/[^/]+\.html$/i.test(
+    location.pathname,
+  );
+
   const enabledPages = [
     "fonts_and_styles.html",
     "symbols.html",
@@ -21,7 +25,8 @@
   ];
 
   if (!enabled) return;
-  if (!enabledPages.includes(page) && !isFontPage) return;
+
+  if (!enabledPages.includes(page) && !isFontPage && !isSymbolPage) return;
 
   // ========================================
   // BOOK CATALOGUE
@@ -234,16 +239,12 @@
 
     if (!container) return;
 
-    // Find every row containing generated text.
-
     const outputRows = Array.from(container.children).filter(
       (row) =>
         row.classList.contains("row") && row.querySelector(".output-box"),
     );
 
     if (!outputRows.length) return;
-
-    // Place the advert after the final output row.
 
     const lastOutputRow = outputRows[outputRows.length - 1];
 
@@ -252,6 +253,46 @@
     advert.classList.add("my-4");
 
     lastOutputRow.after(advert);
+  }
+
+  // ========================================
+  // SYMBOL AND EMOJI PAGE ADVERTS
+  // ========================================
+
+  function placeSymbolAdvert() {
+    // The Fraction Generator uses output boxes
+    // rather than symbol collection cards.
+
+    if (page === "fraction_gen.html") {
+      placeFontAdvert();
+      return;
+    }
+
+    const container = document.querySelector(
+      "main .outer-container > .container",
+    );
+
+    if (!container) return;
+
+    // Identify rows containing symbol or emoji cards.
+
+    const symbolRows = Array.from(container.children).filter(
+      (row) =>
+        row.classList.contains("row") && row.querySelector(".alphabet-card"),
+    );
+
+    if (!symbolRows.length) return;
+
+    // Place the advert after the final collection,
+    // before the explanatory instructions.
+
+    const lastSymbolRow = symbolRows[symbolRows.length - 1];
+
+    const advert = createAdvert(chooseBook());
+
+    advert.classList.add("my-4");
+
+    lastSymbolRow.after(advert);
   }
 
   // ========================================
@@ -267,6 +308,13 @@
 
     if (isFontPage) {
       placeFontAdvert();
+      return;
+    }
+
+    // Individual symbols and emoji pages.
+
+    if (isSymbolPage) {
+      placeSymbolAdvert();
       return;
     }
 
