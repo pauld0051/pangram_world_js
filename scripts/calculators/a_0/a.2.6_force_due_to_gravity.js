@@ -1,360 +1,425 @@
 import {
-  getGravityConstant,
   convertForce,
-  convertGravity,
   convertMass,
-} from "/scripts/utils/units.js";
+  convertAcceleration,
+} from "../../utils/units.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const forceInput = document.getElementById("inputF");
-  const gravityInput = document.getElementById("inputG");
-  const massInput = document.getElementById("inputM");
-  const unitForceSelect = document.getElementById("unitForce");
-  const unitGravitySelect = document.getElementById("unitGravity");
-  const unitMassSelect = document.getElementById("unitMass");
-  const clearButton = document.getElementById("clearButton");
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  let calculatedField = null;
+import {
+  calculateSigFigs,
+  findLeastSigFigs,
+  formatToSigFigs,
+  formatPlainNumber,
+} from "../../utils/sig_fig_util.js";
 
-  // Function to disable or enable specific options in the dropdown
-  function disablePredefinedOptions(disable) {
-    const predefinedOptions = [
-      "e",
-      "me",
-      "ve",
-      "ma",
-      "ju",
-      "sa",
-      "ur",
-      "ne",
-      "pl",
-      "mo",
-      "su",
-      "io",
-      "eu",
-      "ga",
-      "ca",
-      "ti",
-      "tr",
-    ];
-    predefinedOptions.forEach((optionValue) => {
-      const option = unitGravitySelect.querySelector(
-        `option[value="${optionValue}"]`
-      );
-      if (option) {
-        option.disabled = disable;
-      }
-    });
+// ========================================
+// CELESTIAL BODY PRESETS
+// ========================================
+// Values are approximate surface gravitational
+// field strengths in m/s².
+//
+// Strings preserve significant figures.
+
+const planets = {
+  e: ["Earth", "9.807"],
+  me: ["Mercury", "3.70"],
+  ve: ["Venus", "8.87"],
+  ma: ["Mars", "3.71"],
+  ju: ["Jupiter", "24.79"],
+  sa: ["Saturn", "10.44"],
+  ur: ["Uranus", "8.69"],
+  ne: ["Neptune", "11.15"],
+  pl: ["Pluto", "0.620"],
+  mo: ["Moon", "1.625"],
+  su: ["Sun", "274"],
+  io: ["Io", "1.796"],
+  eu: ["Europa", "1.314"],
+  ga: ["Ganymede", "1.428"],
+  ca: ["Callisto", "1.235"],
+  ti: ["Titan", "1.352"],
+  tr: ["Triton", "0.779"],
+};
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+function initialise() {
+  const byId = (id) => document.getElementById(id);
+
+  const fields = {
+    F: byId("inputF"),
+    m: byId("inputM"),
+    g: byId("inputG"),
+  };
+
+  const units = {
+    F: byId("unitForce"),
+    m: byId("unitMass"),
+    g: byId("unitGravity"),
+  };
+
+  const sig = byId("sigFigCheckbox");
+  const status = byId("gravityStatus");
+
+  const names = {
+    F: "Force",
+    m: "Mass",
+    g: "Gravity",
+  };
+
+  const keys = ["F", "m", "g"];
+
+  let result = null;
+  let previousGravityUnit = units.g.value;
+
+  const preset = () => Object.hasOwn(planets, units.g.value);
+
+  const read = (key) => fields[key].value.trim();
+
+  // ========================================
+  // STATUS AND ERROR MESSAGES
+  // ========================================
+
+  function message(text, error = false) {
+    status.textContent = text;
+
+    status.classList.toggle("text-danger", error);
+
+    status.classList.toggle("text-muted", !error);
   }
 
-  function clearAll() {
-    forceInput.value = "";
-    massInput.value = "";
-    gravityInput.value = "";
+  // ========================================
+  // CLEAR PREVIOUS CALCULATED RESULT
+  // ========================================
 
-    // Reset the gravity unit to the default "g (ms⁻²)"
-    unitGravitySelect.value = "g";
+  function clearResult() {
+    if (result !== null) {
+      fields[result].value = "";
+      fields[result].readOnly = false;
 
-    // Make the gravity input editable again
-    gravityInput.readOnly = false;
-
-    disablePredefinedOptions(false); // Enable all options in the dropdown
-    calculatedField = null;
-    unlockAllInputs();
-  }
-
-  function lockInput(input, fieldName) {
-    if (fieldName === "Gravity") {
-      input.readOnly = true; // Set gravity input to read-only
-      disablePredefinedOptions(true); // Disable predefined options in the dropdown
-      unitGravitySelect.disabled = false; // Allow changing to non-predefined units
-    } else {
-      input.readOnly = true;
+      result = null;
     }
-    calculatedField = fieldName;
+
+    fields.g.readOnly = preset();
   }
 
-  function unlockAllInputs() {
-    forceInput.readOnly = false;
-    massInput.readOnly = false;
-    gravityInput.readOnly = false;
-    gravityInput.disabled = false;
-    unitGravitySelect.disabled = false;
-    disablePredefinedOptions(false); // Enable all options in the dropdown
-    calculatedField = null;
-  }
+  // ========================================
+  // VALIDATE NUMERIC INPUT
+  // ========================================
 
-  function clearLockedInput() {
-    if (calculatedField) {
-      const inputField = document.getElementById(
-        `input${calculatedField.charAt(0)}`
-      );
-      inputField.value = "";
-      inputField.readOnly = false; // Allow the input to be editable again
-      inputField.disabled = false;
-      calculatedField = null;
+  function parse(raw) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) {
+      return NaN;
     }
+
+    return Number(raw);
   }
+
+  // ========================================
+  // UNIT CONVERSIONS
+  // ========================================
+
+  function convert(key, value, toSI) {
+    const unit = key === "g" && preset() ? "ms2" : units[key].value;
+
+    const base = {
+      F: "N",
+      m: "kg",
+      g: "ms2",
+    }[key];
+
+    const fn = {
+      F: convertForce,
+      m: convertMass,
+      g: convertAcceleration,
+    }[key];
+
+    return fn(value, toSI ? unit : base, toSI ? base : unit);
+  }
+
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  function format(value, raws) {
+    if (value === 0) return "0";
+
+    if (!sig.checked) {
+      return formatPlainNumber(value);
+    }
+
+    const digits = Math.min(15, findLeastSigFigs(raws));
+
+    if (!digits) {
+      return formatPlainNumber(value);
+    }
+
+    const text = formatToSigFigs(value, digits);
+
+    // Use scientific notation when ordinary
+    // notation would hide significant zeros.
+
+    return calculateSigFigs(text) === digits
+      ? text
+      : value.toExponential(digits - 1);
+  }
+
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    if (checkForInvalidValues()) {
-      return; // Stop calculation if there are invalid values
+    clearResult();
+
+    const known = keys.filter((key) => read(key) !== "");
+
+    const values = {};
+
+    // Validate and convert known quantities
+    // into SI units.
+
+    for (const key of known) {
+      const n = parse(read(key));
+
+      if (!Number.isFinite(n) || n < 0) {
+        message(`${names[key]} must be a non-negative number.`, true);
+
+        return;
+      }
+
+      values[key] = convert(key, n, true);
+
+      if (!Number.isFinite(values[key]) || (n !== 0 && values[key] === 0)) {
+        message("Value outside the supported numeric range.", true);
+
+        return;
+      }
     }
 
-    let force = parseFloat(forceInput.value);
-    let mass = parseFloat(massInput.value);
-    let gravity = parseFloat(gravityInput.value);
+    if (known.length < 2) {
+      message("Enter any two values. Leave the unknown field blank.");
 
-    const massUnit = unitMassSelect.value;
-    mass = convertMass(mass, massUnit, "kg"); // Convert mass to kg for calculation
-
-    const forceUnit = unitForceSelect.value;
-    force = convertForce(force, forceUnit, "N"); // Convert force to N for calculation
-
-    const gravityUnit = unitGravitySelect.value; // Check current gravity unit
-    const inputsFilled = [!isNaN(force), !isNaN(mass), !isNaN(gravity)];
-    const filledCount = inputsFilled.filter(Boolean).length;
-
-    if (filledCount < 2 && calculatedField) {
-      clearLockedInput();
       return;
     }
 
-    if (filledCount === 2 && !calculatedField) {
-      if (!isNaN(force) && !isNaN(mass)) {
-        let calculatedG = force / mass;
-        calculatedG = convertGravity(calculatedG, gravityUnit); // Convert gravity to the selected unit
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-        lockInput(gravityInput, "Gravity"); // Lock gravity input if it's being calculated
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      } else if (!isNaN(force) && !isNaN(gravity)) {
-        let calculatedM = force / gravity;
-        calculatedM = convertMass(calculatedM, "kg", massUnit); // Convert the calculated mass back to the selected unit
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-        lockInput(massInput, "Mass");
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      } else if (!isNaN(mass) && !isNaN(gravity)) {
-        let calculatedF = mass * gravity;
-        calculatedF = convertForce(calculatedF, "N", forceUnit); // Convert the calculated force back to the selected unit
-        forceInput.value = formatResult(calculatedF, [mass, gravity]);
-        lockInput(forceInput, "Force");
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      }
-    } else if (calculatedField) {
-      if (calculatedField === "Gravity" && !isNaN(force) && !isNaN(mass)) {
-        let calculatedG = force / mass;
-        calculatedG = convertGravity(calculatedG, gravityUnit); // Convert gravity to the selected unit
-        gravityInput.value = formatResult(calculatedG, [force, mass]);
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      } else if (
-        calculatedField === "Mass" &&
-        !isNaN(force) &&
-        !isNaN(gravity)
-      ) {
-        let calculatedM = force / gravity;
-        calculatedM = convertMass(calculatedM, "kg", massUnit); // Convert mass back to the selected unit
-        massInput.value = formatResult(calculatedM, [force, gravity]);
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      } else if (
-        calculatedField === "Force" &&
-        !isNaN(mass) &&
-        !isNaN(gravity)
-      ) {
-        let calculatedF = mass * gravity;
-        calculatedF = convertForce(calculatedF, "N", forceUnit); // Convert force back to the selected unit
-        forceInput.value = formatResult(calculatedF, [mass, gravity]);
-        disablePredefinedOptions(true); // Ensure predefined options remain disabled
-      }
+    if (known.length !== 2) {
+      message("Clear one field to choose the unknown.", true);
+
+      return;
     }
-  }
 
-  // Add this event listener for the checkbox
-  sigFigCheckbox.addEventListener("change", function () {
-    calculate(); // Recalculate when the significant figures checkbox is toggled
-  });
+    const missing = keys.find((key) => !known.includes(key));
 
-  function formatResult(value, inputs) {
-    if (sigFigCheckbox.checked) {
-      const leastSigFigs = findLeastSigFigs(inputs);
-      return Number(value.toPrecision(leastSigFigs));
+    let answer;
+
+    // Calculate force: F = mg
+
+    if (missing === "F") {
+      answer = values.m * values.g;
+    } else {
+      // Calculate mass or gravity.
+
+      const denominator = missing === "m" ? values.g : values.m;
+
+      if (denominator === 0) {
+        message(
+          values.F === 0
+            ? "0 ÷ 0: no unique solution."
+            : "No solution: cannot divide by zero.",
+          true,
+        );
+
+        return;
+      }
+
+      answer = values.F / denominator;
     }
-    return value.toFixed(10);
+
+    // Convert the answer from SI into the
+    // selected output unit.
+
+    const displayed = convert(missing, answer, false);
+
+    if (
+      !Number.isFinite(displayed) ||
+      (answer !== 0 && displayed === 0) ||
+      (answer === 0 && known.every((key) => values[key] > 0))
+    ) {
+      message("Result outside the supported numeric range.", true);
+
+      return;
+    }
+
+    fields[missing].value = format(displayed, known.map(read));
+
+    fields[missing].readOnly = true;
+
+    result = missing;
+
+    message(
+      `${names[missing]} calculated. Edit either known value to recalculate.`,
+    );
   }
 
-  function countSigFigs(number) {
-    const sigFigs = calculateSigFigs(number.toString());
-    return sigFigs; // Return the number of significant figures
+  // ========================================
+  // SELECT A CELESTIAL BODY
+  // ========================================
+
+  function selectPlanet(key) {
+    clearResult();
+
+    units.g.value = key;
+    previousGravityUnit = key;
+
+    fields.g.value = planets[key][1];
+    fields.g.readOnly = true;
+
+    // If both force and mass were given,
+    // retain mass and calculate its new weight.
+
+    if (read("F") && read("m")) {
+      fields.F.value = "";
+    }
+
+    calculate();
   }
 
-  // Event Listeners for inputs
-  [forceInput, massInput, gravityInput].forEach((input) => {
-    input.addEventListener("input", () => {
-      handleInputChange(input);
+  // ========================================
+  // INPUT EVENTS
+  // ========================================
+
+  for (const key of keys) {
+    fields[key].addEventListener("input", () => {
+      if (key === "g") {
+        const word = read("g").toLowerCase();
+
+        const match = Object.keys(planets).find(
+          (p) => planets[p][0].toLowerCase() === word,
+        );
+
+        if (match) {
+          selectPlanet(match);
+          return;
+        }
+      }
+
       calculate();
     });
-  });
 
-  function handleInputChange(input) {
-    if (input.value.trim() === "") {
-      clearLockedInput();
-    } else {
-      if (calculatedField === "Gravity") {
-        disablePredefinedOptions(true); // Keep predefined options disabled if Gravity was calculated
-      }
-    }
-  }
+    // Clicking a calculated or preset value
+    // copies it to the clipboard.
 
-  // Handle changes in the unit selection for force
-  unitForceSelect.addEventListener("change", function () {
-    let force = parseFloat(forceInput.value);
-    const currentUnit = unitForceSelect.value;
-    force = convertForce(force, currentUnit, "N"); // Convert the displayed force to Newtons
+    fields[key].addEventListener("click", async () => {
+      if (!fields[key].readOnly || !read(key)) return;
 
-    // Recalculate and format the result with significant figures if applicable
-    forceInput.value = formatResult(force, [
-      force,
-      massInput.value,
-      gravityInput.value,
-    ]);
-  });
+      try {
+        await navigator.clipboard.writeText(fields[key].value);
 
-  // Event Listener for Gravity Unit Select
-  unitGravitySelect.addEventListener("change", function () {
-    const selectedValue = unitGravitySelect.value;
-    let gravity = getGravityConstant(selectedValue);
+        message(`${names[key]} copied to clipboard.`);
+      } catch {
+        fields[key].select();
 
-    if (gravity !== undefined) {
-      // Predefined gravity constant (e.g., for planets)
-      gravityInput.readOnly = true;
-      gravityInput.value = gravity.toFixed(10); // Display the gravity value, formatted to 10 decimal places
-      disablePredefinedOptions(true); // Disable predefined options if gravity is being calculated
-    } else {
-      // Non-predefined gravity unit selected
-      gravityInput.readOnly = false; // Ensure the input is editable
-      let currentGravityValue = parseFloat(gravityInput.value);
-      if (!isNaN(currentGravityValue)) {
-        gravity = convertGravity(currentGravityValue, selectedValue); // Convert the gravity value to the selected unit
-        gravityInput.value = gravity.toFixed(10); // Update the input with the converted value
-      } else {
-        gravityInput.value = ""; // Clear the input field if no valid gravity value is present
-      }
-      disablePredefinedOptions(false); // Allow switching to non-predefined units
-    }
-
-    if (calculatedField === "Gravity") {
-      calculate(); // Recalculate if gravity is the calculated field
-    }
-  });
-
-  // Handle changes in the unit selection for mass
-  unitMassSelect.addEventListener("change", function () {
-    let mass = parseFloat(massInput.value);
-    const currentUnit = unitMassSelect.value;
-    mass = convertMass(mass, currentUnit, "kg"); // Convert the displayed mass to kilograms
-
-    // Recalculate and format the result with significant figures if applicable
-    massInput.value = formatResult(mass, [
-      forceInput.value,
-      massInput.value,
-      gravityInput.value,
-    ]);
-  });
-
-  // Function to copy text to clipboard
-  function copyToClipboard(text) {
-    navigator.clipboard.writeText(text).then(() => {
-      // Text successfully copied, no need for console logs
-    });
-  }
-
-  // Function to show a tooltip
-  function showCopyTooltip(inputElement) {
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = "Copied";
-
-    document.body.appendChild(tooltip);
-
-    const rect = inputElement.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
-
-    setTimeout(() => {
-      document.body.removeChild(tooltip);
-    }, 1500);
-  }
-
-  // Event Listeners for clicking on readonly inputs
-  [forceInput, massInput, gravityInput].forEach((input) => {
-    input.addEventListener("click", () => {
-      if (input.readOnly) {
-        // Change to check if input is readonly
-        copyToClipboard(input.value);
-        showCopyTooltip(input);
+        message("Value selected. Press Ctrl+C to copy.");
       }
     });
+  }
+
+  // ========================================
+  // UNIT SELECTION EVENTS
+  // ========================================
+
+  units.F.addEventListener("change", calculate);
+
+  units.m.addEventListener("change", calculate);
+
+  units.g.addEventListener("change", () => {
+    if (preset()) {
+      selectPlanet(units.g.value);
+      return;
+    }
+
+    // Switching away from a planet
+    // allows a new custom gravity value.
+
+    if (Object.hasOwn(planets, previousGravityUnit)) {
+      fields.g.value = "";
+    }
+
+    previousGravityUnit = units.g.value;
+
+    fields.g.readOnly = false;
+
+    calculate();
   });
 
-  function showPositionedModal(modalId, targetElement) {
-    var modal = document.getElementById(modalId);
-    var targetRect = targetElement.getBoundingClientRect();
+  sig.addEventListener("change", calculate);
 
-    // Positioning the modal
-    var modalDialog = modal.querySelector(".modal-dialog");
-    modalDialog.style.position = "absolute";
-    modalDialog.style.top = targetRect.bottom + window.scrollY + "px"; // Adjust the position
-    modalDialog.style.left = targetRect.left + window.scrollX + "px"; // Adjust the position
+  byId("gravityForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    calculate();
+  });
 
-    // Show the modal
-    var bsModal = new bootstrap.Modal(modal);
-    bsModal.show();
-  }
+  // ========================================
+  // CLEAR CALCULATOR
+  // ========================================
 
-  function showTooltipModal(message) {
-    const tooltipModal = new bootstrap.Modal(
-      document.getElementById("errorTooltipModal")
-    );
-    document.getElementById("errorTooltipText").innerText = message; // Set the error message dynamically
-    tooltipModal.show();
+  byId("clearButton").addEventListener("click", () => {
+    result = null;
 
-    // Auto-hide the modal after a few seconds
-    setTimeout(() => {
-      tooltipModal.hide();
-    }, 5000); // Adjust timing as necessary
-  }
+    units.F.value = "N";
+    units.m.value = "kg";
+    units.g.value = "ms2";
 
-  function checkForInvalidValues() {
-    if (parseFloat(massInput.value) < 0) {
-      showPositionedModal("massWarningModal", massInput);
-      return true; // Return true if a negative mass is found
+    previousGravityUnit = "ms2";
+
+    for (const key of keys) {
+      fields[key].value = "";
+      fields[key].readOnly = false;
     }
-    return false; // Return false if no invalid values
+
+    calculate();
+
+    fields.F.focus();
+  });
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  const equations = [
+    String.raw`F_g = mg`,
+    String.raw`m = \frac{F_g}{g}`,
+    String.raw`g = \frac{F_g}{m}`,
+  ];
+
+  equations.forEach((equation, i) => {
+    const element = byId(`equation${i + 1}`);
+
+    if (window.katex) {
+      window.katex.render(equation, element, {
+        displayMode: true,
+        throwOnError: false,
+      });
+    } else {
+      element.textContent = equation;
+    }
+  });
+
+  // Initial calculator state.
+
+  if (preset()) {
+    selectPlanet(units.g.value);
+  } else {
+    calculate();
   }
+}
 
-  // Clear button resets the form
-  clearButton.addEventListener("click", clearAll);
-});
+// ========================================
+// START CALCULATOR
+// ========================================
 
-// KaTeX Rendering
-// Render equations with custom options
-const options = {
-  displayMode: true,
-  throwOnError: false,
-  colorIsTextColor: true,
-};
-
-katex.render(
-  "\\Large \\color{#333}{F_g = m \\cdot g}",
-  document.getElementById("equation1"),
-  options
-);
-katex.render(
-  "\\Large \\color{#333}{m = \\frac{F_g}{g}}",
-  document.getElementById("equation2"),
-  options
-);
-katex.render(
-  "\\Large \\color{#333}{g = \\frac{F_g}{m}}",
-  document.getElementById("equation3"),
-  options
-);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialise, { once: true });
+} else {
+  initialise();
+}
