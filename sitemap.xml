@@ -233,6 +233,10 @@
     <lastmod>2026-03-30</lastmod>
   </url>
   <url>
+    <loc>https://www.pangram-world.com/bookshop</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://www.pangram-world.com/equations/A1_kinemartics</loc>
     <lastmod>2026-04-03</lastmod>
   </url>
@@ -310,15 +314,31 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/E2_quantum_physics</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-04-04</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/E3_radioactive_decay</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-04-04</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/E5_fusion_and_stars</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/equations/F1_imaging_and_geometrical_optics</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/equations/F2_medical_physics</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/equations/F3_materials_and_properties</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/equations/F4_electronics_and_semiconductors</loc>
+    <lastmod>2026-04-04</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/booklet_reference</loc>
@@ -329,12 +349,20 @@
     <lastmod>2026-04-02</lastmod>
   </url>
   <url>
+    <loc>https://www.pangram-world.com/equations/electrical_symbols</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/equations/graph_shapes_and_linearisation</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
     <loc>https://www.pangram-world.com/equations/partials/latex_generator_partial</loc>
     <lastmod>2026-04-03</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/font_pages/alternating_text</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/font_pages/bold_text</loc>
@@ -406,11 +434,11 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/header</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/main-template</loc>
@@ -418,7 +446,31 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/phys_pages/a.1_kinematics</loc>
-    <lastmod>2026-03-17</lastmod>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.1a_static_friction_horizontal</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.1b_kinetic_friction_horizontal</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.1c_forces_on_slope</loc>
+    <lastmod>2026-04-05</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.1f_stokes_drag</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.3_hookes_law</loc>
+    <lastmod>2026-04-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2.5_buoyant_force</loc>
+    <lastmod>2026-04-05</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/phys_pages/a.2.6_force_due_to_gravity</loc>
@@ -427,6 +479,10 @@
   <url>
     <loc>https://www.pangram-world.com/phys_pages/a.2.9_newtons_second_law</loc>
     <lastmod>2024-09-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.2_projectile_motion</loc>
+    <lastmod>2026-04-04</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/phys_pages/x0_sig_fig</loc>
@@ -478,7 +534,7 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/symbols_pages/emoji_flags</loc>
-    <lastmod>2026-03-21</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/symbols_pages/emoji_foods</loc>
