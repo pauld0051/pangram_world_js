@@ -1,0 +1,129 @@
+/* Pangram-World bookshop
+   Load after bootstrap.css, main.css, about.css and index.css.
+   These rules are scoped to the bookshop page only. */
+
+.bookshop-page .bookshop-hero h1 {
+    max-width: 22ch;
+}
+
+.bookshop-page .bookshop-section {
+    scroll-margin-top: 6rem;
+}
+
+.bookshop-page .bookshop-reading-note {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #f2cc3c;
+    border-radius: 0.5rem;
+    color: #343a40;
+    padding: 1rem 1.15rem;
+    line-height: 1.65;
+}
+
+/* Reuse the homepage card styling, but align buttons at the bottom. */
+.bookshop-page .bookshop-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Identical cover space for every book, irrespective of native proportions.
+   contain preserves the entire artwork and avoids distortion or cropping. */
+.bookshop-page .bookshop-cover-frame {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 2 / 3;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    margin: 0 auto 1.25rem;
+}
+
+.bookshop-page .bookshop-cover {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 0.55rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.18);
+}
+
+/* Reserve space for two title lines at larger breakpoints. */
+.bookshop-page .bookshop-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.65rem;
+}
+
+.bookshop-page .bookshop-card .book-subtitle {
+    margin-top: 0;
+}
+
+.bookshop-page .bookshop-description {
+    width: 100%;
+    flex: 1;
+}
+
+.bookshop-page .bookshop-card .book-cta {
+    margin-top: auto;
+    max-width: 100%;
+    text-align: center;
+}
+
+.bookshop-page .book-cta .material-symbols-outlined {
+    font-size: 1.05rem;
+}
+
+.bookshop-page .bookshop-retailer-note {
+    color: #495057;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+}
+
+.bookshop-page a:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+    .bookshop-page .bookshop-card h3 {
+        min-height: 2.6em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .bookshop-page .bookshop-cover-frame {
+        max-width: 210px;
+    }
+
+    .bookshop-page .hero-button-row > a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bookshop-page .bookshop-card,
+    .bookshop-page .book-cta,
+    .bookshop-page .hero-button,
+    .bookshop-page .hero-button-secondary {
+        transition: none;
+    }
+
+    .bookshop-page .bookshop-card:hover,
+    .bookshop-page .book-cta:hover,
+    .bookshop-page .hero-button:hover,
+    .bookshop-page .hero-button-secondary:hover {
+        transform: none;
+    }
+}
