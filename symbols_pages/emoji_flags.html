@@ -27,6 +27,26 @@
         crossorigin="anonymous"></script>
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
+    <style>
+        .flag-copy-key {
+            font-family: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .flag-copy-key:focus-visible {
+            outline: 3px solid #1f2937;
+            outline-offset: 3px;
+        }
+
+        .flag-artwork {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+    </style>
 </head>
 <body>
     <main>
@@ -41,7 +61,7 @@
                             <h1 class="display-4 text-white">Country Flags Copy Tool 🌎</h1>
                             <p class="lead text-light">Easily copy country flag emojis for use on social media or other
                                 platforms.</p>
-                            <small>Note: Some browsers may not display all flag emojis correctly. Copying them may still work to paste into Social Media platforms..</small>
+                            <small class="text-light">Click a flag to copy its Unicode emoji. Flag artwork is displayed independently of your device's emoji support.</small>
                         </div>
                     </div>
                 </div>
@@ -196,11 +216,16 @@
                                     can paste it into your social media posts, comments, or any other platform. It's that
                                     simple!</p>
                                 <small>
-                                    Note: Some emojis may not display correctly depending on your device, browser, or platform. This is a known
-                                    limitation particularly with Chromium-based browsers like Google Chrome, Microsoft Edge, and Brave. If you
-                                    experience issues, try using a different browser such as Firefox, which supports these emojis better. This behavior
-                                    is outside of this tool's control.
+                                    Flag artwork is shown as an image for consistent display. Clicking a flag copies
+                                    the actual Unicode emoji, not an image. The app or website where you paste it
+                                    determines how it appears.
                                 </small>
+                                <p class="small text-muted mt-3 mb-0">
+                                    Flag artwork: <a href="https://github.com/twitter/twemoji" target="_blank"
+                                        rel="noopener noreferrer">Twemoji</a> by Twitter, Inc. and other contributors,
+                                    licensed under <a href="https://creativecommons.org/licenses/by/4.0/"
+                                        target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -217,6 +242,7 @@
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_flags.js" defer></script>
+    <div id="flag-copy-status" class="visually-hidden" role="status" aria-live="polite"></div>
+    <script src="/scripts/symbols/emoji_flags.js?v=2" defer></script>
 </body>
 </html>

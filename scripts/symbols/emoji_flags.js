@@ -357,48 +357,171 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
 
-    function createKeys(containerId, symbols) {
+    
+// Twemoji SVG artwork
+const flagImageBase =
+    "https://cdn.jsdelivr.net/gh/jdecked/twemoji@v15.1.0/assets/svg/";
+
+// Convert Unicode emoji into an SVG filename
+function getFlagImageUrl(emoji) {
+    const normalised = emoji.includes("\u200D")
+        ? emoji
+        : emoji.replace(/\uFE0F/g, "");
+
+    const codePoints = Array.from(normalised)
+        .map(char => char.codePointAt(0).toString(16))
+        .join("-");
+
+    return `${flagImageBase}${codePoints}.svg`;
+}
+
+// Generate flag cards
+function createKeys(containerId, symbols) {
     const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
-      }
+    if (!container) return;
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    symbols.forEach(item => {
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+        // Skip entries without genuine Unicode flag emojis
+        if (item.id === "asean" || item.id === "red-cross") {
+            return;
+        }
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+        // Correct French Polynesia
+        const emoji = item.id === "french-polynesia"
+            ? "\u{1F1F5}\u{1F1EB}"
+            : item.letter;
 
-      key.dataset.unicode = item.unicode;
+        const key = document.createElement("div");
+        key.className = "alphabet-key";
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+        // Prevent duplicate HTML IDs
+        if (item.id) {
+            key.id = document.getElementById(item.id)
+                ? `${containerId}-${item.id}`
+                : item.id;
+        }
 
-      container.appendChild(key);
+        // Keyboard accessibility
+        key.tabIndex = 0;
+        key.setAttribute("role", "button");
+        key.setAttribute(
+            "aria-label",
+            `Copy ${item.name} flag emoji`
+        );
+
+        key.style.cursor = "pointer";
+        key.dataset.unicode = emoji;
+
+        // Flag artwork
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "letter";
+
+        const flagImage = document.createElement("img");
+
+        flagImage.alt = "";
+        flagImage.loading = "lazy";
+        flagImage.draggable = false;
+
+        flagImage.style.width = "48px";
+        flagImage.style.height = "48px";
+        flagImage.style.objectFit = "contain";
+        flagImage.style.display = "block";
+        flagImage.style.margin = "0 auto";
+
+        // Fall back to native emoji if the image fails
+        flagImage.onerror = function () {
+            letterSpan.textContent = emoji;
+        };
+
+        flagImage.src = getFlagImageUrl(emoji);
+
+        letterSpan.appendChild(flagImage);
+
+        // Country name
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "name";
+        nameSpan.textContent = item.name;
+
+        key.appendChild(letterSpan);
+        key.appendChild(nameSpan);
+
+        // Copy genuine Unicode, not the image
+        key.onclick = async function (event) {
+            const position = {
+                pageX: event.pageX,
+                pageY: event.pageY
+            };
+
+            try {
+                await copyToClipboard(emoji);
+                showTooltip("Copied!", position);
+            } catch (error) {
+                showTooltip("Unable to copy", position);
+                console.error("Clipboard error:", error);
+            }
+        };
+
+        // Allow keyboard users to copy flags
+        key.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+
+                const rect = key.getBoundingClientRect();
+
+                key.dispatchEvent(new MouseEvent("click", {
+                    bubbles: true,
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.top + rect.height / 2
+                }));
+            }
+        });
+
+        container.appendChild(key);
     });
-  }
+}
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
+// Copy Unicode to clipboard
+async function copyToClipboard(text) {
+
+    // Modern clipboard API
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return;
+        } catch (error) {
+            // Use fallback if clipboard access is denied
+        }
+    }
+
+    // Fallback for older browsers
+    const tempInput = document.createElement("textarea");
+
     tempInput.value = text;
+    tempInput.style.position = "fixed";
+    tempInput.style.opacity = "0";
+    tempInput.setAttribute("readonly", "");
+
+    const previousFocus = document.activeElement;
+
     document.body.appendChild(tempInput);
+
     tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
-  }
+    tempInput.setSelectionRange(0, tempInput.value.length);
+
+    try {
+        if (!document.execCommand("copy")) {
+            throw new Error("Clipboard copy failed");
+        }
+    } finally {
+        tempInput.remove();
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+    }
+}
 
   // Function to show tooltip
   function showTooltip(message, event) {
