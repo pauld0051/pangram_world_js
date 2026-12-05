@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Kinematics">
-    <meta property="og:description" content="Solve constant-acceleration motion problems using displacement, velocity, acceleration and time. A free online physics tool for students and teachers.">
+    <meta property="og:title" content="SUVAT Kinematics Calculator | Pangram-World">
+    <meta property="og:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.1_kinematics.html">
-    <title>Pangram World - Kinematics</title>
+    <title>SUVAT Kinematics Calculator | Pangram-World</title>
 
     <link rel="stylesheet" href="../styles/bootstrap.css">
     <link rel="stylesheet" href="../styles/katex.css">
@@ -33,16 +33,14 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
     <script type="module" src="../scripts/calculators/a_0/a.1_kinematics.js"></script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.1_kinematics.html">
-    <meta name="description" content="Solve constant-acceleration motion problems using displacement, velocity, acceleration and time. A free online physics tool for students and teachers.">
+    <meta name="description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Kinematics">
-    <meta name="twitter:description" content="Solve constant-acceleration motion problems using displacement, velocity, acceleration and time. A free online physics tool for students and teachers.">
+    <meta name="twitter:title" content="SUVAT Kinematics Calculator | Pangram-World">
+    <meta name="twitter:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
 </head>
 <body>
@@ -60,7 +58,7 @@
                                 Solve for missing variables in uniformly accelerated motion using the standard SUVAT relationships.
                             </p>
                             <p class="mb-0 hero-note">
-                                Enter any three known values, choose your units, and the calculator will fill the remaining two where the maths is physically valid.
+                                Enter any three known values. The calculator finds the physically valid solutions and lets you choose between them when there are two.
                             </p>
                         </div>
 
@@ -88,18 +86,18 @@
                         <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                             <div>
                                 <h2 class="h4 mb-1">Calculator inputs</h2>
-                                <p class="text-muted mb-0">Provide any three values. The remaining two will be calculated when possible.</p>
+                                <p class="text-muted mb-0">Enter exactly three known quantities. Use negative values for motion in the opposite direction. Time must be non-negative.</p>
                             </div>
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true"
                                 data-bs-title="A.1 Kinematics Calculator"
-                                data-bs-content="<p>Welcome to the Kinematics Calculator. This tool calculates missing kinematic variables: displacement (s), initial velocity (u), final velocity (v), acceleration (a), and time (t) based on the inputs you provide.</p><ul><li><strong>Displacement (s):</strong> Enter the distance or leave blank to calculate it.</li><li><strong>Initial velocity (u):</strong> Enter the starting speed or leave blank if unknown.</li><li><strong>Final velocity (v):</strong> Enter the finishing speed or leave blank if unknown.</li><li><strong>Acceleration (a):</strong> Enter the acceleration or leave blank if unknown.</li><li><strong>Time (t):</strong> Enter the time interval or leave blank if unknown.</li></ul><p>Select units from the dropdown menus. Enable significant figures to round the calculated values using the precision of the known inputs.</p><p><strong>Note:</strong> Inputs still need to make physical sense. Negative time is not valid, and impossible combinations will be rejected.</p>">
+                                data-bs-content="<p>Enter any three known quantities and leave the unknowns blank. The calculator assumes one-dimensional motion with constant acceleration.</p><p>Displacement and velocity are signed, not distance and speed. Time must be non-negative. If two solutions exist, select the appropriate one.</p><p>Type Earth or -Earth into acceleration for free fall, or select a numerical unit. Changing a unit converts the same quantity and retains the precision of the original input. Use significant figures to round the calculated results. Click a calculated value to copy it. Clear resets the inputs.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
                         </div>
 
-                        <form id="gravityForm" class="calculator-form">
+                        <form id="gravityForm" class="calculator-form" novalidate>
                             <div class="calculator-toggle mb-4">
                                 <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
                                 <label class="form-check-label" for="sigFigCheckbox">
@@ -110,7 +108,7 @@
                             <div class="calculator-inputs">
                                 <div class="input-group input-group-calculator">
                                     <label for="inputS" class="input-group-text label-col">Displacement <span class="d-none d-md-inline">(s)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputS" name="displacement">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputS" autocomplete="off" spellcheck="false" name="displacement">
                                     <select class="form-select" id="unitDisplacement" name="unit_displacement" aria-label="Select unit of displacement">
                                         <option value="mm">mm</option>
                                         <option value="cm">cm</option>
@@ -126,7 +124,7 @@
 
                                 <div class="input-group input-group-calculator">
                                     <label for="inputU" class="input-group-text label-col">Initial velocity <span class="d-none d-md-inline">(u)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputU" name="initial_velocity">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputU" autocomplete="off" spellcheck="false" name="initial_velocity">
                                     <select class="form-select" id="unitInitialVelocity" name="unit_initial_velocity" aria-label="Select unit of initial velocity">
                                         <option value="ms">m s⁻¹</option>
                                         <option value="kms">km s⁻¹</option>
@@ -142,7 +140,7 @@
 
                                 <div class="input-group input-group-calculator">
                                     <label for="inputV" class="input-group-text label-col">Final velocity <span class="d-none d-md-inline">(v)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputV" name="final_velocity">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputV" autocomplete="off" spellcheck="false" name="final_velocity">
                                     <select class="form-select" id="unitFinalVelocity" name="unit_final_velocity" aria-label="Select unit of final velocity">
                                         <option value="ms">m s⁻¹</option>
                                         <option value="kms">km s⁻¹</option>
@@ -158,10 +156,10 @@
 
                                 <div class="input-group input-group-calculator">
                                     <label for="inputA" class="input-group-text label-col">Acceleration <span class="d-none d-md-inline">(a)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputA" name="acceleration">
+                                    <input type="text" class="form-control" id="inputA" name="acceleration" list="suvatPlanets" autocomplete="off" spellcheck="false" placeholder="Value or -Earth">
                                     <select class="form-select" id="unitAcceleration" name="unit_acceleration" aria-label="Select unit of acceleration">
                                         <option value="ms2" selected>m s⁻²</option>
-                                        <option value="g">g</option>
+                                        <option value="g">g (standard gravity)</option>
                                         <option value="gal">Gal</option>
                                         <option value="fts2">ft s⁻²</option>
                                         <option value="kmh2">km h⁻²</option>
@@ -171,7 +169,7 @@
 
                                 <div class="input-group input-group-calculator">
                                     <label for="inputT" class="input-group-text label-col">Time <span class="d-none d-md-inline">(t)</span></label>
-                                    <input type="text" inputmode="decimal" class="form-control" id="inputT" name="time">
+                                    <input type="text" inputmode="decimal" class="form-control" id="inputT" autocomplete="off" spellcheck="false" name="time">
                                     <select class="form-select" id="unitTime" name="unit_time" aria-label="Select unit of time">
                                         <option value="s">s</option>
                                         <option value="min">min</option>
@@ -185,6 +183,16 @@
                                 </div>
                             </div>
 
+                            <datalist id="suvatPlanets"></datalist>
+                            <p class="small text-muted mt-3 mb-2">Free fall: type Earth for +9.807 m s⁻² or -Earth for −9.807 m s⁻². Choose the sign according to your positive direction.</p>
+                            <div class="bg-light border rounded p-3 mt-3" role="status" aria-live="polite">
+                                <h3 class="h6 mb-1">Solution status</h3>
+                                <p id="suvatStatus" class="mb-0">Enter three known quantities (0/3 entered).</p>
+                            </div>
+                            <div id="suvatChoiceRow" class="mt-3" hidden>
+                                <label for="suvatChoice" class="form-label fw-bold">Choose a valid solution</label>
+                                <select id="suvatChoice" class="form-select"></select>
+                            </div>
                             <div class="calculator-actions mt-4">
                                 <button type="button" class="bulk-btn" id="clearButton">
                                     <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
@@ -222,30 +230,35 @@
                     <div class="row g-4">
                         <div class="col-md-4">
                             <h3 class="h5">Built for fast checking</h3>
-                            <p class="mb-0">This is useful for classwork, homework, and sanity checks when you want the answer without wrestling your calculator into submission.</p>
+                            <p class="mb-0">Use any three of displacement, initial velocity, final velocity, acceleration and time. The calculator assumes constant acceleration in one dimension.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">Unit-aware</h3>
-                            <p class="mb-0">You can change the unit selectors after entering values and the calculator will convert and recalculate rather than sulking in a corner.</p>
+                            <p class="mb-0">Changing a unit converts the same physical quantity. Calculations retain the original input precision, even when the displayed converted value has extra digits.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">Still needs physics</h3>
-                            <p class="mb-0">It solves the algebra, not reality. Impossible inputs still produce impossible situations, which is very on-brand for bad kinematics questions.</p>
+                            <p class="mb-0">Displacement and velocity are signed. A quadratic may produce two valid non-negative times. The calculator shows both; you choose the one relevant to your question. Negative times and impossible combinations are rejected.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <div class="modal fade" id="timeWarningModal" tabindex="-1" role="dialog"
-                aria-labelledby="timeWarningModalLabel" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content speech-bubble">
-                        <div class="modal-body">
-                            Negative time is not physically possible. Please enter a positive value for time.
-                        </div>
-                    </div>
+            <section class="card shadow-sm border-0 seo-card mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-3">Worked SUVAT examples</h2>
+                    <h3 class="h5">Uniform acceleration</h3>
+                    <p>For u = 2.00 m s⁻¹, a = 3.00 m s⁻² and t = 4.00 s, the final velocity is 14.0 m s⁻¹ and the displacement is 32.0 m.</p>
+                    <h3 class="h5">Constant velocity</h3>
+                    <p>For s = 24.0 m, u = 6.00 m s⁻¹ and a = 0, the elapsed time is 4.00 s and the final velocity is 6.00 m s⁻¹.</p>
+                    <h3 class="h5">Two possible times</h3>
+                    <p>For s = 15 m, u = 20 m s⁻¹ and a = −10 m s⁻², the object passes the same position at 1 s and 3 s, with final velocities of +10 m s⁻¹ and −10 m s⁻¹ respectively. </p>
+                    <h3 class="h5">Zero elapsed time</h3>
+                    <p>If t = 0, displacement must be zero and initial and final velocity must be equal. An unknown acceleration cannot be inferred from a zero-duration interval.</p>
+                    <p class="mb-0">Whole-number trailing zeros are treated as ambiguous. Use scientific notation (for example 2.00e2) to specify precision. Zero values are displayed as 0; a zero-valued input does not impose a significant-figure count in this calculator.</p>
                 </div>
-            </div>
+            </section>
+
 
             <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top">
                 <span class="material-symbols-outlined">arrow_upward</span>
