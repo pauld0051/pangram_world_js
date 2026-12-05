@@ -1,3 +1,4 @@
+
 name: IndexNow
 
 on:
@@ -8,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   notify:
@@ -15,5 +17,170 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Confirm successful deployment
-        run: echo "Pangram-World is deployed and ready for IndexNow."
+      - name: Checkout deployed website
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Notify IndexNow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEXNOW_KEY: "9179defcd82e4420bbe2dfcaf55f44e9"
+
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import subprocess
+          import xml.etree.ElementTree as ET
+          import urllib.request
+          import urllib.parse
+
+          key = os.environ["INDEXNOW_KEY"]
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          run = event["workflow_run"]
+          current = run["head_sha"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+
+          # Identify the live website hostname
+          with urllib.request.urlopen(
+              "https://www.pangram-world.com/", timeout=30
+          ) as response:
+              host = urllib.parse.urlsplit(response.geturl()).hostname
+
+          if host not in ("pangram-world.com", "www.pangram-world.com"):
+              raise RuntimeError("Unexpected website hostname")
+
+          base_url = f"https://{host}"
+          key_url = f"{base_url}/{key}.txt"
+
+          # Verify the publicly hosted key
+          with urllib.request.urlopen(key_url, timeout=30) as response:
+              if response.read().decode("utf-8").strip() != key:
+                  raise RuntimeError("IndexNow key verification failed")
+
+          # Find the previous successful Pages deployment
+          endpoint = (
+              f"repos/{repo}/actions/workflows/"
+              f"{run['workflow_id']}/runs"
+              "?branch=main&status=success&per_page=100"
+          )
+
+          history = json.loads(subprocess.check_output(
+              ["gh", "api", endpoint], text=True
+          ))
+
+          previous = next(
+              (r["head_sha"] for r in history["workflow_runs"]
+               if r["run_number"] < run["run_number"]),
+              None
+          )
+
+          # Read the sitemap and use the live hostname
+          def sitemap_urls(xml):
+              root = ET.fromstring(xml)
+              urls = set()
+
+              for loc in root.findall(".//{*}url/{*}loc"):
+                  parts = urllib.parse.urlsplit(loc.text.strip())
+
+                  if parts.hostname in (
+                      "pangram-world.com", "www.pangram-world.com"
+                  ):
+                      urls.add(urllib.parse.urlunsplit(
+                          ("https", host, parts.path, parts.query, "")
+                      ))
+
+              return urls
+
+          with open("sitemap.xml", encoding="utf-8") as file:
+              current_urls = sitemap_urls(file.read())
+
+          old_urls = set()
+          changed = set()
+
+          if previous:
+              changed = set(subprocess.check_output(
+                  ["git", "diff", "--name-only", "--no-renames",
+                   "-z", previous, current], text=True
+              ).split("\0")) - {""}
+
+              old_sitemap = subprocess.run(
+                  ["git", "show", f"{previous}:sitemap.xml"],
+                  capture_output=True, text=True
+              )
+
+              if old_sitemap.returncode == 0:
+                  old_urls = sitemap_urls(old_sitemap.stdout)
+
+          def url_path(url):
+              path = urllib.parse.unquote(
+                  urllib.parse.urlsplit(url).path
+              ).lstrip("/")
+
+              if not path or path.endswith("/"):
+                  path += "index.html"
+
+              return path
+
+          # Submit all sitemap URLs during initial setup
+          # or when shared website content changes
+          shared_change = any(
+              path.lower().endswith((".js", ".json", ".css"))
+              for path in changed
+          )
+
+          if (
+              not previous
+              or not old_urls
+              or ".github/workflows/indexnow.yml" in changed
+              or shared_change
+          ):
+              urls = current_urls | (old_urls - current_urls)
+          else:
+              urls = current_urls.symmetric_difference(old_urls)
+
+              urls |= {
+                  url for url in current_urls | old_urls
+                  if url_path(url) in changed
+              }
+
+          if not urls:
+              print("No indexable page changes detected.")
+              raise SystemExit(0)
+
+          urls = sorted(urls)
+
+          # Submit URLs to IndexNow in batches
+          for start in range(0, len(urls), 10000):
+              batch = urls[start:start + 10000]
+
+              payload = {
+                  "host": host,
+                  "key": key,
+                  "keyLocation": key_url,
+                  "urlList": batch
+              }
+
+              request = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(
+                  request, timeout=60
+              ) as response:
+                  print(f"IndexNow HTTP status: {response.status}")
+
+                  if response.status not in (200, 202):
+                      raise RuntimeError("Unexpected IndexNow response")
+
+              for url in batch:
+                  print(url)
+
+          print(f"Submitted {len(urls)} URLs to IndexNow.")
+          PY
