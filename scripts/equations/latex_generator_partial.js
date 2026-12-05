@@ -2,13 +2,34 @@
   const templateCache = new Map();
 
   const SIZE_MAP = {
-    tiny: { previewFontSize: "0.9rem" },
-    small: { previewFontSize: "1.15rem" },
-    normal: { previewFontSize: "1.55rem" },
-    large: { previewFontSize: "2rem" },
-    "very-large": { previewFontSize: "2.6rem" },
-    huge: { previewFontSize: "3.3rem" },
-    massive: { previewFontSize: "4.2rem" },
+    tiny: {
+      previewFontSize: "12px",
+      padding: "2px 3px",
+    },
+    small: {
+      previewFontSize: "15px",
+      padding: "3px 4px",
+    },
+    normal: {
+      previewFontSize: "20px",
+      padding: "4px 5px",
+    },
+    large: {
+      previewFontSize: "26.5px",
+      padding: "5px 7px",
+    },
+    "very-large": {
+      previewFontSize: "33px",
+      padding: "6px 8px",
+    },
+    huge: {
+      previewFontSize: "40px",
+      padding: "7px 10px",
+    },
+    massive: {
+      previewFontSize: "53px",
+      padding: "9px 12px",
+    },
   };
 
   const BACKGROUND_MAP = {
@@ -369,6 +390,7 @@
       const sizeKey = renderSizeSelect.value;
       const sizeConfig = SIZE_MAP[sizeKey] || SIZE_MAP.normal;
       renderSurface.style.fontSize = sizeConfig.previewFontSize;
+      renderSurface.style.padding = sizeConfig.padding;
     }
 
     function clearPreview() {
@@ -427,7 +449,7 @@
 
       return {
         cacheBust: true,
-        pixelRatio: 2,
+        pixelRatio: 1,
         backgroundColor: selectedBackgroundColour || undefined,
         style: {
           color: colourSelect.value,
