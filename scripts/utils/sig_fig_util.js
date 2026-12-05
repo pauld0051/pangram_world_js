@@ -62,8 +62,21 @@ export function findLeastSigFigs(inputs) {
 
 export function formatToSigFigs(value, sigFigs) {
   if (!Number.isFinite(value)) return "";
-  if (!Number.isInteger(sigFigs) || sigFigs < 1) return String(value);
-  return Number(value).toPrecision(sigFigs);
+
+  if (!Number.isInteger(sigFigs) || sigFigs < 1 || sigFigs > 100) {
+    return String(value);
+  }
+
+  const rounded = value.toPrecision(sigFigs);
+
+  // Keep the existing zero formatting convention.
+  if (value === 0) return rounded;
+
+  // Scientific notation makes significant
+  // trailing zeros explicit.
+  return calculateSigFigs(rounded) === sigFigs
+    ? rounded
+    : value.toExponential(sigFigs - 1);
 }
 
 export function formatPlainNumber(value) {
