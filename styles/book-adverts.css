@@ -1,0 +1,104 @@
+/* Pangram-World: first-party book promotions */
+.pw-book-ad-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.pw-book-ad {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 760px;
+    min-width: 0;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 12px;
+    background: var(--pw-ad-bg, #263445);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .10);
+}
+
+.pw-book-ad:hover,
+.pw-book-ad:focus-visible {
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .20);
+}
+
+.pw-book-ad:focus-visible {
+    outline: 3px solid #1669d6;
+    outline-offset: 3px;
+}
+
+.pw-book-ad-cover {
+    display: block;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 96px;
+    object-fit: contain;
+    border-radius: 3px;
+}
+
+.pw-book-ad-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.pw-book-ad-label {
+    color: #f0d7a3;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.pw-book-ad-title {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.pw-book-ad-description {
+    color: #f2f2f2;
+    font-size: .92rem;
+}
+
+.pw-book-ad-cta {
+    flex: 0 0 auto;
+    color: #f0d7a3;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pw-book-ad:hover .pw-book-ad-cta,
+.pw-book-ad:focus-visible .pw-book-ad-cta {
+    text-decoration: underline;
+}
+
+@media (max-width: 575.98px) {
+    .pw-book-ad {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 5px 12px;
+        padding: 12px;
+    }
+    .pw-book-ad-cover {
+        grid-row: 1 / span 2;
+        align-self: center;
+        width: 52px;
+        height: 78px;
+    }
+    .pw-book-ad-title { font-size: 1rem; }
+    .pw-book-ad-description { font-size: .85rem; }
+    .pw-book-ad-cta { grid-column: 2; white-space: normal; }
+}
