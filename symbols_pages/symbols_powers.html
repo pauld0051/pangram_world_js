@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powers of 10, Exponents & Superscript Copy and Paste | Pangram World</title>
+
+    <meta property="og:title" content="Powers of 10, Exponents & Superscript Copy and Paste | Pangram World">
+    <meta property="og:description"
+        content="Copy and paste powers of 10, negative exponents, squared and cubed symbols. Generate Unicode powers or scientific notation such as 6.02 × 10²³.">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/symbols_powers.html">
+
+    <link rel="stylesheet" href="/styles/bootstrap.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
+    <link rel="stylesheet" href="/styles/font_pages/font_pages.css">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="/scripts/bootstrap.bundle.js"></script>
+    <script src="/scripts/main.js" defer></script>
+    <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/symbols_powers.html">
+    <meta name="description" content="Copy and paste powers of 10, negative exponents, squared and cubed symbols. Generate Unicode powers or scientific notation such as 6.02 × 10²³.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Powers of 10, Exponents & Superscript Copy and Paste | Pangram World">
+    <meta name="twitter:description" content="Copy and paste powers of 10, negative exponents, squared and cubed symbols. Generate Unicode powers or scientific notation such as 6.02 × 10²³.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #powersPage .power-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:.55rem; }
+        #powersPage .power-key { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:76px; padding:.45rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #powersPage .power-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #powersPage .power-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #powersPage .power-glyph { font-family:'Segoe UI Symbol','Noto Sans Symbols',Roboto,Arial,sans-serif; font-size:1.55rem; line-height:1.4; overflow-wrap:anywhere; }
+        #powersPage .power-name { font-size:.78rem; color:#495057; line-height:1.25; text-align:center; }
+        #powersPage .power-copied { background:#d1e7dd; border-color:#146c43; box-shadow:inset 0 0 0 1px #146c43; }
+        #powersPage #powerOutput { min-height:0; font-size:1.6rem; }
+        #powersPage .power-controls { position:sticky; top:0; z-index:5; }
+        #powersPage .power-controls .copy-note { overflow-wrap:anywhere; }
+        #powersPage .power-section { scroll-margin-top:9rem; }
+        #powersPage [hidden] { display:none !important; }
+        @media(max-width:767px) { #powersPage .outer-container { max-width:96%; padding:8px; } #powersPage .power-grid { grid-template-columns:repeat(auto-fit,minmax(86px,1fr)); } #powersPage .power-glyph { font-size:1.35rem; } #powersPage .power-controls { position:static; } }
+    </style>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="powersPage">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4">
+                <div class="row mb-4"><div class="col-12">
+                    <div class="main-heading text-center p-4">
+                        <h1 class="display-4 text-white">Powers of 10 and Exponents</h1>
+                        <p class="lead text-light mb-0">Copy and paste powers, superscript symbols and scientific notation in one click.</p>
+                    </div>
+                </div></div>
+                <div class="row g-3 mb-4"><div class="col-12">
+                    <section class="tool-panel p-3 p-md-4">
+                        <h2 class="h4">Custom power generator</h2>
+                        <p class="helper-text">Type an exponent, a power expression, or scientific notation. No calculation or rounding is performed.</p>
+                        <form id="powersForm" novalidate>
+                            <label for="powerInput" class="form-label">Exponent or expression</label>
+                            <input type="text" id="powerInput" class="form-control" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Examples: -6, x^2, 6.02e23" aria-describedby="powerError">
+                            <div class="d-flex flex-wrap gap-2 my-3" aria-label="Example expressions">
+                                <button type="button" class="example-chip" data-example="6">10⁶</button>
+                                <button type="button" class="example-chip" data-example="-3">10⁻³</button>
+                                <button type="button" class="example-chip" data-example="x^2">x²</button>
+                                <button type="button" class="example-chip" data-example="6.02e23">6.02 × 10²³</button>
+                                <button type="button" class="example-chip" data-example="1.60e-19">1.60 × 10⁻¹⁹</button>
+                            </div>
+                            <p id="powerError" class="text-danger mb-2" role="status"></p>
+                            <label for="powerOutput" class="form-label">Generated notation</label>
+                            <div class="input-group">
+                                <input id="powerOutput" class="form-control output-box" readonly placeholder="Your notation appears here">
+                                <button id="copyPower" class="btn btn-primary" type="button" disabled>Copy</button>
+                            </div>
+                            <button id="clearPower" type="button" class="btn btn-outline-secondary mt-3">Clear</button>
+                        </form>
+                    </section>
+                </div></div>
+                <div class="power-controls bg-white border rounded-3 p-3 mb-4">
+                    <div class="form-check form-switch">
+                        <input id="powerPrefix" class="form-check-input" type="checkbox" role="switch">
+                        <label for="powerPrefix" class="form-check-label fw-bold">Add multiplication sign (×) before powers of 10</label>
+                    </div>
+                    <p class="helper-text mb-1">10⁶ becomes ×10⁶. Complete scientific notation such as 6.02 × 10²³ already includes the sign.</p>
+                    <div id="powerCopyStatus" class="copy-note mb-0" role="status" aria-live="polite"></div>
+                    <div id="manualCopy" class="mt-2" hidden>
+                        <label for="manualCopyText" class="form-label">Manual copy</label>
+                        <input id="manualCopyText" class="form-control" readonly>
+                        <p class="helper-text mt-1">Press Ctrl+C (or Command+C), or use your device's Copy command.</p>
+                        <button id="closeManualCopy" type="button" class="btn btn-sm btn-outline-secondary">Close</button>
+                    </div>
+                </div>
+                <noscript><p class="alert alert-warning">JavaScript is required for automatic copying. You can still select and copy the visible symbols manually.</p></noscript>
+                <nav aria-label="Power symbol sections" class="d-flex flex-wrap gap-2 mb-4">
+                    <a class="btn btn-outline-secondary btn-sm" href="#positive-powers">Positive powers</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="#negative-powers">Negative powers</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="#algebra-powers">Algebra</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="#superscripts">Superscripts</a>
+                </nav>
+                <div class="row mb-4 power-section" id="popular-powers"><div class="col-12">
+                    <section class="output-card alphabet-card p-3 p-md-4 mb-0">
+                        <h2 class="h4">Common powers of 10</h2><p class="helper-text">Click any button to copy the notation directly.</p>
+                        <div class="power-grid">
+                            <button type="button" class="power-key" data-copy="10²" data-ten="2" aria-label="Copy 10 to the power of 2"><span class="power-glyph">10²</span><span class="power-name">10 to the power of 2</span></button>
+                            <button type="button" class="power-key" data-copy="10³" data-ten="3" aria-label="Copy 10 to the power of 3"><span class="power-glyph">10³</span><span class="power-name">10 to the power of 3</span></button>
+                            <button type="button" class="power-key" data-copy="10⁶" data-ten="6" aria-label="Copy 10 to the power of 6"><span class="power-glyph">10⁶</span><span class="power-name">10 to the power of 6</span></button>
+                            <button type="button" class="power-key" data-copy="10⁹" data-ten="9" aria-label="Copy 10 to the power of 9"><span class="power-glyph">10⁹</span><span class="power-name">10 to the power of 9</span></button>
+                            <button type="button" class="power-key" data-copy="10¹²" data-ten="12" aria-label="Copy 10 to the power of 12"><span class="power-glyph">10¹²</span><span class="power-name">10 to the power of 12</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹" data-ten="-1" aria-label="Copy 10 to the power of -1"><span class="power-glyph">10⁻¹</span><span class="power-name">10 to the power of -1</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²" data-ten="-2" aria-label="Copy 10 to the power of -2"><span class="power-glyph">10⁻²</span><span class="power-name">10 to the power of -2</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻³" data-ten="-3" aria-label="Copy 10 to the power of -3"><span class="power-glyph">10⁻³</span><span class="power-name">10 to the power of -3</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁶" data-ten="-6" aria-label="Copy 10 to the power of -6"><span class="power-glyph">10⁻⁶</span><span class="power-name">10 to the power of -6</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁹" data-ten="-9" aria-label="Copy 10 to the power of -9"><span class="power-glyph">10⁻⁹</span><span class="power-name">10 to the power of -9</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹²" data-ten="-12" aria-label="Copy 10 to the power of -12"><span class="power-glyph">10⁻¹²</span><span class="power-name">10 to the power of -12</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁹" data-ten="-19" aria-label="Copy 10 to the power of -19"><span class="power-glyph">10⁻¹⁹</span><span class="power-name">10 to the power of -19</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4 power-section" id="positive-powers"><div class="col-12">
+                    <section class="output-card alphabet-card p-3 p-md-4 mb-0">
+                        <h2 class="h4">Positive powers of 10 and zero</h2><p class="helper-text">From 10⁰ to 10³⁰, plus 10¹⁰⁰ (a googol).</p>
+                        <div class="power-grid">
+                            <button type="button" class="power-key" data-copy="10⁰" data-ten="0" aria-label="Copy 10 to the power of 0"><span class="power-glyph">10⁰</span><span class="power-name">10 to the power of 0</span></button>
+                            <button type="button" class="power-key" data-copy="10¹" data-ten="1" aria-label="Copy 10 to the power of 1"><span class="power-glyph">10¹</span><span class="power-name">10 to the power of 1</span></button>
+                            <button type="button" class="power-key" data-copy="10²" data-ten="2" aria-label="Copy 10 to the power of 2"><span class="power-glyph">10²</span><span class="power-name">10 to the power of 2</span></button>
+                            <button type="button" class="power-key" data-copy="10³" data-ten="3" aria-label="Copy 10 to the power of 3"><span class="power-glyph">10³</span><span class="power-name">10 to the power of 3</span></button>
+                            <button type="button" class="power-key" data-copy="10⁴" data-ten="4" aria-label="Copy 10 to the power of 4"><span class="power-glyph">10⁴</span><span class="power-name">10 to the power of 4</span></button>
+                            <button type="button" class="power-key" data-copy="10⁵" data-ten="5" aria-label="Copy 10 to the power of 5"><span class="power-glyph">10⁵</span><span class="power-name">10 to the power of 5</span></button>
+                            <button type="button" class="power-key" data-copy="10⁶" data-ten="6" aria-label="Copy 10 to the power of 6"><span class="power-glyph">10⁶</span><span class="power-name">10 to the power of 6</span></button>
+                            <button type="button" class="power-key" data-copy="10⁷" data-ten="7" aria-label="Copy 10 to the power of 7"><span class="power-glyph">10⁷</span><span class="power-name">10 to the power of 7</span></button>
+                            <button type="button" class="power-key" data-copy="10⁸" data-ten="8" aria-label="Copy 10 to the power of 8"><span class="power-glyph">10⁸</span><span class="power-name">10 to the power of 8</span></button>
+                            <button type="button" class="power-key" data-copy="10⁹" data-ten="9" aria-label="Copy 10 to the power of 9"><span class="power-glyph">10⁹</span><span class="power-name">10 to the power of 9</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁰" data-ten="10" aria-label="Copy 10 to the power of 10"><span class="power-glyph">10¹⁰</span><span class="power-name">10 to the power of 10</span></button>
+                            <button type="button" class="power-key" data-copy="10¹¹" data-ten="11" aria-label="Copy 10 to the power of 11"><span class="power-glyph">10¹¹</span><span class="power-name">10 to the power of 11</span></button>
+                            <button type="button" class="power-key" data-copy="10¹²" data-ten="12" aria-label="Copy 10 to the power of 12"><span class="power-glyph">10¹²</span><span class="power-name">10 to the power of 12</span></button>
+                            <button type="button" class="power-key" data-copy="10¹³" data-ten="13" aria-label="Copy 10 to the power of 13"><span class="power-glyph">10¹³</span><span class="power-name">10 to the power of 13</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁴" data-ten="14" aria-label="Copy 10 to the power of 14"><span class="power-glyph">10¹⁴</span><span class="power-name">10 to the power of 14</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁵" data-ten="15" aria-label="Copy 10 to the power of 15"><span class="power-glyph">10¹⁵</span><span class="power-name">10 to the power of 15</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁶" data-ten="16" aria-label="Copy 10 to the power of 16"><span class="power-glyph">10¹⁶</span><span class="power-name">10 to the power of 16</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁷" data-ten="17" aria-label="Copy 10 to the power of 17"><span class="power-glyph">10¹⁷</span><span class="power-name">10 to the power of 17</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁸" data-ten="18" aria-label="Copy 10 to the power of 18"><span class="power-glyph">10¹⁸</span><span class="power-name">10 to the power of 18</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁹" data-ten="19" aria-label="Copy 10 to the power of 19"><span class="power-glyph">10¹⁹</span><span class="power-name">10 to the power of 19</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁰" data-ten="20" aria-label="Copy 10 to the power of 20"><span class="power-glyph">10²⁰</span><span class="power-name">10 to the power of 20</span></button>
+                            <button type="button" class="power-key" data-copy="10²¹" data-ten="21" aria-label="Copy 10 to the power of 21"><span class="power-glyph">10²¹</span><span class="power-name">10 to the power of 21</span></button>
+                            <button type="button" class="power-key" data-copy="10²²" data-ten="22" aria-label="Copy 10 to the power of 22"><span class="power-glyph">10²²</span><span class="power-name">10 to the power of 22</span></button>
+                            <button type="button" class="power-key" data-copy="10²³" data-ten="23" aria-label="Copy 10 to the power of 23"><span class="power-glyph">10²³</span><span class="power-name">10 to the power of 23</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁴" data-ten="24" aria-label="Copy 10 to the power of 24"><span class="power-glyph">10²⁴</span><span class="power-name">10 to the power of 24</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁵" data-ten="25" aria-label="Copy 10 to the power of 25"><span class="power-glyph">10²⁵</span><span class="power-name">10 to the power of 25</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁶" data-ten="26" aria-label="Copy 10 to the power of 26"><span class="power-glyph">10²⁶</span><span class="power-name">10 to the power of 26</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁷" data-ten="27" aria-label="Copy 10 to the power of 27"><span class="power-glyph">10²⁷</span><span class="power-name">10 to the power of 27</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁸" data-ten="28" aria-label="Copy 10 to the power of 28"><span class="power-glyph">10²⁸</span><span class="power-name">10 to the power of 28</span></button>
+                            <button type="button" class="power-key" data-copy="10²⁹" data-ten="29" aria-label="Copy 10 to the power of 29"><span class="power-glyph">10²⁹</span><span class="power-name">10 to the power of 29</span></button>
+                            <button type="button" class="power-key" data-copy="10³⁰" data-ten="30" aria-label="Copy 10 to the power of 30"><span class="power-glyph">10³⁰</span><span class="power-name">10 to the power of 30</span></button>
+                            <button type="button" class="power-key" data-copy="10¹⁰⁰" data-ten="100" aria-label="Copy 10 to the power of 100"><span class="power-glyph">10¹⁰⁰</span><span class="power-name">10 to the power of 100</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4 power-section" id="negative-powers"><div class="col-12">
+                    <section class="output-card alphabet-card p-3 p-md-4 mb-0">
+                        <h2 class="h4">Negative powers of 10</h2><p class="helper-text">From 10⁻¹ to 10⁻³⁰, plus 10⁻¹⁰⁰ (the reciprocal of a googol).</p>
+                        <div class="power-grid">
+                            <button type="button" class="power-key" data-copy="10⁻¹" data-ten="-1" aria-label="Copy 10 to the power of -1"><span class="power-glyph">10⁻¹</span><span class="power-name">10 to the power of -1</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²" data-ten="-2" aria-label="Copy 10 to the power of -2"><span class="power-glyph">10⁻²</span><span class="power-name">10 to the power of -2</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻³" data-ten="-3" aria-label="Copy 10 to the power of -3"><span class="power-glyph">10⁻³</span><span class="power-name">10 to the power of -3</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁴" data-ten="-4" aria-label="Copy 10 to the power of -4"><span class="power-glyph">10⁻⁴</span><span class="power-name">10 to the power of -4</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁵" data-ten="-5" aria-label="Copy 10 to the power of -5"><span class="power-glyph">10⁻⁵</span><span class="power-name">10 to the power of -5</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁶" data-ten="-6" aria-label="Copy 10 to the power of -6"><span class="power-glyph">10⁻⁶</span><span class="power-name">10 to the power of -6</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁷" data-ten="-7" aria-label="Copy 10 to the power of -7"><span class="power-glyph">10⁻⁷</span><span class="power-name">10 to the power of -7</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁸" data-ten="-8" aria-label="Copy 10 to the power of -8"><span class="power-glyph">10⁻⁸</span><span class="power-name">10 to the power of -8</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻⁹" data-ten="-9" aria-label="Copy 10 to the power of -9"><span class="power-glyph">10⁻⁹</span><span class="power-name">10 to the power of -9</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁰" data-ten="-10" aria-label="Copy 10 to the power of -10"><span class="power-glyph">10⁻¹⁰</span><span class="power-name">10 to the power of -10</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹¹" data-ten="-11" aria-label="Copy 10 to the power of -11"><span class="power-glyph">10⁻¹¹</span><span class="power-name">10 to the power of -11</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹²" data-ten="-12" aria-label="Copy 10 to the power of -12"><span class="power-glyph">10⁻¹²</span><span class="power-name">10 to the power of -12</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹³" data-ten="-13" aria-label="Copy 10 to the power of -13"><span class="power-glyph">10⁻¹³</span><span class="power-name">10 to the power of -13</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁴" data-ten="-14" aria-label="Copy 10 to the power of -14"><span class="power-glyph">10⁻¹⁴</span><span class="power-name">10 to the power of -14</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁵" data-ten="-15" aria-label="Copy 10 to the power of -15"><span class="power-glyph">10⁻¹⁵</span><span class="power-name">10 to the power of -15</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁶" data-ten="-16" aria-label="Copy 10 to the power of -16"><span class="power-glyph">10⁻¹⁶</span><span class="power-name">10 to the power of -16</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁷" data-ten="-17" aria-label="Copy 10 to the power of -17"><span class="power-glyph">10⁻¹⁷</span><span class="power-name">10 to the power of -17</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁸" data-ten="-18" aria-label="Copy 10 to the power of -18"><span class="power-glyph">10⁻¹⁸</span><span class="power-name">10 to the power of -18</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁹" data-ten="-19" aria-label="Copy 10 to the power of -19"><span class="power-glyph">10⁻¹⁹</span><span class="power-name">10 to the power of -19</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁰" data-ten="-20" aria-label="Copy 10 to the power of -20"><span class="power-glyph">10⁻²⁰</span><span class="power-name">10 to the power of -20</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²¹" data-ten="-21" aria-label="Copy 10 to the power of -21"><span class="power-glyph">10⁻²¹</span><span class="power-name">10 to the power of -21</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²²" data-ten="-22" aria-label="Copy 10 to the power of -22"><span class="power-glyph">10⁻²²</span><span class="power-name">10 to the power of -22</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²³" data-ten="-23" aria-label="Copy 10 to the power of -23"><span class="power-glyph">10⁻²³</span><span class="power-name">10 to the power of -23</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁴" data-ten="-24" aria-label="Copy 10 to the power of -24"><span class="power-glyph">10⁻²⁴</span><span class="power-name">10 to the power of -24</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁵" data-ten="-25" aria-label="Copy 10 to the power of -25"><span class="power-glyph">10⁻²⁵</span><span class="power-name">10 to the power of -25</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁶" data-ten="-26" aria-label="Copy 10 to the power of -26"><span class="power-glyph">10⁻²⁶</span><span class="power-name">10 to the power of -26</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁷" data-ten="-27" aria-label="Copy 10 to the power of -27"><span class="power-glyph">10⁻²⁷</span><span class="power-name">10 to the power of -27</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁸" data-ten="-28" aria-label="Copy 10 to the power of -28"><span class="power-glyph">10⁻²⁸</span><span class="power-name">10 to the power of -28</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻²⁹" data-ten="-29" aria-label="Copy 10 to the power of -29"><span class="power-glyph">10⁻²⁹</span><span class="power-name">10 to the power of -29</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻³⁰" data-ten="-30" aria-label="Copy 10 to the power of -30"><span class="power-glyph">10⁻³⁰</span><span class="power-name">10 to the power of -30</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻¹⁰⁰" data-ten="-100" aria-label="Copy 10 to the power of -100"><span class="power-glyph">10⁻¹⁰⁰</span><span class="power-name">10 to the power of -100</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4 power-section" id="algebra-powers"><div class="col-12">
+                    <section class="output-card alphabet-card p-3 p-md-4 mb-0">
+                        <h2 class="h4">Squared, cubed and algebraic powers</h2><p class="helper-text">Common powers for mathematics, science and units.</p>
+                        <div class="power-grid">
+                            <button type="button" class="power-key" data-copy="x²" aria-label="Copy x squared"><span class="power-glyph">x²</span><span class="power-name">x squared</span></button>
+                            <button type="button" class="power-key" data-copy="x³" aria-label="Copy x cubed"><span class="power-glyph">x³</span><span class="power-name">x cubed</span></button>
+                            <button type="button" class="power-key" data-copy="y²" aria-label="Copy y squared"><span class="power-glyph">y²</span><span class="power-name">y squared</span></button>
+                            <button type="button" class="power-key" data-copy="y³" aria-label="Copy y cubed"><span class="power-glyph">y³</span><span class="power-name">y cubed</span></button>
+                            <button type="button" class="power-key" data-copy="z²" aria-label="Copy z squared"><span class="power-glyph">z²</span><span class="power-name">z squared</span></button>
+                            <button type="button" class="power-key" data-copy="z³" aria-label="Copy z cubed"><span class="power-glyph">z³</span><span class="power-name">z cubed</span></button>
+                            <button type="button" class="power-key" data-copy="xⁿ" aria-label="Copy x to the power n"><span class="power-glyph">xⁿ</span><span class="power-name">x to the power n</span></button>
+                            <button type="button" class="power-key" data-copy="x⁻¹" aria-label="Copy x inverse"><span class="power-glyph">x⁻¹</span><span class="power-name">x inverse</span></button>
+                            <button type="button" class="power-key" data-copy="2ⁿ" aria-label="Copy 2 to the power n"><span class="power-glyph">2ⁿ</span><span class="power-name">2 to the power n</span></button>
+                            <button type="button" class="power-key" data-copy="eˣ" aria-label="Copy e to the power x"><span class="power-glyph">eˣ</span><span class="power-name">e to the power x</span></button>
+                            <button type="button" class="power-key" data-copy="m²" aria-label="Copy square metres"><span class="power-glyph">m²</span><span class="power-name">square metres</span></button>
+                            <button type="button" class="power-key" data-copy="m³" aria-label="Copy cubic metres"><span class="power-glyph">m³</span><span class="power-name">cubic metres</span></button>
+                            <button type="button" class="power-key" data-copy="cm²" aria-label="Copy square centimetres"><span class="power-glyph">cm²</span><span class="power-name">square centimetres</span></button>
+                            <button type="button" class="power-key" data-copy="cm³" aria-label="Copy cubic centimetres"><span class="power-glyph">cm³</span><span class="power-name">cubic centimetres</span></button>
+                            <button type="button" class="power-key" data-copy="s⁻¹" aria-label="Copy per second"><span class="power-glyph">s⁻¹</span><span class="power-name">per second</span></button>
+                            <button type="button" class="power-key" data-copy="m s⁻¹" aria-label="Copy metres per second"><span class="power-glyph">m s⁻¹</span><span class="power-name">metres per second</span></button>
+                            <button type="button" class="power-key" data-copy="m s⁻²" aria-label="Copy metres per second squared"><span class="power-glyph">m s⁻²</span><span class="power-name">metres per second squared</span></button>
+                            <button type="button" class="power-key" data-copy="kg m⁻³" aria-label="Copy kilograms per cubic metre"><span class="power-glyph">kg m⁻³</span><span class="power-name">kilograms per cubic metre</span></button>
+                            <button type="button" class="power-key" data-copy="10ⁿ" data-ten="n" aria-label="Copy 10 to the power of n"><span class="power-glyph">10ⁿ</span><span class="power-name">10 to the power of n</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻ⁿ" data-ten="-n" aria-label="Copy 10 to the power of -n"><span class="power-glyph">10⁻ⁿ</span><span class="power-name">10 to the power of -n</span></button>
+                            <button type="button" class="power-key" data-copy="10ˣ" data-ten="x" aria-label="Copy 10 to the power of x"><span class="power-glyph">10ˣ</span><span class="power-name">10 to the power of x</span></button>
+                            <button type="button" class="power-key" data-copy="10⁻ˣ" data-ten="-x" aria-label="Copy 10 to the power of -x"><span class="power-glyph">10⁻ˣ</span><span class="power-name">10 to the power of -x</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4 power-section" id="superscripts"><div class="col-12">
+                    <section class="output-card alphabet-card p-3 p-md-4 mb-0">
+                        <h2 class="h4">Superscript numbers and signs</h2><p class="helper-text">Copy individual raised digits and signs to build your own notation.</p>
+                        <div class="power-grid">
+                            <button type="button" class="power-key" data-copy="⁰" aria-label="Copy Superscript 0"><span class="power-glyph">⁰</span><span class="power-name">Superscript 0</span></button>
+                            <button type="button" class="power-key" data-copy="¹" aria-label="Copy Superscript 1"><span class="power-glyph">¹</span><span class="power-name">Superscript 1</span></button>
+                            <button type="button" class="power-key" data-copy="²" aria-label="Copy Superscript 2"><span class="power-glyph">²</span><span class="power-name">Superscript 2</span></button>
+                            <button type="button" class="power-key" data-copy="³" aria-label="Copy Superscript 3"><span class="power-glyph">³</span><span class="power-name">Superscript 3</span></button>
+                            <button type="button" class="power-key" data-copy="⁴" aria-label="Copy Superscript 4"><span class="power-glyph">⁴</span><span class="power-name">Superscript 4</span></button>
+                            <button type="button" class="power-key" data-copy="⁵" aria-label="Copy Superscript 5"><span class="power-glyph">⁵</span><span class="power-name">Superscript 5</span></button>
+                            <button type="button" class="power-key" data-copy="⁶" aria-label="Copy Superscript 6"><span class="power-glyph">⁶</span><span class="power-name">Superscript 6</span></button>
+                            <button type="button" class="power-key" data-copy="⁷" aria-label="Copy Superscript 7"><span class="power-glyph">⁷</span><span class="power-name">Superscript 7</span></button>
+                            <button type="button" class="power-key" data-copy="⁸" aria-label="Copy Superscript 8"><span class="power-glyph">⁸</span><span class="power-name">Superscript 8</span></button>
+                            <button type="button" class="power-key" data-copy="⁹" aria-label="Copy Superscript 9"><span class="power-glyph">⁹</span><span class="power-name">Superscript 9</span></button>
+                            <button type="button" class="power-key" data-copy="⁺" aria-label="Copy Superscript plus"><span class="power-glyph">⁺</span><span class="power-name">Superscript plus</span></button>
+                            <button type="button" class="power-key" data-copy="⁻" aria-label="Copy Superscript minus"><span class="power-glyph">⁻</span><span class="power-name">Superscript minus</span></button>
+                            <button type="button" class="power-key" data-copy="ⁿ" aria-label="Copy Superscript n"><span class="power-glyph">ⁿ</span><span class="power-name">Superscript n</span></button>
+                            <button type="button" class="power-key" data-copy="ˣ" aria-label="Copy Superscript x"><span class="power-glyph">ˣ</span><span class="power-name">Superscript x</span></button>
+                            <button type="button" class="power-key" data-copy="ʸ" aria-label="Copy Superscript y"><span class="power-glyph">ʸ</span><span class="power-name">Superscript y</span></button>
+                            <button type="button" class="power-key" data-copy="⁽" aria-label="Copy Superscript left parenthesis"><span class="power-glyph">⁽</span><span class="power-name">Superscript left parenthesis</span></button>
+                            <button type="button" class="power-key" data-copy="⁾" aria-label="Copy Superscript right parenthesis"><span class="power-glyph">⁾</span><span class="power-name">Superscript right parenthesis</span></button>
+                            <button type="button" class="power-key" data-copy="×" aria-label="Copy Multiplication sign"><span class="power-glyph">×</span><span class="power-name">Multiplication sign</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4"><div class="col-12"><section class="info-panel p-3 p-md-4">
+                    <h2 class="h4">How to copy and paste powers</h2>
+                    <p>Click a power button or generate your own notation, then paste it into a document, message or social media post. These are Unicode text characters, not images or formatted HTML. Font and platform support may vary.</p>
+                    <h3 class="h5">How do I type 10 to the power of 6?</h3>
+                    <p>Copy <strong>10⁶</strong> above, or type <code>6</code> or <code>10^6</code> into the generator. Ten to the sixth power equals 1,000,000.</p>
+                    <h3 class="h5">How do I copy a negative exponent?</h3>
+                    <p>Choose a negative power such as <strong>10⁻³</strong> or enter <code>-3</code>. A negative exponent represents a reciprocal: 10⁻³ = 1/1000 = 0.001.</p>
+                    <h3 class="h5">How do I write scientific notation?</h3>
+                    <p>Turn on the multiplication-sign switch to copy <strong>×10⁶</strong> after a coefficient. Or enter a complete expression such as <code>6.02e23</code> to generate <strong>6.02 × 10²³</strong>. The tool preserves the coefficient as typed; it does not normalise or calculate it.</p>
+                    <h3 class="h5">Related tools</h3>
+                    <p class="mb-0"><a href="/symbols_pages/mathematics_symbols.html">Mathematical symbols</a> · <a href="/symbols_pages/fraction_gen.html">Fraction generator</a> · <a href="/phys_pages/x0_sig_fig.html">Significant figures</a> · <a href="/symbols.html">All symbols and icons</a></p>
+                </section></div></div>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+    <div id="footer-container"></div>
+    <script src="/scripts/symbols/symbols_powers.js" defer></script>
+</body>
+</html>
