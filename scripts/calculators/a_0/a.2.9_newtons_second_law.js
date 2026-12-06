@@ -7,463 +7,599 @@ import {
 } from "../../utils/units.js";
 
 import {
-  calculateSigFigs,
   findLeastSigFigs,
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-// ========================================
-// CELESTIAL BODY PRESETS
-// ========================================
-// Approximate free-fall accelerations in m/s².
-// Strings preserve significant figures.
+import { gravityByName as planets } from "../../utils/gravity_presets.js";
 
-const planets = {
-  e: ["Earth", "9.807"],
-  me: ["Mercury", "3.70"],
-  ve: ["Venus", "8.87"],
-  ma: ["Mars", "3.71"],
-  ju: ["Jupiter", "24.79"],
-  sa: ["Saturn", "10.44"],
-  ur: ["Uranus", "8.69"],
-  ne: ["Neptune", "11.15"],
-  pl: ["Pluto", "0.620"],
-  mo: ["Moon", "1.625"],
-  su: ["Sun", "274"],
-  io: ["Io", "1.796"],
-  eu: ["Europa", "1.314"],
-  ga: ["Ganymede", "1.428"],
-  ca: ["Callisto", "1.235"],
-  ti: ["Titan", "1.352"],
-  tr: ["Triton", "0.779"],
+const keys = ["F", "m", "a", "p", "t"];
+
+const names = {
+  F: "Net force",
+  m: "Mass",
+  a: "Acceleration",
+  p: "Change in momentum",
+  t: "Elapsed time",
 };
+
+// ========================================
+// NEWTON'S SECOND LAW PHYSICS ENGINE
+// F = ma; delta p = F delta t.
+// Signed components along one axis.
+// ========================================
+
+function validate(k, n) {
+  if (!Number.isFinite(n)) {
+    throw Error(`${names[k]} must be a finite number.`);
+  }
+
+  if ((k === "m" || k === "t") && n <= 0) {
+    throw Error(
+      `${names[k]} must be positive. Check the signs and values of your inputs.`,
+    );
+  }
+}
+
+export function solveNewton(known) {
+  const values = { ...known };
+
+  const sources = Object.fromEntries(Object.keys(known).map((k) => [k, [k]]));
+
+  const has = (k) => Object.hasOwn(values, k);
+
+  for (const k of keys) {
+    if (has(k)) validate(k, values[k]);
+  }
+
+  function derive(k, n, parents) {
+    validate(k, n);
+
+    if (n === 0 && parents.every((p) => values[p] !== 0)) {
+      throw Error("Result outside the supported numerical range.");
+    }
+
+    values[k] = n === 0 ? 0 : n;
+
+    sources[k] = [...new Set(parents.flatMap((p) => sources[p]))];
+  }
+
+  // ========================================
+  // GENERAL PRODUCT SOLVER
+  // Solve z = x*y, where x is positive.
+  // ========================================
+
+  function product(z, x, y) {
+    if (has(x) && has(y)) {
+      const expected = values[x] * values[y];
+
+      if (!Number.isFinite(expected) || (expected === 0 && values[y] !== 0)) {
+        throw Error("Result outside the supported numerical range.");
+      }
+
+      if (!has(z)) {
+        derive(z, expected, [x, y]);
+      } else if (
+        Math.abs(values[z] - expected) >
+        1e-9 * Math.max(Math.abs(values[z]), Math.abs(expected))
+      ) {
+        throw Error(
+          `Inconsistent values: check ${names[z].toLowerCase()}, ${names[x].toLowerCase()} and ${names[y].toLowerCase()}. Clear one known value to calculate it.`,
+        );
+      }
+    } else if (has(z) && has(x)) {
+      derive(y, values[z] / values[x], [z, x]);
+    } else if (has(z) && has(y)) {
+      if (values[y] === 0) {
+        if (values[z] !== 0) {
+          throw Error(
+            `Non-zero ${names[z].toLowerCase()} is impossible with zero ${names[y].toLowerCase()}.`,
+          );
+        }
+
+        // Zero divided by zero
+        // is undetermined.
+      } else {
+        derive(x, values[z] / values[y], [z, y]);
+      }
+    } else if (has(y) && values[y] === 0) {
+      derive(z, 0, [y]);
+    } else if (has(z) && values[z] === 0) {
+      derive(y, 0, [z]);
+    }
+  }
+
+  // ========================================
+  // SOLVE BOTH LINKED EQUATIONS
+  // Do not round intermediate results.
+  // ========================================
+
+  let count;
+
+  do {
+    count = Object.keys(values).length;
+
+    product("F", "m", "a");
+
+    product("p", "t", "F");
+  } while (Object.keys(values).length > count);
+
+  return { values, sources };
+}
 
 // ========================================
 // INITIALISE CALCULATOR
 // ========================================
 
-function initialise() {
-  const byId = (id) => document.getElementById(id);
+export function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("newtonForm");
+
+  const sig = $("sigFigCheckbox");
+
+  const planet = $("newtonPlanet");
+
+  const sign = $("newtonSign");
 
   const fields = {
-    F: byId("inputF"),
-    m: byId("inputM"),
-    a: byId("inputG"),
-    p: byId("inputDeltaP"),
-    t: byId("inputT"),
+    F: $("inputF"),
+
+    m: $("inputM"),
+
+    a: $("inputG"),
+
+    p: $("inputDeltaP"),
+
+    t: $("inputT"),
   };
 
   const units = {
-    F: byId("unitForce"),
-    m: byId("unitMass"),
-    a: byId("unitGravity"),
-    p: byId("unitMomentum"),
-    t: byId("unitTime"),
+    F: $("unitForce"),
+
+    m: $("unitMass"),
+
+    a: $("unitGravity"),
+
+    p: $("unitMomentum"),
+
+    t: $("unitTime"),
   };
 
   const base = {
     F: "N",
+
     m: "kg",
+
     a: "ms2",
+
     p: "kg_m_s",
+
     t: "s",
   };
 
   const converters = {
     F: convertForce,
+
     m: convertMass,
+
     a: convertAcceleration,
+
     p: convertMomentum,
+
     t: convertTime,
   };
 
-  const names = {
-    F: "Net force",
-    m: "Mass",
-    a: "Acceleration",
-    p: "Change in momentum",
-    t: "Time interval",
-  };
+  const locked = new Set();
 
-  const keys = Object.keys(fields);
-
-  const sig = byId("sigFigCheckbox");
-  const status = byId("newtonStatus");
-
-  const calculated = new Set();
-
-  const isPlanet = () => Object.hasOwn(planets, units.a.value);
-
-  const read = (key) => fields[key].value.trim();
-
-  let previousUnit = units.a.value;
+  const cache = {};
 
   // ========================================
-  // STATUS MESSAGES
+  // SOLUTION STATUS AND WARNINGS
   // ========================================
 
-  function message(text, error = false) {
-    status.textContent = text;
+  function message(text, kind = "") {
+    const error = kind === "error";
 
-    status.classList.toggle("text-danger", error);
+    const caution = kind === "warning";
 
-    status.classList.toggle("text-muted", !error);
+    const attention = error || caution;
+
+    const box = $("newtonStatusBox");
+
+    const warning = $("newtonWarning");
+
+    $("newtonStatus").textContent = text;
+
+    $("newtonStatusHeading").textContent = error
+      ? "Solution status: check your inputs"
+      : caution
+        ? "Solution status: insufficient information"
+        : "Solution status";
+
+    box.classList.toggle("bg-light", !attention);
+
+    box.classList.toggle("bg-danger-subtle", error);
+
+    box.classList.toggle("border-danger", error);
+
+    box.classList.toggle("bg-warning-subtle", caution);
+
+    box.classList.toggle("border-warning", caution);
+
+    box.classList.toggle("border-2", attention);
+
+    $("newtonStatus").classList.toggle("fw-semibold", attention);
+
+    warning.hidden = !attention;
+
+    warning.className = caution
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
+
+    $("newtonWarningHeading").textContent = caution
+      ? "No unique solution"
+      : "Check your inputs";
+
+    $("newtonWarningText").textContent = attention ? text : "";
+
+    $("newtonCopyFeedback").textContent = "";
+
+    // Calculated acceleration cannot
+    // also be a planetary preset.
+
+    planet.disabled = locked.has("a");
+
+    sign.disabled = locked.has("a");
+
+    if (locked.has("a")) {
+      planet.value = "";
+    }
   }
 
   // ========================================
-  // CLEAR PREVIOUS CALCULATED RESULTS
+  // UNIT CONVERSIONS AND VALIDATION
+  // ========================================
+
+  function convert(k, n, from, to) {
+    const result = converters[k](n, from, to);
+
+    if (!Number.isFinite(result) || (n !== 0 && result === 0)) {
+      throw Error("Value outside the supported numerical range.");
+    }
+
+    return result;
+  }
+
+  function read(k) {
+    const text = fields[k].value
+
+      .trim()
+
+      .replace(/−/g, "-");
+
+    const unit = units[k].value;
+
+    if (!text) {
+      delete cache[k];
+
+      return null;
+    }
+
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
+    }
+
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
+
+    const n = Number(text);
+
+    validate(k, n);
+
+    if (n === 0 && /[1-9]/.test(text.split(/[eE]/)[0])) {
+      throw Error("Value outside the supported numerical range.");
+    }
+
+    return (cache[k] = {
+      text,
+
+      unit,
+
+      raw: text,
+
+      si: convert(k, n, unit, base[k]),
+    });
+  }
+
+  // ========================================
+  // CLEAR OLD RESULTS
   // ========================================
 
   function clearResults() {
-    for (const key of calculated) {
-      fields[key].value = "";
-      fields[key].readOnly = false;
+    for (const k of locked) {
+      fields[k].value = "";
+
+      fields[k].readOnly = false;
+
+      fields[k].classList.remove("calculated-value");
+
+      delete cache[k];
     }
 
-    calculated.clear();
-
-    fields.a.readOnly = isPlanet();
+    locked.clear();
   }
 
   // ========================================
-  // UNIT CONVERSIONS
+  // MAIN CALCULATION
   // ========================================
 
-  function convert(key, value, toSI) {
-    const unit = key === "a" && isPlanet() ? "ms2" : units[key].value;
+  function calculate() {
+    clearResults();
 
-    return converters[key](
-      value,
-      toSI ? unit : base[key],
-      toSI ? base[key] : unit,
-    );
+    try {
+      const entries = {};
+
+      const known = {};
+
+      for (const k of keys) {
+        const entry = read(k);
+
+        if (!entry) continue;
+
+        entries[k] = entry;
+
+        known[k] = entry.si;
+      }
+
+      const { values, sources } = solveNewton(known);
+
+      // ====================================
+      // DISPLAY CALCULATED QUANTITIES
+      // ====================================
+
+      for (const k of keys) {
+        if (Object.hasOwn(known, k) || !Object.hasOwn(values, k)) continue;
+
+        const n = convert(
+          k,
+
+          values[k],
+
+          base[k],
+
+          units[k].value,
+        );
+
+        const digits = Math.min(
+          15,
+
+          findLeastSigFigs(sources[k].map((p) => entries[p].raw)),
+        );
+
+        fields[k].value =
+          n === 0
+            ? "0"
+            : sig.checked && digits
+              ? formatToSigFigs(n, digits)
+              : formatPlainNumber(n);
+
+        fields[k].readOnly = true;
+
+        fields[k].classList.add("calculated-value");
+
+        locked.add(k);
+      }
+
+      // ====================================
+      // EXPLAIN THE PHYSICAL SOLUTION
+      // ====================================
+
+      const missing = keys.filter((k) => !Object.hasOwn(values, k));
+
+      if (!missing.length) {
+        message(
+          "All quantities determined. Signed force, acceleration and momentum change refer to the same chosen axis.",
+        );
+      } else if (
+        values.F === 0 &&
+        missing.some((k) => k === "m" || k === "t")
+      ) {
+        message(
+          "Zero net force implies zero acceleration and zero change in momentum. These zero values cannot uniquely determine mass or elapsed time. Enter an independent value if needed.",
+
+          "warning",
+        );
+      } else {
+        message(
+          (locked.size
+            ? "Calculated all quantities currently possible. "
+            : "Enter independent known quantities. ") +
+            "Still undetermined: " +
+            missing.map((k) => names[k].toLowerCase()).join(", ") +
+            ".",
+        );
+      }
+    } catch (error) {
+      clearResults();
+
+      message(error.message, "error");
+    }
   }
 
   // ========================================
-  // NUMERIC VALIDATION
+  // FREE-FALL PRESETS
   // ========================================
 
-  function parse(raw) {
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) {
-      return NaN;
-    }
+  planet.replaceChildren(
+    new Option("Choose a celestial body", ""),
 
-    return Number(raw);
+    ...Object.entries(planets).map(
+      ([name, value]) =>
+        new Option(
+          `${name} (${value} m s⁻²)`,
+
+          name,
+        ),
+    ),
+  );
+
+  function applyPlanet() {
+    if (locked.has("a") || !Object.hasOwn(planets, planet.value)) return;
+
+    fields.a.value = (sign.value === "-" ? "-" : "") + planets[planet.value];
+
+    units.a.value = "ms2";
+
+    delete cache.a;
+
+    calculate();
+  }
+
+  planet.addEventListener("change", applyPlanet);
+
+  sign.addEventListener("change", applyPlanet);
+
+  // ========================================
+  // INPUT AND UNIT EVENTS
+  // ========================================
+
+  for (const k of keys) {
+    fields[k].addEventListener("input", () => {
+      if (locked.has(k)) return;
+
+      delete cache[k];
+
+      // Recognise typed planet names,
+      // including negative acceleration.
+
+      if (k === "a") {
+        const text = fields.a.value
+
+          .trim()
+
+          .replace(/−/g, "-");
+
+        const name = Object.keys(planets).find(
+          (p) => p.toLowerCase() === text.replace(/^[+-]/, "").toLowerCase(),
+        );
+
+        if (name) {
+          planet.value = name;
+
+          sign.value = text.startsWith("-") ? "-" : "+";
+
+          return applyPlanet();
+        }
+
+        planet.value = "";
+
+        sign.value = text.startsWith("-") ? "-" : "+";
+      }
+
+      calculate();
+    });
+
+    // ====================================
+    // UNIT CONVERSION
+    // Preserve the physical quantity and
+    // original significant figures.
+    // ====================================
+
+    units[k].addEventListener("change", () => {
+      const entry = cache[k];
+
+      if (
+        !locked.has(k) &&
+        entry &&
+        fields[k].value
+
+          .trim()
+
+          .replace(/−/g, "-") === entry.text
+      ) {
+        try {
+          fields[k].value = formatPlainNumber(
+            convert(
+              k,
+
+              entry.si,
+
+              base[k],
+
+              units[k].value,
+            ),
+          );
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (error) {
+          units[k].value = entry.unit;
+
+          return message(error.message, "error");
+        }
+      }
+
+      if (k === "a") {
+        planet.value = "";
+      }
+
+      calculate();
+    });
+
+    // ====================================
+    // CLICK TO COPY CALCULATED VALUES
+    // ====================================
+
+    fields[k].addEventListener("click", async () => {
+      if (!locked.has(k)) return;
+
+      try {
+        await navigator.clipboard.writeText(fields[k].value);
+
+        $("newtonCopyFeedback").textContent = "Value copied.";
+      } catch {
+        fields[k].select();
+
+        $("newtonCopyFeedback").textContent =
+          "Value selected. Press Ctrl+C to copy.";
+      }
+    });
   }
 
   // ========================================
   // SIGNIFICANT FIGURES
   // ========================================
 
-  function format(value, raws) {
-    if (value === 0) return "0";
-
-    if (!sig.checked) {
-      return formatPlainNumber(value);
-    }
-
-    const digits = Math.min(15, findLeastSigFigs(raws));
-
-    if (!digits) {
-      return formatPlainNumber(value);
-    }
-
-    const text = formatToSigFigs(value, digits);
-
-    return calculateSigFigs(text) === digits
-      ? text
-      : value.toExponential(digits - 1);
-  }
-
-  // ========================================
-  // MAIN CALCULATION ENGINE
-  // ========================================
-
-  function calculate() {
-    clearResults();
-
-    const values = {};
-    const sources = {};
-    const raw = {};
-
-    const has = (key) => Object.hasOwn(values, key);
-
-    try {
-      // Read and validate all known inputs.
-
-      for (const key of keys) {
-        if (!read(key)) continue;
-
-        raw[key] = read(key);
-
-        const n = parse(raw[key]);
-
-        if (!Number.isFinite(n)) {
-          throw Error(`${names[key]} must be a valid number.`);
-        }
-
-        if ((key === "m" || key === "t") && n <= 0) {
-          throw Error(`${names[key]} must be greater than zero.`);
-        }
-
-        const si = convert(key, n, true);
-
-        if (!Number.isFinite(si) || (n !== 0 && si === 0)) {
-          throw Error("Value outside the supported numeric range.");
-        }
-
-        values[key] = si;
-        sources[key] = [key];
-      }
-
-      // Store a newly derived quantity.
-      // Keep track of its original input sources
-      // for significant figure calculations.
-
-      function derive(key, value, parents) {
-        if (!Number.isFinite(value)) {
-          throw Error("Result outside the supported numeric range.");
-        }
-
-        if ((key === "m" || key === "t") && value <= 0) {
-          throw Error(
-            `${names[key]} must be greater than zero. Check the signs and values.`,
-          );
-        }
-
-        if (value === 0 && parents.every((k) => values[k] !== 0)) {
-          throw Error("Result outside the supported numeric range.");
-        }
-
-        values[key] = value;
-
-        sources[key] = [...new Set(parents.flatMap((k) => sources[k]))];
-      }
-
-      // ====================================
-      // GENERAL PRODUCT SOLVER
-      // ====================================
-      //
-      // Solves z = x × y.
-      //
-      // x is always strictly positive:
-      // either mass or elapsed time.
-
-      function product(z, x, y) {
-        if (has(x) && has(y)) {
-          const expected = values[x] * values[y];
-
-          if (
-            !Number.isFinite(expected) ||
-            (expected === 0 && values[y] !== 0)
-          ) {
-            throw Error("Result outside the supported numeric range.");
-          }
-
-          if (!has(z)) {
-            derive(z, expected, [x, y]);
-          } else if (
-            Math.abs(values[z] - expected) >
-            1e-9 * Math.max(Math.abs(values[z]), Math.abs(expected))
-          ) {
-            throw Error(
-              `Inconsistent values: check ${names[z]}, ${names[x]} and ${names[y]}.`,
-            );
-          }
-        } else if (has(z) && has(x)) {
-          derive(y, values[z] / values[x], [z, x]);
-        } else if (has(z) && has(y)) {
-          if (values[y] === 0) {
-            if (values[z] !== 0) {
-              throw Error(
-                `Non-zero ${names[z].toLowerCase()} is inconsistent with zero ${names[y].toLowerCase()}.`,
-              );
-            }
-
-            // 0 = x × 0
-            // x cannot be uniquely determined.
-          } else {
-            derive(x, values[z] / values[y], [z, y]);
-          }
-        } else if (has(y) && values[y] === 0) {
-          derive(z, 0, [y]);
-        } else if (has(z) && values[z] === 0) {
-          derive(y, 0, [z]);
-        }
-      }
-
-      // ====================================
-      // SOLVE BOTH PHYSICAL EQUATIONS
-      // ====================================
-      //
-      // F = ma
-      // Δp = FΔt
-      //
-      // Repeat until no new quantity
-      // can be calculated.
-      //
-      // Intermediate values are not rounded.
-
-      let count;
-
-      do {
-        count = Object.keys(values).length;
-
-        product("F", "m", "a");
-        product("p", "t", "F");
-      } while (Object.keys(values).length > count);
-
-      // ====================================
-      // PREPARE CALCULATED RESULTS
-      // ====================================
-
-      const outputs = {};
-
-      for (const key of keys) {
-        if (!has(key) || Object.hasOwn(raw, key)) {
-          continue;
-        }
-
-        const display = convert(key, values[key], false);
-
-        if (!Number.isFinite(display) || (values[key] !== 0 && display === 0)) {
-          throw Error("Result outside the supported numeric range.");
-        }
-
-        outputs[key] = format(
-          display,
-          sources[key].map((k) => raw[k]),
-        );
-      }
-
-      // Only lock quantities that have
-      // actually been determined.
-
-      for (const [key, text] of Object.entries(outputs)) {
-        fields[key].value = text;
-        fields[key].readOnly = true;
-
-        calculated.add(key);
-      }
-
-      const remaining = keys.filter((k) => !has(k));
-
-      message(
-        remaining.length
-          ? (calculated.size ? "Calculated what is possible. " : "") +
-              "Enter more independent values if needed. Undetermined fields remain editable."
-          : "All quantities determined. Edit a known value to recalculate.",
-      );
-    } catch (error) {
-      message(error.message, true);
-    }
-  }
-
-  // ========================================
-  // CELESTIAL BODY SELECTION
-  // ========================================
-
-  function selectPlanet(key) {
-    clearResults();
-
-    units.a.value = key;
-    previousUnit = key;
-
-    fields.a.value = planets[key][1];
-    fields.a.readOnly = true;
-
-    calculate();
-  }
-
-  // ========================================
-  // INPUT EVENTS
-  // ========================================
-
-  for (const key of keys) {
-    fields[key].addEventListener("input", () => {
-      // Recognise planet names typed
-      // directly into acceleration.
-
-      if (key === "a") {
-        const word = read("a").toLowerCase();
-
-        const match = Object.keys(planets).find(
-          (p) => planets[p][0].toLowerCase() === word,
-        );
-
-        if (match) {
-          selectPlanet(match);
-          return;
-        }
-      }
-
-      calculate();
-    });
-
-    // Click a calculated value to copy it.
-
-    fields[key].addEventListener("click", async () => {
-      if (!fields[key].readOnly || !read(key)) return;
-
-      try {
-        await navigator.clipboard.writeText(fields[key].value);
-
-        message(`${names[key]} copied to clipboard.`);
-      } catch {
-        fields[key].select();
-
-        message("Value selected. Press Ctrl+C to copy.");
-      }
-    });
-
-    if (key !== "a") {
-      units[key].addEventListener("change", calculate);
-    }
-  }
-
-  // ========================================
-  // ACCELERATION UNIT EVENTS
-  // ========================================
-
-  units.a.addEventListener("change", () => {
-    if (isPlanet()) {
-      selectPlanet(units.a.value);
-      return;
-    }
-
-    if (Object.hasOwn(planets, previousUnit)) {
-      fields.a.value = "";
-    }
-
-    previousUnit = units.a.value;
-
-    fields.a.readOnly = false;
-
-    calculate();
-  });
-
   sig.addEventListener("change", calculate);
 
-  byId("gravityForm").addEventListener("submit", (event) => {
-    event.preventDefault();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
     calculate();
   });
 
   // ========================================
-  // CLEAR CALCULATOR
+  // RESET CALCULATOR
   // ========================================
 
-  byId("clearButton").addEventListener("click", () => {
-    calculated.clear();
+  $("clearButton").addEventListener("click", () => {
+    clearResults();
 
-    for (const key of keys) {
-      fields[key].value = "";
-      fields[key].readOnly = false;
-      units[key].value = base[key];
+    form.reset();
+
+    for (const k of keys) {
+      units[k].value = base[k];
+
+      delete cache[k];
     }
 
-    previousUnit = base.a;
+    planet.value = "";
+
+    sign.value = "+";
 
     calculate();
 
@@ -474,42 +610,31 @@ function initialise() {
   // RENDER EQUATIONS
   // ========================================
 
-  const equations = [
-    String.raw`F_{\mathrm{net}} = ma = \frac{\Delta p}{\Delta t}`,
-    String.raw`m = \frac{F_{\mathrm{net}}}{a}`,
-    String.raw`a = \frac{F_{\mathrm{net}}}{m}`,
-    String.raw`\Delta p = F_{\mathrm{net}}\Delta t`,
-    String.raw`\Delta t = \frac{\Delta p}{F_{\mathrm{net}}}`,
-  ];
+  [
+    String.raw`F=ma`,
 
-  equations.forEach((equation, i) => {
-    const el = byId(`equation${i + 1}`);
+    String.raw`m=\frac{F}{a}`,
+
+    String.raw`a=\frac{F}{m}`,
+
+    String.raw`\Delta p=F\Delta t`,
+
+    String.raw`F=\frac{\Delta p}{\Delta t}`,
+
+    String.raw`\Delta t=\frac{\Delta p}{F}`,
+  ].forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
 
     if (window.katex) {
-      window.katex.render(equation, el, {
+      window.katex.render(eq, el, {
         displayMode: true,
+
         throwOnError: false,
       });
     } else {
-      el.textContent = equation;
+      el.textContent = eq;
     }
   });
 
-  // Initial calculator state.
-
-  if (isPlanet()) {
-    selectPlanet(units.a.value);
-  } else {
-    calculate();
-  }
-}
-
-// ========================================
-// START CALCULATOR
-// ========================================
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialise, { once: true });
-} else {
-  initialise();
+  calculate();
 }

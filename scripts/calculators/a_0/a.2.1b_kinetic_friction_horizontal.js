@@ -10,735 +10,655 @@ import {
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-import {
-  parseNumericInput,
-  getInvalidNumericFields,
-} from "../../utils/number_input.js";
+import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const massInput = document.getElementById("inputM");
-  const normalInput = document.getElementById("inputN");
-  const motionSelect = document.getElementById("inputMotion");
-  const appliedForceInput = document.getElementById("inputFApp");
-  const appliedForceDirectionSelect = document.getElementById("inputForceDirection");
-  const muKInput = document.getElementById("inputMuK");
-  const accelerationInput = document.getElementById("inputA");
-  const accelerationDirectionSelect = document.getElementById("inputADirection");
-  const gravityInput = document.getElementById("inputG");
+// ========================================
+// KINETIC FRICTION PHYSICS ENGINE
+// Right is positive.
+// Friction opposes the current velocity.
+// ========================================
 
-  const weightOutput = document.getElementById("outputW");
-  const fkOutput = document.getElementById("outputFk");
-  const fNetOutput = document.getElementById("outputFNet");
-  const accelerationOutput = document.getElementById("outputA");
-  const motionState = document.getElementById("motionState");
+export function solveKinetic(m, N, direction, F, mu, a) {
+  if (
+    ![m, N].every((x) => Number.isFinite(x) && x > 0) ||
+    ![1, -1].includes(direction)
+  ) {
+    throw Error("Mass and normal force must be positive.");
+  }
 
-  const unitMassSelect = document.getElementById("unitMass");
-  const unitNormalSelect = document.getElementById("unitNormal");
-  const unitAppliedForceSelect = document.getElementById("unitAppliedForce");
-  const unitAccelerationSelect = document.getElementById("unitAcceleration");
-  const unitGravitySelect = document.getElementById("unitGravity");
-  const unitWeightSelect = document.getElementById("unitWeight");
-  const unitFkSelect = document.getElementById("unitFk");
-  const unitFNetSelect = document.getElementById("unitFNet");
-  const unitAccelerationOutSelect = document.getElementById("unitAccelerationOut");
+  if (
+    [F, mu, a].some((x) => x !== null && !Number.isFinite(x)) ||
+    (mu !== null && mu < 0)
+  ) {
+    throw Error("Enter finite values and a non-negative friction coefficient.");
+  }
 
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  const clearButton = document.getElementById("clearButton");
+  const known = [F, mu, a].filter((x) => x !== null).length;
 
-  const editableFieldMap = {
-    m: massInput,
-    N: normalInput,
-    Fapp: appliedForceInput,
-    muK: muKInput,
-    a: accelerationInput,
-    g: gravityInput,
-  };
-
-  const editableUnitMap = {
-    m: unitMassSelect,
-    N: unitNormalSelect,
-    Fapp: unitAppliedForceSelect,
-    a: unitAccelerationSelect,
-    g: unitGravitySelect,
-  };
-
-  const outputFieldMap = {
-    W: weightOutput,
-    Fk: fkOutput,
-    Fnet: fNetOutput,
-    a: accelerationOutput,
-  };
-
-  const outputUnitMap = {
-    W: unitWeightSelect,
-    Fk: unitFkSelect,
-    Fnet: unitFNetSelect,
-    a: unitAccelerationOutSelect,
-  };
-
-  const convertToBase = {
-    m: (value, unit) => convertMass(value, unit, "kg"),
-    N: (value, unit) => convertForce(value, unit, "N"),
-    Fapp: (value, unit) => convertForce(value, unit, "N"),
-    a: (value, unit) => convertAcceleration(value, unit, "ms2"),
-    g: (value, unit) => convertAcceleration(value, unit, "ms2"),
-    W: (value, unit) => convertForce(value, unit, "N"),
-    Fk: (value, unit) => convertForce(value, unit, "N"),
-    Fnet: (value, unit) => convertForce(value, unit, "N"),
-  };
-
-  const convertFromBase = {
-    m: (value, unit) => convertMass(value, "kg", unit),
-    N: (value, unit) => convertForce(value, "N", unit),
-    Fapp: (value, unit) => convertForce(value, "N", unit),
-    a: (value, unit) => convertAcceleration(value, "ms2", unit),
-    g: (value, unit) => convertAcceleration(value, "ms2", unit),
-    W: (value, unit) => convertForce(value, "N", unit),
-    Fk: (value, unit) => convertForce(value, "N", unit),
-    Fnet: (value, unit) => convertForce(value, "N", unit),
-  };
-
-  let rawInputStrings = {
-    m: "",
-    N: "",
-    Fapp: "",
-    muK: "",
-    a: "",
-    g: gravityInput.value,
-  };
-
-  let calculatedValuesBase = null;
-  let linkedSource = null;
-
-  clearButton.addEventListener("click", clearAll);
-
-  function clearAll() {
-    massInput.value = "";
-    normalInput.value = "";
-    appliedForceInput.value = "";
-    muKInput.value = "";
-    accelerationInput.value = "";
-    gravityInput.value = "9.81";
-    unitGravitySelect.value = "ms2";
-    motionSelect.value = "right";
-    appliedForceDirectionSelect.value = "right";
-    accelerationDirectionSelect.value = "right";
-
-    Object.keys(editableUnitMap).forEach((key) => {
-      editableFieldMap[key].dataset.unit = editableUnitMap[key].value;
-    });
-
-    [massInput, normalInput, appliedForceInput, muKInput, accelerationInput].forEach((input) => {
-      input.dataset.autofilled = "false";
-    });
-    linkedSource = null;
-
-    rawInputStrings = {
-      m: "",
-      N: "",
-      Fapp: "",
-      muK: "",
-      a: "",
-      g: gravityInput.value,
+  if (known < 2) {
+    return {
+      F,
+      mu,
+      a,
+      fk: mu === null ? null : mu * N,
+      net: null,
+      complete: false,
     };
-
-    calculatedValuesBase = null;
-    removeExistingTooltips();
-    clearOutputs();
-    calculate();
   }
 
-  function clearOutputs() {
-    Object.values(outputFieldMap).forEach((field) => {
-      field.value = "";
+  // Solve the missing quantity.
+
+  if (F === null) {
+    F = m * a + direction * mu * N;
+  } else if (mu === null) {
+    mu = (direction * (F - m * a)) / N;
+
+    if (mu < 0) {
+      throw Error(
+        "These inputs require a negative kinetic friction coefficient. Check the force and acceleration directions.",
+      );
+    }
+  } else if (a === null) {
+    a = (F - direction * mu * N) / m;
+  }
+
+  const fk = mu * N;
+  const net = F - direction * fk;
+
+  if (![F, mu, a, fk, net, m * a].every(Number.isFinite)) {
+    throw Error("Result outside the supported numeric range.");
+  }
+
+  // Check Newton's second law.
+
+  const tolerance =
+    64 * Number.EPSILON * Math.max(Math.abs(F), fk, Math.abs(m * a));
+
+  if (Math.abs(net - m * a) > tolerance) {
+    throw Error(
+      "Applied force, friction and acceleration do not satisfy Newton's second law. Clear one quantity to calculate it, or check the values and directions.",
+    );
+  }
+
+  return {
+    F,
+    mu,
+    a,
+    fk,
+    net,
+    complete: true,
+  };
+}
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+export function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("kineticFrictionForm");
+
+  const fields = {
+    m: $("inputM"),
+    N: $("inputN"),
+    F: $("inputFApp"),
+    mu: $("inputMuK"),
+    a: $("inputA"),
+    g: $("inputG"),
+  };
+
+  const units = {
+    m: $("unitMass"),
+    N: $("unitNormal"),
+    F: $("unitAppliedForce"),
+    a: $("unitAcceleration"),
+    g: $("unitGravity"),
+  };
+
+  const base = {
+    m: "kg",
+    N: "N",
+    F: "N",
+    a: "ms2",
+    g: "ms2",
+  };
+
+  const converters = {
+    m: convertMass,
+    N: convertForce,
+    F: convertForce,
+    a: convertAcceleration,
+    g: convertAcceleration,
+  };
+
+  const names = {
+    m: "Mass",
+    N: "Normal force",
+    F: "Applied force magnitude",
+    mu: "Kinetic friction coefficient",
+    a: "Acceleration magnitude",
+    g: "Gravity",
+  };
+
+  const directions = {
+    F: $("inputForceDirection"),
+    a: $("inputADirection"),
+  };
+
+  const outputs = {
+    outputW: ["N", "unitWeight"],
+    outputFk: ["N", "unitFk"],
+    outputFNet: ["N", "unitFNet"],
+    outputA: ["a", "unitAccelerationOut"],
+  };
+
+  const derived = new Set();
+
+  const cache = {};
+
+  const sig = $("sigFigCheckbox");
+
+  let source = null;
+
+  // ========================================
+  // SOLUTION STATUS AND WARNINGS
+  // ========================================
+
+  function message(text, error = false) {
+    $("motionState").textContent = text;
+
+    $("motionStateHeading").textContent = error
+      ? "Solution status: check your inputs"
+      : "Solution status";
+
+    const box = $("motionStateWrapper");
+
+    box.classList.toggle("bg-light", !error);
+
+    for (const cls of ["bg-danger-subtle", "border-danger", "border-2"]) {
+      box.classList.toggle(cls, error);
+    }
+
+    $("motionState").classList.toggle("fw-semibold", error);
+
+    $("kineticWarning").hidden = !error;
+
+    $("kineticWarningText").textContent = error ? text : "";
+
+    $("kineticCopyFeedback").textContent = "";
+  }
+
+  // ========================================
+  // UNIT CONVERSIONS
+  // ========================================
+
+  function convert(k, n, from, to) {
+    const value = converters[k](n, from, to);
+
+    if (!Number.isFinite(value) || (n !== 0 && value === 0)) {
+      throw Error("Value outside the supported numeric range.");
+    }
+
+    return value;
+  }
+
+  // ========================================
+  // READ AND VALIDATE INPUT
+  // ========================================
+
+  function read(k) {
+    const text = fields[k].value.trim().replace(/−/g, "-");
+
+    const unit = units[k]?.value ?? "";
+
+    if (!text) {
+      delete cache[k];
+      return null;
+    }
+
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
+    }
+
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
+
+    const n = Number(text);
+
+    const positive = ["m", "N", "g"].includes(k);
+
+    if (
+      !Number.isFinite(n) ||
+      n < 0 ||
+      (n === 0 && (positive || /[1-9]/.test(text.split(/[eE]/)[0])))
+    ) {
+      throw Error(
+        `${names[k]} must be ${positive ? "positive" : "non-negative"} and within the supported numeric range.`,
+      );
+    }
+
+    const si = units[k] ? convert(k, n, unit, base[k]) : n;
+
+    return (cache[k] = {
+      text,
+      unit,
+      si,
+      raw: text,
     });
-    motionState.textContent = "Awaiting inputs.";
   }
 
-  function removeExistingTooltips() {
-    document.querySelectorAll(".copy-tooltip").forEach((tooltip) => tooltip.remove());
-  }
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
 
-  function showTooltip(message, element) {
-    removeExistingTooltips();
+  function format(n, raws) {
+    if (n === null) return "";
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(255, 0, 0, 0.8)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-
-    document.body.appendChild(tooltip);
-
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        tooltip.remove();
-      }
-    }, 5000);
-  }
-
-  function parseInputValue(str) {
-    return parseNumericInput(str);
-  }
-
-  function signFromDirection(direction) {
-    if (direction === "right") return 1;
-    if (direction === "left") return -1;
-    return 0;
-  }
-
-  function directionFromSign(value) {
-    const tol = 1e-10;
-    if (Math.abs(value) <= tol) return "zero";
-    return value > 0 ? "right" : "left";
-  }
-
-  function getSolverTarget() {
-    const trio = ["Fapp", "muK", "a"];
-    const autofilledTargets = trio.filter((key) => editableFieldMap[key].dataset.autofilled === "true");
-
-    if (autofilledTargets.length === 1) {
-      return autofilledTargets[0];
+    if (!Number.isFinite(n)) {
+      throw Error("Result outside the supported numeric range.");
     }
 
-    const blankTargets = trio.filter((key) => editableFieldMap[key].value.trim() === "");
-    if (blankTargets.length === 1) {
-      return blankTargets[0];
+    if (n === 0) return "0";
+
+    const digits = Math.min(15, findLeastSigFigs(raws));
+
+    return sig.checked && digits
+      ? formatToSigFigs(n, digits)
+      : formatPlainNumber(n);
+  }
+
+  // ========================================
+  // CLEAR PREVIOUS CALCULATED VALUES
+  // ========================================
+
+  function clearResults() {
+    for (const k of derived) {
+      fields[k].value = "";
+
+      fields[k].classList.remove("calculated-value");
+
+      delete cache[k];
     }
 
-    return null;
-  }
+    derived.clear();
 
-  function getLeastSigFigsFromKnownInputs() {
-    const derivedKey = linkedSource === "m" ? "N" : linkedSource === "N" ? "m" : null;
-    const solverTarget = getSolverTarget();
-
-    const knownRawInputs = Object.entries(rawInputStrings)
-      .filter(([key, value]) => key !== derivedKey && key !== solverTarget && value.trim() !== "")
-      .map(([, value]) => value);
-
-    return findLeastSigFigs(knownRawInputs);
-  }
-
-  function formatOutput(value, key) {
-    if (!Number.isFinite(value)) return "";
-
-    const selectedUnit = outputUnitMap[key].value;
-    const convertedValue = convertFromBase[key](value, selectedUnit);
-    const leastSigFigs = getLeastSigFigsFromKnownInputs();
-
-    return sigFigCheckbox.checked && leastSigFigs > 0
-      ? formatToSigFigs(convertedValue, leastSigFigs)
-      : formatPlainNumber(convertedValue);
-  }
-
-  function formatLinkedValue(value, key, sourceKeys) {
-    if (!Number.isFinite(value)) return "";
-
-    const selectedUnit = editableUnitMap[key].value;
-    const convertedValue = convertFromBase[key](value, selectedUnit);
-    const sourceInputs = sourceKeys
-      .map((sourceKey) => rawInputStrings[sourceKey])
-      .filter((entry) => entry && entry.trim() !== "");
-
-    const leastSigFigs = findLeastSigFigs(sourceInputs);
-
-    return sigFigCheckbox.checked && leastSigFigs > 0
-      ? formatToSigFigs(convertedValue, leastSigFigs)
-      : formatPlainNumber(convertedValue);
-  }
-
-  function formatSolvedTrioValue(value, key, sourceKeys) {
-    if (!Number.isFinite(value)) return "";
-
-    const selectedUnit = editableUnitMap[key].value;
-    const convertedValue = convertFromBase[key](value, selectedUnit);
-    const sourceInputs = sourceKeys
-      .map((sourceKey) => rawInputStrings[sourceKey])
-      .filter((entry) => entry && entry.trim() !== "");
-
-    const leastSigFigs = findLeastSigFigs(sourceInputs);
-
-    return sigFigCheckbox.checked && leastSigFigs > 0
-      ? formatToSigFigs(convertedValue, leastSigFigs)
-      : formatPlainNumber(convertedValue);
-  }
-
-  function updateLinkedInputs(valuesBase) {
-    if (!Number.isFinite(valuesBase.g) || valuesBase.g <= 0) return;
-
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      const normalBase = valuesBase.m * valuesBase.g;
-      valuesBase.N = normalBase;
-      normalInput.value = formatLinkedValue(normalBase, "N", ["m", "g"]);
-      normalInput.dataset.autofilled = "true";
-      massInput.dataset.autofilled = "false";
-    } else if (linkedSource === "N" && Number.isFinite(valuesBase.N)) {
-      const massBase = valuesBase.N / valuesBase.g;
-      valuesBase.m = massBase;
-      massInput.value = formatLinkedValue(massBase, "m", ["N", "g"]);
-      massInput.dataset.autofilled = "true";
-      normalInput.dataset.autofilled = "false";
-    } else {
-      massInput.dataset.autofilled = "false";
-      normalInput.dataset.autofilled = "false";
+    for (const id of Object.keys(outputs)) {
+      $(id).value = "";
     }
   }
 
-  function syncLinkedPair(valuesBase) {
-    if (!Number.isFinite(valuesBase.g) || valuesBase.g <= 0) {
-      return valuesBase;
+  // ========================================
+  // DISPLAY CALCULATED INPUT FIELDS
+  // ========================================
+
+  function put(k, n, raws) {
+    if (n === null) return;
+
+    fields[k].value = format(
+      units[k] ? convert(k, Math.abs(n), base[k], units[k].value) : n,
+
+      raws,
+    );
+
+    if (directions[k]) {
+      directions[k].value = n === 0 ? "zero" : n > 0 ? "right" : "left";
     }
 
-    if (linkedSource === "m" && Number.isFinite(valuesBase.m)) {
-      valuesBase.N = valuesBase.m * valuesBase.g;
-      return valuesBase;
-    }
+    fields[k].classList.add("calculated-value");
 
-    if (linkedSource === "N" && Number.isFinite(valuesBase.N)) {
-      valuesBase.m = valuesBase.N / valuesBase.g;
-      return valuesBase;
-    }
-
-    if (Number.isFinite(valuesBase.m) && !Number.isFinite(valuesBase.N)) {
-      linkedSource = "m";
-      valuesBase.N = valuesBase.m * valuesBase.g;
-      return valuesBase;
-    }
-
-    if (!Number.isFinite(valuesBase.m) && Number.isFinite(valuesBase.N)) {
-      linkedSource = "N";
-      valuesBase.m = valuesBase.N / valuesBase.g;
-      return valuesBase;
-    }
-
-    return valuesBase;
+    derived.add(k);
   }
 
-  function applySolvedTrioValues(solved) {
-    const solverTarget = solved.solverTarget;
+  // ========================================
+  // DISPLAY OUTPUT VALUES
+  // ========================================
 
-    if (solverTarget === "Fapp" && Number.isFinite(solved.FappMagnitude)) {
-      appliedForceInput.value = formatSolvedTrioValue(solved.FappMagnitude, "Fapp", ["muK", "a", "m", "N", "g"]);
-      appliedForceDirectionSelect.value = solved.FappDirection;
-      appliedForceInput.dataset.autofilled = "true";
-    }
+  function out(id, n, raws) {
+    if (n === null) return;
 
-    if (solverTarget === "muK" && Number.isFinite(solved.muK)) {
-      const leastSigFigs = findLeastSigFigs([rawInputStrings.Fapp, rawInputStrings.a, rawInputStrings.m, rawInputStrings.N, rawInputStrings.g]);
-      muKInput.value = sigFigCheckbox.checked && leastSigFigs > 0
-        ? formatToSigFigs(solved.muK, leastSigFigs)
-        : formatPlainNumber(solved.muK);
-      muKInput.dataset.autofilled = "true";
-    }
+    const [k, unit] = outputs[id];
 
-    if (solverTarget === "a" && Number.isFinite(solved.aMagnitude)) {
-      accelerationInput.value = formatSolvedTrioValue(solved.aMagnitude, "a", ["Fapp", "muK", "m", "N", "g"]);
-      accelerationDirectionSelect.value = solved.aDirection;
-      accelerationInput.dataset.autofilled = "true";
-    }
+    $(id).value = format(
+      convert(k, Math.abs(n), base[k], $(unit).value),
+
+      raws,
+    );
   }
 
-  function describeMotion(solved) {
-    const motionText = solved.motionDirection === "right" ? "to the right" : "to the left";
-    const frictionText = solved.motionDirection === "right" ? "to the left" : "to the right";
+  // ========================================
+  // APPLY DIRECTION CONVENTIONS
+  // ========================================
 
-    if (!Number.isFinite(solved.aSigned)) {
-      return "Enter enough information to analyse the sliding motion.";
+  function signed(k, entry) {
+    if (!entry) return null;
+
+    if (directions[k].value === "zero" && entry.si !== 0) {
+      throw Error(
+        `Choose a direction for the non-zero ${names[k].toLowerCase()}.`,
+      );
     }
 
-    const tol = 1e-10;
-    if (Math.abs(solved.aSigned) <= tol) {
-      return `Sliding ${motionText} at constant speed. Kinetic friction acts ${frictionText}.`;
-    }
-
-    const sameDirection = Math.sign(solved.aSigned) === signFromDirection(solved.motionDirection);
-    if (sameDirection) {
-      return `Sliding ${motionText} and speeding up. Acceleration is ${motionText}. Kinetic friction acts ${frictionText}.`;
-    }
-
-    const accelText = solved.motionDirection === "right" ? "to the left" : "to the right";
-    return `Sliding ${motionText} and slowing down. Acceleration is ${accelText}. Kinetic friction acts ${frictionText}.`;
+    return entry.si * (directions[k].value === "left" ? -1 : 1);
   }
 
-  function solve(valuesBase) {
-    const solved = {
-      m: valuesBase.m,
-      N: valuesBase.N,
-      motionDirection: valuesBase.motionDirection,
-      FappMagnitude: valuesBase.FappMagnitude,
-      FappDirection: valuesBase.FappDirection,
-      muK: valuesBase.muK,
-      aMagnitude: valuesBase.aMagnitude,
-      aDirection: valuesBase.aDirection,
-      g: valuesBase.g,
-      W: NaN,
-      Fk: NaN,
-      Fnet: NaN,
-      aSigned: NaN,
-      state: "Enter mass or normal force to begin.",
-      solverTarget: valuesBase.solverTarget,
-    };
-
-    if (!Number.isFinite(solved.g)) {
-      solved.state = "Enter gravity to continue.";
-      return solved;
-    }
-
-    if (Number.isFinite(solved.m) && !Number.isFinite(solved.N)) {
-      solved.N = solved.m * solved.g;
-    }
-
-    if (!Number.isFinite(solved.m) && Number.isFinite(solved.N)) {
-      solved.m = solved.N / solved.g;
-    }
-
-    if (Number.isFinite(solved.N)) {
-      solved.W = solved.N;
-    } else if (Number.isFinite(solved.m)) {
-      solved.W = solved.m * solved.g;
-      solved.N = solved.W;
-    }
-
-    if (!Number.isFinite(solved.N) || !Number.isFinite(solved.m) || solved.m <= 0) {
-      solved.state = "Enter mass or normal force to calculate kinetic friction.";
-      return solved;
-    }
-
-    const signMotion = signFromDirection(solved.motionDirection);
-    const target = solved.solverTarget;
-
-    const hasKnownFapp = target !== "Fapp" && Number.isFinite(solved.FappMagnitude);
-    const hasKnownMuK = target !== "muK" && Number.isFinite(solved.muK);
-    const hasKnownA = target !== "a" && Number.isFinite(solved.aMagnitude);
-
-    const FappSigned = hasKnownFapp
-      ? (solved.FappDirection === "zero" ? 0 : signFromDirection(solved.FappDirection) * solved.FappMagnitude)
-      : NaN;
-
-    const aSignedKnown = hasKnownA
-      ? (solved.aDirection === "zero" || solved.aMagnitude === 0 ? 0 : signFromDirection(solved.aDirection) * solved.aMagnitude)
-      : NaN;
-
-    if (target === null) {
-      if (!(Number.isFinite(solved.FappMagnitude) && Number.isFinite(solved.muK) && Number.isFinite(solved.aMagnitude))) {
-        solved.state = "Enter any two of applied force, μk, and acceleration. Leave the third blank to solve it.";
-        return solved;
-      }
-
-      const expectedASigned = (FappSigned - signMotion * solved.muK * solved.N) / solved.m;
-      if (Math.abs(expectedASigned - aSignedKnown) > 1e-8) {
-        solved.state = "Those inputs do not agree. Check the force, μk, and acceleration values.";
-        return solved;
-      }
-
-      solved.Fk = solved.muK * solved.N;
-      solved.Fnet = Math.abs(FappSigned - signMotion * solved.Fk);
-      solved.aSigned = aSignedKnown;
-      solved.state = describeMotion(solved);
-      return solved;
-    }
-
-    if (target === "a") {
-      if (!(Number.isFinite(solved.FappMagnitude) && Number.isFinite(solved.muK))) {
-        solved.state = "To solve acceleration, enter the applied force and μk.";
-        return solved;
-      }
-
-      solved.Fk = solved.muK * solved.N;
-      solved.aSigned = (FappSigned - signMotion * solved.Fk) / solved.m;
-      solved.aMagnitude = Math.abs(solved.aSigned);
-      solved.aDirection = directionFromSign(solved.aSigned);
-      solved.Fnet = Math.abs(solved.m * solved.aSigned);
-      solved.state = describeMotion(solved);
-      return solved;
-    }
-
-    if (target === "muK") {
-      if (!(Number.isFinite(solved.FappMagnitude) && Number.isFinite(solved.aMagnitude))) {
-        solved.state = "To solve μk, enter the applied force and acceleration.";
-        return solved;
-      }
-
-      solved.aSigned = aSignedKnown;
-      const muK = ((FappSigned - solved.m * solved.aSigned) * signMotion) / solved.N;
-      if (!Number.isFinite(muK) || muK < -1e-10) {
-        solved.state = "The inputs would require a negative μk, which is not physically valid.";
-        return solved;
-      }
-
-      solved.muK = Math.max(0, muK);
-      solved.Fk = solved.muK * solved.N;
-      solved.Fnet = Math.abs(solved.m * solved.aSigned);
-      solved.state = describeMotion(solved);
-      return solved;
-    }
-
-    if (target === "Fapp") {
-      if (!(Number.isFinite(solved.muK) && Number.isFinite(solved.aMagnitude))) {
-        solved.state = "To solve the applied force, enter μk and acceleration.";
-        return solved;
-      }
-
-      solved.aSigned = aSignedKnown;
-      solved.Fk = solved.muK * solved.N;
-      const FappSignedSolved = solved.m * solved.aSigned + signMotion * solved.Fk;
-      solved.FappMagnitude = Math.abs(FappSignedSolved);
-      solved.FappDirection = directionFromSign(FappSignedSolved);
-      solved.Fnet = Math.abs(solved.m * solved.aSigned);
-      solved.state = describeMotion(solved);
-      return solved;
-    }
-
-    solved.state = "Enter enough information to continue.";
-    return solved;
-  }
-
-  function checkValidity(valuesBase) {
-    if (Number.isFinite(valuesBase.m) && valuesBase.m < 0) {
-      showTooltip("Mass cannot be negative.", massInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.N) && valuesBase.N < 0) {
-      showTooltip("Normal force cannot be negative.", normalInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.FappMagnitude) && valuesBase.FappMagnitude < 0) {
-      showTooltip("Applied force magnitude cannot be negative.", appliedForceInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.muK) && valuesBase.muK < 0) {
-      showTooltip("The kinetic friction coefficient cannot be negative.", muKInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.aMagnitude) && valuesBase.aMagnitude < 0) {
-      showTooltip("Acceleration magnitude cannot be negative.", accelerationInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.g) && valuesBase.g <= 0) {
-      showTooltip("Gravity must be greater than zero.", gravityInput);
-      return false;
-    }
-
-    return true;
-  }
-
-  function displayCalculatedValues() {
-    if (!calculatedValuesBase) {
-      clearOutputs();
-      return;
-    }
-
-    updateLinkedInputs(calculatedValuesBase);
-    applySolvedTrioValues(calculatedValuesBase);
-
-    weightOutput.value = formatOutput(calculatedValuesBase.W, "W");
-    fkOutput.value = formatOutput(calculatedValuesBase.Fk, "Fk");
-    fNetOutput.value = formatOutput(calculatedValuesBase.Fnet, "Fnet");
-    accelerationOutput.value = formatOutput(Math.abs(calculatedValuesBase.aSigned), "a");
-    motionState.textContent = calculatedValuesBase.state;
-  }
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    removeExistingTooltips();
+    clearResults();
 
-    const entered = {
-      m: massInput.value,
-      N: normalInput.value,
-      Fapp: appliedForceInput.value,
-      muK: muKInput.value,
-      a: accelerationInput.value,
-      g: gravityInput.value,
-    };
+    try {
+      const g = read("g");
 
-    const invalidFields = getInvalidNumericFields(entered);
-    if (invalidFields.length > 0) {
-      invalidFields.forEach((key) => {
-        if (editableFieldMap[key]) {
-          showTooltip("Please enter a valid number.", editableFieldMap[key]);
-        }
-      });
-      calculatedValuesBase = null;
-      clearOutputs();
-      return;
-    }
+      const m = source === "m" ? read("m") : null;
 
-    rawInputStrings = { ...entered };
-    const solverTarget = getSolverTarget();
+      const N = source === "N" ? read("N") : null;
 
-    const values = {
-      m: parseInputValue(entered.m),
-      N: parseInputValue(entered.N),
-      Fapp: solverTarget === "Fapp" ? NaN : parseInputValue(entered.Fapp),
-      muK: solverTarget === "muK" ? NaN : parseInputValue(entered.muK),
-      a: solverTarget === "a" ? NaN : parseInputValue(entered.a),
-      g: parseInputValue(entered.g),
-    };
+      const F = read("F");
 
-    const valuesBase = {
-      m: Number.isFinite(values.m) ? convertToBase.m(values.m, unitMassSelect.value) : NaN,
-      N: Number.isFinite(values.N) ? convertToBase.N(values.N, unitNormalSelect.value) : NaN,
-      FappMagnitude: Number.isFinite(values.Fapp) ? convertToBase.Fapp(values.Fapp, unitAppliedForceSelect.value) : NaN,
-      FappDirection: appliedForceDirectionSelect.value,
-      muK: values.muK,
-      aMagnitude: Number.isFinite(values.a) ? convertToBase.a(values.a, unitAccelerationSelect.value) : NaN,
-      aDirection: accelerationDirectionSelect.value,
-      g: Number.isFinite(values.g) ? convertToBase.g(values.g, unitGravitySelect.value) : NaN,
-      motionDirection: motionSelect.value,
-      solverTarget,
-    };
+      const mu = read("mu");
 
-    syncLinkedPair(valuesBase);
+      const a = read("a");
 
-    if (!checkValidity(valuesBase)) {
-      calculatedValuesBase = null;
-      clearOutputs();
-      return;
-    }
-
-    calculatedValuesBase = solve(valuesBase);
-    displayCalculatedValues();
-  }
-
-  function handleEditableUnitChange(key) {
-    const input = editableFieldMap[key];
-    const raw = input.value.trim();
-    const oldUnit = input.dataset.unit || editableUnitMap[key].value;
-    const newUnit = editableUnitMap[key].value;
-
-    if (oldUnit === newUnit) {
-      calculate();
-      return;
-    }
-
-    if (input.dataset.autofilled === "true") {
-      input.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
-
-    if (raw === "") {
-      input.dataset.unit = newUnit;
-      calculate();
-      return;
-    }
-
-    const numericValue = parseNumericInput(raw);
-    if (!Number.isFinite(numericValue)) {
-      calculate();
-      return;
-    }
-
-    const baseValue = convertToBase[key](numericValue, oldUnit);
-    const convertedValue = convertFromBase[key](baseValue, newUnit);
-
-    input.value = formatPlainNumber(convertedValue);
-    input.dataset.unit = newUnit;
-    calculate();
-  }
-
-  function handleLinkedInputChange(changedKey) {
-    const otherKey = changedKey === "m" ? "N" : "m";
-    const changedField = editableFieldMap[changedKey];
-    const otherField = editableFieldMap[otherKey];
-    const changedValue = changedField.value.trim();
-    const otherWasAutofilled = otherField.dataset.autofilled === "true";
-
-    if (changedValue === "") {
-      if (linkedSource === changedKey && otherWasAutofilled) {
-        otherField.value = "";
-        otherField.dataset.autofilled = "false";
+      if (!m && !N) {
+        return message("Enter mass or normal force to begin.");
       }
-      linkedSource = null;
-      changedField.dataset.autofilled = "false";
+
+      if (!g) {
+        return message(
+          "Enter a positive gravity value or select a celestial body.",
+        );
+      }
+
+      // Link mass and normal force.
+
+      const mass = m ? m.si : N.si / g.si;
+
+      const normal = N ? N.si : m.si * g.si;
+
+      const massRaws = m ? [m.raw] : [N.raw, g.raw];
+
+      const normalRaws = N ? [N.raw] : [m.raw, g.raw];
+
+      if (
+        !Number.isFinite(mass) ||
+        !Number.isFinite(normal) ||
+        mass <= 0 ||
+        normal <= 0
+      ) {
+        throw Error(
+          "Mass or normal force outside the supported numeric range.",
+        );
+      }
+
+      if (m) {
+        put("N", normal, normalRaws);
+      } else {
+        put("m", mass, massRaws);
+      }
+
+      // Solve kinetic friction.
+
+      const direction = $("inputMotion").value === "right" ? 1 : -1;
+
+      const r = solveKinetic(
+        mass,
+
+        normal,
+
+        direction,
+
+        signed("F", F),
+
+        mu?.si ?? null,
+
+        signed("a", a),
+      );
+
+      out("outputW", normal, normalRaws);
+
+      out(
+        "outputFk",
+
+        r.fk,
+
+        mu
+          ? [...normalRaws, mu.raw]
+          : [...massRaws, ...normalRaws, F?.raw, a?.raw],
+      );
+
+      if (!r.complete) {
+        return message(
+          "Enter any two of applied force, kinetic friction coefficient and acceleration. Leave the third blank.",
+        );
+      }
+
+      const raws = [...massRaws, ...normalRaws, F?.raw, mu?.raw, a?.raw];
+
+      // Display the solved quantity.
+
+      if (!F) put("F", r.F, raws);
+
+      if (!mu) put("mu", r.mu, raws);
+
+      if (!a) put("a", r.a, raws);
+
+      out("outputFNet", r.net, raws);
+
+      out("outputA", r.a, raws);
+
+      // ====================================
+      // EXPLAIN THE PHYSICAL OUTCOME
+      // ====================================
+
+      const motion = direction > 0 ? "right" : "left";
+
+      const friction = direction > 0 ? "left" : "right";
+
+      const state =
+        r.a === 0
+          ? "at constant speed"
+          : Math.sign(r.a) === direction
+            ? "and speeding up"
+            : "and slowing down";
+
+      const acceleration =
+        r.a === 0
+          ? "Acceleration is zero."
+          : `Acceleration is to the ${r.a > 0 ? "right" : "left"}.`;
+
+      message(
+        `Sliding to the ${motion} ${state}. ` +
+          acceleration +
+          " " +
+          (r.fk === 0
+            ? "Kinetic friction is zero."
+            : `Kinetic friction acts to the ${friction}.`) +
+          (r.a * direction < 0
+            ? " This model applies until the block stops."
+            : ""),
+      );
+    } catch (error) {
+      clearResults();
+
+      message(error.message, true);
+    }
+  }
+
+  // ========================================
+  // INPUT EVENTS
+  // ========================================
+
+  for (const k of Object.keys(fields)) {
+    fields[k].addEventListener("input", () => {
+      derived.delete(k);
+
+      fields[k].classList.remove("calculated-value");
+
+      delete cache[k];
+
+      // Editing either linked quantity
+      // makes it the independent input.
+
+      if (k === "m" || k === "N") {
+        source = k;
+
+        const other = k === "m" ? "N" : "m";
+
+        fields[other].value = "";
+
+        delete cache[other];
+      }
+
+      if (directions[k]?.value === "zero" && Number(fields[k].value) > 0) {
+        directions[k].value = "right";
+      }
+
       calculate();
-      return;
+    });
+
+    // ====================================
+    // INPUT UNIT CHANGE
+    // Preserve the physical quantity.
+    // ====================================
+
+    units[k]?.addEventListener("change", () => {
+      const entry = cache[k];
+
+      if (
+        !derived.has(k) &&
+        entry &&
+        fields[k].value.trim().replace(/−/g, "-") === entry.text
+      ) {
+        try {
+          fields[k].value = formatPlainNumber(
+            convert(k, entry.si, base[k], units[k].value),
+          );
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (error) {
+          units[k].value = entry.unit;
+
+          return message(error.message, true);
+        }
+      }
+
+      calculate();
+    });
+  }
+
+  // ========================================
+  // DIRECTION EVENTS
+  // ========================================
+
+  for (const k of ["F", "a"]) {
+    directions[k].addEventListener("change", () => {
+      if (derived.has(k) && directions[k].value !== "zero") {
+        return calculate();
+      }
+
+      if (directions[k].value === "zero") {
+        fields[k].value = "0";
+
+        fields[k].dispatchEvent(
+          new Event("input", {
+            bubbles: true,
+          }),
+        );
+      } else {
+        calculate();
+      }
+    });
+  }
+
+  $("inputMotion").addEventListener("change", calculate);
+
+  sig.addEventListener("change", calculate);
+
+  // ========================================
+  // OUTPUT UNIT CHANGES AND CLICK TO COPY
+  // ========================================
+
+  for (const [id, [, unit]] of Object.entries(outputs)) {
+    $(unit).addEventListener("change", calculate);
+
+    $(id).addEventListener("click", async () => {
+      if (!$(id).value) return;
+
+      try {
+        await navigator.clipboard.writeText($(id).value);
+
+        $("kineticCopyFeedback").textContent = "Value copied.";
+      } catch {
+        $(id).select();
+
+        $("kineticCopyFeedback").textContent =
+          "Value selected. Press Ctrl+C to copy.";
+      }
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    calculate();
+  });
+
+  // ========================================
+  // CLEAR CALCULATOR
+  // ========================================
+
+  $("clearButton").addEventListener("click", () => {
+    clearResults();
+
+    form.reset();
+
+    source = null;
+
+    for (const k of Object.keys(cache)) {
+      delete cache[k];
     }
 
-    linkedSource = changedKey;
-    changedField.dataset.autofilled = "false";
-    otherField.dataset.autofilled = "true";
     calculate();
-  }
 
-  function handleTrioInputChange(key) {
-    editableFieldMap[key].dataset.autofilled = "false";
-    calculate();
-  }
-
-  Object.keys(editableUnitMap).forEach((key) => {
-    editableFieldMap[key].dataset.unit = editableUnitMap[key].value;
+    fields.m.focus();
   });
 
-  [massInput, normalInput, appliedForceInput, muKInput, accelerationInput].forEach((input) => {
-    input.dataset.autofilled = "false";
+  // ========================================
+  // VISIBLE GRAVITY PRESETS
+  // ========================================
+
+  attachGravityPresets(fields.g, units.g);
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  [
+    String.raw`N=W=mg`,
+
+    String.raw`f_k=\mu_k N`,
+
+    String.raw`\sum F_x=F_{\mathrm{app},x}+f_{k,x}`,
+
+    String.raw`a_x=\frac{\sum F_x}{m}`,
+  ].forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
+
+    if (window.katex) {
+      window.katex.render(eq, el, {
+        displayMode: true,
+        throwOnError: false,
+      });
+    } else {
+      el.textContent = eq;
+    }
   });
-
-  massInput.addEventListener("input", () => handleLinkedInputChange("m"));
-  normalInput.addEventListener("input", () => handleLinkedInputChange("N"));
-  appliedForceInput.addEventListener("input", () => handleTrioInputChange("Fapp"));
-  muKInput.addEventListener("input", () => handleTrioInputChange("muK"));
-  accelerationInput.addEventListener("input", () => handleTrioInputChange("a"));
-  gravityInput.addEventListener("input", calculate);
-
-  [motionSelect, appliedForceDirectionSelect, accelerationDirectionSelect].forEach((select) => {
-    select.addEventListener("change", calculate);
-  });
-
-  Object.keys(editableUnitMap).forEach((key) => {
-    editableUnitMap[key].addEventListener("change", () => handleEditableUnitChange(key));
-  });
-
-  Object.values(outputUnitMap).forEach((select) => {
-    select.addEventListener("change", displayCalculatedValues);
-  });
-
-  sigFigCheckbox.addEventListener("change", calculate);
 
   calculate();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof katex !== "undefined") {
-    const options = {
-      throwOnError: false,
-      displayMode: true,
-    };
-
-    katex.render(
-      "\\Large \\color{#333}{N = m g}",
-      document.getElementById("equation1"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{F_k = \\mu_k N}",
-      document.getElementById("equation2"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{\\Sigma F_x = F_{\\text{app}} + F_f}",
-      document.getElementById("equation3"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{a = \\frac{\\Sigma F_x}{m}}",
-      document.getElementById("equation4"),
-      options,
-    );
-  } else {
-    console.error("KaTeX is not defined. Ensure KaTeX is loaded before rendering equations.");
-  }
-});
+}

@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="../styles/bootstrap.css">
     <link rel="stylesheet" href="../styles/katex.css">
     <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
     <link rel="stylesheet" href="../styles/calculators.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -65,367 +66,206 @@
 
     <script defer src="../scripts/main.js"></script>
 
-    <script type="module" src="../scripts/calculators/a_0/a.2.6_force_due_to_gravity.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.6_force_due_to_gravity.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("gravityWarning").hidden = false;
+            document.getElementById("gravityWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("gravityWarningText").textContent = error.message;
+            document.getElementById("gravityStatus").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("gravityStatusBox").classList.add("border-danger", "bg-danger-subtle");
+            console.error(error);
+        }
+    </script>
 
 </head>
-
 <body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+<section class="constants-hero card shadow-sm border-0 mb-4">
+<div class="card-body p-4 p-lg-5">
+<div class="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-4">
+<div>
+<p class="eyebrow mb-2">Physics calculator</p>
+<h1 class="mb-3">A.2.6 Force Due to Gravity</h1>
+<p class="lead mb-3">Calculate weight, mass or gravitational field strength using <strong>F<sub>g</sub> = mg</strong>.</p>
+<p class="mb-0 hero-note">Enter any two known values and leave the unknown field blank.</p>
+</div>
+<div aria-label="Page features" class="hero-badges">
+<span class="hero-badge">
+<span class="material-symbols-outlined">calculate</span>
+                                Solves one missing value
+                            </span>
+<span class="hero-badge">
+<span class="material-symbols-outlined">swap_horiz</span>
+                                Unit conversion built in
+                            </span>
+<span class="hero-badge">
+<span class="material-symbols-outlined">functions</span>
+                                Significant figures option
+                            </span>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Force due to gravity calculator and equations" class="controls-grid calculator-layout mb-4">
+<div class="card shadow-sm border-0 control-card">
+<div class="card-body p-4 p-lg-5">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+<div>
+<h2 class="h4 mb-1">Calculator inputs</h2>
+<p class="text-muted mb-0">Enter two known quantities. Select a celestial body to set gravity, or enter a custom value.</p>
+</div>
+<button class="btn btn-help calculator-help-btn" data-bs-content="&lt;p&gt;Enter any two known quantities and leave the third blank.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;F&lt;sub&gt;g&lt;/sub&gt;:&lt;/strong&gt; weight (gravitational force magnitude)&lt;/li&gt;&lt;li&gt;&lt;strong&gt;m:&lt;/strong&gt; mass&lt;/li&gt;&lt;li&gt;&lt;strong&gt;g:&lt;/strong&gt; gravitational field strength&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Choose a celestial body or type its name into the gravity field. To change the unknown quantity, clear one known input first. The preset selector is unavailable when gravity is calculated.&lt;/p&gt;&lt;p&gt;Changing units preserves the physical quantity. Enable significant figures to round the result. Click a calculated field to copy it.&lt;/p&gt;&lt;p&gt;All quantities are non-negative magnitudes. Zero gravity or zero mass can give zero weight, but division by zero does not determine a unique value.&lt;/p&gt;" data-bs-html="true" data-bs-title="Force Due to Gravity Calculator" data-bs-toggle="popover" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">help_outline</span>
+                                Help
+                            </button>
+</div>
+<form class="calculator-form" id="gravityForm">
+<div class="calculator-toggle mb-4">
+<input class="form-check-input" id="sigFigCheckbox" type="checkbox"/>
+<label class="form-check-label" for="sigFigCheckbox">
+                                    Use significant figures
+                                </label>
+</div>
+<div aria-live="polite" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" id="gravityStatusBox">
+<h3 class="h5 mb-2" id="gravityStatusHeading">Solution status</h3>
+<p class="mb-0" id="gravityStatus">Enter any two known quantities (0/2 entered).</p>
+</div>
+<div aria-hidden="true" class="alert alert-danger border-danger mb-3" hidden="" id="gravityWarning">
+<strong class="d-block mb-2" id="gravityWarningHeading">Check your inputs</strong>
+<div id="gravityWarningText"></div>
+</div>
+<div class="calculator-inputs"><div class="input-group input-group-calculator">
+<label class="input-group-text label-col" for="inputF">
 
-    <div id="header-container"></div>
-
-    <main>
-
-        <div class="outer-container mx-auto my-5">
-
-            <div class="container my-4">
-
-                <div class="row d-flex">
-
-                    <!-- CALCULATOR -->
-
-                    <div class="col-lg-6 d-flex">
-
-                        <div class="form-font-style bg-white p-4 shadow-sm w-100">
-
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-
-                                <h1 class="h2 mb-0">
-                                    A.2.6 Force Due to Gravity
-                                </h1>
-
-                                <button type="button" class="btn btn-help" aria-label="Calculator help"
-                                    data-bs-toggle="popover" data-bs-title="Force Due to Gravity Calculator"
-                                    data-bs-content="<p>Enter any two values and leave the unknown field blank.</p>
-                                    <ul>
-                                        <li><strong>Force:</strong> Gravitational force or weight.</li>
-                                        <li><strong>Mass:</strong> The mass of the object.</li>
-                                        <li><strong>Gravity:</strong> The gravitational field strength.</li>
-                                    </ul>
-                                    <p>Select a celestial body from the dropdown or type its name into the gravity field.</p>
-                                    <p>Enable significant figures to round the answer according to the least precise known value.</p>
-                                    <p>Changing an input unit changes how the entered number is interpreted. Changing the calculated output unit converts the answer.</p>
-                                    <p>To enter a custom gravity value after selecting a planet, select a numerical gravity unit.</p>
-                                    <p>Click a calculated value to copy it. Use Clear to start again.</p>">
-
-                                    <span class="material-symbols-outlined help">
-                                        help_outline
-                                    </span>
-
-                                </button>
-
-                            </div>
-
-                            <p class="text-muted">
-                                Enter any two quantities to calculate
-                                the third.
-                            </p>
-
-                            <form id="gravityForm" novalidate>
-
-                                <!-- SIGNIFICANT FIGURES -->
-
-                                <div class="form-check mb-3">
-
-                                    <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
-
-                                    <label class="form-check-label" for="sigFigCheckbox">
-                                        Use significant figures
-                                    </label>
-
-                                </div>
-
-                                <!-- FORCE -->
-
-                                <div class="input-group mb-3 bg-light p-2 rounded">
-
-                                    <label for="inputF" class="input-group-text label-col">
-
-                                        Force&nbsp;<span class="d-none d-md-inline">
+                                        Force <span class="d-none d-md-inline">
                                             (F<sub>g</sub>)
                                         </span>:
 
                                     </label>
+<input autocomplete="off" class="form-control" id="inputF" inputmode="decimal" name="force" placeholder="Force" spellcheck="false" type="text"/>
+<select aria-label="Select unit of force" class="form-select" id="unitForce" name="unit_force">
+<option selected="" value="N">N (Newtons)</option>
+<option value="kN">kN (Kilonewtons)</option>
+<option value="mN">mN (Millinewtons)</option>
+<option value="μN">μN (Micronewtons)</option>
+<option value="MN">MN (Meganewtons)</option>
+<option value="GN">GN (Giganewtons)</option>
+<option value="dyn">dyn (Dynes)</option>
+<option value="lbf">lbf (Pound-force)</option>
+<option value="kgf">kgf (Kilogram-force)</option>
+<option value="gf">gf (Gram-force)</option>
+<option value="tf">tf (Metric tonne-force)</option>
+<option value="kip">kip (Kip-force)</option>
+<option value="ozf">ozf (Ounce-force)</option>
+</select>
+</div><div class="input-group input-group-calculator">
+<label class="input-group-text label-col" for="inputM">
 
-                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
-                                        class="form-control" id="inputF" name="force" placeholder="Force">
-
-                                    <select class="form-select" id="unitForce" name="unit_force"
-                                        aria-label="Select unit of force">
-
-                                        <option value="N" selected>N (Newtons)</option>
-                                        <option value="kN">kN (Kilonewtons)</option>
-                                        <option value="mN">mN (Millinewtons)</option>
-                                        <option value="μN">μN (Micronewtons)</option>
-                                        <option value="MN">MN (Meganewtons)</option>
-                                        <option value="GN">GN (Giganewtons)</option>
-                                        <option value="dyn">dyn (Dynes)</option>
-                                        <option value="lbf">lbf (Pound-force)</option>
-                                        <option value="kgf">kgf (Kilogram-force)</option>
-                                        <option value="gf">gf (Gram-force)</option>
-                                        <option value="tf">tf (Metric tonne-force)</option>
-                                        <option value="kip">kip (Kip-force)</option>
-                                        <option value="ozf">ozf (Ounce-force)</option>
-
-                                    </select>
-
-                                </div>
-
-                                <!-- MASS -->
-
-                                <div class="input-group mb-3 bg-light p-2 rounded">
-
-                                    <label for="inputM" class="input-group-text label-col">
-
-                                        Mass&nbsp;<span class="d-none d-md-inline">
+                                        Mass <span class="d-none d-md-inline">
                                             (m)
                                         </span>:
 
                                     </label>
+<input autocomplete="off" class="form-control" id="inputM" inputmode="decimal" name="mass" placeholder="Mass" spellcheck="false" type="text"/>
+<select aria-label="Select unit of mass" class="form-select" id="unitMass" name="unit_mass">
+<option selected="" value="kg">kg (Kilograms)</option>
+<option value="g">g (Grams)</option>
+<option value="mg">mg (Milligrams)</option>
+<option value="μg">μg (Micrograms)</option>
+<option value="lb">lb (Pounds)</option>
+<option value="oz">oz (Ounces)</option>
+<option value="t">t (Metric tonnes)</option>
+<option value="st">st (Stones)</option>
+<option value="cwt">cwt (Imperial hundredweight)</option>
+<option value="ton">ton (US short tons)</option>
+<option value="long_ton">Long tons</option>
+<option value="gr">gr (Grains)</option>
+<option value="dwt">dwt (Pennyweights)</option>
+<option value="carat">carat (Carats)</option>
+<option value="amu">amu (Atomic mass units)</option>
+<option value="slug">slug (Slugs)</option>
+</select>
+</div><div class="input-group input-group-calculator">
+<label class="input-group-text label-col" for="inputG">
 
-                                    <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
-                                        class="form-control" id="inputM" name="mass" placeholder="Mass">
-
-                                    <select class="form-select" id="unitMass" name="unit_mass"
-                                        aria-label="Select unit of mass">
-
-                                        <option value="kg" selected>kg (Kilograms)</option>
-                                        <option value="g">g (Grams)</option>
-                                        <option value="mg">mg (Milligrams)</option>
-                                        <option value="μg">μg (Micrograms)</option>
-                                        <option value="lb">lb (Pounds)</option>
-                                        <option value="oz">oz (Ounces)</option>
-                                        <option value="t">t (Metric tonnes)</option>
-                                        <option value="st">st (Stones)</option>
-                                        <option value="cwt">cwt (Imperial hundredweight)</option>
-                                        <option value="ton">ton (US short tons)</option>
-                                        <option value="long_ton">Long tons</option>
-                                        <option value="gr">gr (Grains)</option>
-                                        <option value="dwt">dwt (Pennyweights)</option>
-                                        <option value="carat">carat (Carats)</option>
-                                        <option value="amu">amu (Atomic mass units)</option>
-                                        <option value="slug">slug (Slugs)</option>
-
-                                    </select>
-
-                                </div>
-
-                                <!-- GRAVITATIONAL FIELD STRENGTH -->
-
-                                <div class="input-group mb-3 bg-light p-2 rounded">
-
-                                    <label for="inputG" class="input-group-text label-col">
-
-                                        Gravity&nbsp;<span class="d-none d-md-inline">
+                                        Gravity <span class="d-none d-md-inline">
                                             (g)
                                         </span>:
 
                                     </label>
-
-                                    <input type="text" autocomplete="off" spellcheck="false" class="form-control"
-                                        id="inputG" name="gravity" placeholder="Value or planet">
-
-                                    <select class="form-select" id="unitGravity" name="unit_gravity"
-                                        aria-label="Select gravity unit or celestial body">
-
-                                        <optgroup label="Gravity units">
-
-                                            <option value="ms2" selected>
-                                                ms⁻² (N kg⁻¹)
-                                            </option>
-
-                                            <option value="gal">Gal (Galileos)</option>
-                                            <option value="fts2">ft s⁻²</option>
-                                            <option value="kmh2">km h⁻²</option>
-                                            <option value="mih2">mi h⁻²</option>
-
-                                        </optgroup>
-
-                                        <optgroup label="Planets">
-
-                                            <option value="e">Earth (9.807 ms⁻²)</option>
-                                            <option value="me">Mercury (3.70 ms⁻²)</option>
-                                            <option value="ve">Venus (8.87 ms⁻²)</option>
-                                            <option value="ma">Mars (3.71 ms⁻²)</option>
-                                            <option value="ju">Jupiter (24.79 ms⁻²)</option>
-                                            <option value="sa">Saturn (10.44 ms⁻²)</option>
-                                            <option value="ur">Uranus (8.69 ms⁻²)</option>
-                                            <option value="ne">Neptune (11.15 ms⁻²)</option>
-                                            <option value="pl">Pluto (0.620 ms⁻²)</option>
-
-                                        </optgroup>
-
-                                        <optgroup label="Moons and the Sun">
-
-                                            <option value="mo">Moon (1.625 ms⁻²)</option>
-                                            <option value="su">Sun (274 ms⁻²)</option>
-                                            <option value="io">Io (1.796 ms⁻²)</option>
-                                            <option value="eu">Europa (1.314 ms⁻²)</option>
-                                            <option value="ga">Ganymede (1.428 ms⁻²)</option>
-                                            <option value="ca">Callisto (1.235 ms⁻²)</option>
-                                            <option value="ti">Titan (1.352 ms⁻²)</option>
-                                            <option value="tr">Triton (0.779 ms⁻²)</option>
-
-                                        </optgroup>
-
-                                    </select>
-
-                                </div>
-
-                                <!-- CALCULATION STATUS -->
-
-                                <p id="gravityStatus" class="small text-muted mb-3" role="status" aria-live="polite">
-
-                                    Enter any two values.
-                                    Leave the unknown field blank.
-
-                                </p>
-
-                                <!-- CLEAR BUTTON -->
-
-                                <div class="row">
-
-                                    <div class="col text-center">
-
-                                        <button type="button" class="btn copy-button" id="clearButton">
-
-                                            Clear
-
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </form>
-
-                        </div>
-
-                    </div>
-
-                    <!-- EQUATIONS -->
-
-                    <div class="col-lg-6 d-flex">
-
-                        <div class="equations-container bg-white p-4 shadow-sm flex-fill">
-
-                            <h2 class="h3 text-center mb-3">
-                                Equations Used
-                            </h2>
-
-                            <div id="equation1" class="equation mb-3"></div>
-
-                            <div id="equation2" class="equation mb-3"></div>
-
-                            <div id="equation3" class="equation mb-3"></div>
-
-                            <div class="mt-4">
-
-                                <p>
-                                    <strong>F<sub>g</sub></strong> =
-                                    Gravitational force (N)
-                                </p>
-
-                                <p>
-                                    <strong>m</strong> =
-                                    Mass (kg)
-                                </p>
-
-                                <p>
-                                    <strong>g</strong> =
-                                    Gravitational field strength
-                                    (N kg⁻¹ or ms⁻²)
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- ADDITIONAL EDUCATIONAL CONTENT -->
-
-                <div class="col-12 mt-3">
-
-                    <div class="card">
-
-                        <div class="card-body">
-
-                            <h2 class="h5 card-title">
-                                Understanding Gravity
-                            </h2>
-
-                            <p class="card-text">
-                                Weight is the gravitational force
-                                acting on an object. It depends on
-                                the object's mass and the local
-                                gravitational field strength.
-                                Unlike weight, mass does not change
-                                simply because an object moves
-                                from one planet to another.
-                            </p>
-
-                            <h3 class="h6">
-                                Gravity on other worlds
-                            </h3>
-
-                            <p class="card-text">
-                                Select Earth, Mars, the Moon or
-                                another celestial body to explore
-                                how the weight of an object changes.
-                                The preset gravitational field
-                                strengths are approximate reference
-                                values and may vary with location
-                                and altitude.
-                            </p>
-
-                            <h3 class="h6">
-                                Significant figures
-                            </h3>
-
-                            <p class="card-text">
-                                Enable significant figures to round
-                                calculated results according to
-                                the least precise known quantity.
-                                For example, entering 2.50 kg on
-                                Earth gives a weight of 24.5 N
-                                to three significant figures.
-                            </p>
-
-                            <p class="card-text mb-0">
-                                Scientific notation is supported.
-                                Enter 1.20e3 for a value of
-                                1200 with three significant figures.
-                                The calculator works with magnitudes
-                                of mass, weight and gravitational
-                                field strength.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- SCROLL TO TOP -->
-
-            <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top">
-
-                <span class="material-symbols-outlined">
-                    arrow_upward
-                </span>
-
-            </button>
-
-        </div>
-
-    </main>
-
-    <div id="footer-container"></div>
-
+<input autocomplete="off" class="form-control" id="inputG" inputmode="text" name="gravity" placeholder="Value or planet" spellcheck="false" type="text"/>
+<select aria-label="Select unit of gravity" class="form-select" id="unitGravity" name="unit_gravity">
+
+<option selected="" value="ms2">m s⁻² (N kg⁻¹)</option>
+<option value="gal">Gal (Galileos)</option>
+<option value="fts2">ft s⁻²</option>
+<option value="kmh2">km h⁻²</option>
+<option value="mih2">mi h⁻²</option>
+
+
+
+<option value="g">g (standard gravity)</option></select>
+</div></div>
+<div class="calculator-actions mt-4">
+<button class="bulk-btn" id="clearButton" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">refresh</span>
+                                    Clear
+                                </button>
+<span class="small text-muted ms-2" id="gravityCopyFeedback" role="status"></span>
+</div>
+</form>
+</div>
+</div>
+<div class="card shadow-sm border-0 selected-card">
+<div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+<div>
+<h2 class="h4 mb-1">Equations used</h2>
+<p class="text-muted mb-0">These are the relationships used by the calculator.</p>
+</div>
+<span class="selected-tag">Gravity</span>
+</div>
+<div class="equations-stage flex-grow-1">
+<div class="equation calculator-equation" id="equation1"></div>
+<div class="equation calculator-equation" id="equation2"></div>
+<div class="equation calculator-equation" id="equation3"></div>
+
+</div>
+</div>
+</div>
+</section>
+<section class="card shadow-sm border-0 seo-card mb-4">
+<div class="card-body p-4 p-lg-5">
+<h2 class="h4 mb-3">About this calculator</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<h3 class="h5">What it gives you</h3>
+<p class="mb-0">Calculate the gravitational force on an object, or find its mass or the local gravitational field strength.</p>
+</div>
+<div class="col-md-4">
+<h3 class="h5">When to use it</h3>
+<p class="mb-0">Use the relationship for weight near a celestial body or wherever the local gravitational field strength is known.</p>
+</div>
+<div class="col-md-4">
+<h3 class="h5">One thing to watch</h3>
+<p class="mb-0">Mass does not change when moving between celestial bodies, but weight does. Preset field strengths are approximate reference values and vary with altitude and location. Gas giants use conventional reference levels, not solid surfaces.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card shadow-sm border-0 seo-card mb-4">
+<div class="card-body p-4 p-lg-5"><h2 class="h4 mb-3">Worked example</h2><p>An object of mass 2.50 kg is on Earth, where the gravitational field strength is approximately 9.807 N kg⁻¹.</p><p>F<sub>g</sub> = mg = 2.50 × 9.807 = 24.5 N (3 s.f.).</p><p class="mb-0">On the Moon, where g = 1.625 N kg⁻¹, its weight becomes 4.06 N (3 s.f.). Its mass remains 2.50 kg.</p></div>
+</section>
+<button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</main>
+<div id="footer-container"></div>
 </body>
-
 </html>

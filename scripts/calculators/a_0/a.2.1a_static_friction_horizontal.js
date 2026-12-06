@@ -14,25 +14,7 @@ import {
 // CELESTIAL BODY PRESETS
 // ========================================
 
-const planets = {
-  Earth: "9.807",
-  Mercury: "3.70",
-  Venus: "8.87",
-  Mars: "3.71",
-  Jupiter: "24.79",
-  Saturn: "10.44",
-  Uranus: "8.69",
-  Neptune: "11.15",
-  Pluto: "0.620",
-  Moon: "1.625",
-  Sun: "274",
-  Io: "1.796",
-  Europa: "1.314",
-  Ganymede: "1.428",
-  Callisto: "1.235",
-  Titan: "1.352",
-  Triton: "0.779",
-};
+import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
 // ========================================
 // STATIC FRICTION PHYSICS ENGINE
@@ -125,7 +107,7 @@ export function solveStatic(N, mu, F) {
 // INITIALISE CALCULATOR
 // ========================================
 
-function initialise() {
+export function initialise() {
   const $ = (id) => document.getElementById(id);
 
   const form = $("staticFrictionForm");
@@ -189,10 +171,67 @@ function initialise() {
   // STATUS MESSAGES
   // ========================================
 
-  function message(text, error = false) {
-    $("motionState").textContent = text;
+  function message(text, error = false, slipping = false) {
+    const status = $("motionState");
+    const box = $("motionStateWrapper");
+    const heading = $("motionStateHeading");
+    const warning = $("staticWarning");
 
-    $("motionState").classList.toggle("text-danger", error);
+    const attention = error || slipping;
+
+    status.textContent = text;
+
+    heading.textContent = error
+      ? "Solution status: check your inputs"
+      : slipping
+        ? "Solution status: sliding begins"
+        : "Solution status";
+
+    // Highlight the solution status.
+
+    box.classList.toggle("bg-light", !attention);
+
+    box.classList.toggle("bg-danger-subtle", error);
+    box.classList.toggle("border-danger", error);
+
+    box.classList.toggle("bg-warning-subtle", slipping);
+    box.classList.toggle("border-warning", slipping);
+
+    box.classList.toggle("border-2", attention);
+
+    status.classList.toggle("text-danger-emphasis", error);
+
+    status.classList.toggle("text-warning-emphasis", slipping);
+
+    status.classList.toggle("fw-semibold", attention);
+
+    // Display a prominent warning above the inputs.
+
+    warning.hidden = !attention;
+
+    warning.className = slipping
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
+
+    $("staticWarningHeading").textContent = slipping
+      ? "Static friction is insufficient"
+      : "Check your inputs";
+
+    $("staticWarningText").textContent = attention ? text : "";
+
+    // Highlight calculated fields without locking them.
+
+    fields.m.classList.toggle(
+      "calculated-value",
+
+      source === "N" && !!fields.m.value,
+    );
+
+    fields.N.classList.toggle(
+      "calculated-value",
+
+      source === "m" && !!fields.N.value,
+    );
   }
 
   // ========================================
@@ -293,6 +332,8 @@ function initialise() {
     for (const id of outputs) {
       $(id).value = "";
     }
+
+    $("outputFsActual").placeholder = "";
 
     $("frictionDirection").textContent = "";
 
@@ -555,8 +596,12 @@ function initialise() {
         );
       } else if (r.state === "slip") {
         message(
-          `Static friction cannot hold. The object begins sliding to the ${way}. Actual static friction is no longer applicable; kinetic friction is needed to calculate the acceleration.`,
+          `The applied force exceeds maximum static friction. The object begins sliding to the ${way}. Actual static friction is no longer applicable; use the kinetic friction calculator to determine acceleration.`,
+          false,
+          true,
         );
+
+        $("outputFsActual").placeholder = "Not applicable";
 
         $("frictionDirection").textContent =
           "Not applicable after slipping begins.";
@@ -603,20 +648,6 @@ function initialise() {
         delete cache[other];
       }
 
-      // Recognise celestial body names.
-
-      if (k === "g") {
-        const p = Object.keys(planets).find(
-          (p) => p.toLowerCase() === fields.g.value.trim().toLowerCase(),
-        );
-
-        if (p) {
-          fields.g.value = planets[p];
-
-          units.g.value = "ms2";
-        }
-      }
-
       calculate();
     });
   }
@@ -624,6 +655,7 @@ function initialise() {
   // ========================================
   // INPUT UNIT CHANGE EVENTS
   // ========================================
+
   // Preserve the actual physical quantity
   // and its original significant figures.
 
@@ -707,12 +739,10 @@ function initialise() {
   }
 
   // ========================================
-  // PLANET AUTOCOMPLETE OPTIONS
+  // VISIBLE GRAVITY PRESETS
   // ========================================
 
-  $("gravityPlanets").replaceChildren(
-    ...Object.keys(planets).map((p) => new Option(p, p)),
-  );
+  attachGravityPresets(fields.g, units.g);
 
   // ========================================
   // RENDER EQUATIONS
@@ -742,16 +772,4 @@ function initialise() {
   });
 
   calculate();
-}
-
-// ========================================
-// START CALCULATOR
-// ========================================
-
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialise, { once: true });
-  } else {
-    initialise();
-  }
 }

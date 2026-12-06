@@ -33,9 +33,19 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2.1f_stokes_drag.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.1f_stokes_drag.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("stokesWarning").hidden = false;
+            document.getElementById("stokesWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("stokesWarningText").textContent = error.message;
+            document.getElementById("solutionState").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("stokesStatusBox").classList.add("border-danger", "bg-danger-subtle");
+            console.error(error);
+        }
+    </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.1f_stokes_drag.html">
     <meta name="description" content="Calculate viscous drag on a sphere in creeping flow using Stokes’ law. A free online physics tool for students and teachers.">
     <meta property="og:type" content="website">
@@ -44,6 +54,14 @@
     <meta name="twitter:title" content="Pangram World - Stokes Drag">
     <meta name="twitter:description" content="Calculate viscous drag on a sphere in creeping flow using Stokes’ law. A free online physics tool for students and teachers.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        .calculator-page-shell input.calculated-value[readonly] {
+            background-color: #d1e7dd;
+            border-color: #a3cfbb;
+            color: #0a3622;
+            cursor: copy;
+        }
+    </style>
 </head>
 <body>
     <div id="header-container"></div>
@@ -89,12 +107,12 @@
                         <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                             <div>
                                 <h2 class="h4 mb-1">Calculator inputs</h2>
-                                <p class="text-muted mb-0">Provide any three values. The remaining one will be calculated where the maths is valid.</p>
+                                <p class="text-muted mb-0">Enter three known quantities and leave the unknown field blank.</p>
                             </div>
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true"
                                 data-bs-title="A.2.1f Stokes Drag Calculator"
-                                data-bs-content="<p>This calculator uses Stokes' law for drag on a small sphere moving through a fluid:</p><p><strong>F<sub>d</sub> = 6π η r v</strong></p><ul><li><strong>F<sub>d</sub>:</strong> drag force magnitude</li><li><strong>η:</strong> dynamic viscosity of the fluid</li><li><strong>r:</strong> sphere radius</li><li><strong>v:</strong> speed relative to the fluid</li></ul><p>Enter any three values and the calculator will solve the fourth.</p><p><strong>Important:</strong> This relationship applies to slow motion in laminar flow for small spheres. It is not a general drag equation.</p>">
+                                data-bs-content="<p>This calculator uses Stokes' law for drag on a small sphere moving through a fluid:</p><p><strong>F<sub>d</sub> = 6π η r v</strong></p><ul><li><strong>F<sub>d</sub>:</strong> drag force magnitude</li><li><strong>η:</strong> dynamic viscosity of the fluid</li><li><strong>r:</strong> sphere radius</li><li><strong>v:</strong> speed relative to the fluid</li></ul><p>Enter any three values and the calculator will solve the fourth.</p><p><strong>Important:</strong> This relationship assumes creeping flow around a rigid sphere in a Newtonian fluid, with Reynolds number much less than 1. Drag opposes relative motion. Enter magnitudes, not signed vectors.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
@@ -108,9 +126,14 @@
                                 </label>
                             </div>
 
-                            <div class="rounded-4 border bg-light-subtle p-3 p-lg-4 mb-4" aria-live="polite">
-                                <h3 class="h5 mb-2">Solution status</h3>
+                            <div id="stokesStatusBox" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" aria-live="polite">
+                                <h3 id="stokesStatusHeading" class="h5 mb-2">Solution status</h3>
                                 <p class="mb-0" id="solutionState">Enter any three known values to solve the fourth.</p>
+                            </div>
+
+                            <div id="stokesWarning" class="alert alert-danger border-danger mb-3" hidden aria-hidden="true">
+                                <strong id="stokesWarningHeading" class="d-block mb-2">Check your inputs</strong>
+                                <div id="stokesWarningText"></div>
                             </div>
 
                             <div class="calculator-inputs">
@@ -164,6 +187,7 @@
                                     <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
                                     Clear
                                 </button>
+                                <span id="stokesCopyFeedback" class="small text-muted ms-2" role="status"></span>
                             </div>
                         </form>
                     </div>
@@ -199,13 +223,23 @@
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">When it works</h3>
-                            <p class="mb-0">Use it for small spheres moving slowly through a fluid where the flow remains laminar and viscous forces dominate.</p>
+                            <p class="mb-0">Use it for a rigid sphere in a Newtonian fluid, far from boundaries, when the Reynolds number Re = 2ρrv/η is much less than 1. Fluid density is not an input here, so the calculator cannot check this assumption.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">When it does not</h3>
-                            <p class="mb-0">Do not use this for high-speed drag, turbulent flow, or arbitrary shapes.</p>
+                            <p class="mb-0">Do not use this for high-Reynolds-number flow, non-spherical particles, or motion strongly affected by nearby walls. Relative speed means speed with respect to the fluid, not the laboratory.</p>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 seo-card mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-3">Worked example</h2>
+                    <p>A sphere of radius 1.50 mm moves through a fluid of dynamic viscosity 0.950 Pa s at a relative speed of 2.00 cm s⁻¹. Assume creeping flow.</p>
+                    <p>Convert the radius to 0.00150 m and the speed to 0.0200 m s⁻¹ before applying Stokes' law.</p>
+                    <p>F<sub>d</sub> = 6π × 0.950 × 0.00150 × 0.0200 = 5.37 × 10<sup>−4</sup> N (3 significant figures).</p>
+                    <p class="mb-0">The drag force acts opposite the sphere's motion relative to the fluid. At zero relative speed the drag force is zero, but this alone cannot determine the viscosity or radius.</p>
                 </div>
             </section>
 

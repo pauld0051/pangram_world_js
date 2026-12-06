@@ -11,37 +11,13 @@ import {
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
+import { gravityByName as planets } from "../../utils/gravity_presets.js";
+
 const keys = ["s", "u", "v", "a", "t"];
-
-// ========================================
-// CELESTIAL BODY PRESETS
-// ========================================
-
-const planets = {
-  Earth: "9.807",
-  Mercury: "3.70",
-  Venus: "8.87",
-  Mars: "3.71",
-  Jupiter: "24.79",
-  Saturn: "10.44",
-  Uranus: "8.69",
-  Neptune: "11.15",
-  Pluto: "0.620",
-  Moon: "1.625",
-  Sun: "274",
-  Io: "1.796",
-  Europa: "1.314",
-  Ganymede: "1.428",
-  Callisto: "1.235",
-  Titan: "1.352",
-  Triton: "0.779",
-};
 
 // ========================================
 // STABLE QUADRATIC SOLVER
 // ========================================
-// A*t² + B*t + C = 0.
-// null means every time satisfies the equation.
 
 function roots(A, B, C) {
   if (A === 0) {
@@ -87,8 +63,6 @@ function roots(A, B, C) {
 // ========================================
 // SUVAT PHYSICS ENGINE
 // ========================================
-// Solve exactly three known quantities in SI.
-// Partial results represent non-unique motions.
 
 export function solveSUVAT(known) {
   const has = (k) => Object.hasOwn(known, k);
@@ -108,13 +82,44 @@ export function solveSUVAT(known) {
     message,
   });
 
-  const impossible = () => ({
-    solutions: [],
-    partial: false,
+  const impossible = () => {
+    let message =
+      "No physical solution exists for these inputs. Check the values, direction conventions and signs. Elapsed time must be non-negative.";
 
-    message:
-      "No physical solution for these inputs (elapsed time must be non-negative).",
-  });
+    // An object starting from rest cannot
+    // move against its acceleration.
+
+    if (
+      has("s") &&
+      has("u") &&
+      has("a") &&
+      u === 0 &&
+      s !== 0 &&
+      a !== 0 &&
+      Math.sign(s) !== Math.sign(a)
+    ) {
+      message =
+        "No physical solution: an object starting from rest cannot accelerate in one direction and experience displacement in the opposite direction. " +
+        "Displacement and acceleration must have the same sign in this situation. " +
+        "For example, if upwards is positive, both displacement and acceleration are negative for an object dropped towards Earth.";
+    } else if (
+      has("s") &&
+      has("u") &&
+      has("a") &&
+      u === 0 &&
+      a === 0 &&
+      s !== 0
+    ) {
+      message =
+        "No physical solution: an object starting from rest with zero acceleration cannot experience a non-zero displacement.";
+    }
+
+    return {
+      solutions: [],
+      partial: false,
+      message,
+    };
+  };
 
   if (signature.length !== 3) {
     throw Error("Enter exactly three known quantities.");
@@ -133,8 +138,6 @@ export function solveSUVAT(known) {
   // ========================================
   // ZERO ELAPSED TIME
   // ========================================
-  // s = 0 and v = u.
-  // Unknown acceleration cannot be inferred.
 
   if (has("t") && t === 0) {
     if ((has("s") && s !== 0) || (has("u") && has("v") && u !== v)) {
@@ -161,19 +164,16 @@ export function solveSUVAT(known) {
 
     return partial(
       values,
+
       "Zero elapsed time: displacement is zero and velocities are equal. The remaining unknowns cannot be uniquely determined.",
     );
   }
 
   // ========================================
-  // ALL TEN INPUT COMBINATIONS
+  // ALL TEN SUVAT COMBINATIONS
   // ========================================
 
   switch (signature) {
-    // ------------------------------------
-    // Known s, u, t
-    // ------------------------------------
-
     case "sut": {
       const vf = 2 * (s / t) - u;
 
@@ -184,10 +184,6 @@ export function solveSUVAT(known) {
 
       break;
     }
-
-    // ------------------------------------
-    // Known s, v, t
-    // ------------------------------------
 
     case "svt": {
       const ui = 2 * (s / t) - v;
@@ -200,10 +196,6 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known s, a, t
-    // ------------------------------------
-
     case "sat": {
       const halfChange = (a * t) / 2;
 
@@ -215,10 +207,6 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known u, v, t
-    // ------------------------------------
-
     case "uvt":
       add({
         a: (v - u) / t,
@@ -226,10 +214,6 @@ export function solveSUVAT(known) {
       });
 
       break;
-
-    // ------------------------------------
-    // Known u, a, t
-    // ------------------------------------
 
     case "uat": {
       const vf = u + a * t;
@@ -242,10 +226,6 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known v, a, t
-    // ------------------------------------
-
     case "vat": {
       const ui = v - a * t;
 
@@ -257,10 +237,6 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known s, u, v
-    // ------------------------------------
-
     case "suv": {
       const mean = u / 2 + v / 2;
 
@@ -271,6 +247,7 @@ export function solveSUVAT(known) {
 
         return partial(
           {},
+
           "Infinitely many possible motions: the average velocity and displacement are zero. Supply a different known quantity, such as time.",
         );
       }
@@ -284,6 +261,7 @@ export function solveSUVAT(known) {
 
         return partial(
           { t: 0 },
+
           "Only zero elapsed time is possible; acceleration cannot be determined.",
         );
       }
@@ -296,10 +274,6 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known u, v, a
-    // ------------------------------------
-
     case "uva": {
       if (a === 0) {
         if (u !== v) {
@@ -308,6 +282,7 @@ export function solveSUVAT(known) {
 
         return partial(
           u === 0 ? { s: 0 } : {},
+
           "Constant velocity: elapsed time is not uniquely determined. Supply time or displacement instead of acceleration.",
         );
       }
@@ -322,16 +297,13 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known s, u, a
-    // ------------------------------------
-
     case "sua": {
       const times = roots(a / 2, u, -s);
 
       if (times === null) {
         return partial(
           { v: 0 },
+
           "Object remains at rest: any non-negative elapsed time is possible.",
         );
       }
@@ -346,16 +318,13 @@ export function solveSUVAT(known) {
       break;
     }
 
-    // ------------------------------------
-    // Known s, v, a
-    // ------------------------------------
-
     case "sva": {
       const times = roots(-a / 2, v, -s);
 
       if (times === null) {
         return partial(
           { u: 0 },
+
           "Object remains at rest: any non-negative elapsed time is possible.",
         );
       }
@@ -406,7 +375,7 @@ export function solveSUVAT(known) {
 // INITIALISE CALCULATOR
 // ========================================
 
-function initialise() {
+export function initialise() {
   const $ = (id) => document.getElementById(id);
 
   const fields = {
@@ -450,17 +419,52 @@ function initialise() {
   };
 
   const sig = $("sigFigCheckbox");
+
   const choice = $("suvatChoice");
+
   const status = $("suvatStatus");
 
-  const locked = new Set();
+  const planetSelect = $("suvatPlanetSelect");
 
-  // Preserve original numerical values
-  // and precision when units change.
+  const planetSign = $("suvatPlanetSign");
+
+  const locked = new Set();
 
   const cache = {};
 
   let branch = 0;
+
+  // ========================================
+  // PROMINENT CALCULATION WARNINGS
+  // ========================================
+
+  const statusBox = status.parentElement;
+  const statusHeading = statusBox.querySelector("h3");
+
+  const warningBox = document.createElement("div");
+
+  warningBox.className = "alert alert-danger border-danger mb-3";
+
+  warningBox.hidden = true;
+
+  // The existing solution status provides
+  // the accessible announcement.
+
+  warningBox.setAttribute("aria-hidden", "true");
+
+  const warningHeading = document.createElement("strong");
+
+  warningHeading.textContent = "Check your inputs";
+
+  warningHeading.className = "d-block mb-2";
+
+  const warningText = document.createElement("div");
+
+  warningBox.append(warningHeading, warningText);
+
+  // Position the warning above the calculator inputs.
+
+  $("gravityForm").querySelector(".calculator-inputs").before(warningBox);
 
   // ========================================
   // STATUS MESSAGES
@@ -469,16 +473,43 @@ function initialise() {
   function message(text, error = false) {
     status.textContent = text;
 
+    // Highlight the original status box.
+
+    statusBox.classList.toggle("bg-light", !error);
+    statusBox.classList.toggle("bg-danger-subtle", error);
+    statusBox.classList.toggle("border-danger", error);
+    statusBox.classList.toggle("border-2", error);
+
     status.classList.toggle("text-danger", error);
+    status.classList.toggle("fw-semibold", error);
+
+    statusHeading.textContent = error
+      ? "Solution status: check your inputs"
+      : "Solution status";
+
+    statusHeading.classList.toggle("text-danger", error);
+
+    // Display the additional warning above inputs.
+
+    warningBox.hidden = !error;
+
+    warningText.textContent = error ? text : "";
+
+    // Preserve planetary selector behaviour.
+
+    planetSelect.disabled = locked.has("a");
+
+    planetSign.disabled = locked.has("a");
   }
 
   // ========================================
-  // CLEAR OLD CALCULATED RESULTS
+  // CLEAR CALCULATED RESULTS
   // ========================================
 
   function clearOutputs() {
     for (const k of locked) {
       fields[k].value = "";
+
       fields[k].readOnly = false;
     }
 
@@ -504,11 +535,15 @@ function initialise() {
   }
 
   // ========================================
-  // READ AND VALIDATE INPUTS
+  // READ AND VALIDATE INPUT
   // ========================================
 
   function read(k) {
-    const text = fields[k].value.trim().replace(/−/g, "-");
+    const text = fields[k].value
+
+      .trim()
+
+      .replace(/−/g, "-");
 
     const unit = units[k].value;
 
@@ -537,9 +572,6 @@ function initialise() {
 
     const si = convert(k, number, unit, base[k]);
 
-    // Restrict extreme numerical values
-    // to protect the calculation engine.
-
     if (si !== 0 && (Math.abs(si) > 1e100 || Math.abs(si) < 1e-100)) {
       throw Error(
         "Use quantities between 1e-100 and 1e100 in SI units, or zero.",
@@ -567,8 +599,6 @@ function initialise() {
 
     const text = n.toPrecision(digits);
 
-    // Preserve significant trailing zeros.
-
     return calculateSigFigs(text) === digits
       ? text
       : n.toExponential(digits - 1);
@@ -583,6 +613,7 @@ function initialise() {
 
     try {
       const known = {};
+
       const raws = [];
 
       for (const k of keys) {
@@ -599,8 +630,7 @@ function initialise() {
         throw Error("Elapsed time cannot be negative.");
       }
 
-      // Reject velocities at or above
-      // the speed of light.
+      // Classical mechanics limitation.
 
       for (const k of ["u", "v"]) {
         if (Math.abs(known[k]) >= 299792458) {
@@ -619,11 +649,10 @@ function initialise() {
       if (count > 3) {
         return message(
           "Clear one known field before solving. Enter exactly three known quantities.",
+
           true,
         );
       }
-
-      // Calculate in SI units.
 
       const result = solveSUVAT(known);
 
@@ -636,6 +665,7 @@ function initialise() {
       if (!solutions.length) {
         return message(
           result.message || "No solution below the speed of light.",
+
           true,
         );
       }
@@ -683,7 +713,7 @@ function initialise() {
       }
 
       // ====================================
-      // DISPLAY CALCULATED VALUES
+      // DISPLAY CALCULATED RESULTS
       // ====================================
 
       const outputs = {};
@@ -696,14 +726,13 @@ function initialise() {
 
       for (const [k, text] of Object.entries(outputs)) {
         fields[k].value = text;
+
         fields[k].readOnly = true;
 
         delete cache[k];
 
         locked.add(k);
       }
-
-      // Warn about relativistic effects.
 
       const warning = ["u", "v"].some(
         (k) => Math.abs(chosen[k]) > 0.01 * 299792458,
@@ -736,9 +765,7 @@ function initialise() {
 
       branch = 0;
 
-      // Recognise planet names.
-      // Accept either direction:
-      // Earth or -Earth.
+      // Recognise typed planet names.
 
       if (k === "a") {
         const text = fields.a.value.trim().replace(/−/g, "-");
@@ -748,9 +775,16 @@ function initialise() {
         );
 
         if (name) {
-          fields.a.value = (text.startsWith("-") ? "-" : "") + planets[name];
+          planetSelect.value = name;
+
+          planetSign.value = text.startsWith("-") ? "-" : "+";
+
+          fields.a.value =
+            (planetSign.value === "-" ? "-" : "") + planets[name];
 
           units.a.value = "ms2";
+        } else {
+          planetSelect.value = "";
         }
       }
 
@@ -760,8 +794,6 @@ function initialise() {
     // ====================================
     // UNIT CHANGE EVENTS
     // ====================================
-    // Preserve the physical quantity and
-    // original input precision.
 
     units[k].addEventListener("change", () => {
       if (
@@ -777,6 +809,7 @@ function initialise() {
           fields[k].value = formatPlainNumber(n);
 
           entry.text = fields[k].value;
+
           entry.unit = units[k].value;
         } catch (error) {
           units[k].value = cache[k].unit;
@@ -810,7 +843,7 @@ function initialise() {
   }
 
   // ========================================
-  // SELECT A DIFFERENT SOLUTION
+  // CHOOSE ALTERNATIVE SOLUTION
   // ========================================
 
   choice.addEventListener("change", () => {
@@ -836,10 +869,15 @@ function initialise() {
 
     for (const k of keys) {
       fields[k].value = "";
+
       units[k].value = base[k];
 
       delete cache[k];
     }
+
+    planetSelect.value = "";
+
+    planetSign.value = "-";
 
     branch = 0;
 
@@ -849,15 +887,45 @@ function initialise() {
   });
 
   // ========================================
-  // PLANET AUTOCOMPLETE OPTIONS
+  // VISIBLE PLANETARY SELECTOR
   // ========================================
 
-  $("suvatPlanets").replaceChildren(
-    ...Object.keys(planets).flatMap((p) => [
-      new Option(p, p),
-      new Option("-" + p, "-" + p),
-    ]),
+  planetSelect.replaceChildren(
+    new Option("Choose a celestial body", ""),
+
+    ...Object.entries(planets).map(
+      ([name, value]) =>
+        new Option(
+          `${name} (${value} m s⁻²)`,
+
+          name,
+        ),
+    ),
   );
+
+  function applyPlanet() {
+    if (locked.has("a")) return;
+
+    const name = planetSelect.value;
+
+    if (!Object.hasOwn(planets, name)) {
+      return;
+    }
+
+    fields.a.value = (planetSign.value === "-" ? "-" : "") + planets[name];
+
+    units.a.value = "ms2";
+
+    delete cache.a;
+
+    branch = 0;
+
+    calculate();
+  }
+
+  planetSelect.addEventListener("change", applyPlanet);
+
+  planetSign.addEventListener("change", applyPlanet);
 
   // ========================================
   // RENDER SUVAT EQUATIONS
@@ -881,6 +949,7 @@ function initialise() {
     if (window.katex) {
       window.katex.render(equation, el, {
         displayMode: true,
+
         throwOnError: false,
       });
     } else {
@@ -889,16 +958,4 @@ function initialise() {
   });
 
   calculate();
-}
-
-// ========================================
-// START CALCULATOR
-// ========================================
-
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialise, { once: true });
-  } else {
-    initialise();
-  }
 }

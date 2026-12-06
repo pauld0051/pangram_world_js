@@ -14,25 +14,7 @@ import {
 // CELESTIAL BODY PRESETS
 // ========================================
 
-const planets = {
-  Earth: "9.807",
-  Mercury: "3.70",
-  Venus: "8.87",
-  Mars: "3.71",
-  Jupiter: "24.79",
-  Saturn: "10.44",
-  Uranus: "8.69",
-  Neptune: "11.15",
-  Pluto: "0.620",
-  Moon: "1.625",
-  Sun: "274",
-  Io: "1.796",
-  Europa: "1.314",
-  Ganymede: "1.428",
-  Callisto: "1.235",
-  Titan: "1.352",
-  Triton: "0.779",
-};
+import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
 // ========================================
 // INCLINED PLANE PHYSICS ENGINE
@@ -206,6 +188,8 @@ export function solveSlope({ m, W, theta, F, s, k, a, mode, target }) {
 
     // Static friction is insufficient.
 
+    r.slipping = true;
+
     const way = D > 0 ? "up" : "down";
 
     // Do not assume kinetic friction.
@@ -240,6 +224,8 @@ export function solveSlope({ m, W, theta, F, s, k, a, mode, target }) {
       !close(D, direction * r.limit) &&
       !close(F, P + direction * r.limit)
     ) {
+      r.error = true;
+
       r.status =
         "These inputs do not describe the selected limiting equilibrium. Choose Solve for applied force to find the threshold.";
 
@@ -278,7 +264,7 @@ export function solveSlope({ m, W, theta, F, s, k, a, mode, target }) {
 // INITIALISE CALCULATOR
 // ========================================
 
-function initialise() {
+export function initialise() {
   const $ = (id) => document.getElementById(id);
   const form = $("slopeForm");
 
@@ -338,9 +324,7 @@ function initialise() {
     );
   }
 
-  $("planetNames").replaceChildren(
-    ...Object.keys(planets).map((p) => new Option(p, p)),
-  );
+    attachGravityPresets($("inputG"), $("unitGravity"));
 
   // ========================================
   // NUMERIC VALIDATION
@@ -432,11 +416,57 @@ function initialise() {
     "outputAccelerationDirection",
   ];
 
-  const status = (text, error = false) => {
-    $("solutionState").textContent = text;
+  
+const status = (text, error = false, slipping = false) => {
+  const box = $("solutionStateWrapper");
+  const heading = $("solutionStateHeading");
+  const message = $("solutionState");
+  const warning = $("slopeWarning");
 
-    $("solutionState").classList.toggle("text-danger", error);
-  };
+  const attention = error || slipping;
+
+  message.textContent = text;
+
+  heading.textContent = error
+    ? "Solution status: check your inputs"
+    : slipping
+      ? "Solution status: sliding begins"
+      : "Solution status";
+
+  // Highlight the solution status.
+
+  box.classList.toggle("bg-light", !attention);
+
+  box.classList.toggle("bg-danger-subtle", error);
+  box.classList.toggle("border-danger", error);
+
+  box.classList.toggle("bg-warning-subtle", slipping);
+  box.classList.toggle("border-warning", slipping);
+
+  box.classList.toggle("border-2", attention);
+
+  message.classList.toggle("text-danger-emphasis", error);
+
+  message.classList.toggle("text-warning-emphasis", slipping);
+
+  message.classList.toggle("fw-semibold", attention);
+
+  // Display warnings above the input fields.
+
+  warning.hidden = !attention;
+
+  warning.className = slipping
+    ? "alert alert-warning border-warning mb-3"
+    : "alert alert-danger border-danger mb-3";
+
+  $("slopeWarningHeading").textContent = slipping
+    ? "Static friction is insufficient"
+    : "Check your inputs";
+
+  $("slopeWarningText").textContent = attention ? text : "";
+
+  $("slopeCopyFeedback").textContent = "";
+};
 
   function clearOutputs() {
     for (const id of outputs) {
@@ -872,29 +902,13 @@ function initialise() {
 
       draw(theta, W, r);
 
-      status(r.status);
+      status(r.status, r.error === true, r.slipping === true);
     } catch (e) {
       clearOutputs();
 
       status(e.message, true);
     }
   }
-
-  // ========================================
-  // PLANET NAME INPUT
-  // ========================================
-
-  $("inputG").addEventListener("input", () => {
-    const name = Object.keys(planets).find(
-      (p) => p.toLowerCase() === raw("inputG").toLowerCase(),
-    );
-
-    if (name) {
-      $("inputG").value = planets[name];
-
-      $("unitGravity").value = "ms2";
-    }
-  });
 
   // ========================================
   // MASS OR WEIGHT INPUT
@@ -947,25 +961,14 @@ function initialise() {
     try {
       await navigator.clipboard.writeText(el.value);
 
-      status("Value copied.");
+      $("slopeCopyFeedback").textContent = "Value copied.";
     } catch {
       el.select();
 
-      status("Value selected. Press Ctrl+C to copy.");
+      $("slopeCopyFeedback").textContent =
+        "Value selected. Press Ctrl+C to copy.";
     }
   });
 
   calculate();
-}
-
-// ========================================
-// START CALCULATOR
-// ========================================
-
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialise, { once: true });
-  } else {
-    initialise();
-  }
 }

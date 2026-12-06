@@ -35,7 +35,22 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script defer src="../scripts/main.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2.1c_forces_on_slope.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.1c_forces_on_slope.js");
+            initialise();
+        } catch (error) {
+            const box = document.getElementById("solutionStateWrapper");
+            box.classList.remove("bg-light");
+            box.classList.add("bg-danger-subtle", "border-danger", "border-2");
+            document.getElementById("solutionStateHeading").textContent = "Calculator could not start";
+            document.getElementById("solutionState").textContent = error.message;
+            document.getElementById("slopeWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("slopeWarningText").textContent = error.message;
+            document.getElementById("slopeWarning").hidden = false;
+            console.error(error);
+        }
+    </script>
     <style>
         #slopeForm [hidden] { display: none !important; }
         #slopeForm .input-group-calculator { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .8fr); }
@@ -62,11 +77,26 @@
             <section class="controls-grid calculator-layout mb-4" aria-label="Incline calculator and equations">
                 <div class="card shadow-sm border-0 control-card">
                     <div class="card-body p-4">
-                        <h2 class="h4 mb-3">Inputs and outputs</h2>
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                            <div>
+                                <h2 class="h4 mb-1">Inputs and outputs</h2>
+                                <p class="text-muted mb-0">Choose a motion case and enter the known quantities. Positive direction is uphill.</p>
+                            </div>
+                            <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
+                                data-bs-html="true" data-bs-title="Forces on an incline"
+                                data-bs-content="<p>Select the motion case first.</p><ul><li><strong>Initially at rest:</strong> enter the static coefficient to check equilibrium. If sliding begins, enter the kinetic coefficient to calculate acceleration.</li><li><strong>On the verge of moving:</strong> calculate the applied force or static coefficient at the threshold.</li><li><strong>Already moving:</strong> friction opposes the chosen direction of motion. Enter the kinetic coefficient.</li><li><strong>Frictionless:</strong> resolve forces without friction.</li></ul><p>Enter mass or weight, the angle and gravity. Select a celestial body or enter a custom positive gravity. Leave applied force blank for zero unless solving for it. Positive acceleration is uphill; negative acceleration is downhill. Enable significant figures to round the results.</p>">
+                                <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+                                Help
+                            </button>
+                        </div>
                         <form id="slopeForm" class="calculator-form" novalidate>
                             <div class="calculator-toggle mb-3">
                                 <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
                                 <label for="sigFigCheckbox" class="form-check-label">Use significant figures</label>
+                            </div>
+                            <div id="slopeWarning" class="alert alert-danger border-danger mb-3" hidden aria-hidden="true">
+                                <strong id="slopeWarningHeading" class="d-block mb-1">Check your inputs</strong>
+                                <div id="slopeWarningText"></div>
                             </div>
                             <label for="motionMode" class="form-label fw-bold">Motion case</label>
                             <select class="form-select mb-3" id="motionMode">
@@ -108,8 +138,7 @@
                                 </div>
                                 <div class="input-group input-group-calculator">
                                     <label for="inputG" class="input-group-text label-col">Gravity (g)</label>
-                                    <input type="text" class="form-control" id="inputG" list="planetNames" value="9.81" autocomplete="off">
-                                    <datalist id="planetNames"></datalist>
+                                    <input type="text" class="form-control" id="inputG" value="9.81" autocomplete="off">
                                     <select class="form-select" id="unitGravity" aria-label="Gravity unit"></select>
                                 </div>
                                 <div class="input-group input-group-calculator">
@@ -138,9 +167,9 @@
                                     <select class="form-select" id="unitAcceleration" aria-label="Target acceleration unit"></select>
                                 </div>
                             </div>
-                            <div class="rounded-4 border bg-light p-3 mt-4 mb-4" role="status" aria-live="polite">
-                                <h3 class="h5">Solution status</h3>
-                                <p id="solutionState" class="mb-0">Enter the known values.</p>
+                            <div id="solutionStateWrapper" class="border rounded bg-light p-3 mt-4 mb-4" role="status" aria-live="polite">
+                                <h3 id="solutionStateHeading" class="h6 mb-1">Solution status</h3>
+                                <p id="solutionState" class="mb-0">Loading calculator…</p>
                             </div>
                             <h3 class="h5 mb-3">Calculated results</h3>
                             <div class="calculator-inputs">
@@ -200,7 +229,10 @@
                                 </div>
                             </div>
                             <div class="calculator-actions mt-4">
-                                <button type="button" class="bulk-btn" id="clearButton">Clear</button>
+                                <button type="button" class="bulk-btn" id="clearButton">
+                                    <span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear
+                                </button>
+                                <span id="slopeCopyFeedback" class="small text-muted align-self-center ms-3" role="status" aria-live="polite"></span>
                             </div>
                         </form>
                     </div>
@@ -229,7 +261,7 @@
                         <h3 class="h5 mt-4">Worked example</h3>
                         <p>A 5.00 kg object on a 30.0° incline has a downhill weight component of 24.5 N and a normal force of 42.5 N when g = 9.81 m s⁻². With μₛ = 0.600 it remains at rest. With μₛ = 0.350 it starts sliding; if μₖ = 0.250, the acceleration is 2.78 m s⁻² downhill.</p>
                         <h3 class="h5 mt-4">Using the calculator</h3>
-                        <p>Type Earth, Moon, Mars or another available celestial body into the gravity field to load its approximate reference value. Changing a known input unit reinterprets the number; changing an output unit converts the result. Click a result to copy it. Significant figures are based on the original inputs, not rounded intermediate values.</p>
+                        <p>Choose a celestial body from the gravity preset dropdown or enter a custom positive gravity value. Typed celestial body names are also accepted. Changing a known input unit reinterprets the number; changing an output unit converts the result. Click a result to copy it. Significant figures are based on the original inputs, not rounded intermediate values.</p>
                         <h3 class="h5 mt-4">Assumptions</h3>
                         <p class="mb-0">Positive is uphill. The slope is fixed, with 0° ≤ θ &lt; 90°. The object remains in contact with the surface, and the applied force is parallel to the slope. The model assumes μₖ ≤ μₛ when both are given. It ignores air resistance, rotation and tipping. For an already sliding object, the results describe the current direction of motion, not what happens after it stops.</p>
                     </div>

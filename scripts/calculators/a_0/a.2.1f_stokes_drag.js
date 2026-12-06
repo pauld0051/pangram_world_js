@@ -6,470 +6,503 @@ import {
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-import {
-  parseNumericInput,
-  getInvalidNumericFields,
-} from "../../utils/number_input.js";
+const keys = ["Fd", "eta", "r", "v"];
 
-document.addEventListener("DOMContentLoaded", function () {
-  const dragForceInput = document.getElementById("inputFd");
-  const viscosityInput = document.getElementById("inputEta");
-  const radiusInput = document.getElementById("inputR");
-  const speedInput = document.getElementById("inputV");
+const names = {
+  Fd: "Drag force",
+  eta: "Dynamic viscosity",
+  r: "Sphere radius",
+  v: "Relative speed",
+};
 
-  const unitDragForceSelect = document.getElementById("unitFd");
-  const unitViscositySelect = document.getElementById("unitEta");
-  const unitRadiusSelect = document.getElementById("unitR");
-  const unitSpeedSelect = document.getElementById("unitV");
+const C = 6 * Math.PI;
 
-  const solutionState = document.getElementById("solutionState");
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  const clearButton = document.getElementById("clearButton");
+// ========================================
+// STOKES' LAW: SI MAGNITUDES
+// ========================================
 
-  const fieldMap = {
-    Fd: dragForceInput,
-    eta: viscosityInput,
-    r: radiusInput,
-    v: speedInput,
-  };
+function validate(k, n) {
+  const positive = k === "eta" || k === "r";
 
-  const unitMap = {
-    Fd: unitDragForceSelect,
-    eta: unitViscositySelect,
-    r: unitRadiusSelect,
-    v: unitSpeedSelect,
-  };
+  if (!Number.isFinite(n) || n < 0 || (positive && n === 0)) {
+    throw Error(
+      `${names[k]} must be ${positive ? "positive" : "non-negative"}.`,
+    );
+  }
 
-  const viscosityConversionRates = {
+  if (n !== 0 && (n < 1e-90 || n > 1e90)) {
+    throw Error(
+      "Quantity outside the supported SI numerical range (1e-90 to 1e90, or zero).",
+    );
+  }
+}
+
+export function solveStokes(known) {
+  for (const k of keys) {
+    if (Object.hasOwn(known, k)) {
+      validate(k, known[k]);
+    }
+  }
+
+  const missing = keys.filter((k) => !Object.hasOwn(known, k));
+
+  if (missing.length !== 1) {
+    throw Error("Enter exactly three known quantities.");
+  }
+
+  const unknown = missing[0];
+
+  const { Fd, eta, r, v } = known;
+
+  let value;
+
+  // ========================================
+  // ZERO RELATIVE SPEED
+  // ========================================
+
+  if (v === 0 && Fd !== undefined) {
+    if (Fd !== 0) {
+      throw Error(
+        "Stokes drag must be zero at zero relative speed. Check the drag force or relative speed.",
+      );
+    }
+
+    return {
+      unknown,
+
+      value: null,
+
+      message:
+        "Zero drag at zero relative speed cannot uniquely determine viscosity or radius. Enter a non-zero speed and drag force.",
+    };
+  }
+
+  // ========================================
+  // SOLVE THE UNKNOWN QUANTITY
+  // ========================================
+
+  switch (unknown) {
+    case "Fd":
+      value = C * eta * r * v;
+      break;
+
+    case "eta":
+      value = Fd / (C * r * v);
+      break;
+
+    case "r":
+      value = Fd / (C * eta * v);
+      break;
+
+    case "v":
+      value = Fd / (C * eta * r);
+      break;
+  }
+
+  if (value === 0 && (unknown === "eta" || unknown === "r")) {
+    throw Error(
+      `Zero drag at non-zero relative speed would require zero ${names[unknown].toLowerCase()}. This model requires positive viscosity and radius.`,
+    );
+  }
+
+  validate(unknown, value);
+
+  return { unknown, value };
+}
+
+// ========================================
+// UNIT CONVERSIONS
+// ========================================
+
+const rates = {
+  eta: {
     pas: 1,
     mpas: 0.001,
     cp: 0.001,
     p: 0.1,
-  };
+  },
 
-  const radiusConversionRates = {
-    mm: 0.001,
-    cm: 0.01,
+  r: {
     m: 1,
-  };
+    cm: 0.01,
+    mm: 0.001,
+  },
 
-  const speedConversionRates = {
+  v: {
     mps: 1,
     cmps: 0.01,
     mmps: 0.001,
-    kmph: 1000 / 3600,
-  };
+    kmph: 1 / 3.6,
+  },
+};
 
-  function convertViscosity(value, fromUnit, toUnit) {
-    const fromRate = viscosityConversionRates[fromUnit];
-    const toRate = viscosityConversionRates[toUnit];
+const base = {
+  Fd: "N",
+  eta: "pas",
+  r: "m",
+  v: "mps",
+};
 
-    if (fromRate === undefined || toRate === undefined) {
-      console.error(
-        `Invalid viscosity unit provided: fromUnit=${fromUnit}, toUnit=${toUnit}`,
-      );
-      return NaN;
+function convert(k, n, from, to) {
+  let result;
+
+  if (k === "Fd") {
+    result = convertForce(n, from, to);
+  } else {
+    if (!Object.hasOwn(rates[k], from) || !Object.hasOwn(rates[k], to)) {
+      throw Error("Unsupported unit.");
     }
 
-    return (value * fromRate) / toRate;
+    result = (n * rates[k][from]) / rates[k][to];
   }
 
-  function convertRadius(value, fromUnit, toUnit) {
-    const fromRate = radiusConversionRates[fromUnit];
-    const toRate = radiusConversionRates[toUnit];
+  if (!Number.isFinite(result) || (n !== 0 && result === 0)) {
+    throw Error("Value outside the supported numerical range.");
+  }
 
-    if (fromRate === undefined || toRate === undefined) {
-      console.error(
-        `Invalid radius unit provided: fromUnit=${fromUnit}, toUnit=${toUnit}`,
-      );
-      return NaN;
+  return result;
+}
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+export function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("stokesDragForm");
+
+  const sig = $("sigFigCheckbox");
+
+  const fields = {
+    Fd: $("inputFd"),
+
+    eta: $("inputEta"),
+
+    r: $("inputR"),
+
+    v: $("inputV"),
+  };
+
+  const units = {
+    Fd: $("unitFd"),
+
+    eta: $("unitEta"),
+
+    r: $("unitR"),
+
+    v: $("unitV"),
+  };
+
+  const cache = {};
+
+  let locked = null;
+
+  // ========================================
+  // SOLUTION STATUS AND WARNINGS
+  // ========================================
+
+  function message(text, kind = "") {
+    const error = kind === "error";
+
+    const caution = kind === "warning";
+
+    const attention = error || caution;
+
+    const box = $("stokesStatusBox");
+
+    const warning = $("stokesWarning");
+
+    $("solutionState").textContent = text;
+
+    $("stokesStatusHeading").textContent = error
+      ? "Solution status: check your inputs"
+      : caution
+        ? "Solution status: insufficient information"
+        : "Solution status";
+
+    box.classList.toggle("bg-light", !attention);
+
+    box.classList.toggle("bg-danger-subtle", error);
+
+    box.classList.toggle("border-danger", error);
+
+    box.classList.toggle("bg-warning-subtle", caution);
+
+    box.classList.toggle("border-warning", caution);
+
+    box.classList.toggle("border-2", attention);
+
+    $("solutionState").classList.toggle("fw-semibold", attention);
+
+    warning.hidden = !attention;
+
+    warning.className = caution
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
+
+    $("stokesWarningHeading").textContent = caution
+      ? "No unique solution"
+      : "Check your inputs";
+
+    $("stokesWarningText").textContent = attention ? text : "";
+
+    $("stokesCopyFeedback").textContent = "";
+  }
+
+  // ========================================
+  // READ AND VALIDATE INPUTS
+  // ========================================
+
+  function read(k) {
+    const text = fields[k].value.trim().replace(/−/g, "-");
+
+    const unit = units[k].value;
+
+    if (!text) {
+      delete cache[k];
+
+      return null;
     }
 
-    return (value * fromRate) / toRate;
-  }
-
-  function convertSpeed(value, fromUnit, toUnit) {
-    const fromRate = speedConversionRates[fromUnit];
-    const toRate = speedConversionRates[toUnit];
-
-    if (fromRate === undefined || toRate === undefined) {
-      console.error(
-        `Invalid speed unit provided: fromUnit=${fromUnit}, toUnit=${toUnit}`,
-      );
-      return NaN;
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
     }
 
-    return (value * fromRate) / toRate;
-  }
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
 
-  const convertToBase = {
-    Fd: (value, unit) => convertForce(value, unit, "N"),
-    eta: (value, unit) => convertViscosity(value, unit, "pas"),
-    r: (value, unit) => convertRadius(value, unit, "m"),
-    v: (value, unit) => convertSpeed(value, unit, "mps"),
-  };
+    const n = Number(text);
 
-  const convertFromBase = {
-    Fd: (value, unit) => convertForce(value, "N", unit),
-    eta: (value, unit) => convertViscosity(value, "pas", unit),
-    r: (value, unit) => convertRadius(value, "m", unit),
-    v: (value, unit) => convertSpeed(value, "mps", unit),
-  };
+    if (
+      !Number.isFinite(n) ||
+      (n === 0 && /[1-9]/.test(text.split(/[eE]/)[0]))
+    ) {
+      throw Error(`${names[k]} is outside the supported numerical range.`);
+    }
 
-  let lockedFieldKey = null;
+    const si = convert(k, n, unit, base[k]);
 
-  let rawInputStrings = {
-    Fd: "",
-    eta: "",
-    r: "",
-    v: "",
-  };
+    validate(k, si);
 
-  let calculatedValuesBase = null;
+    return (cache[k] = {
+      text,
 
-  clearButton.addEventListener("click", clearAll);
+      unit,
 
-  function clearAll() {
-    Object.keys(fieldMap).forEach((key) => {
-      fieldMap[key].value = "";
-      fieldMap[key].readOnly = false;
-      fieldMap[key].dataset.unit = unitMap[key].value;
+      si,
+
+      raw: text,
     });
-
-    lockedFieldKey = null;
-    rawInputStrings = {
-      Fd: "",
-      eta: "",
-      r: "",
-      v: "",
-    };
-    calculatedValuesBase = null;
-    solutionState.textContent = "Enter any three known values to solve the fourth.";
-    removeExistingTooltips();
   }
 
-  function removeExistingTooltips() {
-    document
-      .querySelectorAll(".copy-tooltip")
-      .forEach((tooltip) => tooltip.remove());
+  // ========================================
+  // CLEAR OLD CALCULATED RESULTS
+  // ========================================
+
+  function clearResult() {
+    if (locked === null) return;
+
+    fields[locked].value = "";
+
+    fields[locked].readOnly = false;
+
+    fields[locked].classList.remove("calculated-value");
+
+    delete cache[locked];
+
+    locked = null;
   }
 
-  function showTooltip(message, element) {
-    removeExistingTooltips();
-
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(255, 0, 0, 0.8)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-
-    document.body.appendChild(tooltip);
-
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 5000);
-  }
-
-  function unlockCalculatedField() {
-    if (!lockedFieldKey) return;
-
-    fieldMap[lockedFieldKey].value = "";
-    fieldMap[lockedFieldKey].readOnly = false;
-    lockedFieldKey = null;
-    calculatedValuesBase = null;
-  }
-
-  function parseInputValue(str) {
-    return parseNumericInput(str);
-  }
-
-  function readCurrentValues() {
-    const entered = {
-      Fd: dragForceInput.value,
-      eta: viscosityInput.value,
-      r: radiusInput.value,
-      v: speedInput.value,
-    };
-
-    const values = {
-      Fd: parseInputValue(entered.Fd),
-      eta: parseInputValue(entered.eta),
-      r: parseInputValue(entered.r),
-      v: parseInputValue(entered.v),
-    };
-
-    return { entered, values };
-  }
-
-  function getLeastSigFigsFromKnownInputs() {
-    const knownRawInputs = Object.entries(rawInputStrings)
-      .filter(
-        ([key, value]) => key !== lockedFieldKey && value.trim() !== "",
-      )
-      .map(([, value]) => value);
-
-    return findLeastSigFigs(knownRawInputs);
-  }
-
-  function displayCalculatedValue() {
-    if (!calculatedValuesBase || !lockedFieldKey) return;
-
-    const input = fieldMap[lockedFieldKey];
-    const targetUnit = unitMap[lockedFieldKey].value;
-    const valueInSelectedUnit = convertFromBase[lockedFieldKey](
-      calculatedValuesBase[lockedFieldKey],
-      targetUnit,
-    );
-
-    if (!Number.isFinite(valueInSelectedUnit)) {
-      input.value = "";
-      return;
-    }
-
-    const leastSigFigs = getLeastSigFigsFromKnownInputs();
-
-    input.value =
-      sigFigCheckbox.checked && leastSigFigs > 0
-        ? formatToSigFigs(valueInSelectedUnit, leastSigFigs)
-        : formatPlainNumber(valueInSelectedUnit);
-  }
-
-  function validateValues(valuesBase) {
-    if (Number.isFinite(valuesBase.Fd) && valuesBase.Fd < 0) {
-      showTooltip("Drag force magnitude cannot be negative.", dragForceInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.eta) && valuesBase.eta <= 0) {
-      showTooltip("Dynamic viscosity must be greater than zero.", viscosityInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.r) && valuesBase.r <= 0) {
-      showTooltip("Sphere radius must be greater than zero.", radiusInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.v) && valuesBase.v < 0) {
-      showTooltip("Relative speed cannot be negative.", speedInput);
-      return false;
-    }
-
-    return true;
-  }
-
-  function solveUnknown(valuesBase) {
-    let { Fd, eta, r, v } = valuesBase;
-    const unknowns = Object.keys(valuesBase).filter((key) => isNaN(valuesBase[key]));
-
-    if (unknowns.length !== 1) {
-      return null;
-    }
-
-    const unknown = unknowns[0];
-    const constant = 6 * Math.PI;
-
-    try {
-      if (unknown === "Fd") {
-        Fd = constant * eta * r * v;
-      } else if (unknown === "eta") {
-        if (r <= 0 || v <= 0) return null;
-        eta = Fd / (constant * r * v);
-      } else if (unknown === "r") {
-        if (eta <= 0 || v <= 0) return null;
-        r = Fd / (constant * eta * v);
-      } else if (unknown === "v") {
-        if (eta <= 0 || r <= 0) return null;
-        v = Fd / (constant * eta * r);
-      } else {
-        return null;
-      }
-
-      if ([Fd, eta, r, v].some((value) => !Number.isFinite(value))) {
-        return null;
-      }
-
-      if (eta <= 0 || r <= 0 || v < 0 || Fd < 0) {
-        return null;
-      }
-
-      return { Fd, eta, r, v, unknown };
-    } catch {
-      return null;
-    }
-  }
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    removeExistingTooltips();
+    clearResult();
 
-    unlockCalculatedField();
+    try {
+      const known = {};
 
-    const { entered, values } = readCurrentValues();
-    const invalidFields = getInvalidNumericFields(entered);
+      const raws = [];
 
-    if (invalidFields.length > 0) {
-      invalidFields.forEach((key) => {
-        showTooltip("Please enter a valid number.", fieldMap[key]);
-      });
-      solutionState.textContent = "One or more entries are not valid numbers.";
-      return;
+      for (const k of keys) {
+        const entry = read(k);
+
+        if (!entry) continue;
+
+        known[k] = entry.si;
+
+        raws.push(entry.raw);
+      }
+
+      const count = Object.keys(known).length;
+
+      if (count < 3) {
+        return message(
+          `Enter three known quantities (${count}/3 entered). Leave the unknown field blank.`,
+        );
+      }
+
+      if (count > 3) {
+        throw Error("Leave exactly one quantity blank.");
+      }
+
+      const result = solveStokes(known);
+
+      if (result.value === null) {
+        return message(result.message, "warning");
+      }
+
+      const k = result.unknown;
+
+      const n = convert(k, result.value, base[k], units[k].value);
+
+      const digits = Math.min(15, findLeastSigFigs(raws));
+
+      fields[k].value =
+        n === 0
+          ? "0"
+          : sig.checked && digits
+            ? formatToSigFigs(n, digits)
+            : formatPlainNumber(n);
+
+      fields[k].readOnly = true;
+
+      fields[k].classList.add("calculated-value");
+
+      locked = k;
+
+      message(
+        `Solved ${names[k].toLowerCase()}. ${result.value === 0 ? "At zero relative speed, Stokes drag is zero. " : "Drag opposes relative motion. "}The model assumes a Reynolds number much less than 1; fluid density is needed to verify this.`,
+      );
+    } catch (error) {
+      clearResult();
+
+      message(error.message, "error");
     }
-
-    rawInputStrings = { ...entered };
-
-    const knownCount = Object.values(values).filter((value) => !isNaN(value)).length;
-
-    if (knownCount < 3) {
-      solutionState.textContent = "Enter any three known values to solve the fourth.";
-      return;
-    }
-
-    if (knownCount > 3) {
-      solutionState.textContent = "Please leave exactly one value blank.";
-      return;
-    }
-
-    const valuesBase = {
-      Fd: !isNaN(values.Fd)
-        ? convertToBase.Fd(values.Fd, unitDragForceSelect.value)
-        : NaN,
-      eta: !isNaN(values.eta)
-        ? convertToBase.eta(values.eta, unitViscositySelect.value)
-        : NaN,
-      r: !isNaN(values.r)
-        ? convertToBase.r(values.r, unitRadiusSelect.value)
-        : NaN,
-      v: !isNaN(values.v)
-        ? convertToBase.v(values.v, unitSpeedSelect.value)
-        : NaN,
-    };
-
-    if (!validateValues(valuesBase)) {
-      solutionState.textContent = "Please review the highlighted input.";
-      return;
-    }
-
-    const solved = solveUnknown(valuesBase);
-
-    if (!solved) {
-      solutionState.textContent =
-        "That combination does not produce a valid Stokes-law solution.";
-      return;
-    }
-
-    lockedFieldKey = solved.unknown;
-    calculatedValuesBase = solved;
-    fieldMap[lockedFieldKey].readOnly = true;
-
-    const labelMap = {
-      Fd: "drag force",
-      eta: "dynamic viscosity",
-      r: "sphere radius",
-      v: "relative speed",
-    };
-
-    solutionState.textContent = `Solved ${labelMap[lockedFieldKey]} from the other three values.`;
-    displayCalculatedValue();
   }
 
-  function handleUnitChange(key) {
-    if (lockedFieldKey === key) {
-      displayCalculatedValue();
-      return;
-    }
+  // ========================================
+  // INPUT EVENTS AND UNIT CONVERSIONS
+  // ========================================
 
-    const input = fieldMap[key];
-    const raw = input.value.trim();
+  for (const k of keys) {
+    fields[k].addEventListener("input", () => {
+      if (locked === k) return;
 
-    if (raw === "") {
-      input.dataset.unit = unitMap[key].value;
+      delete cache[k];
+
       calculate();
-      return;
-    }
+    });
 
-    const numericValue = parseNumericInput(raw);
-    if (!Number.isFinite(numericValue)) {
+    // Preserve the physical quantity and
+    // original significant figures.
+
+    units[k].addEventListener("change", () => {
+      const entry = cache[k];
+
+      if (
+        locked !== k &&
+        entry &&
+        fields[k].value.trim().replace(/−/g, "-") === entry.text
+      ) {
+        try {
+          fields[k].value = formatPlainNumber(
+            convert(k, entry.si, base[k], units[k].value),
+          );
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (error) {
+          units[k].value = entry.unit;
+
+          return message(error.message, "error");
+        }
+      }
+
       calculate();
-      return;
-    }
+    });
 
-    const oldUnit = input.dataset.unit || unitMap[key].value;
-    const newUnit = unitMap[key].value;
+    // ====================================
+    // CLICK TO COPY CALCULATED VALUES
+    // ====================================
 
-    if (oldUnit === newUnit) {
-      calculate();
-      return;
-    }
+    fields[k].addEventListener("click", async () => {
+      if (locked !== k) return;
 
-    const baseValue = convertToBase[key](numericValue, oldUnit);
-    const convertedValue = convertFromBase[key](baseValue, newUnit);
+      try {
+        await navigator.clipboard.writeText(fields[k].value);
 
-    input.value = formatPlainNumber(convertedValue);
-    input.dataset.unit = newUnit;
-    calculate();
-  }
+        $("stokesCopyFeedback").textContent = "Value copied.";
+      } catch {
+        fields[k].select();
 
-  Object.keys(fieldMap).forEach((key) => {
-    fieldMap[key].dataset.unit = unitMap[key].value;
-
-    fieldMap[key].addEventListener("input", () => {
-      if (!fieldMap[key].readOnly) {
-        calculate();
+        $("stokesCopyFeedback").textContent =
+          "Value selected. Press Ctrl+C to copy.";
       }
     });
+  }
 
-    unitMap[key].addEventListener("change", () => {
-      handleUnitChange(key);
-    });
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  sig.addEventListener("change", calculate);
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    calculate();
   });
 
-  sigFigCheckbox.addEventListener("change", () => {
-    displayCalculatedValue();
+  // ========================================
+  // RESET CALCULATOR
+  // ========================================
+
+  $("clearButton").addEventListener("click", () => {
+    clearResult();
+
+    form.reset();
+
+    for (const k of keys) {
+      units[k].value = base[k];
+
+      delete cache[k];
+    }
+
+    calculate();
+
+    fields.Fd.focus();
+  });
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  [
+    String.raw`F_d=6\pi\eta rv`,
+
+    String.raw`\eta=\frac{F_d}{6\pi rv}`,
+
+    String.raw`r=\frac{F_d}{6\pi\eta v}`,
+
+    String.raw`v=\frac{F_d}{6\pi\eta r}`,
+  ].forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
+
+    if (window.katex) {
+      window.katex.render(eq, el, {
+        displayMode: true,
+
+        throwOnError: false,
+      });
+    } else {
+      el.textContent = eq;
+    }
   });
 
   calculate();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof katex !== "undefined") {
-    const options = {
-      throwOnError: false,
-      displayMode: true,
-    };
-
-    katex.render(
-      "\\Large \\color{#333}{F_d = 6\\pi \\eta r v}",
-      document.getElementById("equation1"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{\\eta = \\frac{F_d}{6\\pi r v}}",
-      document.getElementById("equation2"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{r = \\frac{F_d}{6\\pi \\eta v}}",
-      document.getElementById("equation3"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{v = \\frac{F_d}{6\\pi \\eta r}}",
-      document.getElementById("equation4"),
-      options,
-    );
-  } else {
-    console.error(
-      "KaTeX is not defined. Ensure KaTeX is loaded before rendering equations.",
-    );
-  }
-});
+}

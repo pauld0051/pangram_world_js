@@ -33,9 +33,19 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2.5_buoyant_force.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.5_buoyant_force.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("buoyantWarning").hidden = false;
+            document.getElementById("buoyantWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("buoyantWarningText").textContent = error.message;
+            document.getElementById("solutionState").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("buoyantStatusBox").classList.add("border-danger", "bg-danger-subtle");
+            console.error(error);
+        }
+    </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.5_buoyant_force.html">
     <meta name="description" content="Calculate buoyant force from displaced fluid volume, density and gravitational field strength. A free online physics tool for students and teachers.">
     <meta property="og:type" content="website">
@@ -88,12 +98,11 @@
                         <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                             <div>
                                 <h2 class="h4 mb-1">Calculator inputs</h2>
-                                <p class="text-muted mb-0">Provide any three values. The remaining one will be
-                                    calculated where the maths is valid.</p>
+                                <p class="text-muted mb-0">Enter three known values and leave the unknown blank. Clear the default gravity value if you want to calculate gravity.</p>
                             </div>
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true" data-bs-title="A.2.5 Buoyant Force Calculator"
-                                data-bs-content="<p>This calculator uses the buoyant-force relationship:</p><p><strong>F<sub>b</sub> = ρVg</strong></p><ul><li><strong>F<sub>b</sub>:</strong> buoyant force</li><li><strong>ρ:</strong> fluid density</li><li><strong>V:</strong> displaced volume</li><li><strong>g:</strong> gravitational field strength</li></ul><p>Enter any three values and the calculator will solve the fourth.</p><p>This is the magnitude of the upthrust due to the displaced fluid.</p>">
+                                data-bs-content="<p>This calculator uses the buoyant-force relationship:</p><p><strong>F<sub>b</sub> = ρVg</strong></p><ul><li><strong>F<sub>b</sub>:</strong> buoyant force</li><li><strong>ρ:</strong> fluid density</li><li><strong>V:</strong> displaced volume</li><li><strong>g:</strong> gravitational field strength</li></ul><p>Enter any three values and leave the unknown field blank. To calculate gravity, clear the default gravity value first. Choose a celestial body to set gravity automatically.</p><p>Density is that of the surrounding fluid (liquid or gas). Use only the volume of fluid displaced. The buoyant force acts upwards, opposite gravity. This model assumes uniform fluid density and gravitational field strength.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
@@ -107,9 +116,14 @@
                                 </label>
                             </div>
 
-                            <div class="rounded-4 border bg-light-subtle p-3 p-lg-4 mb-4" aria-live="polite">
-                                <h3 class="h5 mb-2">Solution status</h3>
+                            <div id="buoyantStatusBox" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" aria-live="polite">
+                                <h3 id="buoyantStatusHeading" class="h5 mb-2">Solution status</h3>
                                 <p class="mb-0" id="solutionState">Enter any three known values to solve the fourth.</p>
+                            </div>
+
+                            <div id="buoyantWarning" class="alert alert-danger border-danger mb-3" hidden aria-hidden="true">
+                                <strong id="buoyantWarningHeading" class="d-block mb-2">Check your inputs</strong>
+                                <div id="buoyantWarningText"></div>
                             </div>
 
                             <div class="calculator-inputs">
@@ -177,6 +191,7 @@
                                     <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
                                     Clear
                                 </button>
+                                <span id="buoyantCopyFeedback" class="small text-muted ms-2" role="status"></span>
                             </div>
                         </form>
                     </div>
@@ -218,10 +233,19 @@
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">One thing to watch</h3>
-                            <p class="mb-0">Make sure the volume is the displaced volume, not automatically the full
-                                object volume unless the object is fully submerged. Physics loves that little trap.</p>
+                            <p class="mb-0">Use the displaced fluid volume, not the total object volume unless the object is fully submerged. Fluid density is the density of the surrounding liquid or gas, not the density of the object.</p>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 seo-card mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-3">Worked example</h2>
+                    <p>An object displaces 250 cm³ of water with a density of 1.00 × 10³ kg m⁻³. The gravitational field strength is 9.81 N kg⁻¹.</p>
+                    <p>Convert the displaced volume to SI units: 250 cm³ = 2.50 × 10⁻⁴ m³ (taking the volume to three significant figures).</p>
+                    <p>F<sub>b</sub> = ρVg = (1.00 × 10³)(2.50 × 10⁻⁴)(9.81) = 2.45 N (3 s.f.).</p>
+                    <p class="mb-0">The buoyant force acts upwards. Whether the object rises, sinks or remains in equilibrium also depends on its weight and any other forces acting on it.</p>
                 </div>
             </section>
 

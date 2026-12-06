@@ -33,7 +33,17 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.1_kinematics.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.1_kinematics.js");
+            initialise();
+        } catch (error) {
+            const status = document.getElementById("suvatStatus");
+            status.textContent = "Calculator could not start: " + error.message;
+            status.classList.add("text-danger");
+            console.error(error);
+        }
+    </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.1_kinematics.html">
     <meta name="description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
     <meta property="og:type" content="website">
@@ -91,7 +101,7 @@
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true"
                                 data-bs-title="A.1 Kinematics Calculator"
-                                data-bs-content="<p>Enter any three known quantities and leave the unknowns blank. The calculator assumes one-dimensional motion with constant acceleration.</p><p>Displacement and velocity are signed, not distance and speed. Time must be non-negative. If two solutions exist, select the appropriate one.</p><p>Type Earth or -Earth into acceleration for free fall, or select a numerical unit. Changing a unit converts the same quantity and retains the precision of the original input. Use significant figures to round the calculated results. Click a calculated value to copy it. Clear resets the inputs.</p>">
+                                data-bs-content="<p>Enter any three known quantities and leave the unknowns blank. The calculator assumes one-dimensional motion with constant acceleration.</p><p>Displacement and velocity are signed, not distance and speed. Time must be non-negative. If two solutions exist, select the appropriate one.</p><p>Choose a celestial body and the sign of its free-fall acceleration, or enter acceleration manually. Changing a unit converts the same quantity and retains the precision of the original input. Use significant figures to round the calculated results. Click a calculated value to copy it. Clear resets the inputs.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
@@ -156,7 +166,7 @@
 
                                 <div class="input-group input-group-calculator">
                                     <label for="inputA" class="input-group-text label-col">Acceleration <span class="d-none d-md-inline">(a)</span></label>
-                                    <input type="text" class="form-control" id="inputA" name="acceleration" list="suvatPlanets" autocomplete="off" spellcheck="false" placeholder="Value or -Earth">
+                                    <input type="text" class="form-control" id="inputA" name="acceleration" autocomplete="off" spellcheck="false" placeholder="Enter acceleration">
                                     <select class="form-select" id="unitAcceleration" name="unit_acceleration" aria-label="Select unit of acceleration">
                                         <option value="ms2" selected>m s⁻²</option>
                                         <option value="g">g (standard gravity)</option>
@@ -165,6 +175,26 @@
                                         <option value="kmh2">km h⁻²</option>
                                         <option value="mih2">mi h⁻²</option>
                                     </select>
+                                </div>
+
+                                <div class="border rounded p-3 mb-2 bg-light">
+                                    <h3 class="h6 mb-2">Free-fall acceleration (optional)</h3>
+                                    <div class="row g-2">
+                                        <div class="col-12 col-md-7">
+                                            <label for="suvatPlanetSelect" class="form-label small">Celestial body</label>
+                                            <select id="suvatPlanetSelect" class="form-select">
+                                                <option value="">Choose a celestial body</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-5">
+                                            <label for="suvatPlanetSign" class="form-label small">Acceleration sign</label>
+                                            <select id="suvatPlanetSign" class="form-select">
+                                                <option value="-" selected>Negative (−)</option>
+                                                <option value="+">Positive (+)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <p class="small text-muted mt-2 mb-0">Choose negative if upwards is positive, or positive if downwards is positive. Presets fill the acceleration field automatically.</p>
                                 </div>
 
                                 <div class="input-group input-group-calculator">
@@ -183,11 +213,10 @@
                                 </div>
                             </div>
 
-                            <datalist id="suvatPlanets"></datalist>
-                            <p class="small text-muted mt-3 mb-2">Free fall: type Earth for +9.807 m s⁻² or -Earth for −9.807 m s⁻². Choose the sign according to your positive direction.</p>
+                            <p class="small text-muted mt-3 mb-2">Enter acceleration manually or choose a free-fall preset above. Clear one known quantity if acceleration has already been calculated.</p>
                             <div class="bg-light border rounded p-3 mt-3" role="status" aria-live="polite">
                                 <h3 class="h6 mb-1">Solution status</h3>
-                                <p id="suvatStatus" class="mb-0">Enter three known quantities (0/3 entered).</p>
+                                <p id="suvatStatus" class="mb-0">Loading calculator…</p>
                             </div>
                             <div id="suvatChoiceRow" class="mt-3" hidden>
                                 <label for="suvatChoice" class="form-label fw-bold">Choose a valid solution</label>

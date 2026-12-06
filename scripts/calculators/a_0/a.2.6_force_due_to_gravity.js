@@ -5,163 +5,274 @@ import {
 } from "../../utils/units.js";
 
 import {
-  calculateSigFigs,
   findLeastSigFigs,
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-// ========================================
-// CELESTIAL BODY PRESETS
-// ========================================
-// Values are approximate surface gravitational
-// field strengths in m/s².
-//
-// Strings preserve significant figures.
+import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
-const planets = {
-  e: ["Earth", "9.807"],
-  me: ["Mercury", "3.70"],
-  ve: ["Venus", "8.87"],
-  ma: ["Mars", "3.71"],
-  ju: ["Jupiter", "24.79"],
-  sa: ["Saturn", "10.44"],
-  ur: ["Uranus", "8.69"],
-  ne: ["Neptune", "11.15"],
-  pl: ["Pluto", "0.620"],
-  mo: ["Moon", "1.625"],
-  su: ["Sun", "274"],
-  io: ["Io", "1.796"],
-  eu: ["Europa", "1.314"],
-  ga: ["Ganymede", "1.428"],
-  ca: ["Callisto", "1.235"],
-  ti: ["Titan", "1.352"],
-  tr: ["Triton", "0.779"],
+const keys = ["F", "m", "g"];
+
+const names = {
+  F: "Weight",
+  m: "Mass",
+  g: "Gravity",
 };
+
+const base = {
+  F: "N",
+  m: "kg",
+  g: "ms2",
+};
+
+const converters = {
+  F: convertForce,
+  m: convertMass,
+  g: convertAcceleration,
+};
+
+// ========================================
+// GRAVITY PHYSICS ENGINE
+// All quantities are non-negative magnitudes.
+// ========================================
+
+function validate(k, n) {
+  if (!Number.isFinite(n) || n < 0) {
+    throw Error(`${names[k]} must be a finite, non-negative number.`);
+  }
+}
+
+export function solveGravity(known) {
+  const missing = keys.filter((k) => !Object.hasOwn(known, k));
+
+  if (missing.length !== 1) {
+    throw Error("Enter exactly two known quantities.");
+  }
+
+  for (const k of keys) {
+    if (Object.hasOwn(known, k)) {
+      validate(k, known[k]);
+    }
+  }
+
+  const unknown = missing[0];
+
+  const { F, m, g } = known;
+
+  let value;
+
+  if (unknown === "F") {
+    value = m * g;
+  } else {
+    const denominator = unknown === "m" ? g : m;
+
+    if (denominator === 0) {
+      if (F !== 0) {
+        throw Error(
+          `Non-zero weight is impossible with zero ${unknown === "m" ? "gravity" : "mass"}. Check your inputs.`,
+        );
+      }
+
+      return {
+        unknown,
+
+        value: null,
+
+        message:
+          unknown === "m"
+            ? "Zero weight in zero gravity cannot determine mass. Any non-negative mass satisfies F = mg."
+            : "Zero weight with zero mass cannot determine gravity. Any non-negative gravitational field strength satisfies F = mg.",
+      };
+    }
+
+    value = F / denominator;
+  }
+
+  if (
+    !Number.isFinite(value) ||
+    (value === 0 && Object.values(known).every((n) => n > 0))
+  ) {
+    throw Error("Result outside the supported numerical range.");
+  }
+
+  return { unknown, value };
+}
 
 // ========================================
 // INITIALISE CALCULATOR
 // ========================================
 
-function initialise() {
-  const byId = (id) => document.getElementById(id);
+export function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("gravityForm");
+
+  const sig = $("sigFigCheckbox");
 
   const fields = {
-    F: byId("inputF"),
-    m: byId("inputM"),
-    g: byId("inputG"),
+    F: $("inputF"),
+
+    m: $("inputM"),
+
+    g: $("inputG"),
   };
 
   const units = {
-    F: byId("unitForce"),
-    m: byId("unitMass"),
-    g: byId("unitGravity"),
+    F: $("unitForce"),
+
+    m: $("unitMass"),
+
+    g: $("unitGravity"),
   };
 
-  const sig = byId("sigFigCheckbox");
-  const status = byId("gravityStatus");
+  const cache = {};
 
-  const names = {
-    F: "Force",
-    m: "Mass",
-    g: "Gravity",
-  };
+  let locked = null;
 
-  const keys = ["F", "m", "g"];
+  // Attach the shared planetary selector.
 
-  let result = null;
-  let previousGravityUnit = units.g.value;
+  attachGravityPresets(fields.g, units.g);
 
-  const preset = () => Object.hasOwn(planets, units.g.value);
-
-  const read = (key) => fields[key].value.trim();
+  const planetSelect = $("inputG-planet-select");
 
   // ========================================
-  // STATUS AND ERROR MESSAGES
+  // SOLUTION STATUS AND WARNINGS
   // ========================================
 
-  function message(text, error = false) {
-    status.textContent = text;
+  function message(text, kind = "") {
+    const error = kind === "error";
 
-    status.classList.toggle("text-danger", error);
+    const caution = kind === "warning";
 
-    status.classList.toggle("text-muted", !error);
+    const attention = error || caution;
+
+    const box = $("gravityStatusBox");
+
+    const warning = $("gravityWarning");
+
+    $("gravityStatus").textContent = text;
+
+    $("gravityStatusHeading").textContent = error
+      ? "Solution status: check your inputs"
+      : caution
+        ? "Solution status: insufficient information"
+        : "Solution status";
+
+    box.classList.toggle("bg-light", !attention);
+
+    box.classList.toggle("bg-danger-subtle", error);
+
+    box.classList.toggle("border-danger", error);
+
+    box.classList.toggle("bg-warning-subtle", caution);
+
+    box.classList.toggle("border-warning", caution);
+
+    box.classList.toggle("border-2", attention);
+
+    $("gravityStatus").classList.toggle("fw-semibold", attention);
+
+    warning.hidden = !attention;
+
+    warning.className = caution
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
+
+    $("gravityWarningHeading").textContent = caution
+      ? "No unique solution"
+      : "Check your inputs";
+
+    $("gravityWarningText").textContent = attention ? text : "";
+
+    $("gravityCopyFeedback").textContent = "";
+
+    // Calculated gravity cannot also
+    // be a planetary preset.
+
+    if (planetSelect) {
+      planetSelect.disabled = locked === "g";
+
+      if (locked === "g") {
+        planetSelect.value = "";
+      }
+    }
   }
 
   // ========================================
-  // CLEAR PREVIOUS CALCULATED RESULT
+  // UNIT CONVERSIONS AND VALIDATION
+  // ========================================
+
+  function convert(k, n, from, to) {
+    const result = converters[k](n, from, to);
+
+    if (!Number.isFinite(result) || (n !== 0 && result === 0)) {
+      throw Error("Value outside the supported numerical range.");
+    }
+
+    return result;
+  }
+
+  function read(k) {
+    const text = fields[k].value
+
+      .trim()
+
+      .replace(/−/g, "-");
+
+    const unit = units[k].value;
+
+    if (!text) {
+      delete cache[k];
+
+      return null;
+    }
+
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
+    }
+
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
+
+    const n = Number(text);
+
+    validate(k, n);
+
+    if (n === 0 && /[1-9]/.test(text.split(/[eE]/)[0])) {
+      throw Error(`${names[k]} is outside the supported numerical range.`);
+    }
+
+    const si = convert(k, n, unit, base[k]);
+
+    return (cache[k] = {
+      text,
+
+      unit,
+
+      si,
+
+      raw: text,
+    });
+  }
+
+  // ========================================
+  // CLEAR OLD CALCULATED RESULTS
   // ========================================
 
   function clearResult() {
-    if (result !== null) {
-      fields[result].value = "";
-      fields[result].readOnly = false;
+    if (locked === null) return;
 
-      result = null;
-    }
+    fields[locked].value = "";
 
-    fields.g.readOnly = preset();
-  }
+    fields[locked].readOnly = false;
 
-  // ========================================
-  // VALIDATE NUMERIC INPUT
-  // ========================================
+    fields[locked].classList.remove("calculated-value");
 
-  function parse(raw) {
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) {
-      return NaN;
-    }
+    delete cache[locked];
 
-    return Number(raw);
-  }
-
-  // ========================================
-  // UNIT CONVERSIONS
-  // ========================================
-
-  function convert(key, value, toSI) {
-    const unit = key === "g" && preset() ? "ms2" : units[key].value;
-
-    const base = {
-      F: "N",
-      m: "kg",
-      g: "ms2",
-    }[key];
-
-    const fn = {
-      F: convertForce,
-      m: convertMass,
-      g: convertAcceleration,
-    }[key];
-
-    return fn(value, toSI ? unit : base, toSI ? base : unit);
-  }
-
-  // ========================================
-  // SIGNIFICANT FIGURES
-  // ========================================
-
-  function format(value, raws) {
-    if (value === 0) return "0";
-
-    if (!sig.checked) {
-      return formatPlainNumber(value);
-    }
-
-    const digits = Math.min(15, findLeastSigFigs(raws));
-
-    if (!digits) {
-      return formatPlainNumber(value);
-    }
-
-    const text = formatToSigFigs(value, digits);
-
-    // Use scientific notation when ordinary
-    // notation would hide significant zeros.
-
-    return calculateSigFigs(text) === digits
-      ? text
-      : value.toExponential(digits - 1);
+    locked = null;
   }
 
   // ========================================
@@ -171,210 +282,188 @@ function initialise() {
   function calculate() {
     clearResult();
 
-    const known = keys.filter((key) => read(key) !== "");
+    try {
+      const known = {};
 
-    const values = {};
+      const raws = [];
 
-    // Validate and convert known quantities
-    // into SI units.
+      for (const k of keys) {
+        const entry = read(k);
 
-    for (const key of known) {
-      const n = parse(read(key));
+        if (!entry) continue;
 
-      if (!Number.isFinite(n) || n < 0) {
-        message(`${names[key]} must be a non-negative number.`, true);
+        known[k] = entry.si;
 
-        return;
+        raws.push(entry.raw);
       }
 
-      values[key] = convert(key, n, true);
+      const count = Object.keys(known).length;
 
-      if (!Number.isFinite(values[key]) || (n !== 0 && values[key] === 0)) {
-        message("Value outside the supported numeric range.", true);
-
-        return;
-      }
-    }
-
-    if (known.length < 2) {
-      message("Enter any two values. Leave the unknown field blank.");
-
-      return;
-    }
-
-    if (known.length !== 2) {
-      message("Clear one field to choose the unknown.", true);
-
-      return;
-    }
-
-    const missing = keys.find((key) => !known.includes(key));
-
-    let answer;
-
-    // Calculate force: F = mg
-
-    if (missing === "F") {
-      answer = values.m * values.g;
-    } else {
-      // Calculate mass or gravity.
-
-      const denominator = missing === "m" ? values.g : values.m;
-
-      if (denominator === 0) {
-        message(
-          values.F === 0
-            ? "0 ÷ 0: no unique solution."
-            : "No solution: cannot divide by zero.",
-          true,
+      if (count < 2) {
+        return message(
+          `Enter two known quantities (${count}/2 entered). Leave the unknown field blank.`,
         );
-
-        return;
       }
 
-      answer = values.F / denominator;
+      if (count > 2) {
+        throw Error("Leave exactly one quantity blank.");
+      }
+
+      const result = solveGravity(known);
+
+      if (result.value === null) {
+        return message(result.message, "warning");
+      }
+
+      const k = result.unknown;
+
+      const n = convert(
+        k,
+
+        result.value,
+
+        base[k],
+
+        units[k].value,
+      );
+
+      const digits = Math.min(
+        15,
+
+        findLeastSigFigs(raws),
+      );
+
+      fields[k].value =
+        n === 0
+          ? "0"
+          : sig.checked && digits
+            ? formatToSigFigs(n, digits)
+            : formatPlainNumber(n);
+
+      fields[k].readOnly = true;
+
+      fields[k].classList.add("calculated-value");
+
+      locked = k;
+
+      // Explain the physical quantity.
+
+      const explanation =
+        k === "F"
+          ? n === 0
+            ? "Zero mass or gravity gives zero weight."
+            : "Weight acts in the direction of the gravitational field."
+          : k === "m"
+            ? "Mass is independent of the local gravitational field strength."
+            : "Gravitational field strength is the gravitational force per unit mass.";
+
+      message(`${names[k]} calculated. ${explanation}`);
+    } catch (error) {
+      clearResult();
+
+      message(error.message, "error");
     }
-
-    // Convert the answer from SI into the
-    // selected output unit.
-
-    const displayed = convert(missing, answer, false);
-
-    if (
-      !Number.isFinite(displayed) ||
-      (answer !== 0 && displayed === 0) ||
-      (answer === 0 && known.every((key) => values[key] > 0))
-    ) {
-      message("Result outside the supported numeric range.", true);
-
-      return;
-    }
-
-    fields[missing].value = format(displayed, known.map(read));
-
-    fields[missing].readOnly = true;
-
-    result = missing;
-
-    message(
-      `${names[missing]} calculated. Edit either known value to recalculate.`,
-    );
   }
 
   // ========================================
-  // SELECT A CELESTIAL BODY
+  // INPUT AND UNIT EVENTS
   // ========================================
 
-  function selectPlanet(key) {
-    clearResult();
+  for (const k of keys) {
+    fields[k].addEventListener("input", () => {
+      if (locked === k) return;
 
-    units.g.value = key;
-    previousGravityUnit = key;
+      delete cache[k];
 
-    fields.g.value = planets[key][1];
-    fields.g.readOnly = true;
+      calculate();
+    });
 
-    // If both force and mass were given,
-    // retain mass and calculate its new weight.
+    // Preserve the physical quantity and
+    // original significant figures.
 
-    if (read("F") && read("m")) {
-      fields.F.value = "";
-    }
+    units[k].addEventListener("change", () => {
+      const entry = cache[k];
 
-    calculate();
-  }
+      if (
+        locked !== k &&
+        entry &&
+        fields[k].value
 
-  // ========================================
-  // INPUT EVENTS
-  // ========================================
+          .trim()
 
-  for (const key of keys) {
-    fields[key].addEventListener("input", () => {
-      if (key === "g") {
-        const word = read("g").toLowerCase();
+          .replace(/−/g, "-") === entry.text
+      ) {
+        try {
+          fields[k].value = formatPlainNumber(
+            convert(
+              k,
 
-        const match = Object.keys(planets).find(
-          (p) => planets[p][0].toLowerCase() === word,
-        );
+              entry.si,
 
-        if (match) {
-          selectPlanet(match);
-          return;
+              base[k],
+
+              units[k].value,
+            ),
+          );
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (error) {
+          units[k].value = entry.unit;
+
+          return message(error.message, "error");
         }
       }
 
       calculate();
     });
 
-    // Clicking a calculated or preset value
-    // copies it to the clipboard.
+    // ====================================
+    // CLICK TO COPY CALCULATED VALUES
+    // ====================================
 
-    fields[key].addEventListener("click", async () => {
-      if (!fields[key].readOnly || !read(key)) return;
+    fields[k].addEventListener("click", async () => {
+      if (locked !== k) return;
 
       try {
-        await navigator.clipboard.writeText(fields[key].value);
+        await navigator.clipboard.writeText(fields[k].value);
 
-        message(`${names[key]} copied to clipboard.`);
+        $("gravityCopyFeedback").textContent = "Value copied.";
       } catch {
-        fields[key].select();
+        fields[k].select();
 
-        message("Value selected. Press Ctrl+C to copy.");
+        $("gravityCopyFeedback").textContent =
+          "Value selected. Press Ctrl+C to copy.";
       }
     });
   }
 
   // ========================================
-  // UNIT SELECTION EVENTS
+  // SIGNIFICANT FIGURES
   // ========================================
-
-  units.F.addEventListener("change", calculate);
-
-  units.m.addEventListener("change", calculate);
-
-  units.g.addEventListener("change", () => {
-    if (preset()) {
-      selectPlanet(units.g.value);
-      return;
-    }
-
-    // Switching away from a planet
-    // allows a new custom gravity value.
-
-    if (Object.hasOwn(planets, previousGravityUnit)) {
-      fields.g.value = "";
-    }
-
-    previousGravityUnit = units.g.value;
-
-    fields.g.readOnly = false;
-
-    calculate();
-  });
 
   sig.addEventListener("change", calculate);
 
-  byId("gravityForm").addEventListener("submit", (event) => {
-    event.preventDefault();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
     calculate();
   });
 
   // ========================================
-  // CLEAR CALCULATOR
+  // RESET CALCULATOR
   // ========================================
 
-  byId("clearButton").addEventListener("click", () => {
-    result = null;
+  $("clearButton").addEventListener("click", () => {
+    clearResult();
 
-    units.F.value = "N";
-    units.m.value = "kg";
-    units.g.value = "ms2";
+    form.reset();
 
-    previousGravityUnit = "ms2";
+    for (const k of keys) {
+      units[k].value = base[k];
 
-    for (const key of keys) {
-      fields[key].value = "";
-      fields[key].readOnly = false;
+      delete cache[k];
     }
 
     calculate();
@@ -386,40 +475,25 @@ function initialise() {
   // RENDER EQUATIONS
   // ========================================
 
-  const equations = [
-    String.raw`F_g = mg`,
-    String.raw`m = \frac{F_g}{g}`,
-    String.raw`g = \frac{F_g}{m}`,
-  ];
+  [
+    String.raw`F_g=mg`,
 
-  equations.forEach((equation, i) => {
-    const element = byId(`equation${i + 1}`);
+    String.raw`m=\frac{F_g}{g}`,
+
+    String.raw`g=\frac{F_g}{m}`,
+  ].forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
 
     if (window.katex) {
-      window.katex.render(equation, element, {
+      window.katex.render(eq, el, {
         displayMode: true,
+
         throwOnError: false,
       });
     } else {
-      element.textContent = equation;
+      el.textContent = eq;
     }
   });
 
-  // Initial calculator state.
-
-  if (preset()) {
-    selectPlanet(units.g.value);
-  } else {
-    calculate();
-  }
-}
-
-// ========================================
-// START CALCULATOR
-// ========================================
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialise, { once: true });
-} else {
-  initialise();
+  calculate();
 }

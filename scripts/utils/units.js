@@ -115,32 +115,8 @@ export function convertForce(value, fromUnit, toUnit) {
   return (value * fromRate) / toRate;
 }
 
-/* Gravitational Constants
-   All values in m/s²
-*/
-const gravityValues = {
-  e: 9.807,
-  me: 3.7,
-  ve: 8.87,
-  ma: 3.71,
-  ju: 24.79,
-  sa: 10.44,
-  ur: 8.69,
-  ne: 11.15,
-  pl: 0.62,
-  mo: 1.625,
-  su: 274,
-  io: 1.796,
-  eu: 1.314,
-  ga: 1.428,
-  ca: 1.235,
-  ti: 1.352,
-  tr: 0.779,
-};
-
-export function getGravityConstant(key) {
-  return gravityValues[key];
-}
+/* Shared gravitational constants */
+export { getGravityConstant } from "./gravity_presets.js";
 
 export function convertGravity(value, unit) {
   switch (unit) {

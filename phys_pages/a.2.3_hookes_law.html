@@ -33,9 +33,17 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2.3_hookes_law.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.3_hookes_law.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("hookeWarning").hidden = false;
+            document.getElementById("hookeWarningText").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("hookeStatus").textContent = "Calculator could not start. See the warning above the inputs.";
+            console.error(error);
+        }
+    </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.3_hookes_law.html">
     <meta name="description" content="Calculate spring force, extension, spring constant and elastic potential energy. A free online physics tool for students and teachers.">
     <meta property="og:type" content="website">
@@ -60,7 +68,7 @@
                                 Solve ideal spring problems using Hooke's law, elastic potential energy, and load force from mass and gravity.
                             </p>
                             <p class="mb-0 hero-note">
-                                Enter any physically sensible combination and the calculator will fill what it can. It treats extension, force, and energy as magnitudes for an ideal spring with no damping or hysteresis.
+                                Enter independent known quantities and leave the unknowns blank. This model uses non-negative load and extension magnitudes for an ideal spring within its linear elastic range. The mass is the equivalent hanging load in static equilibrium.
                             </p>
                         </div>
 
@@ -71,7 +79,7 @@
                             </span>
                             <span class="hero-badge">
                                 <span class="material-symbols-outlined">public</span>
-                                Custom gravity supported
+                                Celestial body presets
                             </span>
                             <span class="hero-badge">
                                 <span class="material-symbols-outlined">functions</span>
@@ -88,12 +96,12 @@
                         <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                             <div>
                                 <h2 class="h4 mb-1">Calculator inputs</h2>
-                                <p class="text-muted mb-0">Mix and match mass, force, extension, spring constant, elastic potential energy, and gravity.</p>
+                                <p class="text-muted mb-0">Enter known values and leave the unknowns blank. Calculated values are highlighted.</p>
                             </div>
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true"
                                 data-bs-title="A.2.3 Hooke's Law Calculator"
-                                data-bs-content="<p>This calculator links three standard relationships for an ideal spring:</p><ul><li><strong>Hooke's law:</strong> F = kx</li><li><strong>Elastic potential energy:</strong> E = 1/2 kx² and E = 1/2 Fx</li><li><strong>Weight from mass:</strong> F = mg</li></ul><p>Use it for hanging mass problems, spring extension questions, or energy questions. Gravity defaults to Earth, but you can change it.</p><p><strong>Note:</strong> This version uses magnitudes only. Negative extension and compression are not included yet.</p>">
+                                data-bs-content="<p>Enter known quantities and leave the unknowns blank. For example, enter load and spring constant, or mass and extension.</p><ul><li>F = kx gives the magnitude of the load.</li><li>E = ½kx² = ½Fx gives stored elastic energy.</li><li>F = mg applies to a hanging mass in static equilibrium.</li></ul><p>Choose a celestial body or enter gravity manually. Use significant figures if required. To change the known quantities, clear one of the original inputs.</p><p>Assumptions: ideal spring, linear elastic behaviour, non-negative extension and load magnitudes. Compression and signed restoring forces are outside this model.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
@@ -107,6 +115,10 @@
                                 </label>
                             </div>
 
+                            <div id="hookeWarning" class="alert alert-danger border-danger mb-3" hidden>
+                                <strong class="d-block mb-2">Check your inputs</strong>
+                                <div id="hookeWarningText"></div>
+                            </div>
                             <div class="calculator-inputs">
                                 <div class="input-group input-group-calculator">
                                     <label for="inputM" class="input-group-text label-col">Mass <span class="d-none d-md-inline">(m)</span></label>
@@ -184,8 +196,13 @@
                                     <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
                                     Clear
                                 </button>
+                                <span id="hookeCopyFeedback" class="small text-muted" role="status"></span>
                             </div>
                         </form>
+                        <div id="hookeStatusBox" class="border rounded bg-light p-3 mt-4">
+                            <h3 id="hookeStatusHeading" class="h6 mb-2">Solution status</h3>
+                            <p id="hookeStatus" class="mb-0" role="status" aria-live="polite">Enter known quantities to begin.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -214,16 +231,16 @@
                     <h2 class="h4 mb-3">About this calculator</h2>
                     <div class="row g-4">
                         <div class="col-md-4">
-                            <h3 class="h5">Built for spring problems</h3>
-                            <p class="mb-0">Useful for extension questions, hanging masses, and elastic potential energy checks without repeatedly rearranging the same equations by hand.</p>
+                            <h3 class="h5">Worked example</h3>
+                            <p class="mb-0">A load of 12.0 N extends a spring with stiffness 80.0 N m⁻¹ by 0.150 m. Its elastic potential energy is 0.900 J. The hanging mass at 9.81 m s⁻² is 1.22 kg.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">Custom gravity included</h3>
-                            <p class="mb-0">Earth is the default, though you can change gravity for other worlds, moons, or the occasional exam question written by a chaos goblin.</p>
+                            <p class="mb-0">The default is 9.81 m s⁻². Select a celestial body from the gravity presets or enter a custom value. Changing gravity alters the equivalent hanging load.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">Ideal only</h3>
-                            <p class="mb-0">This assumes a perfectly linear spring. Real springs are messier, which is rude of them, but not this calculator's problem.</p>
+                            <p class="mb-0">Hooke’s law applies within the proportional limit. Beyond this limit, the force may no longer be proportional to extension. The model assumes static equilibrium and negligible spring mass.</p>
                         </div>
                     </div>
                 </div>

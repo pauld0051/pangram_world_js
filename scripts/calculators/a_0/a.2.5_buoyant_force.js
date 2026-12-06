@@ -6,458 +6,524 @@ import {
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 
-import {
-  parseNumericInput,
-  getInvalidNumericFields,
-} from "../../utils/number_input.js";
+import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const buoyantForceInput = document.getElementById("inputFb");
-  const densityInput = document.getElementById("inputRho");
-  const volumeInput = document.getElementById("inputV");
-  const gravityInput = document.getElementById("inputG");
+const keys = ["Fb", "rho", "V", "g"];
 
-  const unitBuoyantForceSelect = document.getElementById("unitFb");
-  const unitDensitySelect = document.getElementById("unitRho");
-  const unitVolumeSelect = document.getElementById("unitV");
-  const unitGravitySelect = document.getElementById("unitG");
+const names = {
+  Fb: "Buoyant force",
+  rho: "Fluid density",
+  V: "Displaced volume",
+  g: "Gravity",
+};
 
-  const solutionState = document.getElementById("solutionState");
-  const sigFigCheckbox = document.getElementById("sigFigCheckbox");
-  const clearButton = document.getElementById("clearButton");
+// ========================================
+// ARCHIMEDES' PRINCIPLE
+// Magnitudes in SI units.
+// ========================================
 
-  const fieldMap = {
-    Fb: buoyantForceInput,
-    rho: densityInput,
-    V: volumeInput,
-    g: gravityInput,
-  };
+function validate(k, n) {
+  const positive = k === "rho" || k === "g";
 
-  const unitMap = {
-    Fb: unitBuoyantForceSelect,
-    rho: unitDensitySelect,
-    V: unitVolumeSelect,
-    g: unitGravitySelect,
-  };
+  if (!Number.isFinite(n) || n < 0 || (positive && n === 0)) {
+    throw Error(
+      `${names[k]} must be ${positive ? "positive" : "non-negative"}.`,
+    );
+  }
 
-  const densityConversionRates = {
+  if (n !== 0 && (n < 1e-90 || n > 1e90)) {
+    throw Error(
+      "Quantity outside the supported SI numerical range (1e-90 to 1e90, or zero).",
+    );
+  }
+}
+
+export function solveBuoyancy(known) {
+  for (const k of keys) {
+    if (Object.hasOwn(known, k)) {
+      validate(k, known[k]);
+    }
+  }
+
+  const missing = keys.filter((k) => !Object.hasOwn(known, k));
+
+  if (missing.length !== 1) {
+    throw Error("Enter exactly three known quantities.");
+  }
+
+  const unknown = missing[0];
+
+  const { Fb, rho, V, g } = known;
+
+  let value;
+
+  // No displaced fluid means
+  // no buoyant force.
+
+  if (V === 0 && Fb !== undefined) {
+    if (Fb !== 0) {
+      throw Error(
+        "A non-zero buoyant force is impossible when no fluid is displaced.",
+      );
+    }
+
+    return {
+      unknown,
+      value: null,
+      message:
+        "Zero displaced volume and zero buoyant force do not uniquely determine density or gravity. Enter a non-zero displaced volume to solve this quantity.",
+    };
+  }
+
+  switch (unknown) {
+    case "Fb":
+      value = rho * V * g;
+      break;
+
+    case "rho":
+      value = Fb / (V * g);
+      break;
+
+    case "V":
+      value = Fb / (rho * g);
+      break;
+
+    case "g":
+      value = Fb / (rho * V);
+      break;
+  }
+
+  if (value === 0 && (unknown === "rho" || unknown === "g")) {
+    throw Error(
+      `Zero buoyant force with non-zero displaced volume would require zero ${unknown === "rho" ? "fluid density" : "gravity"}. This model requires both to be positive.`,
+    );
+  }
+
+  validate(unknown, value);
+
+  return { unknown, value };
+}
+
+// ========================================
+// UNIT CONVERSIONS
+// ========================================
+
+function scaled(value, from, to, rates) {
+  if (!Object.hasOwn(rates, from) || !Object.hasOwn(rates, to)) {
+    throw Error("Unsupported unit.");
+  }
+
+  return (value * rates[from]) / rates[to];
+}
+
+function convertDensity(value, from, to) {
+  return scaled(value, from, to, {
     kgm3: 1,
+
     gcm3: 1000,
+
     gml: 1000,
-  };
+  });
+}
 
-  const volumeConversionRates = {
+function convertVolume(value, from, to) {
+  return scaled(value, from, to, {
     m3: 1,
+
     cm3: 1e-6,
+
     ml: 1e-6,
+
     L: 1e-3,
+  });
+}
+
+// ========================================
+// INITIALISE CALCULATOR
+// ========================================
+
+export function initialise() {
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("buoyantForceForm");
+
+  const sig = $("sigFigCheckbox");
+
+  const fields = {
+    Fb: $("inputFb"),
+
+    rho: $("inputRho"),
+
+    V: $("inputV"),
+
+    g: $("inputG"),
   };
 
-  function convertDensity(value, fromUnit, toUnit) {
-    const fromRate = densityConversionRates[fromUnit];
-    const toRate = densityConversionRates[toUnit];
+  const units = {
+    Fb: $("unitFb"),
 
-    if (fromRate === undefined || toRate === undefined) {
-      console.error(
-        `Invalid density unit provided: fromUnit=${fromUnit}, toUnit=${toUnit}`,
-      );
-      return NaN;
+    rho: $("unitRho"),
+
+    V: $("unitV"),
+
+    g: $("unitG"),
+  };
+
+  const base = {
+    Fb: "N",
+
+    rho: "kgm3",
+
+    V: "m3",
+
+    g: "ms2",
+  };
+
+  const converters = {
+    Fb: convertForce,
+
+    rho: convertDensity,
+
+    V: convertVolume,
+
+    g: convertAcceleration,
+  };
+
+  const cache = {};
+
+  let locked = null;
+
+  // Attach before registering
+  // calculator input events.
+
+  attachGravityPresets(fields.g, units.g);
+
+  const planetSelect = $("inputG-planet-select");
+
+  // ========================================
+  // SOLUTION STATUS AND WARNINGS
+  // ========================================
+
+  function message(text, kind = "") {
+    const error = kind === "error";
+
+    const caution = kind === "warning";
+
+    const attention = error || caution;
+
+    const box = $("buoyantStatusBox");
+
+    const warning = $("buoyantWarning");
+
+    $("solutionState").textContent = text;
+
+    $("buoyantStatusHeading").textContent = error
+      ? "Solution status: check your inputs"
+      : caution
+        ? "Solution status: insufficient information"
+        : "Solution status";
+
+    box.classList.toggle("bg-light", !attention);
+
+    box.classList.toggle("bg-danger-subtle", error);
+
+    box.classList.toggle("border-danger", error);
+
+    box.classList.toggle("bg-warning-subtle", caution);
+
+    box.classList.toggle("border-warning", caution);
+
+    box.classList.toggle("border-2", attention);
+
+    $("solutionState").classList.toggle("fw-semibold", attention);
+
+    warning.hidden = !attention;
+
+    warning.className = caution
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
+
+    $("buoyantWarningHeading").textContent = caution
+      ? "No unique solution"
+      : "Check your inputs";
+
+    $("buoyantWarningText").textContent = attention ? text : "";
+
+    $("buoyantCopyFeedback").textContent = "";
+
+    // A calculated gravity cannot
+    // also be a preset.
+
+    if (planetSelect) {
+      planetSelect.disabled = locked === "g";
+
+      if (locked === "g") {
+        planetSelect.value = "";
+      }
     }
-
-    return (value * fromRate) / toRate;
   }
 
-  function convertVolume(value, fromUnit, toUnit) {
-    const fromRate = volumeConversionRates[fromUnit];
-    const toRate = volumeConversionRates[toUnit];
+  // ========================================
+  // READ AND VALIDATE INPUTS
+  // ========================================
 
-    if (fromRate === undefined || toRate === undefined) {
-      console.error(
-        `Invalid volume unit provided: fromUnit=${fromUnit}, toUnit=${toUnit}`,
-      );
-      return NaN;
+  function convert(k, n, from, to) {
+    const result = converters[k](n, from, to);
+
+    if (!Number.isFinite(result) || (n !== 0 && result === 0)) {
+      throw Error("Value outside the supported numerical range.");
     }
 
-    return (value * fromRate) / toRate;
+    return result;
   }
 
-  const convertToBase = {
-    Fb: (value, unit) => convertForce(value, unit, "N"),
-    rho: (value, unit) => convertDensity(value, unit, "kgm3"),
-    V: (value, unit) => convertVolume(value, unit, "m3"),
-    g: (value, unit) => convertAcceleration(value, unit, "ms2"),
-  };
+  function read(k) {
+    const text = fields[k].value.trim().replace(/−/g, "-");
 
-  const convertFromBase = {
-    Fb: (value, unit) => convertForce(value, "N", unit),
-    rho: (value, unit) => convertDensity(value, "kgm3", unit),
-    V: (value, unit) => convertVolume(value, "m3", unit),
-    g: (value, unit) => convertAcceleration(value, "ms2", unit),
-  };
+    const unit = units[k].value;
 
-  let lockedFieldKey = null;
+    if (!text) {
+      delete cache[k];
 
-  let rawInputStrings = {
-    Fb: "",
-    rho: "",
-    V: "",
-    g: gravityInput.value,
-  };
+      return null;
+    }
 
-  let calculatedValuesBase = null;
+    if (cache[k]?.text === text && cache[k].unit === unit) {
+      return cache[k];
+    }
 
-  clearButton.addEventListener("click", clearAll);
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
+      throw Error(`${names[k]} must be a valid number.`);
+    }
 
-  function clearAll() {
-    buoyantForceInput.value = "";
-    densityInput.value = "";
-    volumeInput.value = "";
-    gravityInput.value = "9.81";
-    unitGravitySelect.value = "ms2";
+    const n = Number(text);
 
-    Object.keys(fieldMap).forEach((key) => {
-      fieldMap[key].readOnly = false;
-      fieldMap[key].dataset.unit = unitMap[key].value;
+    if (
+      !Number.isFinite(n) ||
+      (n === 0 && /[1-9]/.test(text.split(/[eE]/)[0]))
+    ) {
+      throw Error(`${names[k]} is outside the supported numerical range.`);
+    }
+
+    const si = convert(k, n, unit, base[k]);
+
+    validate(k, si);
+
+    return (cache[k] = {
+      text,
+
+      unit,
+
+      si,
+
+      raw: text,
     });
-
-    lockedFieldKey = null;
-    rawInputStrings = {
-      Fb: "",
-      rho: "",
-      V: "",
-      g: gravityInput.value,
-    };
-    calculatedValuesBase = null;
-    solutionState.textContent =
-      "Enter any three known values to solve the fourth.";
-    removeExistingTooltips();
   }
 
-  function removeExistingTooltips() {
-    document
-      .querySelectorAll(".copy-tooltip")
-      .forEach((tooltip) => tooltip.remove());
-  }
+  // ========================================
+  // CLEAR OLD CALCULATED RESULTS
+  // ========================================
 
-  function showTooltip(message, element) {
-    removeExistingTooltips();
+  function clearResult() {
+    if (locked !== null) {
+      fields[locked].value = "";
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(255, 0, 0, 0.8)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
+      fields[locked].readOnly = false;
 
-    document.body.appendChild(tooltip);
+      fields[locked].classList.remove("calculated-value");
 
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = `${rect.left + window.scrollX}px`;
-    tooltip.style.top = `${rect.top + window.scrollY - tooltip.offsetHeight}px`;
+      delete cache[locked];
 
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 5000);
-  }
-
-  function unlockCalculatedField() {
-    if (!lockedFieldKey) return;
-
-    fieldMap[lockedFieldKey].value = "";
-    fieldMap[lockedFieldKey].readOnly = false;
-    lockedFieldKey = null;
-    calculatedValuesBase = null;
-  }
-
-  function parseInputValue(str) {
-    return parseNumericInput(str);
-  }
-
-  function readCurrentValues() {
-    const entered = {
-      Fb: buoyantForceInput.value,
-      rho: densityInput.value,
-      V: volumeInput.value,
-      g: gravityInput.value,
-    };
-
-    const values = {
-      Fb: parseInputValue(entered.Fb),
-      rho: parseInputValue(entered.rho),
-      V: parseInputValue(entered.V),
-      g: parseInputValue(entered.g),
-    };
-
-    return { entered, values };
-  }
-
-  function getLeastSigFigsFromKnownInputs() {
-    const knownRawInputs = Object.entries(rawInputStrings)
-      .filter(([key, value]) => key !== lockedFieldKey && value.trim() !== "")
-      .map(([, value]) => value);
-
-    return findLeastSigFigs(knownRawInputs);
-  }
-
-  function displayCalculatedValue() {
-    if (!calculatedValuesBase || !lockedFieldKey) return;
-
-    const input = fieldMap[lockedFieldKey];
-    const targetUnit = unitMap[lockedFieldKey].value;
-    const valueInSelectedUnit = convertFromBase[lockedFieldKey](
-      calculatedValuesBase[lockedFieldKey],
-      targetUnit,
-    );
-
-    if (!Number.isFinite(valueInSelectedUnit)) {
-      input.value = "";
-      return;
-    }
-
-    const leastSigFigs = getLeastSigFigsFromKnownInputs();
-
-    input.value =
-      sigFigCheckbox.checked && leastSigFigs > 0
-        ? formatToSigFigs(valueInSelectedUnit, leastSigFigs)
-        : formatPlainNumber(valueInSelectedUnit);
-  }
-
-  function validateValues(valuesBase) {
-    if (Number.isFinite(valuesBase.Fb) && valuesBase.Fb < 0) {
-      showTooltip("Buoyant force cannot be negative.", buoyantForceInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.rho) && valuesBase.rho <= 0) {
-      showTooltip("Fluid density must be greater than zero.", densityInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.V) && valuesBase.V <= 0) {
-      showTooltip("Displaced volume must be greater than zero.", volumeInput);
-      return false;
-    }
-
-    if (Number.isFinite(valuesBase.g) && valuesBase.g <= 0) {
-      showTooltip("Gravity must be greater than zero.", gravityInput);
-      return false;
-    }
-
-    return true;
-  }
-
-  function solveUnknown(valuesBase) {
-    let { Fb, rho, V, g } = valuesBase;
-    const unknowns = Object.keys(valuesBase).filter((key) =>
-      isNaN(valuesBase[key]),
-    );
-
-    if (unknowns.length !== 1) {
-      return null;
-    }
-
-    const unknown = unknowns[0];
-
-    try {
-      if (unknown === "Fb") {
-        Fb = rho * V * g;
-      } else if (unknown === "rho") {
-        if (V <= 0 || g <= 0) return null;
-        rho = Fb / (V * g);
-      } else if (unknown === "V") {
-        if (rho <= 0 || g <= 0) return null;
-        V = Fb / (rho * g);
-      } else if (unknown === "g") {
-        if (rho <= 0 || V <= 0) return null;
-        g = Fb / (rho * V);
-      } else {
-        return null;
-      }
-
-      if ([Fb, rho, V, g].some((value) => !Number.isFinite(value))) {
-        return null;
-      }
-
-      if (Fb < 0 || rho <= 0 || V <= 0 || g <= 0) {
-        return null;
-      }
-
-      return { Fb, rho, V, g, unknown };
-    } catch {
-      return null;
+      locked = null;
     }
   }
+
+  // ========================================
+  // MAIN CALCULATION
+  // ========================================
 
   function calculate() {
-    removeExistingTooltips();
+    clearResult();
 
-    unlockCalculatedField();
+    try {
+      const known = {};
 
-    const { entered, values } = readCurrentValues();
-    const invalidFields = getInvalidNumericFields(entered);
+      const raws = [];
 
-    if (invalidFields.length > 0) {
-      invalidFields.forEach((key) => {
-        showTooltip("Please enter a valid number.", fieldMap[key]);
-      });
-      solutionState.textContent = "One or more entries are not valid numbers.";
-      return;
+      for (const k of keys) {
+        const entry = read(k);
+
+        if (!entry) continue;
+
+        known[k] = entry.si;
+
+        raws.push(entry.raw);
+      }
+
+      const count = Object.keys(known).length;
+
+      if (count < 3) {
+        return message(
+          `Enter three known quantities (${count}/3 entered). Leave the unknown field blank.`,
+        );
+      }
+
+      if (count > 3) {
+        throw Error(
+          "Leave exactly one quantity blank. Clear the default gravity value if you want to calculate gravity.",
+        );
+      }
+
+      const result = solveBuoyancy(known);
+
+      if (result.value === null) {
+        return message(result.message, "warning");
+      }
+
+      const k = result.unknown;
+
+      const n = convert(k, result.value, base[k], units[k].value);
+
+      const digits = Math.min(15, findLeastSigFigs(raws));
+
+      fields[k].value =
+        n === 0
+          ? "0"
+          : sig.checked && digits
+            ? formatToSigFigs(n, digits)
+            : formatPlainNumber(n);
+
+      fields[k].readOnly = true;
+
+      fields[k].classList.add("calculated-value");
+
+      locked = k;
+
+      message(
+        `Solved ${names[k].toLowerCase()}. ${result.value === 0 ? "The calculated quantity is zero. " : ""}A non-zero buoyant force acts upwards, opposite gravity.`,
+      );
+    } catch (error) {
+      clearResult();
+
+      message(error.message, "error");
     }
-
-    rawInputStrings = { ...entered };
-
-    const knownCount = Object.values(values).filter(
-      (value) => !isNaN(value),
-    ).length;
-
-    if (knownCount < 3) {
-      solutionState.textContent =
-        "Enter any three known values to solve the fourth.";
-      return;
-    }
-
-    if (knownCount > 3) {
-      solutionState.textContent = "Please leave exactly one value blank.";
-      return;
-    }
-
-    const valuesBase = {
-      Fb: !isNaN(values.Fb)
-        ? convertToBase.Fb(values.Fb, unitBuoyantForceSelect.value)
-        : NaN,
-      rho: !isNaN(values.rho)
-        ? convertToBase.rho(values.rho, unitDensitySelect.value)
-        : NaN,
-      V: !isNaN(values.V)
-        ? convertToBase.V(values.V, unitVolumeSelect.value)
-        : NaN,
-      g: !isNaN(values.g)
-        ? convertToBase.g(values.g, unitGravitySelect.value)
-        : NaN,
-    };
-
-    if (!validateValues(valuesBase)) {
-      solutionState.textContent = "Please correct the highlighted issue.";
-      return;
-    }
-
-    const solved = solveUnknown(valuesBase);
-
-    if (!solved) {
-      solutionState.textContent =
-        "The entered values do not produce a valid solution.";
-      return;
-    }
-
-    calculatedValuesBase = solved;
-    lockedFieldKey = solved.unknown;
-
-    fieldMap[lockedFieldKey].readOnly = true;
-    displayCalculatedValue();
-
-    const labels = {
-      Fb: "buoyant force",
-      rho: "fluid density",
-      V: "displaced volume",
-      g: "gravity",
-    };
-
-    solutionState.textContent = `Solved ${labels[lockedFieldKey]}.`;
   }
 
-  function handleUnitChange(key) {
-    if (lockedFieldKey === key) {
-      displayCalculatedValue();
-      return;
-    }
+  // ========================================
+  // INPUT EVENTS AND UNIT CONVERSIONS
+  // ========================================
 
-    const input = fieldMap[key];
-    const raw = input.value.trim();
+  for (const k of keys) {
+    fields[k].addEventListener("input", () => {
+      if (locked === k) return;
 
-    if (raw === "") {
-      input.dataset.unit = unitMap[key].value;
+      delete cache[k];
+
       calculate();
-      return;
-    }
+    });
 
-    const numericValue = parseNumericInput(raw);
-    if (!Number.isFinite(numericValue)) {
+    units[k].addEventListener("change", () => {
+      const entry = cache[k];
+
+      if (
+        locked !== k &&
+        entry &&
+        fields[k].value.trim().replace(/−/g, "-") === entry.text
+      ) {
+        try {
+          fields[k].value = formatPlainNumber(
+            convert(k, entry.si, base[k], units[k].value),
+          );
+
+          entry.text = fields[k].value;
+
+          entry.unit = units[k].value;
+        } catch (error) {
+          units[k].value = entry.unit;
+
+          return message(error.message, "error");
+        }
+      }
+
       calculate();
-      return;
-    }
+    });
 
-    const oldUnit = input.dataset.unit || unitMap[key].value;
-    const newUnit = unitMap[key].value;
+    // Copy a calculated result without
+    // replacing its solution status.
 
-    if (oldUnit === newUnit) {
-      calculate();
-      return;
-    }
+    fields[k].addEventListener("click", async () => {
+      if (locked !== k) return;
 
-    const baseValue = convertToBase[key](numericValue, oldUnit);
-    const convertedValue = convertFromBase[key](baseValue, newUnit);
+      try {
+        await navigator.clipboard.writeText(fields[k].value);
 
-    input.value = formatPlainNumber(convertedValue);
-    input.dataset.unit = newUnit;
-    calculate();
-  }
+        $("buoyantCopyFeedback").textContent = "Value copied.";
+      } catch {
+        fields[k].select();
 
-  Object.keys(fieldMap).forEach((key) => {
-    fieldMap[key].dataset.unit = unitMap[key].value;
-
-    fieldMap[key].addEventListener("input", () => {
-      if (!fieldMap[key].readOnly) {
-        calculate();
+        $("buoyantCopyFeedback").textContent =
+          "Value selected. Press Ctrl+C to copy.";
       }
     });
+  }
 
-    unitMap[key].addEventListener("change", () => {
-      handleUnitChange(key);
-    });
+  // ========================================
+  // SIGNIFICANT FIGURES
+  // ========================================
+
+  sig.addEventListener("change", calculate);
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    calculate();
   });
 
-  sigFigCheckbox.addEventListener("change", () => {
-    displayCalculatedValue();
+  // ========================================
+  // RESET CALCULATOR
+  // ========================================
+
+  $("clearButton").addEventListener("click", () => {
+    clearResult();
+
+    form.reset();
+
+    for (const k of keys) {
+      units[k].value = base[k];
+
+      delete cache[k];
+    }
+
+    calculate();
+
+    fields.Fb.focus();
+  });
+
+  // ========================================
+  // RENDER EQUATIONS
+  // ========================================
+
+  [
+    String.raw`F_b=\rho Vg`,
+
+    String.raw`\rho=\frac{F_b}{Vg}`,
+
+    String.raw`V=\frac{F_b}{\rho g}`,
+
+    String.raw`g=\frac{F_b}{\rho V}`,
+  ].forEach((eq, i) => {
+    const el = $("equation" + (i + 1));
+
+    if (window.katex) {
+      window.katex.render(eq, el, {
+        displayMode: true,
+
+        throwOnError: false,
+      });
+    } else {
+      el.textContent = eq;
+    }
   });
 
   calculate();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof katex !== "undefined") {
-    const options = {
-      throwOnError: false,
-      displayMode: true,
-    };
-
-    katex.render(
-      "\\Large \\color{#333}{F_b = \\rho V g}",
-      document.getElementById("equation1"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{\\rho = \\frac{F_b}{V g}}",
-      document.getElementById("equation2"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{V = \\frac{F_b}{\\rho g}}",
-      document.getElementById("equation3"),
-      options,
-    );
-    katex.render(
-      "\\Large \\color{#333}{g = \\frac{F_b}{\\rho V}}",
-      document.getElementById("equation4"),
-      options,
-    );
-  } else {
-    console.error(
-      "KaTeX is not defined. Ensure KaTeX is loaded before rendering equations.",
-    );
-  }
-});
+}

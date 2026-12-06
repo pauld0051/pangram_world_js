@@ -33,9 +33,17 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2_projectile_motion.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2_projectile_motion.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("projectileWarning").hidden = false;
+            document.getElementById("projectileWarningText").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("projectileStatus").textContent = "Calculator could not start. See the warning above the inputs.";
+            console.error(error);
+        }
+    </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2_projectile_motion.html">
     <meta name="description" content="Explore projectile flight time, range, maximum height and impact velocity, neglecting air resistance. A free online physics tool for students and teachers.">
     <meta property="og:type" content="website">
@@ -60,7 +68,7 @@
                                 Solve standard projectile motion without air resistance for level launches, raised launches, and landing on higher platforms.
                             </p>
                             <p class="mb-0 hero-note">
-                                Enter launch height, landing height, gravity, and any two launch values from angle, initial speed, horizontal speed, or vertical speed.
+                                Enter launch height, landing height, gravity, and any two launch values from angle, initial speed, horizontal speed, or initial vertical speed.
                             </p>
                         </div>
 
@@ -71,7 +79,7 @@
                             </span>
                             <span class="hero-badge">
                                 <span class="material-symbols-outlined">public</span>
-                                Earth or custom gravity
+                                Planetary or custom gravity
                             </span>
                             <span class="hero-badge">
                                 <span class="material-symbols-outlined">functions</span>
@@ -93,7 +101,7 @@
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                 data-bs-html="true"
                                 data-bs-title="A.1.1 Projectile Motion Calculator"
-                                data-bs-content="<p>This calculator solves standard projectile motion with no air resistance.</p><ul><li><strong>Always set:</strong> launch height, landing height, and gravity.</li><li><strong>Then enter exactly two:</strong> launch angle, initial speed, horizontal speed, or vertical speed.</li><li><strong>It calculates:</strong> time to peak, total flight time, range, maximum height, final vertical velocity, impact speed, and impact angle.</li></ul><p>This version is built for classroom projectile motion. It does not include drag, mass, or cross-sectional area.</p><p><strong>Note:</strong> angles are limited to 0° to 90° for this calculator.</p>">
+                                data-bs-content="<p>Set launch and landing heights relative to the same reference level. Upwards is positive; gravity is entered as a positive magnitude.</p><p>Enter exactly two of the four launch quantities. Launch angles range from 0° to 90°. The calculator chooses the descending intersection with the landing height, including the apex if the heights coincide there. A zero-speed release is also supported.</p><p>Calculated launch values are locked until you edit or clear a known input. Negative final vertical velocity and impact angle indicate downward motion. Air resistance is neglected.</p>">
                                 <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                 Help
                             </button>
@@ -107,6 +115,10 @@
                                 </label>
                             </div>
 
+                            <div id="projectileWarning" class="alert alert-danger border-danger mb-3" hidden>
+                                <strong class="d-block mb-2">Check your inputs</strong>
+                                <div id="projectileWarningText"></div>
+                            </div>
                             <div class="calculator-inputs">
                                 <div class="input-group input-group-calculator">
                                     <label for="inputLaunchHeight" class="input-group-text label-col">Launch height <span class="d-none d-md-inline">(y₀)</span></label>
@@ -194,9 +206,9 @@
                                 </div>
 
                                 <div class="input-group input-group-calculator">
-                                    <label for="inputVerticalSpeed" class="input-group-text label-col">Vertical speed <span class="d-none d-md-inline">(uᵧ)</span></label>
+                                    <label for="inputVerticalSpeed" class="input-group-text label-col">Initial vertical speed <span class="d-none d-md-inline">(uᵧ)</span></label>
                                     <input type="text" inputmode="decimal" class="form-control" id="inputVerticalSpeed" name="vertical_speed">
-                                    <select class="form-select" id="unitVerticalSpeed" name="unit_vertical_speed" aria-label="Select unit of vertical speed">
+                                    <select class="form-select" id="unitVerticalSpeed" name="unit_vertical_speed" aria-label="Select unit of initial vertical speed">
                                         <option value="ms" selected>m s⁻¹</option>
                                         <option value="kms">km s⁻¹</option>
                                         <option value="kmph">km h⁻¹</option>
@@ -215,6 +227,7 @@
                                     <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
                                     Reset
                                 </button>
+                                <span id="projectileCopyFeedback" class="small text-muted" role="status"></span>
                             </div>
                         </form>
                     </div>
@@ -333,6 +346,10 @@
                                 </select>
                             </div>
                         </div>
+                        <div id="projectileStatusBox" class="border rounded bg-light p-3 mt-4">
+                            <h3 id="projectileStatusHeading" class="h6 mb-2">Solution status</h3>
+                            <p id="projectileStatus" class="mb-0" role="status" aria-live="polite">Enter two known launch quantities (0/2 entered).</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -364,16 +381,18 @@
                     <div class="row g-4">
                         <div class="col-md-4">
                             <h3 class="h5">Built for classroom physics</h3>
-                            <p class="mb-0">This version covers the standard no-drag projectile questions you see in IB and introductory mechanics without turning into a numerical methods dissertation.</p>
+                            <p class="mb-0">This calculator models motion under constant vertical gravitational acceleration. Horizontal velocity remains constant throughout the flight.</p>
                         </div>
                         <div class="col-md-4">
                             <h3 class="h5">Flexible launch setup</h3>
-                            <p class="mb-0">It handles level launches, launches from height, and landing on a higher platform, provided the launch conditions actually make physical sense.</p>
+                            <p class="mb-0">Launch and landing heights are measured from the same reference level. A higher landing platform must be at or below the maximum height reached. The descending intersection is used.</p>
                         </div>
                         <div class="col-md-4">
-                            <h3 class="h5">Version 1 boundary</h3>
-                            <p class="mb-0">Air resistance is deliberately not included here. Once drag shows up, the tidy equations leave the building and numerical solving starts asking for its own room.</p>
+                            <h3 class="h5">Model assumptions</h3>
+                            <p class="mb-0">Air resistance, changing gravity and planetary curvature are neglected. The model supports horizontal and upward launches, and release from rest.</p>
                         </div>
+                        <h3 class="h5 mt-4">Worked example</h3>
+                        <p class="mb-0">A projectile launched at 20.0 m s⁻¹ at 30.0° from ground level, with g = 9.81 m s⁻², returns to ground level after 2.04 s. Its horizontal range is 35.3 m and maximum height is 5.10 m. Its final vertical velocity is −10.0 m s⁻¹.</p>
                     </div>
                 </div>
             </section>

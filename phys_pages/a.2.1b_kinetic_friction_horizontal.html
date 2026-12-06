@@ -30,9 +30,28 @@
     <script defer src="../scripts/katex.js"></script>
     <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
     <script src="../scripts/main.js"></script>
-    <script defer type="module" src="../scripts/utils/units.js"></script>
-    <script defer type="module" src="../scripts/utils/sig_fig_util.js"></script>
-    <script type="module" src="../scripts/calculators/a_0/a.2.1b_kinetic_friction_horizontal.js"></script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/a_0/a.2.1b_kinetic_friction_horizontal.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("kineticWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("kineticWarningText").textContent = error.message;
+            document.getElementById("kineticWarning").hidden = false;
+            document.getElementById("motionState").textContent = error.message;
+            console.error(error);
+        }
+    </script>
+    <style>
+        #kineticFrictionForm [hidden] { display: none !important; }
+        #kineticFrictionForm .input-group-calculator { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .8fr); }
+        #kineticFrictionForm .input-group-calculator > * { width: 100%; min-width: 0; margin: 0; }
+        #kineticFrictionForm .input-group-text { white-space: normal; }
+        #kineticFrictionForm .calculated-value { background: #e8f4ec; }
+        @media (max-width: 991px) {
+            #kineticFrictionForm .input-group-calculator { grid-template-columns: 1fr; }
+        }
+    </style>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.2.1b_kinetic_friction_horizontal.html">
     <meta name="description" content="Calculate sliding friction, resultant force and acceleration on a horizontal surface. A free online physics tool for students and teachers.">
     <meta property="og:type" content="website">
@@ -91,7 +110,7 @@
                                 <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover"
                                     data-bs-html="true"
                                     data-bs-title="Kinetic friction calculator"
-                                    data-bs-content="<p>Use this page for horizontal-surface questions after motion has already started.</p><ul><li>Enter either mass or normal force.</li><li>Choose the current direction of motion.</li><li>Enter any two of <strong>applied force</strong>, <strong>&mu;<sub>k</sub></strong>, and <strong>acceleration</strong>.</li><li>Leave the third blank and the calculator will solve it.</li></ul><p>Examples include constant-speed motion, deceleration on a rough surface, and finding the kinetic-friction coefficient from motion data.</p>">
+                                    data-bs-content="<p>Use this page for horizontal-surface questions after motion has already started. Enter magnitudes as positive numbers or zero and choose directions separately. Select Zero force or Zero acceleration to enter zero automatically.</p><ul><li>Enter either mass or normal force.</li><li>Choose the current direction of motion.</li><li>Enter any two of <strong>applied force</strong>, <strong>&mu;<sub>k</sub></strong>, and <strong>acceleration</strong>.</li><li>Leave the third blank and the calculator will solve it.</li></ul><p>Examples include constant-speed motion, deceleration on a rough surface, and finding the kinetic-friction coefficient from motion data.</p>">
                                     <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
                                     Help
                                 </button>
@@ -103,9 +122,13 @@
                                     <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
                                 </div>
 
+                                <div id="kineticWarning" class="alert alert-danger border-danger mb-3" hidden>
+                                    <strong id="kineticWarningHeading" class="d-block mb-2">Check your inputs</strong>
+                                    <div id="kineticWarningText"></div>
+                                </div>
                                 <div class="calculator-inputs">
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputM" class="input-group-text label-col">Mass(m)</label>
+                                        <label for="inputM" class="input-group-text label-col">Mass (m)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputM">
                                         <select class="form-select" id="unitMass" aria-label="Select unit of mass">
                                             <option value="kg" selected>kg</option>
@@ -118,7 +141,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputN" class="input-group-text label-col">Normal force(N)</label>
+                                        <label for="inputN" class="input-group-text label-col">Normal force (N)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputN">
                                         <select class="form-select" id="unitNormal" aria-label="Select unit of normal force">
                                             <option value="N" selected>N</option>
@@ -141,7 +164,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputFApp" class="input-group-text label-col">Applied force magnitude(|Fapp|)</label>
+                                        <label for="inputFApp" class="input-group-text label-col">Applied force magnitude (|Fₐₚₚ|)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputFApp">
                                         <select class="form-select" id="unitAppliedForce" aria-label="Select unit of applied force">
                                             <option value="N" selected>N</option>
@@ -165,7 +188,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputMuK" class="input-group-text label-col">Kinetic friction coefficient(&mu;k)</label>
+                                        <label for="inputMuK" class="input-group-text label-col">Kinetic friction coefficient (μₖ)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputMuK">
                                         <select class="form-select" disabled aria-hidden="true">
                                             <option selected>unitless</option>
@@ -173,13 +196,13 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputA" class="input-group-text label-col">Acceleration magnitude(|a|)</label>
+                                        <label for="inputA" class="input-group-text label-col">Acceleration magnitude (|a|)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputA">
                                         <select class="form-select" id="unitAcceleration" aria-label="Select unit of acceleration">
-                                            <option value="ms2" selected>m s⁻²</sup></option>
+                                            <option value="ms2" selected>m s⁻²</option>
                                             <option value="g">g</option>
                                             <option value="gal">Gal</option>
-                                            <option value="fts2">ft s⁻²</sup></option>
+                                            <option value="fts2">ft s⁻²</option>
                                         </select>
                                     </div>
 
@@ -196,27 +219,27 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="inputG" class="input-group-text label-col">Gravity(g)</label>
+                                        <label for="inputG" class="input-group-text label-col">Gravity (g)</label>
                                         <input type="text" inputmode="decimal" class="form-control" id="inputG" value="9.81">
                                         <select class="form-select" id="unitGravity" aria-label="Select unit of gravity">
                                             <option value="ms2" selected>m s⁻²</option>
                                             <option value="g">g</option>
                                             <option value="gal">Gal</option>
-                                            <option value="fts2">fts⁻²</sup></option>
+                                            <option value="fts2">ft s⁻²</option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div class="mt-4 mb-4">
-                                    <div class="calculator-toggle d-block rounded-4" style="background:#f4f5fa; border-radius: 1.5rem; padding: 1rem 1.25rem; border:1px solid #e8e8ee;">
-                                        <h3 class="h5 mb-2">Motion state</h3>
-                                        <p class="mb-0" id="motionState">Awaiting inputs.</p>
+                                    <div id="motionStateWrapper" class="border rounded-3 bg-light p-3">
+                                        <h3 id="motionStateHeading" class="h5 mb-2">Solution status</h3>
+                                        <p class="mb-0" id="motionState" role="status" aria-live="polite">Awaiting inputs.</p>
                                     </div>
                                 </div>
 
                                 <div class="calculator-inputs">
                                     <div class="input-group input-group-calculator">
-                                        <label for="outputW" class="input-group-text label-col">Weight(W)</label>
+                                        <label for="outputW" class="input-group-text label-col">Weight (W)</label>
                                         <input type="text" class="form-control" id="outputW" readonly>
                                         <select class="form-select" id="unitWeight" aria-label="Select unit of weight output">
                                             <option value="N" selected>N</option>
@@ -228,7 +251,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="outputFk" class="input-group-text label-col">Kinetic friction(Fk)</label>
+                                        <label for="outputFk" class="input-group-text label-col">Kinetic friction (Fₖ)</label>
                                         <input type="text" class="form-control" id="outputFk" readonly>
                                         <select class="form-select" id="unitFk" aria-label="Select unit of kinetic friction output">
                                             <option value="N" selected>N</option>
@@ -240,7 +263,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="outputFNet" class="input-group-text label-col">Net horizontal force(|&Sigma;Fx|)</label>
+                                        <label for="outputFNet" class="input-group-text label-col">Net horizontal force (|ΣFₓ|)</label>
                                         <input type="text" class="form-control" id="outputFNet" readonly>
                                         <select class="form-select" id="unitFNet" aria-label="Select unit of net horizontal force output">
                                             <option value="N" selected>N</option>
@@ -252,7 +275,7 @@
                                     </div>
 
                                     <div class="input-group input-group-calculator">
-                                        <label for="outputA" class="input-group-text label-col">Acceleration(|a|)</label>
+                                        <label for="outputA" class="input-group-text label-col">Acceleration (|a|)</label>
                                         <input type="text" class="form-control" id="outputA" readonly>
                                         <select class="form-select" id="unitAccelerationOut" aria-label="Select unit of acceleration output">
                                             <option value="ms2" selected>m s⁻²</option>
@@ -268,6 +291,7 @@
                                         <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
                                         Clear
                                     </button>
+                                    <span id="kineticCopyFeedback" class="small text-muted align-self-center ms-3" role="status"></span>
                                 </div>
                             </form>
                         </div>
@@ -293,10 +317,14 @@
                             </div>
 
                             <div class="mt-4">
-                                <h3 class="h5">Best for questions like</h3>
-                                <p class="mb-2">"The object is already sliding. What is its acceleration?"</p>
-                                <p class="mb-2">"Find &mu;k from constant-speed motion."</p>
-                                <p class="mb-0">"Find the applied force needed for a chosen acceleration."</p>
+                                <h3 class="h5">Direction conventions</h3>
+                                <p>Right is positive. Enter non-negative magnitudes and select directions separately. Kinetic friction always opposes the current sliding motion, not necessarily the acceleration. If the acceleration opposes the velocity, the object slows down until it stops; this model does not predict its subsequent motion.</p>
+                                <h3 class="h5">Worked example</h3>
+                                <p>A 5.00 kg block slides right on Earth (g = 9.81 m s⁻²), with μₖ = 0.200 and a 15.0 N force to the right. The normal force is 49.1 N, kinetic friction is 9.81 N to the left, and the acceleration is 1.04 m s⁻² to the right.</p>
+                                <h3 class="h5">Using the calculator</h3>
+                                <p>Enter mass or normal force, select a gravity preset or enter a custom value, then enter two of applied force, coefficient and acceleration. Green input fields are calculated from the known values; editing one makes it a known input. Clear one of the three known motion quantities to solve for it. Changing a unit converts the same physical quantity. Click an output to copy it.</p>
+                                <h3 class="h5">Assumptions</h3>
+                                <p class="mb-0">The block is already sliding on a horizontal surface. Applied force is horizontal, normal force equals weight, and the kinetic friction coefficient is constant. Air resistance, rotation and tipping are neglected. For an object initially at rest, use the <a href="a.2.1a_static_friction_horizontal.html">static friction calculator</a>.</p>
                             </div>
                         </div>
                     </div>
