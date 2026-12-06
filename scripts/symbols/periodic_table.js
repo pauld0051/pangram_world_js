@@ -192,6 +192,104 @@
     );
   }
 
+  // ========================================
+  // DEFAULT ISOTOPE SELECTION
+  // Based on representative natural abundance.
+  // CIAAW isotopic compositions (2024).
+  // Pb-208 uses NIST reference composition.
+  // ========================================
+
+  const mostAbundant = Object.freeze({
+    H: 1,
+    He: 4,
+    Li: 7,
+    B: 11,
+    C: 12,
+    N: 14,
+    O: 16,
+    Ne: 20,
+    Mg: 24,
+    Si: 28,
+    S: 32,
+    Cl: 35,
+    Ar: 40,
+    K: 39,
+    Ca: 40,
+    Ti: 48,
+    V: 51,
+    Cr: 52,
+    Fe: 56,
+    Ni: 58,
+    Cu: 63,
+    Zn: 64,
+    Ga: 69,
+    Ge: 74,
+    Se: 80,
+    Br: 79,
+    Kr: 84,
+    Rb: 85,
+    Sr: 88,
+    Zr: 90,
+    Mo: 98,
+    Ru: 102,
+    Pd: 106,
+    Ag: 107,
+    Cd: 114,
+    In: 115,
+    Sn: 120,
+    Sb: 121,
+    Te: 130,
+    Xe: 132,
+    Ba: 138,
+    La: 139,
+    Ce: 140,
+    Nd: 142,
+    Sm: 152,
+    Eu: 153,
+    Gd: 158,
+    Dy: 164,
+    Er: 166,
+    Yb: 174,
+    Lu: 175,
+    Hf: 180,
+    Ta: 181,
+    W: 184,
+    Re: 187,
+    Os: 192,
+    Ir: 193,
+    Pt: 195,
+    Hg: 202,
+    Tl: 205,
+    Pb: 208,
+    Th: 232,
+    U: 238,
+  });
+
+  function defaultMassNumber(e) {
+    const natural = (e.natural || "").split(",").filter(Boolean);
+
+    const preferred = String(mostAbundant[e.symbol] ?? "");
+
+    // Select the most abundant natural isotope.
+
+    if (natural.includes(preferred)) {
+      return preferred;
+    }
+
+    // Elements with only one listed natural isotope.
+
+    if (natural.length === 1) {
+      return natural[0];
+    }
+
+    // Elements without characteristic natural
+    // isotopic abundances use a reference isotope.
+
+    const reference = (e.reference || "").split(",").filter(Boolean);
+
+    return reference[0] || "";
+  }
+
   function selectElement(tile) {
     if (!tile) return;
 
@@ -227,12 +325,11 @@
 
     $("ptCategory").textContent = e.category;
 
-    if (changed) {
-      $("ptMass").value = "";
+    if (changed || !$("ptIsotopeChoices").dataset.z) {
+      $("ptMass").value = defaultMassNumber(e);
 
       $("ptCharge").value = "0";
     }
-
     updateTile();
 
     notation();
