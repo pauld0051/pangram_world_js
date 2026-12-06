@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Equation Editor &amp; Balancer | Pangram World</title>
+
+    <meta property="og:title" content="Chemical Equation Editor &amp; Balancer | Pangram World">
+    <meta property="og:description"
+        content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/chemical_equation.html">
+
+    <link rel="stylesheet" href="/styles/bootstrap.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
+    <link rel="stylesheet" href="/styles/font_pages/font_pages.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/chemical-equation.css">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="/scripts/bootstrap.bundle.js"></script>
+    <script src="/scripts/main.js" defer></script>
+    <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/chemical_equation.html">
+    <meta name="description" content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chemical Equation Editor &amp; Balancer | Pangram World">
+    <meta name="twitter:description" content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+</head>
+<body>
+<div id="header-container"></div>
+<main id="chemicalEquationPage">
+<div class="outer-container mx-auto my-5">
+<div class="main-heading text-center p-4 mb-4"><h1 class="text-white">Chemical Equation Editor</h1><p class="lead mb-0">Format chemical formulas, check conservation of atoms and charge, balance reactions and export your notation.</p></div>
+<section class="tool-panel p-3 p-md-4 mb-4" aria-labelledby="ceHeading" data-book-ad-after>
+<div class="d-flex justify-content-between align-items-center gap-2 mb-2"><h2 id="ceHeading" class="h4 mb-0">Formula and equation editor</h2><button class="btn btn-outline-secondary rounded-pill" type="button" data-bs-toggle="collapse" data-bs-target="#ceHelp" aria-expanded="false" aria-controls="ceHelp">ⓘ Help</button></div>
+<div id="ceHelp" class="collapse"><div class="border rounded p-3 mb-3"><h3 class="h5">How to enter notation</h3><p>Use correct element capitalisation, whole-number coefficients, ordinary digits for subscripts, and parentheses or square brackets. Separate species with + and use <code>-&gt;</code> for a reaction or <code>&lt;=&gt;</code> for equilibrium. Write charges with a caret, such as <code>Fe^3+</code>, <code>SO4^2-</code>, or <code>e^-</code>. Add state symbols (s), (l), (g), (aq) after the charge. Use a middle dot or full stop for hydrates. Pasted Unicode subscripts and superscript charges are supported.</p><p class="mb-0">The editor checks element symbols and notation, not whether a compound exists or a reaction occurs. Balancing changes coefficients only, never subscripts. If multiple independent balances exist, specify the intended reaction instead.</p></div></div>
+<label for="ceInput" class="form-label fw-semibold">Enter a chemical formula or equation</label>
+<textarea id="ceInput" class="form-control ce-input" rows="3" maxlength="500" spellcheck="false" autocapitalize="off" aria-describedby="ceHint" placeholder="Al + O2 -> Al2O3">CH4 + O2 -> CO2 + H2O</textarea>
+<p id="ceHint" class="small text-secondary mt-2">Examples: 3Al2(SO4)3, CuSO4·5H2O, Fe^3+ + e^- -&gt; Fe^2+. Use a caret for ionic charge.</p>
+<div class="d-flex gap-2 flex-wrap mb-3" aria-label="Load an example">
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="3Al2(SO4)3">Formula</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="CH4 + O2 -> CO2 + H2O">Combustion</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4">Brackets</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="CuSO4·5H2O -> CuSO4 + H2O">Hydrate</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="Ag^+(aq) + Cl^-(aq) -> AgCl(s)">Ionic reaction</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="Fe^3+ + e^- -> Fe^2+">Half-equation</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" data-ce-example="N2 + H2 <=> NH3">Equilibrium</button>
+</div>
+<div class="ce-preview" id="cePreview" tabindex="0" role="region" aria-label="Formatted equation preview">Your formatted notation appears here.</div>
+<div id="ceStatus" class="ce-status mt-3 p-3 rounded border" data-kind="neutral" role="status" aria-live="polite">Loading editor…</div>
+<div class="d-flex gap-2 flex-wrap my-3"><button id="ceBalance" type="button" class="btn btn-primary" disabled>Balance equation</button><button id="ceQuickCopyPng" type="button" class="btn btn-outline-primary" disabled>
+    <span class="material-symbols-outlined align-middle" aria-hidden="true">content_copy</span>
+    Copy PNG
+</button><button id="ceClear" type="button" class="btn btn-outline-secondary">Clear</button></div>
+<div id="ceTable" class="table-responsive" hidden><h3 class="h5">Conservation check</h3><table class="table table-sm align-middle"><thead><tr><th scope="col">Element / charge</th><th scope="col">Reactants</th><th scope="col">Products</th><th scope="col">Status</th></tr></thead><tbody id="ceRows"></tbody></table></div>
+<hr><h3 class="h5">Copy formatted notation</h3>
+<label for="ceUnicode" class="form-label">Unicode text</label><div class="input-group mb-3"><textarea id="ceUnicode" class="form-control" rows="2" readonly></textarea><button type="button" id="ceCopyUnicode" class="btn btn-primary" disabled>Copy</button></div>
+<label for="ceLatex" class="form-label">Raw LaTeX (no extra packages required beyond standard maths support)</label><div class="input-group mb-3"><textarea id="ceLatex" class="form-control font-monospace" rows="2" readonly></textarea><button type="button" id="ceCopyLatex" class="btn btn-primary" disabled>Copy</button></div>
+<hr><h3 class="h5">Image export</h3><p>Image settings update the preview above. The exported PNG and SVG use the same notation and colours.</p>
+<div class="row g-3 mb-3">
+<div class="col-12 col-sm-6 col-lg-3"><label for="ceSize" class="form-label">PNG width</label><select class="form-select" id="ceSize"><option value="300">300 px</option><option value="600" selected>600 px</option><option value="1200">1200 px</option><option value="2400">2400 px</option></select></div>
+<div class="col-12 col-sm-6 col-lg-3"><label for="ceBackground" class="form-label">Background</label><select id="ceBackground" class="form-select"><option value="transparent">Transparent</option><option value="white">White</option><option value="dark">Dark slate</option><option value="custom">Custom colour</option></select></div>
+<div class="col-6 col-lg-3"><label for="ceCustom" class="form-label">Custom background</label><input id="ceCustom" type="color" class="form-control form-control-color" value="#e3f2e7" disabled></div>
+<div class="col-6 col-lg-3"><label for="ceInk" class="form-label">Text colour</label><input id="ceInk" type="color" class="form-control form-control-color" value="#192331"></div>
+</div>
+<p id="ceDimensions" class="small text-secondary"></p>
+<div class="d-flex flex-wrap gap-2"><button id="ceCopyPng" class="btn btn-primary" type="button" disabled>Copy PNG</button><button id="cePng" class="btn btn-outline-primary" type="button" disabled>Download PNG</button><button id="ceSvg" class="btn btn-outline-primary" type="button" disabled>Download SVG</button><button id="ceCopySvg" class="btn btn-outline-secondary" type="button" disabled>Copy SVG code</button></div>
+<p class="small text-secondary mt-2">Clipboard support varies by browser. If copying an image fails, download the PNG or SVG instead. Transparent images have no background.</p><p id="ceFeedback" role="status" class="fw-semibold" aria-live="polite"></p>
+<div id="ceManual" hidden><label for="ceManualText" class="form-label">Manual copy</label><textarea id="ceManualText" class="form-control" rows="3" readonly></textarea></div>
+<noscript><p class="alert alert-warning">JavaScript is required for the interactive editor.</p></noscript>
+</section>
+<section class="info-panel p-3 p-md-4 mb-4"><h2 class="h4">How chemical equation balancing works</h2><p>Each element must have the same total number of atoms on both sides. For ionic equations, net charge must also be conserved. The coefficient multiplies the entire formula; a subscript belongs to the preceding element or bracket group.</p><p>For example, 3Al₂(SO₄)₃ represents 6 aluminium atoms, 9 sulfur atoms and 36 oxygen atoms in three formula units (or corresponding mole amounts). Methane combustion balances as CH₄ + 2O₂ → CO₂ + 2H₂O.</p><p>The automatic balancer solves conservation equations using exact rational arithmetic and reduces a unique positive solution to its smallest whole-number coefficients. It does not predict products, add missing water or electrons, or decide whether a reaction is chemically feasible. Fractional coefficients, isotope-specific balancing and reaction conditions above arrows are not supported.</p><p class="mb-0">Related tools: <a href="/symbols_pages/periodic_table.html">Interactive periodic table</a> · <a href="/symbols_pages/chemistry.html">Chemistry symbols</a> · <a href="/symbols_pages/symbols_powers.html">Powers and exponents</a> · <a href="/symbols.html">All symbols and icons</a></p></section>
+</div></main>
+<button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button><div id="footer-container"></div>
+<script type="module" src="/scripts/symbols/chemical_equation.js"></script>
+</body></html>

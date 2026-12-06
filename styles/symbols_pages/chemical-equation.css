@@ -1,0 +1,12 @@
+#chemicalEquationPage .outer-container { width: min(97%, 1200px); max-width: 1200px; padding: clamp(8px,2vw,24px); }
+#chemicalEquationPage .ce-input { font-size: 1.15rem; resize: vertical; }
+#chemicalEquationPage .ce-preview { overflow-x: auto; min-height: 100px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; display: flex; align-items: center; }
+#chemicalEquationPage .ce-preview[data-transparent="true"] { background: repeating-conic-gradient(#fff 0% 25%, #e8edf2 0% 50%) 0 0 / 16px 16px; }
+#chemicalEquationPage .ce-preview svg { flex: 0 0 auto; display: block; max-width: none; height: auto; }
+#chemicalEquationPage .ce-status { color: #192331; background: #f5f7fa; overflow-wrap: anywhere; }
+#chemicalEquationPage .ce-status[data-kind="success"] { background: #e3f2e7; border-color: #427955 !important; }
+#chemicalEquationPage .ce-status[data-kind="warning"] { background: #fff3cd; border-color: #99720b !important; }
+#chemicalEquationPage .ce-status[data-kind="error"] { background: #f8d7da; border-color: #a52c3b !important; }
+#chemicalEquationPage :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+#chemicalEquationPage [hidden] { display: none !important; }
+#chemicalEquationPage textarea[readonly] { resize: vertical; }
