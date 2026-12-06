@@ -716,8 +716,6 @@ function initialise() {
             ? "#243447"
             : "#ffffff";
 
-    $("ceCustom").disabled = bg !== "custom";
-
     let x = 18;
 
     const tokens = eq ? equationTokens(eq) : [token(raw)];
@@ -1133,19 +1131,38 @@ function initialise() {
     });
   });
 
-  // Background appearance.
+  // ========================================
+  // BACKGROUND AND COLOUR SETTINGS
+  // ========================================
 
   $("ceBackground").addEventListener("change", () => {
     $("ceInk").value =
       $("ceBackground").value === "dark" ? "#ffffff" : "#192331";
 
-    $("ceCustom").disabled = $("ceBackground").value !== "custom";
-
     renderImage();
   });
 
-  ["ceCustom", "ceInk", "ceSize"].forEach((id) => {
+  // Automatically activate the custom background
+  // when the colour picker is opened or changed.
+
+  function applyCustomBackground() {
+    $("ceBackground").value = "custom";
+
+    renderImage();
+  }
+
+  $("ceCustom").addEventListener("click", applyCustomBackground);
+
+  $("ceCustom").addEventListener("input", applyCustomBackground);
+
+  $("ceCustom").addEventListener("change", applyCustomBackground);
+
+  // Text colour and image resolution.
+
+  ["ceInk", "ceSize"].forEach((id) => {
     $(id).addEventListener("input", renderImage);
+
+    $(id).addEventListener("change", renderImage);
   });
 
   // Copy Unicode notation.
@@ -1186,7 +1203,7 @@ function initialise() {
   // INITIALISE EDITOR
   // ========================================
 
-  $("ceCustom").disabled = true;
+  $("ceCustom").disabled = false;
 
   update();
 }
