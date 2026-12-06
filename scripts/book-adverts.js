@@ -422,6 +422,15 @@
 
     if (document.querySelector(".pw-book-ad-slot")) return;
 
+    // Explicit placement for custom page layouts.
+
+    const customAnchor = document.querySelector("[data-book-ad-after]");
+
+    if (customAnchor) {
+      insertAdvert(customAnchor);
+      return;
+    }
+
     if (isFontPage) {
       placeFontAdvert();
       return;

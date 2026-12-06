@@ -1,0 +1,325 @@
+#periodicPage .outer-container {
+    width: min(97%, 1600px);
+    max-width: 1600px;
+    padding: clamp(8px, 2vw, 24px);
+}
+
+#periodicPage .pt-scroll {
+    overflow-x: auto;
+    padding: 5px 5px 12px;
+    max-width: 100%;
+}
+
+#periodicPage .pt-grid {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(62px, 1fr));
+    gap: 4px;
+    min-width: 1184px;
+    align-items: stretch;
+}
+
+#periodicPage .pt-group {
+    font-size: .75rem;
+    text-align: center;
+    color: #495057;
+    align-self: end;
+}
+
+#periodicPage .pt-tile {
+    grid-row: var(--row);
+    grid-column: var(--col);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 84px;
+    min-width: 0;
+    padding: 5px 2px;
+    background: var(--tile);
+    border: 1px solid #8794a2;
+    border-radius: 6px;
+    color: #192331;
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.15;
+}
+
+#periodicPage .pt-top {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 3px;
+    font-size: .67rem;
+    font-weight: 600;
+}
+
+#periodicPage .pt-symbol {
+    font-size: 1.52rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#periodicPage .pt-name {
+    font-size: .62rem;
+    overflow-wrap: anywhere;
+}
+
+#periodicPage .pt-weight {
+    font-size: .7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#periodicPage .pt-tile:hover {
+    box-shadow: inset 0 0 0 2px #334155;
+}
+
+#periodicPage .pt-tile[aria-pressed=true] {
+    outline: 3px solid #122e55;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px white;
+}
+
+#periodicPage :is(button, input, select, a, [tabindex]):focus-visible {
+    outline: 3px solid #075bb3;
+    outline-offset: 3px;
+}
+
+#periodicPage .pt-placeholder {
+    border: 1px dashed #8794a2;
+    border-radius: 6px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: .7rem;
+    color: #344054;
+}
+
+#periodicPage .pt-label {
+    font-size: .8rem;
+    font-weight: bold;
+    align-self: center;
+}
+
+#periodicPage .pt-grid.pt-list {
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+    gap: 8px;
+}
+
+#periodicPage .pt-list .pt-tile {
+    grid-row: auto;
+    grid-column: auto;
+    min-height: 100px;
+}
+
+#periodicPage .pt-list .pt-name {
+    font-size: .8rem;
+}
+
+#periodicPage .pt-list :is(.pt-group, .pt-placeholder, .pt-label) {
+    display: none;
+}
+
+#periodicPage .pt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#periodicPage .pt-legend span {
+    border: 1px solid #8794a2;
+    border-radius: 4px;
+    padding: 4px 7px;
+    font-size: .78rem;
+    color: #192331;
+}
+
+#periodicPage .pt-preview {
+    max-width: 240px;
+    aspect-ratio: 1;
+    border: 2px solid #344054;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--tile, #e3f2e7);
+    color: #192331;
+}
+
+#periodicPage .pt-preview strong {
+    font-size: 4rem;
+    line-height: 1;
+}
+
+#periodicPage .pt-preview .pt-preview-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#periodicPage .pt-output {
+    font-family: Arial, 'Segoe UI Symbol', sans-serif;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+#periodicPage .pt-notation {
+    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+#periodicPage .pt-left {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1;
+    font-size: .65em;
+}
+
+#periodicPage .pt-quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    gap: 8px;
+}
+
+#periodicPage .pt-quick button {
+    min-height: 60px;
+    font-size: 1.2rem;
+}
+
+#periodicPage .pt-panel {
+    min-width: 0;
+    scroll-margin-top: 16px;
+}
+
+#periodicPage [hidden] {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    #periodicPage .main-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    #periodicPage .pt-preview {
+        max-width: 200px;
+        margin: auto;
+    }
+
+    #periodicPage .pt-grid.pt-list {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media print {
+    #periodicPage .pt-scroll {
+        overflow: visible;
+    }
+
+    #periodicPage .pt-grid {
+        min-width: 0;
+        grid-template-columns: repeat(18, minmax(0, 1fr));
+    }
+
+    #periodicPage .pt-tile {
+        min-height: 45px;
+        padding: 1px;
+        font-size: 8px;
+    }
+
+    #periodicPage .pt-symbol {
+        font-size: 12px;
+    }
+
+    #periodicPage .pt-name {
+        display: none;
+    }
+
+    #periodicPage .pt-weight,
+    #periodicPage .pt-top {
+        font-size: 6px;
+    }
+
+    #periodicPage .pt-no-print,
+    #header-container,
+    #footer-container,
+    #scrollToTopButton {
+        display: none !important;
+    }
+}
+
+#periodicPage .pt-isotopes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+}
+
+#periodicPage .pt-isotopes button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 100px;
+    white-space: normal;
+}
+
+#periodicPage .pt-isotopes button[aria-pressed="true"] {
+    outline: 3px solid #122e55;
+    outline-offset: -3px;
+    background: #e8f0fb;
+    color: #192331;
+}
+
+#periodicPage .pt-isotopes .pt-notation {
+    line-height: 1.2;
+}
+
+#periodicPage .pt-isotopes .pt-isotope-note {
+    font-size: .75rem;
+    line-height: 1.25;
+}
+
+#periodicPage .pt-iso-export-preview-wrap {
+    background: #f8fafc;
+    border: 1px solid #d0d7de;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+#periodicPage .pt-iso-export-preview svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#periodicPage .pt-iso-export-preview {
+    min-height: 0;
+    overflow: hidden;
+}
+
+#periodicPage .pt-isotopes button {
+    position: relative;
+}
+
+#periodicPage .pt-isotopes button::after {
+    content: "double-click to copy PNG";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    font-size: 0.65rem;
+    color: #6b7280;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+#periodicPage .pt-isotopes button:hover::after,
+#periodicPage .pt-isotopes button:focus-visible::after {
+    opacity: 1;
+}
