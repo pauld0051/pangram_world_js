@@ -1,896 +1,476 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const generatePangramButton = document.getElementById(
-    "generatePangramButton",
-  );
-  const generatedPangramOutput = document.getElementById(
-    "generatedPangramOutput",
-  );
-  const copyGeneratedPangramButton = document.getElementById(
-    "copyGeneratedPangramButton",
-  );
-  const generatorStatus = document.getElementById("generatorStatus");
-  const generatorCopyNote = document.getElementById("generatorCopyNote");
+(() => {
+  "use strict";
 
-  const pangramCheckerInput = document.getElementById("pangramCheckerInput");
-  const checkPangramButton = document.getElementById("checkPangramButton");
-  const clearCheckerButton = document.getElementById("clearCheckerButton");
-  const pangramCheckResult = document.getElementById("pangramCheckResult");
-  const missingLettersOutput = document.getElementById("missingLettersOutput");
-  
-  let recentGeneratedWords = [];
-  const recentWordMemoryLimit = 80;
+  const MIN = 8,
+    MAX = 15;
+  const FULL = (1 << 26) - 1;
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-  const pangramLengthSelector = document.getElementById(
-    "pangramLengthSelector",
-  );
-  const pangramLengthButtons = document.querySelectorAll(
-    ".pangram-length-button",
-  );
-  const pangramLengthNote = document.getElementById("pangramLengthNote");
+  const $ = (id) => document.getElementById(id);
 
-  const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
-  let wordList = [];
-  let wordListLoaded = false;
+  const random = (list) => list[Math.floor(Math.random() * list.length)];
 
-  const bannedWords = new Set([
-    "ii",
-    "iii",
-    "iv",
-    "vi",
-    "vii",
-    "viii",
-    "ix",
-    "xi",
-    "xii",
-    "xiii",
-    "xiv",
-    "xv",
-    "xvi",
-    "xvii",
-    "xviii",
-    "xix",
-    "xx",
-    "xxi",
-    "xxii",
-    "xxiii",
-    "xxiv",
-    "xxv",
-    "xxx",
-    "dx",
-    "lx",
-    "liv",
-    "div",
-    "dix",
-    "mlx",
-    "mmmm",
-  ]);
+  const wordCount = (text) =>
+    text.trim() ? text.trim().split(/\s+/).length : 0;
 
-  const preferredShortWords = new Set([
-    "a",
-    "i",
-    "am",
-    "an",
-    "as",
-    "at",
-    "be",
-    "by",
-    "do",
-    "go",
-    "he",
-    "if",
-    "in",
-    "is",
-    "it",
-    "me",
-    "my",
-    "no",
-    "of",
-    "on",
-    "or",
-    "ox",
-    "so",
-    "to",
-    "up",
-    "us",
-    "we",
-    "and",
-    "any",
-    "are",
-    "but",
-    "can",
-    "day",
-    "far",
-    "few",
-    "for",
-    "get",
-    "had",
-    "has",
-    "her",
-    "him",
-    "his",
-    "how",
-    "its",
-    "may",
-    "new",
-    "not",
-    "now",
-    "off",
-    "old",
-    "one",
-    "our",
-    "out",
-    "own",
-    "see",
-    "she",
-    "ten",
-    "the",
-    "too",
-    "two",
-    "way",
-    "who",
-    "why",
-    "you",
-  ]);
+  // ========================================
+  // ALPHABET COVERAGE
+  // ========================================
 
-  const glueWords = new Set([
-    "a",
-    "i",
-    "am",
-    "an",
-    "and",
-    "are",
-    "as",
-    "at",
-    "be",
-    "by",
-    "for",
-    "from",
-    "if",
-    "in",
-    "into",
-    "is",
-    "it",
-    "of",
-    "on",
-    "or",
-    "out",
-    "over",
-    "the",
-    "to",
-    "under",
-    "up",
-    "we",
-    "with",
-    "you",
-  ]);
+  function letterMask(text) {
+    let mask = 0;
 
-  const friendlyStarters = new Set([
-    "a",
-    "i",
-    "the",
-    "we",
-    "you",
-    "they",
-    "this",
-    "that",
-    "my",
-    "our",
-  ]);
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i) | 32;
 
-  const preferredStarterWords = new Set([
-    "a",
-    "i",
-    "the",
-    "we",
-    "you",
-    "my",
-    "our",
-    "this",
-    "that",
-  ]);
+      if (code >= 97 && code <= 122) {
+        mask |= 1 << (code - 97);
+      }
+    }
 
-  const awkwardWords = new Set([
-    "zymic",
-    "xylic",
-    "qanat",
-    "qoph",
-    "qindar",
-    "tzar",
-    "czar",
-    "jaxie",
-    "zax",
-    "vexil",
-    "xebec",
-  ]);
-
-  function normaliseText(text) {
-    return text.toLowerCase();
+    return mask;
   }
 
-  function extractLetters(text) {
-    return [...normaliseText(text)].filter((char) => /[a-z]/.test(char));
+  function bitCount(mask) {
+    let count = 0;
+
+    while (mask) {
+      mask &= mask - 1;
+      count++;
+    }
+
+    return count;
   }
 
-  function getUniqueLetters(text) {
-    return new Set(extractLetters(text));
-  }
+  // ========================================
+  // RANDOM WORD ORDER
+  // Fisher-Yates shuffle.
+  // ========================================
 
-  function getMissingLetters(text) {
-    const used = getUniqueLetters(text);
-    return alphabet.filter((letter) => !used.has(letter));
-  }
-
-  function capitaliseFirst(text) {
-    if (!text) return "";
-    return text.charAt(0).toUpperCase() + text.slice(1);
-  }
-
-  function chooseRandomItem(items) {
-    return items[Math.floor(Math.random() * items.length)];
-  }
-
-  function shuffleArray(items) {
-    const copy = [...items];
-    for (let i = copy.length - 1; i > 0; i -= 1) {
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
 
-  function countRareLetters(word) {
-    const matches = word.match(/[jqxz]/g);
-    return matches ? matches.length : 0;
-  }
-
-  function scoreWordAgainstMissingLetters(
-    word,
-    missingLetters,
-    wordsRemaining,
-  ) {
-    const uniqueWordLetters = new Set(extractLetters(word));
-    let score = 0;
-
-    missingLetters.forEach((letter) => {
-      if (uniqueWordLetters.has(letter)) {
-        score += 3;
-      }
-    });
-
-    const uniqueCount = uniqueWordLetters.size;
-    score += Math.min(uniqueCount, 5);
-
-    if (preferredShortWords.has(word)) {
-      score += wordsRemaining > 2 ? 2 : 4;
+      [list[i], list[j]] = [list[j], list[i]];
     }
 
-    if (glueWords.has(word)) {
-      score += wordsRemaining > 2 ? 1 : 3;
-    }
-
-    if (preferredStarterWords.has(word) && wordsRemaining >= 3) {
-      score += 2;
-    }
-
-    if (awkwardWords.has(word)) {
-      score -= 12;
-    }
-
-    if (recentGeneratedWords.includes(word)) {
-      score -= 10;
-    }
-
-    if (word.length >= 9) {
-      score -= 3;
-    }
-
-    if (word.length >= 11) {
-      score -= 4;
-    }
-
-    if (word.length <= 2 && wordsRemaining <= 1) {
-      score -= 4;
-    }
-
-    const rareLetterCount = countRareLetters(word);
-    score -= Math.max(0, rareLetterCount - 1) * 3;
-
-    return score;
+    return list;
   }
 
-  function buildWeightedCandidates(
-    availableWords,
-    missingLetters,
-    usedWords,
-    wordsRemaining,
-  ) {
-    const candidates = [];
+  // ========================================
+  // BUILD INDEXED DICTIONARY
+  //
+  // Each word is indexed according to
+  // the letters it contains.
+  //
+  // Licence notices and comments are ignored.
+  // ========================================
 
-    availableWords.forEach((word) => {
-      if (usedWords.has(word)) return;
-
-      const score = scoreWordAgainstMissingLetters(
-        word,
-        missingLetters,
-        wordsRemaining,
-      );
-
-      if (score <= 0) return;
-
-      candidates.push({ word, score });
-    });
-
-    return candidates.sort((a, b) => b.score - a.score);
-  }
-
-  function weightedRandomPick(candidates) {
-    if (!candidates.length) return null;
-
-    const pool = [];
-
-    candidates.forEach((candidate) => {
-      const weight = Math.max(1, candidate.score);
-      for (let i = 0; i < weight; i += 1) {
-        pool.push(candidate.word);
-      }
-    });
-
-    return chooseRandomItem(pool);
-  }
-
-  function tidyGeneratedSentence(words) {
-    if (!words.length) return "";
-
-    const formattedWords = words.map((word) => (word === "i" ? "I" : word));
-    const sentence = formattedWords.join(" ");
-
-    return `${capitaliseFirst(sentence)}.`;
-  }
-
-  function looksUsefulForPangrams(word) {
-    if (!/^[a-z]+$/.test(word)) return false;
-    if (word.length > 12) return false;
-    if (word.length === 1 && word !== "a" && word !== "i") return false;
-    if (bannedWords.has(word)) return false;
-
-    return true;
-  }
-
-  function prioritiseUsefulWords(words) {
-    const highValueLetters = /[jqxzvk]/;
-    const mediumValueLetters = /[bcfghmpuwy]/;
-
-    return [...words].sort((a, b) => {
-      const aStarter = preferredStarterWords.has(a) ? 1 : 0;
-      const bStarter = preferredStarterWords.has(b) ? 1 : 0;
-      if (aStarter !== bStarter) return bStarter - aStarter;
-
-      const aPreferredShort = preferredShortWords.has(a) ? 1 : 0;
-      const bPreferredShort = preferredShortWords.has(b) ? 1 : 0;
-      if (aPreferredShort !== bPreferredShort)
-        return bPreferredShort - aPreferredShort;
-
-      const aAwkward = awkwardWords.has(a) ? 1 : 0;
-      const bAwkward = awkwardWords.has(b) ? 1 : 0;
-      if (aAwkward !== bAwkward) return aAwkward - bAwkward;
-
-      const aHigh = highValueLetters.test(a) ? 1 : 0;
-      const bHigh = highValueLetters.test(b) ? 1 : 0;
-      if (aHigh !== bHigh) return bHigh - aHigh;
-
-      const aMedium = mediumValueLetters.test(a) ? 1 : 0;
-      const bMedium = mediumValueLetters.test(b) ? 1 : 0;
-      if (aMedium !== bMedium) return bMedium - aMedium;
-
-      return a.length - b.length;
-    });
-  }
-
-  async function loadWordList() {
-    generatorStatus.textContent = "Loading word list...";
-
-    try {
-      const response = await fetch("../data/pangram_words.txt", {
-        cache: "no-cache",
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const rawText = await response.text();
-
-      const words = rawText
-        .split(/\r?\n/)
-        .map((word) => word.trim().toLowerCase())
-        .filter(Boolean)
-        .filter(looksUsefulForPangrams);
-
-      const uniqueWords = [...new Set(words)];
-      wordList = prioritiseUsefulWords(uniqueWords);
-      wordListLoaded = true;
-
-      generatorStatus.textContent = `Word list loaded. ${wordList.length.toLocaleString()} usable words ready.`;
-      updateLengthNote("random");
-    } catch (error) {
-      wordListLoaded = false;
-      generatorStatus.textContent =
-        "Could not load the word list. Check that ../data/pangram_words.txt exists.";
-      console.error("Failed to load pangram word list:", error);
-    }
-  }
-
-  function updateLengthNote(mode) {
-    if (!pangramLengthNote) return;
-
-    if (mode === "random") {
-      pangramLengthNote.textContent =
-        "Random is selected. It will generate between 4 and 15 words.";
-      return;
-    }
-
-    pangramLengthNote.textContent = `${mode} words selected. Click again at any time to generate another ${mode}-word pangram.`;
-  }
-
-  function setActiveLengthButton(selectedButton) {
-    pangramLengthButtons.forEach((button) => {
-      button.classList.remove("active");
-    });
-
-    if (selectedButton) {
-      selectedButton.classList.add("active");
-    }
-  }
-
-  function getRandomTargetWordCount() {
-    return Math.floor(Math.random() * 12) + 4;
-  }
-
-  function getPaddingCandidates(usedWords) {
-    const shortPreferred = [];
-    const generalCandidates = [];
-
-    wordList.forEach((word) => {
-      if (usedWords.has(word)) return;
-      if (word.length < 1 || word.length > 8) return;
-      if (word.length === 1 && word !== "a" && word !== "i") return;
-
-      const uniqueLetters = new Set(extractLetters(word));
-      if (uniqueLetters.size > 6) return;
-      if (awkwardWords.has(word)) return;
-
-      if (preferredShortWords.has(word) || glueWords.has(word)) {
-        shortPreferred.push(word);
-      } else {
-        generalCandidates.push(word);
-      }
-    });
-
-    return [
-      ...shuffleArray(shortPreferred),
-      ...shuffleArray(generalCandidates),
+  function buildDictionary(text) {
+    const words = [
+      ...new Set(
+        text
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter((s) => /^[a-z]{3,10}$/.test(s)),
+      ),
     ];
-  }
 
-  function padWordsToTargetCount(words, targetCount) {
-    if (words.length >= targetCount) {
-      return words.slice(0, targetCount);
+    const entries = words.map((word) => ({
+      word,
+      mask: letterMask(word),
+    }));
+
+    const byLetter = Array.from({ length: 26 }, () => []);
+
+    for (const entry of entries) {
+      for (let i = 0; i < 26; i++) {
+        if (entry.mask & (1 << i)) {
+          byLetter[i].push(entry);
+        }
+      }
     }
 
-    const paddedWords = [...words];
-    const usedWords = new Set(words);
-    const paddingCandidates = getPaddingCandidates(usedWords);
-
-    for (const word of paddingCandidates) {
-      if (paddedWords.length >= targetCount) break;
-      paddedWords.push(word);
-      usedWords.add(word);
+    if (entries.length < 1000 || byLetter.some((list) => !list.length)) {
+      throw new Error("Invalid vocabulary file.");
     }
 
-    return paddedWords;
+    return { entries, byLetter };
   }
 
-  function reorderWordsForReadability(words) {
-    if (!words.length) return [];
+  // ========================================
+  // RANDOM PANGRAM GENERATION
+  //
+  // No sentence templates.
+  // No repeated full dictionary searches.
+  // No unlimited search attempts.
+  // ========================================
 
-    const remaining = [...words];
-    const ordered = [];
+  function generate(n, dictionary, recent = new Set()) {
+    if (!Number.isInteger(n) || n < MIN || n > MAX) {
+      throw new Error("Invalid word count.");
+    }
 
-    const firstChoiceIndex = remaining.findIndex((word) =>
-      preferredStarterWords.has(word),
+    const { entries, byLetter } = dictionary;
+
+    for (let attempt = 0; attempt < 32; attempt++) {
+      const chosen = new Set();
+
+      let covered = 0;
+
+      // Begin with a genuinely random word.
+
+      const first = random(entries);
+
+      chosen.add(first.word);
+
+      covered |= first.mask;
+
+      // Add words containing missing letters.
+
+      while (covered !== FULL && chosen.size < n) {
+        const missing = FULL & ~covered;
+
+        const targets = [];
+
+        for (let i = 0; i < 26; i++) {
+          if (missing & (1 << i)) {
+            targets.push(i);
+          }
+        }
+
+        // Prioritise rarer missing letters.
+
+        targets.sort((a, b) => byLetter[a].length - byLetter[b].length);
+
+        // Randomly select from the three
+        // rarest remaining letters.
+
+        const target = random(targets.slice(0, 3));
+
+        const pool = byLetter[target];
+
+        let best = null;
+        let bestScore = -Infinity;
+
+        const remaining = n - chosen.size;
+
+        // Sample only 48 candidates.
+        // Never scan the full dictionary.
+
+        for (let i = 0; i < 48; i++) {
+          const entry = random(pool);
+
+          if (chosen.has(entry.word)) {
+            continue;
+          }
+
+          const gain = bitCount(entry.mask & missing);
+
+          // Reward new letter coverage,
+          // while retaining randomness.
+
+          const score =
+            gain * (remaining <= 3 ? 2 : 1.2) +
+            Math.random() * 3 -
+            entry.word.length * 0.08;
+
+          if (score > bestScore) {
+            best = entry;
+            bestScore = score;
+          }
+        }
+
+        if (!best) break;
+
+        chosen.add(best.word);
+
+        covered |= best.mask;
+      }
+
+      // Reject incomplete pangrams.
+
+      if (covered !== FULL) continue;
+
+      // Fill remaining spaces with genuinely
+      // random, distinct dictionary words.
+
+      for (let i = 0; i < 128 && chosen.size < n; i++) {
+        chosen.add(random(entries).word);
+      }
+
+      if (chosen.size !== n) continue;
+
+      // Shuffle every word, including those
+      // selected to cover rare letters.
+
+      const phrase = shuffle([...chosen]).join(" ");
+
+      const output = phrase[0].toUpperCase() + phrase.slice(1) + ".";
+
+      // Independently verify the result.
+
+      if (
+        !recent.has(output) &&
+        letterMask(output) === FULL &&
+        wordCount(output) === n
+      ) {
+        return output;
+      }
+    }
+
+    throw new Error(
+      "No verified pangram found in the allowed attempts. Try again.",
     );
-
-    if (firstChoiceIndex >= 0) {
-      ordered.push(...remaining.splice(firstChoiceIndex, 1));
-    } else {
-      ordered.push(...remaining.splice(0, 1));
-    }
-
-    while (remaining.length) {
-      const lastWord = ordered[ordered.length - 1];
-      let bestIndex = 0;
-      let bestScore = -Infinity;
-
-      remaining.forEach((word, index) => {
-        let score = 0;
-
-        if (glueWords.has(word) && !glueWords.has(lastWord)) {
-          score += 3;
-        }
-
-        if (!glueWords.has(word) && glueWords.has(lastWord)) {
-          score += 2;
-        }
-
-        if (preferredShortWords.has(word)) {
-          score += 1;
-        }
-
-        if (awkwardWords.has(word)) {
-          score -= 5;
-        }
-
-        if (countRareLetters(lastWord) > 0 && countRareLetters(word) > 0) {
-          score -= 4;
-        }
-
-        if (lastWord.length <= 2 && word.length <= 2) {
-          score -= 3;
-        }
-
-        if (lastWord.length >= 9 && word.length >= 9) {
-          score -= 3;
-        }
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestIndex = index;
-        }
-      });
-
-      ordered.push(...remaining.splice(bestIndex, 1));
-    }
-
-    return ordered;
   }
 
-  function attemptTargetedPangram(targetWords) {
-    const usedWords = new Set();
-    const chosenWords = [];
-    let currentText = "";
-    let missingLetters = getMissingLetters(currentText);
-    let safety = 0;
+  // ========================================
+  // OPTIONAL NODE.JS TEST SUPPORT
+  // ========================================
 
-    while (
-      missingLetters.length > 0 &&
-      chosenWords.length < targetWords &&
-      safety < 70
-    ) {
-      safety += 1;
-
-      const wordsRemaining = targetWords - chosenWords.length;
-      const candidates = buildWeightedCandidates(
-        wordList,
-        missingLetters,
-        usedWords,
-        wordsRemaining,
-      );
-
-      if (!candidates.length) break;
-
-      let candidatePool = candidates;
-
-      if (wordsRemaining <= 2) {
-        candidatePool = candidates.slice(0, Math.min(8, candidates.length));
-      } else if (wordsRemaining <= 4) {
-        candidatePool = candidates.slice(0, Math.min(14, candidates.length));
-      } else {
-        candidatePool = candidates.slice(0, Math.min(24, candidates.length));
-      }
-
-      const nextWord =
-        weightedRandomPick(candidatePool) ||
-        chooseRandomItem(candidatePool).word;
-
-      if (!nextWord) break;
-
-      usedWords.add(nextWord);
-      chosenWords.push(nextWord);
-      currentText = chosenWords.join(" ");
-      missingLetters = getMissingLetters(currentText);
-    }
-
-    if (missingLetters.length === 0) {
-      const paddedWords = padWordsToTargetCount(chosenWords, targetWords);
-
-      if (paddedWords.length === targetWords) {
-        return {
-          success: true,
-          words: reorderWordsForReadability(shuffleArray(paddedWords)),
-          missingLetters: [],
-        };
-      }
-    }
-
-    return {
-      success: false,
-      words: chosenWords,
-      missingLetters,
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      buildDictionary,
+      generate,
+      letterMask,
+      wordCount,
+      FULL,
     };
   }
 
-  function generatePangramFromWordList(targetWords, maxPasses = 220) {
-    let bestWords = [];
-    let bestMissingLetters = alphabet.length;
+  if (typeof document === "undefined") return;
 
-    for (let pass = 0; pass < maxPasses; pass += 1) {
-      const result = attemptTargetedPangram(targetWords);
+  // ========================================
+  // BROWSER INTERFACE
+  // ========================================
 
-      if (result.missingLetters.length < bestMissingLetters) {
-        bestMissingLetters = result.missingLetters.length;
-        bestWords = [...result.words];
-      }
+  function initialise() {
+    const output = $("generatedPangramOutput");
 
-      if (result.success) {
-        return result;
-      }
-    }
+    const status = $("generatorStatus");
 
-    const fallbackWords = reorderWordsForReadability(
-      padWordsToTargetCount(bestWords, targetWords),
-    );
-    const fallbackMissing = getMissingLetters(fallbackWords.join(" "));
+    const note = $("generatorCopyNote");
 
-    return {
-      success:
-        fallbackMissing.length === 0 && fallbackWords.length === targetWords,
-      words: fallbackWords,
-      missingLetters: fallbackMissing,
-    };
-  }
+    const count = $("pangramLengthSelector");
 
-  function scorePangramPhrase(words) {
-    if (!words.length) return -9999;
+    const checker = $("pangramCheckerInput");
 
-    let score = 0;
+    const copy = $("copyGeneratedPangramButton");
 
-    const shortWords = words.filter((word) => word.length <= 3).length;
-    const mediumWords = words.filter(
-      (word) => word.length >= 4 && word.length <= 7,
-    ).length;
-    const longWords = words.filter((word) => word.length >= 10).length;
-    const awkwardCount = words.filter((word) => awkwardWords.has(word)).length;
-    const glueCount = words.filter((word) => glueWords.has(word)).length;
+    const use = $("useGeneratedPangramButton");
 
-    words.forEach((word) => {
-      if (glueWords.has(word)) score += 4;
-      if (preferredShortWords.has(word)) score += 2;
-      if (friendlyStarters.has(word) && words.indexOf(word) === 0) score += 5;
-      if (awkwardWords.has(word)) score -= 8;
-      if (word.length >= 11) score -= 2;
-      score -= Math.max(0, countRareLetters(word) - 1) * 2;
+    const button = $("generatePangramButton");
+
+    const recent = new Set();
+
+    let dictionary = null;
+    let busy = false;
+
+    // ====================================
+    // CREATE ALPHABET DISPLAY
+    // ====================================
+
+    const tiles = [...alphabet].map((letter) => {
+      const tile = document.createElement("span");
+
+      tile.className = "pangram-letter";
+
+      tile.textContent = letter;
+
+      $("pangramLetters").append(tile);
+
+      return tile;
     });
 
-    if (shortWords >= 1) score += 3;
-    if (shortWords >= 2) score += 2;
-    if (mediumWords >= 2) score += 4;
-    if (glueCount >= 1) score += 4;
-    if (glueCount >= 2) score += 3;
-    if (longWords > 2) score -= 4;
-    if (awkwardCount > 0) score -= awkwardCount * 6;
+    // ====================================
+    // LIVE PANGRAM CHECKER
+    // ====================================
 
-    for (let i = 0; i < words.length - 1; i += 1) {
-      const current = words[i];
-      const next = words[i + 1];
+    function updateChecker() {
+      const text = checker.value;
 
-      if (glueWords.has(current) && glueWords.has(next)) {
-        score -= 3;
-      }
+      const mask = letterMask(text);
 
-      if (!glueWords.has(current) && !glueWords.has(next)) {
-        score += 1;
-      }
+      const missing = [...alphabet].filter((_, i) => !(mask & (1 << i)));
 
-      if (countRareLetters(current) > 0 && countRareLetters(next) > 0) {
-        score -= 4;
-      }
+      const covered = 26 - missing.length;
 
-      if (current.length <= 2 && next.length <= 2) {
-        score -= 3;
-      }
+      $("pangramCheckResult").textContent = !text.trim()
+        ? "Enter text to check its alphabet coverage."
+        : mask === FULL
+          ? "Yes! This is a pangram."
+          : `Not yet a pangram: ${covered} of 26 letters present.`;
 
-      if (current.length >= 9 && next.length >= 9) {
-        score -= 3;
-      }
+      $("missingLettersOutput").textContent = missing.length
+        ? missing.join(", ")
+        : "None. Every letter is present.";
 
-      if (current === "the" && next === "quick") score += 2;
-      if (current === "over" && next === "the") score += 3;
-      if (current === "and" && next === "the") score += 2;
-      if (current === "in" && next === "the") score += 2;
-      if (current === "of" && next === "the") score += 2;
-    }
+      $("pangramCheckerStats").textContent =
+        `${covered}/26 letters • ${wordCount(text)} words`;
 
-    return score;
-  }
+      tiles.forEach((tile, i) => {
+        const present = Boolean(mask & (1 << i));
 
-  function generateBestCandidate(targetWords, statusCallback = null) {
-    let attemptsToMake = 5;
+        tile.dataset.present = String(present);
 
-    if (targetWords <= 4) {
-      attemptsToMake = 2;
-    } else if (targetWords === 5) {
-      attemptsToMake = 3;
-    } else if (targetWords >= 6 && targetWords <= 8) {
-      attemptsToMake = 4;
-    }
+        tile.title = `${alphabet[i]}: ${present ? "present" : "missing"}`;
 
-    const attempts = [];
-
-    for (let i = 0; i < attemptsToMake; i += 1) {
-      if (typeof statusCallback === "function") {
-        statusCallback(i + 1, attemptsToMake);
-      }
-
-      const result = generatePangramFromWordList(targetWords);
-
-      if (!result.words.length) continue;
-
-      const orderedWords = reorderWordsForReadability(result.words);
-      attempts.push({
-        success: result.success,
-        words: orderedWords,
-        missingLetters: result.missingLetters,
-        score: scorePangramPhrase(orderedWords),
+        tile.setAttribute("aria-hidden", "true");
       });
     }
 
-    if (!attempts.length) {
-      return generatePangramFromWordList(targetWords);
+    // ====================================
+    // LOAD DICTIONARY AND GENERATE
+    // ====================================
+
+    async function runGeneration() {
+      if (busy) return;
+
+      busy = true;
+
+      button.disabled = count.disabled = true;
+
+      copy.disabled = use.disabled = true;
+
+      note.textContent = "";
+
+      try {
+        // Load the vocabulary only once.
+
+        if (!dictionary) {
+          status.textContent = "Loading English vocabulary…";
+
+          const controller = new AbortController();
+
+          const timeout = setTimeout(() => controller.abort(), 15000);
+
+          try {
+            const response = await fetch("../data/pangram_vocabulary.txt", {
+              signal: controller.signal,
+            });
+
+            if (!response.ok) {
+              throw new Error(`Vocabulary request failed: ${response.status}`);
+            }
+
+            dictionary = buildDictionary(await response.text());
+          } finally {
+            clearTimeout(timeout);
+          }
+
+          $("pangramPoolSize").textContent =
+            `${dictionary.entries.length.toLocaleString("en-GB")} English words • random combinations`;
+        }
+
+        const n =
+          count.value === "random"
+            ? MIN + Math.floor(Math.random() * (MAX - MIN + 1))
+            : Number(count.value);
+
+        const text = generate(n, dictionary, recent);
+
+        // Prevent recent results repeating.
+
+        recent.add(text);
+
+        if (recent.size > 200) {
+          recent.delete(recent.values().next().value);
+        }
+
+        output.value = text;
+
+        status.textContent = `Verified pangram • ${n} words • 26/26 letters • ${text.replace(/[^A-Za-z]/g, "").length} letters in total`;
+
+        copy.disabled = use.disabled = false;
+      } catch (error) {
+        output.value = "";
+
+        status.textContent = dictionary
+          ? "No verified pangram found. Select Generate another to retry."
+          : "Could not load the word list. Select Generate another to retry.";
+
+        console.error(error);
+      } finally {
+        busy = false;
+
+        button.disabled = count.disabled = false;
+      }
     }
 
-    attempts.sort((a, b) => {
-      if (a.success !== b.success) {
-        return a.success ? -1 : 1;
-      }
+    // ====================================
+    // GENERATION CONTROLS
+    // ====================================
 
-      if (a.missingLetters.length !== b.missingLetters.length) {
-        return a.missingLetters.length - b.missingLetters.length;
-      }
+    button.addEventListener("click", runGeneration);
 
-      return b.score - a.score;
+    count.addEventListener("change", runGeneration);
+
+    // ====================================
+    // COPY PANGRAM
+    // ====================================
+
+    copy.addEventListener("click", async () => {
+      if (!output.value) return;
+
+      try {
+        await navigator.clipboard.writeText(output.value);
+
+        note.textContent = "Copied to clipboard.";
+      } catch {
+        output.focus();
+        output.select();
+
+        note.textContent =
+          "Clipboard unavailable. Press Ctrl+C or Command+C to copy the selected text.";
+      }
     });
 
-    return attempts[0];
+    // ====================================
+    // SEND GENERATED TEXT TO CHECKER
+    // ====================================
+
+    use.addEventListener("click", () => {
+      checker.value = output.value;
+
+      updateChecker();
+
+      checker.focus();
+    });
+
+    // ====================================
+    // CHECKER CONTROLS
+    // ====================================
+
+    checker.addEventListener("input", updateChecker);
+
+    $("checkPangramButton").addEventListener("click", updateChecker);
+
+    $("clearCheckerButton").addEventListener("click", () => {
+      checker.value = "";
+
+      updateChecker();
+
+      checker.focus();
+    });
+
+    $("pangramExampleButton").addEventListener("click", () => {
+      checker.value = "The quick brown fox jumps over the lazy dog.";
+
+      updateChecker();
+    });
+
+    // ====================================
+    // INITIALISE
+    // ====================================
+
+    updateChecker();
+
+    runGeneration();
   }
 
-  function updateChecker(text) {
-    const trimmed = text.trim();
-
-    if (!trimmed) {
-      pangramCheckResult.textContent =
-        'Enter a sentence and click "Check Pangram".';
-      missingLettersOutput.textContent = "None yet.";
-      return;
-    }
-
-    const missing = getMissingLetters(trimmed);
-
-    if (missing.length === 0) {
-      pangramCheckResult.textContent = "Yes, this is a pangram.";
-      missingLettersOutput.textContent = "None. Every letter is present.";
-    } else {
-      pangramCheckResult.textContent = "No, this is not a pangram.";
-      missingLettersOutput.textContent = missing.join(", ");
-    }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise, { once: true });
+  } else {
+    initialise();
   }
-
-  async function copyTextToClipboard(text, noteElement, successMessage) {
-    if (!text.trim()) {
-      noteElement.textContent = "Nothing to copy yet.";
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(text);
-      noteElement.textContent = successMessage;
-    } catch (error) {
-      noteElement.textContent = "Copy failed. Please copy it manually.";
-    }
-  }
-
-  function runGeneration(targetWords, sourceLabel, buttonElement = null) {
-    generatorCopyNote.textContent = "";
-
-    if (!wordListLoaded || !wordList.length) {
-      generatorStatus.textContent = "Word list is not loaded yet.";
-      return;
-    }
-
-    if (buttonElement) {
-      setActiveLengthButton(buttonElement);
-    }
-
-    updateLengthNote(sourceLabel === "random" ? "random" : targetWords);
-    generatorStatus.textContent = `Generating a ${targetWords}-word pangram...`;
-
-    setTimeout(() => {
-      const result = generateBestCandidate(
-        targetWords,
-        (currentAttempt, totalAttempts) => {
-          generatorStatus.textContent = `Generating a ${targetWords}-word pangram... checking candidate ${currentAttempt} of ${totalAttempts}.`;
-        },
-      );
-
-      if (result.success) {
-        const sentence = tidyGeneratedSentence(result.words);
-        generatedPangramOutput.value = sentence;
-        generatorStatus.textContent = `Done. ${targetWords} words, all 26 letters covered.`;
-      } else {
-        generatedPangramOutput.value = tidyGeneratedSentence(result.words);
-        generatorStatus.textContent = `Close, but not complete for ${targetWords} words. Missing letters: ${result.missingLetters.join(", ")}.`;
-      }
-    }, 20);
-  }
-
-  pangramLengthSelector?.addEventListener("click", (event) => {
-    const button = event.target.closest(".pangram-length-button");
-    if (!button) return;
-
-    const wordCount = button.dataset.wordCount;
-    if (!wordCount) return;
-
-    if (wordCount === "random") {
-      runGeneration(getRandomTargetWordCount(), "random", button);
-      return;
-    }
-
-    runGeneration(Number(wordCount), Number(wordCount), button);
-  });
-
-  generatePangramButton?.addEventListener("click", () => {
-    const randomButton = document.getElementById("pangramLengthRandom");
-    runGeneration(getRandomTargetWordCount(), "random", randomButton);
-  });
-
-  copyGeneratedPangramButton?.addEventListener("click", async () => {
-    await copyTextToClipboard(
-      generatedPangramOutput.value,
-      generatorCopyNote,
-      "Pangram copied.",
-    );
-  });
-
-  generatedPangramOutput?.addEventListener("click", async () => {
-    if (generatedPangramOutput.value.trim()) {
-      await copyTextToClipboard(
-        generatedPangramOutput.value,
-        generatorCopyNote,
-        "Pangram copied.",
-      );
-    }
-  });
-
-  checkPangramButton?.addEventListener("click", () => {
-    updateChecker(pangramCheckerInput.value);
-  });
-
-  clearCheckerButton?.addEventListener("click", () => {
-    pangramCheckerInput.value = "";
-    pangramCheckResult.textContent =
-      'Enter a sentence and click "Check Pangram".';
-    missingLettersOutput.textContent = "None yet.";
-    pangramCheckerInput.focus();
-  });
-
-  pangramCheckerInput?.addEventListener("input", () => {
-    updateChecker(pangramCheckerInput.value);
-  });
-
-  const defaultRandomButton = document.getElementById("pangramLengthRandom");
-  if (defaultRandomButton) {
-    setActiveLengthButton(defaultRandomButton);
-  }
-
-  updateLengthNote("random");
-  loadWordList();
-});
+})();

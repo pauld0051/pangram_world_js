@@ -1,95 +1,28 @@
-.pangram-page {
-    max-width: 1180px;
-}
-
-.pangram-hero {
-    padding: 1rem 0 0.5rem;
-}
-
-.pangram-page-title {
-    margin: 0;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 700;
-    color: #1f2937;
-}
-
-.pangram-page-subtitle {
-    margin: 0.75rem auto 0;
-    max-width: 760px;
-    font-size: 1.08rem;
-    color: #4b5563;
-}
-
-.pangram-panel,
-.pangram-info-panel {
-    width: 100%;
-    height: 100%;
-    margin-top: 0;
-}
-
-.pangram-panel-title,
-.pangram-info-title {
-    margin-bottom: 1.5rem;
-    text-align: center;
-    color: #1f2937;
-}
-
-.pangram-output {
-    min-height: 150px;
-    resize: vertical;
-}
-
-.pangram-status {
-    min-height: 58px;
-    display: flex;
-    align-items: center;
-    line-height: 1.45;
-}
-
-.pangram-button-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-}
-
-.pangram-button-row .btn {
-    flex: 1 1 180px;
-}
-
-.pangram-copy-note {
-    min-height: 1.5rem;
-    margin-top: 0.85rem;
-    font-size: 0.9rem;
-    text-align: center;
-    color: #4b5563;
-}
-
-.pangram-info-panel p:last-child {
-    margin-bottom: 0;
-}
-
-@media (max-width: 991px) {
-    .pangram-page-title {
-        font-size: 2.4rem;
-    }
-
-    .pangram-page-subtitle {
-        font-size: 1rem;
-    }
-}
-
+/* Pangram generator and checker; shared site styles remain unchanged. */
+#pangramPage .pangram-page { max-width: 1180px; }
+#pangramPage .pangram-hero { padding: 1rem 0 .5rem; }
+#pangramPage .pangram-page-title { margin: 0; font-size: clamp(2rem,4vw,3.3rem); font-weight: 700; color: #1f2937; }
+#pangramPage .pangram-page-subtitle { margin: .75rem auto 0; max-width: 760px; font-size: 1.08rem; color: #4b5563; }
+#pangramPage .pangram-pool-size { margin: .85rem 0 0; color: #475569; font-size: .9rem; font-weight: 600; }
+#pangramPage .pangram-panel, #pangramPage .pangram-info-panel { width: 100%; margin-top: 0; padding: clamp(1rem, 2.5vw, 2rem); }
+#pangramPage .pangram-panel { height: 100%; }
+#pangramPage .pangram-panel-title, #pangramPage .pangram-info-title { margin: 0 0 1.25rem; color: #1f2937; font-size: 1.5rem; }
+#pangramPage .pangram-output { min-height: 132px; resize: vertical; font-size: 1.14rem; line-height: 1.6; }
+#pangramPage #generatedPangramOutput { background: #f8fafc; font-weight: 500; }
+#pangramPage .pangram-hint { margin: .5rem 0 0; font-size: .88rem; color: #475569; }
+#pangramPage .pangram-status { min-height: 54px; padding: .8rem 1rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #f8fafc; color: #1e293b; overflow-wrap: anywhere; }
+#pangramPage .pangram-button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+#pangramPage .pangram-button-row .btn { flex: 1 1 140px; min-height: 44px; }
+#pangramPage .pangram-copy-note { min-height: 1.5rem; margin: .65rem 0; font-size: .9rem; color: #334155; }
+#pangramPage .pangram-checker-stats { font-size: .9rem; font-weight: 600; color: #334155; margin: .8rem 0 .5rem; }
+#pangramPage .pangram-letters { display: grid; grid-template-columns: repeat(13,minmax(0,1fr)); gap: .25rem; }
+#pangramPage .pangram-letter { display: grid; place-items: center; min-height: 34px; border: 1px dashed #64748b; border-radius: .35rem; background: #fff; color: #475569; font-size: .88rem; }
+#pangramPage .pangram-letter[data-present="true"] { background: #164e63; border: 1px solid #164e63; color: #fff; font-weight: 700; }
+#pangramPage .pangram-missing { margin-top: .9rem; padding: .75rem; border: 1px solid #cbd5e1; border-radius: .5rem; color: #1e293b; overflow-wrap: anywhere; }
+#pangramPage :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+#pangramPage button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 575px) {
-    .pangram-button-row {
-        flex-direction: column;
-    }
-
-    .pangram-button-row .btn {
-        width: 100%;
-    }
-
-    .pangram-panel-title,
-    .pangram-info-title {
-        text-align: left;
-    }
+  #pangramPage .pangram-letters { grid-template-columns: repeat(7,minmax(0,1fr)); }
+  #pangramPage .pangram-button-row .btn { flex-basis: 100%; }
+  #pangramPage .pangram-page-title { font-size: 2rem; }
 }
