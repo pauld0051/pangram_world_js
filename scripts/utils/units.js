@@ -53,6 +53,9 @@ const displacementConversionRates = {
   km: 1000,
   cm: 0.01,
   mm: 0.001,
+  um: 1e-6,
+  nm: 1e-9,
+  pm: 1e-12,
   in: 0.0254,
   ft: 0.3048,
   yd: 0.9144,
@@ -279,10 +282,21 @@ export function convertVelocity(value, fromUnit, toUnit) {
    Base unit: J
 */
 const energyConversionRates = {
-  mJ: 0.001,
+  nJ: 1e-9,
+  uJ: 1e-6,
+  mJ: 1e-3,
   J: 1,
-  kJ: 1000,
-  MJ: 1000000,
+  kJ: 1e3,
+  MJ: 1e6,
+  GJ: 1e9,
+
+  eV: 1.602176634e-19,
+  keV: 1.602176634e-16,
+  MeV: 1.602176634e-13,
+  GeV: 1.602176634e-10,
+
+  Wh: 3600,
+  kWh: 3.6e6,
 };
 
 export function getEnergyConversionRate(unit) {
@@ -329,4 +343,482 @@ export function convertSpringConstant(value, fromUnit, toUnit) {
   }
 
   return (value * fromRate) / toRate;
+}
+
+
+// ========================================
+// PANGRAM-WORLD
+// SHARED B-THEME UNIT CONVERSIONS
+//
+// Rates express one unit in its SI unit.
+// Unit keys are case-sensitive.
+//
+// Used by thermal physics, gas laws,
+// thermodynamics and electrical circuits.
+// ========================================
+
+export const B_UNIT_RATES = Object.freeze(
+
+    Object.fromEntries(
+
+        Object.entries({
+
+            // ====================================
+            // ELECTRICAL QUANTITIES
+            // ====================================
+
+            voltage: {
+                uV: 1e-6,
+                mV: 1e-3,
+                V: 1,
+                kV: 1e3,
+                MV: 1e6
+            },
+
+            current: {
+                nA: 1e-9,
+                uA: 1e-6,
+                mA: 1e-3,
+                A: 1,
+                kA: 1e3
+            },
+
+            resistance: {
+                mohm: 1e-3,
+                ohm: 1,
+                kohm: 1e3,
+                Mohm: 1e6,
+                Gohm: 1e9
+            },
+
+            charge: {
+                pC: 1e-12,
+                nC: 1e-9,
+                uC: 1e-6,
+                mC: 1e-3,
+                C: 1,
+                mAh: 3.6,
+                Ah: 3600,
+                e: 1.602176634e-19
+            },
+
+            power: {
+                uW: 1e-6,
+                mW: 1e-3,
+                W: 1,
+                kW: 1e3,
+                MW: 1e6,
+                GW: 1e9,
+                TW: 1e12
+            },
+
+            resistivity: {
+                uohm_m: 1e-6,
+                mohm_m: 1e-3,
+                ohm_cm: 1e-2,
+                ohm_m: 1
+            },
+
+            conductivity: {
+                Sm: 1,
+                Scm: 100,
+                mSm: 1e-3
+            },
+
+            capacitance: {
+                pF: 1e-12,
+                nF: 1e-9,
+                uF: 1e-6,
+                mF: 1e-3,
+                F: 1
+            },
+
+            permittivity: {
+                pFm: 1e-12,
+                nFm: 1e-9,
+                uFm: 1e-6,
+                Fm: 1
+            },
+
+            currentDensity: {
+                Am2: 1,
+                Acm2: 1e4,
+                Amm2: 1e6
+            },
+
+            // ====================================
+            // GEOMETRY AND MATTER
+            // ====================================
+
+            area: {
+                um2: 1e-12,
+                mm2: 1e-6,
+                cm2: 1e-4,
+                m2: 1,
+                km2: 1e6
+            },
+
+            volume: {
+                mm3: 1e-9,
+                cm3: 1e-6,
+                ml: 1e-6,
+                L: 1e-3,
+                m3: 1
+            },
+
+            density: {
+                kgm3: 1,
+                gcm3: 1000,
+                gml: 1000,
+                kgL: 1000,
+                gL: 1
+            },
+
+            // ====================================
+            // GAS LAWS AND KINETIC THEORY
+            // ====================================
+
+            pressure: {
+                Pa: 1,
+                hPa: 100,
+                kPa: 1e3,
+                MPa: 1e6,
+                bar: 1e5,
+                mbar: 100,
+                atm: 101325,
+                torr: 101325 / 760
+            },
+
+            amount: {
+                umol: 1e-6,
+                mmol: 1e-3,
+                mol: 1,
+                kmol: 1e3
+            },
+
+            molarMass: {
+                gmol: 1e-3,
+                kgmol: 1
+            },
+
+            numberDensity: {
+                per_m3: 1,
+                per_cm3: 1e6,
+                per_mm3: 1e9
+            },
+
+            // ====================================
+            // THERMAL PHYSICS
+            // ====================================
+
+            heatCapacity: {
+                JK: 1,
+                kJK: 1e3
+            },
+
+            specificHeatCapacity: {
+                JkgK: 1,
+                kJkgK: 1e3,
+                JgK: 1e3
+            },
+
+            molarHeatCapacity: {
+                JmolK: 1,
+                kJmolK: 1e3
+            },
+
+            specificLatentHeat: {
+                Jkg: 1,
+                kJkg: 1e3,
+                MJkg: 1e6,
+                Jg: 1e3
+            },
+
+            thermalConductivity: {
+                WmK: 1,
+                mWmK: 1e-3
+            },
+
+            // ====================================
+            // RADIATION AND WAVES
+            // ====================================
+
+            irradiance: {
+                Wm2: 1,
+                kWm2: 1e3,
+                mWm2: 1e-3,
+                Wcm2: 1e4
+            },
+
+            frequency: {
+                Hz: 1,
+                kHz: 1e3,
+                MHz: 1e6,
+                GHz: 1e9,
+                THz: 1e12
+            },
+
+            // ====================================
+            // DIMENSIONLESS QUANTITIES
+            // Efficiency, emissivity and albedo.
+            // ====================================
+
+            ratio: {
+                fraction: 1,
+                percent: 0.01
+            },
+
+            // ====================================
+            // TEMPERATURE DIFFERENCES
+            // Delta K = Delta Celsius
+            // ====================================
+
+            temperatureDifference: {
+                K: 1,
+                degC: 1
+            }
+
+        }).map(
+
+            ([quantity, rates]) => [
+                quantity,
+                Object.freeze(rates)
+            ]
+        )
+    )
+);
+
+// ========================================
+// GET A CONVERSION RATE
+// ========================================
+
+export function getBUnitConversionRate(
+    quantity,
+    unit
+) {
+
+    if (!Object.hasOwn(
+        B_UNIT_RATES,
+        quantity
+    )) {
+
+        return undefined;
+    }
+
+    const rates = B_UNIT_RATES[quantity];
+
+    return Object.hasOwn(rates, unit)
+
+        ? rates[unit]
+
+        : undefined;
+}
+
+// ========================================
+// UNIVERSAL B-THEME CONVERTER
+// ========================================
+
+export function convertBUnit(
+    quantity,
+    value,
+    fromUnit,
+    toUnit
+) {
+
+    const from = getBUnitConversionRate(
+        quantity,
+        fromUnit
+    );
+
+    const to = getBUnitConversionRate(
+        quantity,
+        toUnit
+    );
+
+    if (
+        !Number.isFinite(value) ||
+        from === undefined ||
+        to === undefined
+    ) {
+
+        return NaN;
+    }
+
+    const result = value * (from / to);
+
+    // Reject numerical overflow or underflow.
+
+    return Number.isFinite(result) &&
+        (value === 0 || result !== 0)
+
+        ? result
+
+        : NaN;
+}
+
+// ========================================
+// NAMED CONVERSION FUNCTIONS
+// Consistent with existing units.js usage.
+// ========================================
+
+const bConverter = quantity =>
+
+    (value, fromUnit, toUnit) =>
+
+        convertBUnit(
+            quantity,
+            value,
+            fromUnit,
+            toUnit
+        );
+
+// Electrical quantities.
+
+export const convertVoltage =
+    bConverter("voltage");
+
+export const convertCurrent =
+    bConverter("current");
+
+export const convertResistance =
+    bConverter("resistance");
+
+export const convertCharge =
+    bConverter("charge");
+
+export const convertPower =
+    bConverter("power");
+
+export const convertResistivity =
+    bConverter("resistivity");
+
+export const convertConductivity =
+    bConverter("conductivity");
+
+export const convertCapacitance =
+    bConverter("capacitance");
+
+export const convertPermittivity =
+    bConverter("permittivity");
+
+export const convertCurrentDensity =
+    bConverter("currentDensity");
+
+// Geometry and matter.
+
+export const convertArea =
+    bConverter("area");
+
+export const convertVolume =
+    bConverter("volume");
+
+export const convertDensity =
+    bConverter("density");
+
+// Gas laws and kinetic theory.
+
+export const convertPressure =
+    bConverter("pressure");
+
+export const convertAmount =
+    bConverter("amount");
+
+export const convertMolarMass =
+    bConverter("molarMass");
+
+export const convertNumberDensity =
+    bConverter("numberDensity");
+
+// Thermal physics.
+
+export const convertHeatCapacity =
+    bConverter("heatCapacity");
+
+export const convertEntropy =
+    convertHeatCapacity;
+
+export const convertSpecificHeatCapacity =
+    bConverter("specificHeatCapacity");
+
+export const convertMolarHeatCapacity =
+    bConverter("molarHeatCapacity");
+
+export const convertSpecificLatentHeat =
+    bConverter("specificLatentHeat");
+
+export const convertThermalConductivity =
+    bConverter("thermalConductivity");
+
+// Radiation and waves.
+
+export const convertIrradiance =
+    bConverter("irradiance");
+
+export const convertFrequency =
+    bConverter("frequency");
+
+// Dimensionless quantities.
+
+export const convertRatio =
+    bConverter("ratio");
+
+// Temperature differences.
+
+export const convertTemperatureDifference =
+    bConverter("temperatureDifference");
+
+// ========================================
+// ABSOLUTE TEMPERATURE CONVERSION
+//
+// Absolute temperature requires an offset.
+// Temperature differences do not.
+//
+// Supported units:
+// K    = kelvin
+// degC = degrees Celsius
+// ========================================
+
+export function convertTemperature(
+    value,
+    fromUnit,
+    toUnit
+) {
+
+    const supported = ["K", "degC"];
+
+    if (
+        !Number.isFinite(value) ||
+        !supported.includes(fromUnit) ||
+        !supported.includes(toUnit)
+    ) {
+
+        return NaN;
+    }
+
+    const kelvin = fromUnit === "degC"
+
+        ? value + 273.15
+
+        : value;
+
+    // Absolute zero is the lower limit.
+
+    if (
+        !Number.isFinite(kelvin) ||
+        kelvin < 0
+    ) {
+
+        return NaN;
+    }
+
+    if (fromUnit === toUnit) {
+
+        return value;
+    }
+
+    return toUnit === "degC"
+
+        ? kelvin - 273.15
+
+        : kelvin;
 }

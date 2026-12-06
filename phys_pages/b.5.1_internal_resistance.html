@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internal Resistance Calculator | EMF, Current and Terminal Voltage | Pangram-World</title>
+<meta content="Calculate EMF, current, external resistance or internal resistance using ε = I(R + r). Includes terminal potential difference, lost volts, unit conversions and significant figures." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Pangram World" name="author"/>
+<meta content="#7b2d39" name="theme-color"/>
+<link href="https://www.pangram-world.com/phys_pages/b.5.1_internal_resistance.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Internal Resistance Calculator" property="og:title"/>
+<meta content="Calculate EMF, current, external resistance or internal resistance using ε = I(R + r). Includes terminal potential difference, lost volts, unit conversions and significant figures." property="og:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" property="og:image"/>
+<meta content="https://www.pangram-world.com/phys_pages/b.5.1_internal_resistance.html" property="og:url"/>
+<meta content="Pangram-World" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Internal Resistance Calculator" name="twitter:title"/>
+<meta content="Calculate EMF, current, external resistance or internal resistance using ε = I(R + r). Includes terminal potential difference, lost volts, unit conversions and significant figures." name="twitter:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" name="twitter:image"/>
+<!-- Existing website styles -->
+<link href="../styles/bootstrap.css" rel="stylesheet"/>
+<link href="../styles/katex.css" rel="stylesheet"/>
+<link href="../styles/main.css" rel="stylesheet"/>
+<link href="../styles/equations/equations.css" rel="stylesheet"/>
+<link href="../styles/calculators.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Favicons -->
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../favicon-16x16.png" rel="shortcut icon" sizes="16x16" type="image/png"/>
+<link href="../favicon-32x32.png" rel="shortcut icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../android-chrome-192x192.png" rel="shortcut icon" sizes="192x192" type="image/png"/>
+<link href="../android-chrome-512x512.png" rel="shortcut icon" sizes="512x512" type="image/png"/>
+<!-- Scripts -->
+<script src="../scripts/handlebars/dist/handlebars.min.js"></script>
+
+<script src="../scripts/bootstrap.bundle.js"></script>
+<script defer="" src="../scripts/katex.js"></script>
+<script defer="" onload="renderMathInElement(document.body);" src="../scripts/auto-render.js"></script>
+<script defer="" src="../scripts/main.js"></script>
+<script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/b_0/b.5.1_internal_resistance.js");
+            initialise();
+        } catch (error) {
+            document.getElementById("internalWarning").hidden = false;
+            document.getElementById("internalWarningHeading").textContent = "Calculator could not start";
+            document.getElementById("internalWarningText").textContent = error.message;
+            document.getElementById("internalStatus").textContent = "Calculator could not start: " + error.message;
+            document.getElementById("internalStatusBox").classList.add("border-danger", "bg-danger-subtle");
+            console.error(error);
+        }
+</script>
+<style>
+        .internal-resistance-inputs .label-col { white-space: normal; }
+        @media (min-width: 768px) {
+            .internal-resistance-inputs .input-group-calculator { flex-wrap: nowrap; }
+            .internal-resistance-inputs .input-group-calculator .label-col { flex: 0 0 39%; width: 39%; }
+            .internal-resistance-inputs .input-group-calculator .form-control { flex: 1 1 0; width: 0; min-width: 0; }
+            .internal-resistance-inputs .input-group-calculator .form-select { flex: 0 0 24%; width: 24%; }
+        }
+        .internal-resistance-inputs .calculated-value { background: #e0efe5; border-color: #9abfa6; color: #234b36; cursor: copy; }
+        .internal-circuit { width: 100%; max-width: 430px; height: auto; margin: 0 auto; display: block; }
+</style></head>
+<body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell" style="--calc-input-label-width: 39%; --calc-input-field-width: 37%; --calc-select-width: 24%;">
+<section class="constants-hero card shadow-sm border-0 mb-4">
+<div class="card-body p-4 p-lg-5">
+<div class="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-4">
+<div>
+<p class="eyebrow mb-2">Physics calculator</p>
+<h1 class="mb-3">B.5.1 Internal Resistance</h1>
+<p class="lead mb-3">Calculate the EMF, current, external resistance or internal resistance of a cell using <strong>ε = I(R + r)</strong>.</p>
+<p class="mb-0 hero-note">Enter three known quantities and leave the unknown field blank. Terminal potential difference and lost volts are calculated automatically.</p>
+</div>
+<div aria-label="Page features" class="hero-badges">
+<span class="hero-badge">
+<span class="material-symbols-outlined">calculate</span>
+                                Solves one missing value
+                            </span>
+<span class="hero-badge">
+<span class="material-symbols-outlined">swap_horiz</span>
+                                Unit conversion built in
+                            </span>
+<span class="hero-badge">
+<span class="material-symbols-outlined">functions</span>
+                                Significant figures option
+                            </span>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Internal resistance calculator and equations" class="controls-grid calculator-layout mb-4">
+<div class="card shadow-sm border-0 control-card">
+<div class="card-body p-4 p-lg-5">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+<div>
+<h2 class="h4 mb-1">Calculator inputs</h2>
+<p class="text-muted mb-0">Enter three of the four main quantities. Use non-negative magnitudes for a cell supplying a passive resistive circuit.</p>
+</div>
+<button class="btn btn-help calculator-help-btn" data-bs-content="&lt;p&gt;Enter any three of the four main quantities. Leave the unknown field blank.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;ε:&lt;/strong&gt; electromotive force (EMF), in V&lt;/li&gt;&lt;li&gt;&lt;strong&gt;I:&lt;/strong&gt; current, in A&lt;/li&gt;&lt;li&gt;&lt;strong&gt;R:&lt;/strong&gt; external resistance, in Ω&lt;/li&gt;&lt;li&gt;&lt;strong&gt;r:&lt;/strong&gt; internal resistance, in Ω&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Terminal potential difference is V = IR. Lost volts are Ir. Their sum equals the EMF.&lt;/p&gt;&lt;p&gt;Use a finite passive DC circuit. Zero current with non-zero EMF describes an open circuit, not a finite resistance. Zero external resistance represents a short circuit; never short-circuit a real cell.&lt;/p&gt;&lt;p&gt;Changing units preserves the physical quantity. Enable significant figures to round the results. Click a calculated field to copy it. To choose another unknown, clear a known input first.&lt;/p&gt;" data-bs-html="true" data-bs-title="Internal Resistance Calculator" data-bs-toggle="popover" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">help_outline</span>
+                                Help
+                            </button>
+</div>
+<form class="calculator-form" id="internalResistanceForm" novalidate="">
+<div class="calculator-toggle mb-4">
+<input class="form-check-input" id="sigFigCheckbox" type="checkbox"/>
+<label class="form-check-label" for="sigFigCheckbox">
+                                    Use significant figures
+                                </label>
+</div>
+<div aria-live="polite" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" id="internalStatusBox">
+<h3 class="h5 mb-2" id="internalStatusHeading">Solution status</h3>
+<p class="mb-0" id="internalStatus">Enter three known quantities (0/3 entered). Leave the unknown field blank.</p>
+</div>
+<div aria-hidden="true" class="alert alert-danger border-danger mb-3" hidden="" id="internalWarning">
+<strong class="d-block mb-2" id="internalWarningHeading">Check your inputs</strong>
+<div id="internalWarningText"></div>
+</div>
+<div class="calculator-inputs internal-resistance-inputs"><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="inputEmf">EMF (ε)</label><input autocomplete="off" class="form-control" id="inputEmf" inputmode="decimal" maxlength="256" spellcheck="false" type="text"/><select aria-label="Unit of EMF (ε)" class="form-select" id="unitEmf"><option selected="" value="V">V</option><option value="mV">mV</option><option value="uV">µV</option><option value="kV">kV</option></select></div><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="inputI">Current (I)</label><input autocomplete="off" class="form-control" id="inputI" inputmode="decimal" maxlength="256" spellcheck="false" type="text"/><select aria-label="Unit of Current (I)" class="form-select" id="unitI"><option selected="" value="A">A</option><option value="mA">mA</option><option value="uA">µA</option><option value="kA">kA</option></select></div><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="inputR">External resistance (R)</label><input autocomplete="off" class="form-control" id="inputR" inputmode="decimal" maxlength="256" spellcheck="false" type="text"/><select aria-label="Unit of External resistance (R)" class="form-select" id="unitR"><option selected="" value="ohm">Ω</option><option value="mohm">mΩ</option><option value="kohm">kΩ</option><option value="Mohm">MΩ</option></select></div><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="inputInternalR">Internal resistance (r)</label><input autocomplete="off" class="form-control" id="inputInternalR" inputmode="decimal" maxlength="256" spellcheck="false" type="text"/><select aria-label="Unit of Internal resistance (r)" class="form-select" id="unitInternalR"><option selected="" value="ohm">Ω</option><option value="mohm">mΩ</option><option value="kohm">kΩ</option><option value="Mohm">MΩ</option></select></div><h3 class="h5 mt-3 mb-0">Additional results</h3><p class="small text-muted mb-0">Calculated from the same unrounded values.</p><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="outputV">Terminal voltage (V)</label><input autocomplete="off" class="form-control calculated-value" id="outputV" inputmode="decimal" maxlength="256" readonly="" spellcheck="false" type="text"/><select aria-label="Unit of Terminal voltage (V)" class="form-select" id="unitV"><option selected="" value="V">V</option><option value="mV">mV</option><option value="uV">µV</option><option value="kV">kV</option></select></div><div class="input-group input-group-calculator"><label class="input-group-text label-col" for="outputLostVolts">Lost volts (Ir)</label><input autocomplete="off" class="form-control calculated-value" id="outputLostVolts" inputmode="decimal" maxlength="256" readonly="" spellcheck="false" type="text"/><select aria-label="Unit of Lost volts (Ir)" class="form-select" id="unitLostVolts"><option selected="" value="V">V</option><option value="mV">mV</option><option value="uV">µV</option><option value="kV">kV</option></select></div></div>
+<div class="calculator-actions mt-4">
+<button class="bulk-btn" id="clearButton" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">refresh</span>
+                                    Clear
+                                </button>
+<span class="small text-muted ms-2" id="internalCopyFeedback" role="status"></span>
+</div>
+</form>
+</div>
+</div>
+<div class="card shadow-sm border-0 selected-card">
+<div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+<div>
+<h2 class="h4 mb-1">Equations used</h2>
+<p class="text-muted mb-0">These are the relationships used by the calculator.</p>
+</div>
+<span class="selected-tag">Current and circuits</span>
+</div>
+<div class="equations-stage flex-grow-1"><div class="equation calculator-equation" id="equation1"></div><div class="equation calculator-equation" id="equation2"></div><div class="equation calculator-equation" id="equation3"></div><div class="equation calculator-equation" id="equation4"></div><div class="equation calculator-equation" id="equation5"></div><div class="equation calculator-equation" id="equation6"></div><figure class="mt-4 mb-0"><svg aria-labelledby="circuitTitle circuitDesc" class="internal-circuit" role="img" viewbox="0 0 360 245" xmlns="http://www.w3.org/2000/svg"><title id="circuitTitle">Cell with internal resistance in series with an external resistor</title><desc id="circuitDesc">An ideal EMF and internal resistor r are enclosed inside a dashed cell outline, connected to the external resistor R. Conventional current flows clockwise. Terminal voltage is measured across the two cell terminals.</desc><rect fill="#f7f8fc" height="94" rx="8" stroke="#64748b" stroke-dasharray="5 4" width="308" x="26" y="22"></rect><g fill="none" stroke="#30343b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M50 72 H107 M123 72 H193 M243 72 H310 V176 H207 M153 176 H50 V72"></path><path d="M107 61 V83 M123 52 V92"></path><rect fill="white" height="24" width="50" x="193" y="60"></rect><rect fill="white" height="24" width="54" x="153" y="164"></rect><path d="M255 176 H229 M229 176 L239 170 M229 176 L239 182"></path></g><g fill="#30343b" font-family="Roboto, sans-serif" font-size="14" text-anchor="middle"><text font-weight="bold" x="180" y="42">Cell</text><text x="115" y="106">ε</text><text x="218" y="104">r</text><text x="180" y="207">R</text><text x="244" y="158">I</text><text x="96" y="52">−</text><text x="136" y="52">+</text><text x="50" y="137">−</text><text x="310" y="137">+</text></g><circle cx="50" cy="116" fill="#30343b" r="4"></circle><circle cx="310" cy="116" fill="#30343b" r="4"></circle><text fill="#7b2d39" font-size="13" text-anchor="middle" x="180" y="231">Terminal voltage: V = IR = ε − Ir</text></svg><figcaption class="small text-muted mt-2">The ideal source and internal resistance are inside the dashed cell outline. The external resistor represents the load.</figcaption></figure></div>
+</div>
+</div>
+</section>
+<section class="card shadow-sm border-0 seo-card mb-4">
+<div class="card-body p-4 p-lg-5">
+<h2 class="h4 mb-3">About this calculator</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<h3 class="h5">What it gives you</h3>
+<p class="mb-0">Find the missing quantity using the total circuit resistance, and calculate the terminal potential difference and voltage drop across the internal resistance.</p>
+</div>
+<div class="col-md-4">
+<h3 class="h5">When to use it</h3>
+<p class="mb-0">Use for a cell supplying a steady current to a passive, finite resistive load. The EMF and internal resistance are treated as constant.</p>
+</div>
+<div class="col-md-4">
+<h3 class="h5">One thing to watch</h3>
+<p class="mb-0">EMF is energy supplied per unit charge. Terminal potential difference is the energy transferred per unit charge to the external circuit. In an ideal open-circuit measurement I = 0 and V = ε; the finite-resistance equation cannot determine an infinite load resistance.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card shadow-sm border-0 seo-card mb-4">
+<div class="card-body p-4 p-lg-5"><h2 class="h4 mb-3">Worked example</h2><p>A cell has an EMF of 6.00 V and an internal resistance of 0.500 Ω. It supplies a 2.50 Ω external resistor.</p><p>I = 6.00 ÷ (2.50 + 0.500) = 2.00 A.</p><p>V = IR = 2.00 × 2.50 = 5.00 V.</p><p>Lost volts = Ir = 2.00 × 0.500 = 1.00 V.</p><p class="mb-0">The terminal potential difference plus lost volts equals the EMF: 5.00 + 1.00 = 6.00 V. All results are given to three significant figures.</p></div>
+</section><section class="card shadow-sm border-0 seo-card mb-4"><div class="card-body p-4 p-lg-5"><h2 class="h4 mb-3">Measuring internal resistance</h2><p>Measure the open-circuit potential difference with a high-resistance voltmeter to estimate the EMF. Connect a suitable load, then measure the terminal potential difference V and current I. The lost volts are ε − V, so r = (ε − V)/I. If using this calculator, enter ε, I and the external resistance R = V/I; leave r blank.</p><p class="mb-0">Significant figures: products and quotients use the least number of significant figures, while addition and subtraction use the least precise decimal place after conversion to SI. Results are rounded for display only. Very small differences may not be reliably resolved from rounded measurements. Never deliberately short-circuit a cell in a practical investigation.</p></div></section>
+<button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>
