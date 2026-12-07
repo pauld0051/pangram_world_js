@@ -335,7 +335,33 @@
     const status = byId("status");
     const copyNote = byId("copyNote");
 
-    let lastRenderedLatex = "";
+    
+let lastRenderedLatex = "";
+
+// ========================================
+// SHARED COLOUR AND SIZE PREFERENCES
+// ========================================
+
+let preferences = null;
+
+try {
+  const { attachLatexPreferences } =
+    await import("../utils/latex_preferences.js");
+
+  preferences = attachLatexPreferences({
+    backgroundSelect,
+    colourSelect,
+    renderSizeSelect,
+  });
+} catch (error) {
+  console.warn("LaTeX preferences could not be loaded.", error);
+}
+
+function getSelectedTextColour() {
+  return colourSelect.value === "custom" && preferences
+    ? preferences.getColour()
+    : colourSelect.value;
+}
 
     function setStatus(message, isError = false) {
       status.textContent = message;
@@ -354,6 +380,10 @@
     }
 
     function getSelectedBackgroundColour() {
+      if (backgroundSelect.value === "custom" && preferences) {
+        return preferences.getBackground();
+      }
+
       return BACKGROUND_MAP[backgroundSelect.value] || null;
     }
 
@@ -383,7 +413,7 @@
     }
 
     function updatePreviewColour() {
-      renderSurface.style.color = colourSelect.value;
+      renderSurface.style.color = getSelectedTextColour();
     }
 
     function updatePreviewSize() {
@@ -409,7 +439,7 @@
         return;
       }
 
-      const selectedColour = colourSelect.value.toLowerCase();
+      const selectedColour = getSelectedTextColour().toLowerCase();
       const selectedBackgroundColour = getSelectedBackgroundColour();
 
       if (!selectedBackgroundColour) {
@@ -452,7 +482,7 @@
         pixelRatio: 1,
         backgroundColor: selectedBackgroundColour || undefined,
         style: {
-          color: colourSelect.value,
+          color: getSelectedTextColour(),
         },
       };
     }

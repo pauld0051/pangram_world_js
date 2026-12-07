@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const latexInput = document.getElementById("latexInput");
   const backgroundSelect = document.getElementById("backgroundSelect");
   const renderSizeSelect = document.getElementById("renderSizeSelect");
@@ -41,63 +41,89 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-    const SIZE_MAP = {
-      tiny: {
-        previewFontSize: "12px",
-        padding: "2px 3px",
-      },
-      small: {
-        previewFontSize: "15px",
-        padding: "3px 4px",
-      },
-      normal: {
-        previewFontSize: "20px",
-        padding: "4px 5px",
-      },
-      large: {
-        previewFontSize: "26.5px",
-        padding: "5px 7px",
-      },
-      "very-large": {
-        previewFontSize: "33px",
-        padding: "6px 8px",
-      },
-      huge: {
-        previewFontSize: "40px",
-        padding: "7px 10px",
-      },
-      massive: {
-        previewFontSize: "53px",
-        padding: "9px 12px",
-      },
-    };
-    
-    const BACKGROUND_MAP = {
-      transparent: null,
-      white: "#ffffff",
-      "light-grey": "#f3f4f6",
-      "pale-yellow": "#fef9c3",
-      "pale-blue": "#dbeafe",
-      "pale-green": "#dcfce7",
-       black: "#000000",
-       magenta: "#ff00ff",
-    };
+  const SIZE_MAP = {
+    tiny: {
+      previewFontSize: "12px",
+      padding: "2px 3px",
+    },
+    small: {
+      previewFontSize: "15px",
+      padding: "3px 4px",
+    },
+    normal: {
+      previewFontSize: "20px",
+      padding: "4px 5px",
+    },
+    large: {
+      previewFontSize: "26.5px",
+      padding: "5px 7px",
+    },
+    "very-large": {
+      previewFontSize: "33px",
+      padding: "6px 8px",
+    },
+    huge: {
+      previewFontSize: "40px",
+      padding: "7px 10px",
+    },
+    massive: {
+      previewFontSize: "53px",
+      padding: "9px 12px",
+    },
+  };
 
-  let lastRenderedLatex = "";
+  const BACKGROUND_MAP = {
+    transparent: null,
+    white: "#ffffff",
+    "light-grey": "#f3f4f6",
+    "pale-yellow": "#fef9c3",
+    "pale-blue": "#dbeafe",
+    "pale-green": "#dcfce7",
+    black: "#000000",
+    magenta: "#ff00ff",
+  };
+
+  
+let lastRenderedLatex = "";
+
+// ========================================
+// SHARED COLOUR AND SIZE PREFERENCES
+// ========================================
+
+let preferences = null;
+
+try {
+  const { attachLatexPreferences } =
+    await import("../utils/latex_preferences.js");
+
+  preferences = attachLatexPreferences({
+    backgroundSelect,
+    colourSelect,
+    renderSizeSelect,
+  });
+} catch (error) {
+  console.warn("LaTeX preferences could not be loaded.", error);
+}
+
+function getSelectedTextColour() {
+  return colourSelect.value === "custom" && preferences
+    ? preferences.getColour()
+    : colourSelect.value;
+}
 
   latexPreviewStage.title = "Click to copy PNG";
   resolvedLatexOutput.title = "Click to copy LaTeX";
   latexPreviewStage.style.cursor = "pointer";
   resolvedLatexOutput.style.cursor = "pointer";
 
-    setStatus(
-      'Enter an equation, choose a background, colour, and size, then click "Render PNG".',
-    );
-    setCopyNote("");
-    updatePreviewBackground();
-    updatePreviewColour();
-    updatePreviewSize();
-    setActionButtons(false);
+  setStatus(
+    'Enter an equation, choose a background, colour, and size, then click "Render PNG".',
+  );
+  setCopyNote("");
+  updatePreviewBackground();
+  updatePreviewColour();
+  updatePreviewSize();
+  setActionButtons(false);
 
   renderLatexButton.addEventListener("click", renderEquation);
   clearLatexButton.addEventListener("click", clearAll);
@@ -107,20 +133,20 @@ document.addEventListener("DOMContentLoaded", () => {
   resolvedLatexOutput.addEventListener("click", copyResolvedLatex);
   latexPreviewStage.addEventListener("click", copyPreviewPngToClipboard);
 
-    backgroundSelect.addEventListener("change", () => {
-      updatePreviewBackground();
-      maybeShowVisibilityNote();
-    });
+  backgroundSelect.addEventListener("change", () => {
+    updatePreviewBackground();
+    maybeShowVisibilityNote();
+  });
 
-    colourSelect.addEventListener("change", () => {
-      updatePreviewColour();
-      maybeShowVisibilityNote();
-    });
+  colourSelect.addEventListener("change", () => {
+    updatePreviewColour();
+    maybeShowVisibilityNote();
+  });
 
-    renderSizeSelect.addEventListener("change", () => {
-      updatePreviewSize();
-    });
-  
+  renderSizeSelect.addEventListener("change", () => {
+    updatePreviewSize();
+  });
+
   latexInput.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
@@ -149,48 +175,52 @@ document.addEventListener("DOMContentLoaded", () => {
   function setActionButtons(enabled) {
     copyResolvedLatexButton.disabled = !enabled;
     downloadPngButton.disabled = !enabled;
+  }
+
+  function getSelectedBackgroundColour() {
+    if (backgroundSelect.value === "custom" && preferences) {
+      return preferences.getBackground();
     }
-    
-      function getSelectedBackgroundColour() {
-        return BACKGROUND_MAP[backgroundSelect.value] || null;
-      }
 
-      function updatePreviewBackground() {
-        const selectedBackgroundColour = getSelectedBackgroundColour();
+    return BACKGROUND_MAP[backgroundSelect.value] || null;
+  }
 
-        latexPreviewStage.dataset.background = backgroundSelect.value;
+  function updatePreviewBackground() {
+    const selectedBackgroundColour = getSelectedBackgroundColour();
 
-        if (backgroundSelect.value === "transparent") {
-          latexPreviewStage.style.background = "";
-          latexPreviewStage.style.backgroundColor = "";
-          latexPreviewStage.style.backgroundImage = "";
-          latexPreviewStage.style.backgroundSize = "";
-          latexPreviewStage.style.backgroundPosition = "";
-          latexRenderSurface.style.background = "transparent";
-          latexRenderSurface.style.boxShadow = "none";
-          return;
-        }
+    latexPreviewStage.dataset.background = backgroundSelect.value;
 
-        latexPreviewStage.style.background = selectedBackgroundColour;
-        latexPreviewStage.style.backgroundColor = selectedBackgroundColour;
-        latexPreviewStage.style.backgroundImage = "none";
-        latexPreviewStage.style.backgroundSize = "";
-        latexPreviewStage.style.backgroundPosition = "";
-        latexRenderSurface.style.background = "transparent";
-        latexRenderSurface.style.boxShadow = "none";
-      }
+    if (backgroundSelect.value === "transparent") {
+      latexPreviewStage.style.background = "";
+      latexPreviewStage.style.backgroundColor = "";
+      latexPreviewStage.style.backgroundImage = "";
+      latexPreviewStage.style.backgroundSize = "";
+      latexPreviewStage.style.backgroundPosition = "";
+      latexRenderSurface.style.background = "transparent";
+      latexRenderSurface.style.boxShadow = "none";
+      return;
+    }
 
-      function updatePreviewColour() {
-        latexRenderSurface.style.color = colourSelect.value;
-      }
+    latexPreviewStage.style.background = selectedBackgroundColour;
+    latexPreviewStage.style.backgroundColor = selectedBackgroundColour;
+    latexPreviewStage.style.backgroundImage = "none";
+    latexPreviewStage.style.backgroundSize = "";
+    latexPreviewStage.style.backgroundPosition = "";
+    latexRenderSurface.style.background = "transparent";
+    latexRenderSurface.style.boxShadow = "none";
+  }
 
-      function updatePreviewSize() {
-        const sizeKey = renderSizeSelect.value;
-        const sizeConfig = SIZE_MAP[sizeKey] || SIZE_MAP.normal;
+  function updatePreviewColour() {
+    latexRenderSurface.style.color = getSelectedTextColour();
+  }
 
-        latexRenderSurface.style.fontSize = sizeConfig.previewFontSize;
-        latexRenderSurface.style.padding = sizeConfig.padding;
-      }
+  function updatePreviewSize() {
+    const sizeKey = renderSizeSelect.value;
+    const sizeConfig = SIZE_MAP[sizeKey] || SIZE_MAP.normal;
+
+    latexRenderSurface.style.fontSize = sizeConfig.previewFontSize;
+    latexRenderSurface.style.padding = sizeConfig.padding;
+  }
 
   function clearPreview() {
     latexRenderSurface.innerHTML = "";
@@ -201,60 +231,60 @@ document.addEventListener("DOMContentLoaded", () => {
   function showPreview() {
     latexPreviewStage.classList.add("has-preview");
     latexPreviewPlaceholder.style.display = "none";
+  }
+
+  function maybeShowVisibilityNote() {
+    if (!lastRenderedLatex || !latexRenderSurface.innerHTML.trim()) {
+      return;
     }
-    
-        function maybeShowVisibilityNote() {
-          if (!lastRenderedLatex || !latexRenderSurface.innerHTML.trim()) {
-            return;
-          }
 
-          const selectedColour = colourSelect.value.toLowerCase();
-          const selectedBackgroundColour = getSelectedBackgroundColour();
+    const selectedColour = getSelectedTextColour().toLowerCase();
+    const selectedBackgroundColour = getSelectedBackgroundColour();
 
-          if (!selectedBackgroundColour) {
-            if (selectedColour === "#ffffff") {
-              setCopyNote(
-                "White text on a transparent PNG may disappear on light backgrounds.",
-                true,
-              );
-              return;
-            }
+    if (!selectedBackgroundColour) {
+      if (selectedColour === "#ffffff") {
+        setCopyNote(
+          "White text on a transparent PNG may disappear on light backgrounds.",
+          true,
+        );
+        return;
+      }
 
-            if (selectedColour === "#1f1f1f" || selectedColour === "#000000") {
-              setCopyNote(
-                "Dark text on a transparent PNG may disappear on dark backgrounds.",
-                true,
-              );
-              return;
-            }
+      if (selectedColour === "#1f1f1f" || selectedColour === "#000000") {
+        setCopyNote(
+          "Dark text on a transparent PNG may disappear on dark backgrounds.",
+          true,
+        );
+        return;
+      }
 
-            setCopyNote("");
-            return;
-          }
-
-          if (selectedColour === selectedBackgroundColour.toLowerCase()) {
-            setCopyNote(
-              "The selected text colour matches the background and may look invisible.",
-              true,
-            );
-            return;
-          }
-
-          setCopyNote("");
-        }
-
-    function clearAll() {
-      latexInput.value = "";
-      resolvedLatexOutput.value = "";
-      lastRenderedLatex = "";
-      clearPreview();
-      updatePreviewColour();
-      setStatus(
-        'Enter an equation, choose a background, colour, and size, then click "Render PNG".',
-      );
       setCopyNote("");
-      setActionButtons(false);
+      return;
     }
+
+    if (selectedColour === selectedBackgroundColour.toLowerCase()) {
+      setCopyNote(
+        "The selected text colour matches the background and may look invisible.",
+        true,
+      );
+      return;
+    }
+
+    setCopyNote("");
+  }
+
+  function clearAll() {
+    latexInput.value = "";
+    resolvedLatexOutput.value = "";
+    lastRenderedLatex = "";
+    clearPreview();
+    updatePreviewColour();
+    setStatus(
+      'Enter an equation, choose a background, colour, and size, then click "Render PNG".',
+    );
+    setCopyNote("");
+    setActionButtons(false);
+  }
 
   function looksLikeLatex(input) {
     return /\\[a-zA-Z]+|[{}`]/.test(input);
@@ -449,11 +479,11 @@ document.addEventListener("DOMContentLoaded", () => {
       latex: convertPlainTextToLatex(trimmed),
       converted: true,
     };
-    }
-    
-      function hasUnsupportedEnvironment(input) {
-        return /\\begin\{(align|align\*|document|tikzpicture)\}/.test(input);
-      }
+  }
+
+  function hasUnsupportedEnvironment(input) {
+    return /\\begin\{(align|align\*|document|tikzpicture)\}/.test(input);
+  }
 
   function renderEquation() {
     const rawInput = latexInput.value.trim();
@@ -477,19 +507,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const { latex, converted } = resolveToLatex(rawInput);
-        if (hasUnsupportedEnvironment(latex)) {
-          clearPreview();
-          resolvedLatexOutput.value = latex;
-          lastRenderedLatex = "";
-          setActionButtons(false);
-          setCopyNote("");
-          setStatus(
-            "That LaTeX environment is not supported here. Try equation snippets or use \\begin{aligned}...\\end{aligned} instead of \\begin{align}...\\end{align}.",
-            true,
-          );
-          return;
-      }
-      
+    if (hasUnsupportedEnvironment(latex)) {
+      clearPreview();
+      resolvedLatexOutput.value = latex;
+      lastRenderedLatex = "";
+      setActionButtons(false);
+      setCopyNote("");
+      setStatus(
+        "That LaTeX environment is not supported here. Try equation snippets or use \\begin{aligned}...\\end{aligned} instead of \\begin{align}...\\end{align}.",
+        true,
+      );
+      return;
+    }
+
     if (!latex) {
       clearPreview();
       resolvedLatexOutput.value = "";
@@ -503,9 +533,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-      updatePreviewBackground();
-      updatePreviewColour();
-      updatePreviewSize();
+    updatePreviewBackground();
+    updatePreviewColour();
+    updatePreviewSize();
 
     try {
       latexRenderSurface.innerHTML = "";
@@ -524,15 +554,15 @@ document.addEventListener("DOMContentLoaded", () => {
       setActionButtons(true);
       setCopyNote("");
 
-        maybeShowVisibilityNote();
+      maybeShowVisibilityNote();
 
-        if (converted && latex !== rawInput) {
-            setStatus(
-            "Rendered successfully. Plain-text input was converted into LaTeX first.",
-            );
-        } else {
-            setStatus("Rendered successfully.");
-        }
+      if (converted && latex !== rawInput) {
+        setStatus(
+          "Rendered successfully. Plain-text input was converted into LaTeX first.",
+        );
+      } else {
+        setStatus("Rendered successfully.");
+      }
     } catch (error) {
       clearPreview();
       resolvedLatexOutput.value = latex;
@@ -578,72 +608,72 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-      async function copyPreviewPngToClipboard() {
-        if (!lastRenderedLatex || !latexRenderSurface.innerHTML.trim()) {
-          setCopyNote("Render an equation before copying the PNG.", true);
-          return;
-        }
+  async function copyPreviewPngToClipboard() {
+    if (!lastRenderedLatex || !latexRenderSurface.innerHTML.trim()) {
+      setCopyNote("Render an equation before copying the PNG.", true);
+      return;
+    }
 
-        if (typeof htmlToImage === "undefined") {
-          setCopyNote(
-            "The image export library is not loaded. Add html-to-image first.",
-            true,
-          );
-          return;
-        }
+    if (typeof htmlToImage === "undefined") {
+      setCopyNote(
+        "The image export library is not loaded. Add html-to-image first.",
+        true,
+      );
+      return;
+    }
 
-        if (
-          !navigator.clipboard ||
-          !navigator.clipboard.write ||
-          typeof ClipboardItem === "undefined"
-        ) {
-          setCopyNote(
-            "PNG copy is not supported in this browser. Use Download PNG instead.",
-            true,
-          );
-          return;
-        }
+    if (
+      !navigator.clipboard ||
+      !navigator.clipboard.write ||
+      typeof ClipboardItem === "undefined"
+    ) {
+      setCopyNote(
+        "PNG copy is not supported in this browser. Use Download PNG instead.",
+        true,
+      );
+      return;
+    }
 
-        try {
-          const pngBlob = await htmlToImage.toBlob(
-            latexRenderSurface,
-            getExportOptions(),
-          );
+    try {
+      const pngBlob = await htmlToImage.toBlob(
+        latexRenderSurface,
+        getExportOptions(),
+      );
 
-          if (!pngBlob) {
-            throw new Error("PNG blob could not be created.");
-          }
-
-          await navigator.clipboard.write([
-            new ClipboardItem({
-              "image/png": pngBlob,
-            }),
-          ]);
-
-          if (backgroundSelect.value === "transparent") {
-            setCopyNote(
-              "Transparent PNG copied to clipboard. It may look blank on dark backgrounds.",
-            );
-          } else {
-            setCopyNote("PNG copied to clipboard.");
-          }
-        } catch (error) {
-          setCopyNote(`PNG copy failed: ${cleanErrorMessage(error)}`, true);
-        }
+      if (!pngBlob) {
+        throw new Error("PNG blob could not be created.");
       }
 
-      function getExportOptions() {
-        const selectedBackgroundColour = getSelectedBackgroundColour();
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "image/png": pngBlob,
+        }),
+      ]);
 
-        return {
-          cacheBust: true,
-          pixelRatio: 1,
-          backgroundColor: selectedBackgroundColour || undefined,
-          style: {
-            color: colourSelect.value,
-          },
-        };
+      if (backgroundSelect.value === "transparent") {
+        setCopyNote(
+          "Transparent PNG copied to clipboard. It may look blank on dark backgrounds.",
+        );
+      } else {
+        setCopyNote("PNG copied to clipboard.");
       }
+    } catch (error) {
+      setCopyNote(`PNG copy failed: ${cleanErrorMessage(error)}`, true);
+    }
+  }
+
+  function getExportOptions() {
+    const selectedBackgroundColour = getSelectedBackgroundColour();
+
+    return {
+      cacheBust: true,
+      pixelRatio: 1,
+      backgroundColor: selectedBackgroundColour || undefined,
+      style: {
+        color: getSelectedTextColour(),
+      },
+    };
+  }
 
   function createSafeFileName() {
     const base = lastRenderedLatex
