@@ -7,11 +7,13 @@ import {
 } from "../../utils/sig_fig_util.js";
 
 // ========================================
-// PASSIVE DC CELL: epsilon = I(R + r)
-// All inputs are magnitudes in SI units.
+// PASSIVE DC CELL
+// All internal quantities use SI units.
 // ========================================
 
-const keys = ["emf", "I", "R", "r"];
+const keys = ["emf", "I", "R", "r", "V"];
+
+const originalKeys = ["emf", "I", "R", "r"];
 
 const names = {
   emf: "EMF",
@@ -33,17 +35,18 @@ function validate(k, n) {
 }
 
 // ========================================
-// INTERNAL RESISTANCE PHYSICS ENGINE
+// ORIGINAL INTERNAL RESISTANCE SOLVER
+// Retains the original four combinations.
 // ========================================
 
-export function solveInternalResistance(known) {
-  const missing = keys.filter((k) => !Object.hasOwn(known, k));
+function solveOriginal(known) {
+  const missing = originalKeys.filter((k) => !Object.hasOwn(known, k));
 
   if (missing.length !== 1) {
     throw Error("Enter exactly three known quantities.");
   }
 
-  for (const k of keys) {
+  for (const k of originalKeys) {
     if (Object.hasOwn(known, k)) {
       validate(k, known[k]);
     }
@@ -59,16 +62,12 @@ export function solveInternalResistance(known) {
     message,
   });
 
-  // ========================================
-  // CALCULATE EMF
-  // ========================================
+  // Calculate EMF.
 
   if (unknown === "emf") {
     v.emf = v.I * (v.R + v.r);
 
-    // ========================================
-    // CALCULATE CURRENT
-    // ========================================
+    // Calculate current.
   } else if (unknown === "I") {
     const total = v.R + v.r;
 
@@ -86,10 +85,7 @@ export function solveInternalResistance(known) {
 
     v.I = v.emf / total;
 
-    // ========================================
-    // CALCULATE EXTERNAL OR INTERNAL
-    // RESISTANCE
-    // ========================================
+    // Calculate either resistance.
   } else {
     if (v.I === 0) {
       if (v.emf !== 0) {
@@ -109,14 +105,11 @@ export function solveInternalResistance(known) {
 
     const difference = total - other;
 
-    // Tolerate floating-point noise
-    // at exactly zero.
-
     const tolerance = 16 * Number.EPSILON * Math.max(total, other);
 
     if (difference < -tolerance) {
       throw Error(
-        `These inputs require negative ${names[unknown].toLowerCase()}. Check EMF, current and the other resistance. The total resistance is EMF divided by current.`,
+        `These inputs require negative ${names[unknown].toLowerCase()}. Check EMF, current and the other resistance.`,
       );
     }
 
@@ -131,9 +124,7 @@ export function solveInternalResistance(known) {
     );
   }
 
-  // ========================================
-  // TERMINAL VOLTAGE AND LOST VOLTS
-  // ========================================
+  // Terminal potential difference and lost volts.
 
   const V = v.I * v.R;
 
@@ -169,72 +160,215 @@ export function solveInternalResistance(known) {
   };
 }
 
+// ========================================
+// EXTENDED INTERNAL RESISTANCE SOLVER
+// Terminal potential difference can now
+// be supplied as an independent input.
+// ========================================
+
+export function solveInternalResistance(known) {
+  const supplied = keys.filter((k) => Object.hasOwn(known, k));
+
+  if (supplied.length !== 3 || Object.keys(known).length !== 3) {
+    throw Error("Enter exactly three known quantities.");
+  }
+
+  for (const k of supplied) {
+    validate(k, known[k]);
+  }
+
+  const unknowns = keys.filter((k) => !Object.hasOwn(known, k));
+
+  // Preserve all original combinations.
+
+  if (!Object.hasOwn(known, "V")) {
+    return {
+      ...solveOriginal(known),
+      unknowns,
+    };
+  }
+
+  const v = { ...known };
+
+  const has = (k) => Object.hasOwn(known, k);
+
+  const ambiguous = (message) => ({
+    unknowns,
+    values: null,
+    message,
+  });
+
+  // Safe subtraction of two voltages.
+
+  function difference(a, b) {
+    const delta = a - b;
+
+    const tolerance = 16 * Number.EPSILON * Math.max(a, b);
+
+    if (delta < -tolerance) {
+      throw Error(
+        "Terminal potential difference cannot exceed EMF for a discharging cell.",
+      );
+    }
+
+    return Math.abs(delta) <= tolerance ? 0 : delta;
+  }
+
+  // Safe division, including zero cases.
+
+  function divide(numerator, denominator, description) {
+    if (denominator === 0) {
+      if (numerator !== 0) {
+        throw Error(
+          "These values are inconsistent with a finite passive circuit: " +
+            description +
+            ".",
+        );
+      }
+
+      return null;
+    }
+
+    return numerator / denominator;
+  }
+
+  // I, R and V are not independent.
+  // They cannot determine both EMF and r.
+
+  if (has("I") && has("R")) {
+    const expected = v.I * v.R;
+
+    const tolerance = 16 * Number.EPSILON * Math.max(expected, v.V);
+
+    if (Math.abs(expected - v.V) > tolerance) {
+      throw Error(
+        "Current, external resistance and terminal potential difference are inconsistent (V = IR).",
+      );
+    }
+
+    return ambiguous(
+      "Current, external resistance and terminal potential difference do not determine EMF or internal resistance. Replace one with EMF or internal resistance.",
+    );
+  }
+
+  // Determine current first when unknown.
+
+  if (!has("I")) {
+    if (has("emf") && has("r")) {
+      v.I = divide(
+        difference(v.emf, v.V),
+        v.r,
+        "lost volts are non-zero but internal resistance is zero",
+      );
+    } else {
+      v.I = divide(
+        v.V,
+        v.R,
+        "terminal voltage is non-zero but external resistance is zero",
+      );
+    }
+
+    if (v.I === null) {
+      return ambiguous(
+        "These inputs do not determine a unique current. Supply a non-zero resistance or a known current instead.",
+      );
+    }
+  }
+
+  // Handle zero-current conditions.
+
+  if (v.I === 0 && !(has("R") && has("r"))) {
+    if (v.V !== 0 || (has("emf") && v.emf !== 0)) {
+      throw Error(
+        "Zero current with a non-zero voltage cannot be solved as a finite passive circuit. An open circuit is outside this model.",
+      );
+    }
+
+    return ambiguous(
+      "Zero current and zero voltage do not determine the missing resistance. Supply a non-zero current or other independent quantities.",
+    );
+  }
+
+  // Determine the remaining quantities.
+
+  if (!has("R")) {
+    v.R = v.V / v.I;
+  }
+
+  if (!has("r")) {
+    v.r = difference(v.emf, v.V) / v.I;
+  }
+
+  if (!has("emf")) {
+    v.emf = v.V + v.I * v.r;
+  }
+
+  for (const k of keys) {
+    validate(k, v[k]);
+  }
+
+  if (v.R + v.r === 0) {
+    return ambiguous(
+      "An ideal circuit with zero total resistance cannot determine a unique current at zero EMF. A real circuit has some resistance.",
+    );
+  }
+
+  const loss = v.I * v.r;
+
+  const caution = v.R === 0;
+
+  const message = caution
+    ? "Short circuit in the model: terminal voltage is zero and current is limited by internal resistance. Do not short-circuit a real cell."
+    : v.I === 0
+      ? "Zero EMF gives zero current in this finite-resistance circuit."
+      : v.r === 0
+        ? "Ideal cell: internal resistance and lost volts are zero, so terminal potential difference equals EMF."
+        : "Solution found. Terminal potential difference plus lost volts equals the EMF.";
+
+  return {
+    unknowns,
+    values: { ...v, loss },
+    message,
+    caution,
+  };
+}
 
 // ========================================
 // SHARED ELECTRICAL UNIT CONVERSIONS
 // ========================================
 
 const electricalKind = {
-
-    emf: "voltage",
-
-    I: "current",
-
-    R: "resistance",
-
-    r: "resistance",
-
-    V: "voltage",
-
-    loss: "voltage"
+  emf: "voltage",
+  I: "current",
+  R: "resistance",
+  r: "resistance",
+  V: "voltage",
+  loss: "voltage",
 };
 
 const base = {
-
-    emf: "V",
-
-    I: "A",
-
-    R: "ohm",
-
-    r: "ohm",
-
-    V: "V",
-
-    loss: "V"
+  emf: "V",
+  I: "A",
+  R: "ohm",
+  r: "ohm",
+  V: "V",
+  loss: "V",
 };
 
 function convert(k, n, from, to) {
+  const result = convertBUnit(electricalKind[k], n, from, to);
 
-    const result = convertBUnit(
-
-        electricalKind[k],
-
-        n,
-
-        from,
-
-        to
+  if (!Number.isFinite(result) || (n !== 0 && result === 0)) {
+    throw Error(
+      "Unsupported unit or value outside the supported numerical range.",
     );
+  }
 
-    if (
-        !Number.isFinite(result) ||
-        (n !== 0 && result === 0)
-    ) {
-
-        throw Error(
-            "Unsupported unit or value outside the supported numerical range."
-        );
-    }
-
-    return result;
+  return result;
 }
 
 // ========================================
 // SIGNIFICANT FIGURES
-// Multiplication/division: fewest s.f.
-// Addition/subtraction: coarsest place.
-// Zero is treated as exact, as elsewhere.
 // ========================================
 
 const exponent = (n) => Number(Math.abs(n).toExponential().split("e")[1]);
@@ -246,6 +380,8 @@ const digitsFor = (n, place) =>
 
 const placeFor = (n, digits) =>
   n === 0 || !Number.isFinite(digits) ? -Infinity : exponent(n) - digits + 1;
+
+// Original precision calculations.
 
 function precision(known, values, unknown) {
   const d = Object.fromEntries(
@@ -267,37 +403,17 @@ function precision(known, values, unknown) {
   let subtractionPlace = null;
 
   if (unknown === "emf" || unknown === "I") {
-    const totalDigits = digitsFor(
-      total,
+    const totalDigits = digitsFor(total, Math.max(place("R"), place("r")));
 
-      Math.max(place("R"), place("r")),
-    );
-
-    d[unknown] = Math.min(
-      totalDigits,
-
-      d[unknown === "emf" ? "I" : "emf"],
-    );
+    d[unknown] = Math.min(totalDigits, d[unknown === "emf" ? "I" : "emf"]);
   } else {
     const other = unknown === "R" ? "r" : "R";
 
-    const totalPlace = placeFor(
-      values.emf / values.I,
+    const totalPlace = placeFor(values.emf / values.I, Math.min(d.emf, d.I));
 
-      Math.min(d.emf, d.I),
-    );
+    subtractionPlace = Math.max(totalPlace, place(other));
 
-    subtractionPlace = Math.max(
-      totalPlace,
-
-      place(other),
-    );
-
-    d[unknown] = digitsFor(
-      values[unknown],
-
-      subtractionPlace,
-    );
+    d[unknown] = digitsFor(values[unknown], subtractionPlace);
   }
 
   d.V = Math.min(d.I, d.R);
@@ -305,6 +421,74 @@ function precision(known, values, unknown) {
   d.loss = Math.min(d.I, d.r);
 
   return { d, subtractionPlace };
+}
+
+// ========================================
+// PRECISION WITH MEASURED TERMINAL P.D.
+// Subtract voltages before dividing by I.
+// ========================================
+
+function resultPrecision(known, values, unknowns) {
+  if (!known.V) {
+    const { d, subtractionPlace } = precision(known, values, unknowns[0]);
+
+    return {
+      d,
+      places: {
+        [unknowns[0]]: subtractionPlace,
+      },
+    };
+  }
+
+  const d = Object.fromEntries(
+    keys.map((k) => [
+      k,
+
+      known[k]
+        ? Math.min(15, calculateSigFigs(known[k].raw) || Infinity)
+        : Infinity,
+    ]),
+  );
+
+  const place = (k) => placeFor(values[k], d[k]);
+
+  const places = {};
+
+  // Both voltages are measured.
+
+  if (known.emf) {
+    places.loss = Math.max(place("emf"), place("V"));
+
+    d.loss = digitsFor(values.loss, places.loss);
+  }
+
+  // Propagate precision to current.
+
+  if (!known.I) {
+    d.I = known.emf && known.r ? Math.min(d.loss, d.r) : Math.min(d.V, d.R);
+  }
+
+  // Propagate precision to resistance.
+
+  if (!known.R) {
+    d.R = Math.min(d.V, d.I);
+  }
+
+  if (!known.r) {
+    d.r = Math.min(d.loss, d.I);
+  }
+
+  // Propagate precision to calculated EMF.
+
+  if (!known.emf) {
+    d.loss = Math.min(d.I, d.r);
+
+    places.emf = Math.max(place("V"), placeFor(values.loss, d.loss));
+
+    d.emf = digitsFor(values.emf, places.emf);
+  }
+
+  return { d, places };
 }
 
 // ========================================
@@ -338,7 +522,9 @@ export function initialise() {
 
   const cache = {};
 
-  let locked = null;
+  // Two calculated inputs may now be locked.
+
+  const locked = new Set();
 
   // ========================================
   // SOLUTION STATUS AND WARNINGS
@@ -395,11 +581,7 @@ export function initialise() {
   // ========================================
 
   function read(k) {
-    const text = fields[k].value
-
-      .trim()
-
-      .replace(/−/g, "-");
+    const text = fields[k].value.trim().replace(/−/g, "-");
 
     const unit = units[k].value;
 
@@ -445,25 +627,23 @@ export function initialise() {
   // ========================================
 
   function clearResults() {
-    if (locked !== null) {
-      fields[locked].value = "";
-
-      fields[locked].placeholder = "";
-
-      fields[locked].readOnly = false;
-
-      fields[locked].classList.remove("calculated-value");
-
-      delete cache[locked];
-
-      locked = null;
-    }
-
-    for (const k of ["V", "loss"]) {
+    for (const k of locked) {
       fields[k].value = "";
 
       fields[k].placeholder = "";
+
+      fields[k].readOnly = false;
+
+      fields[k].classList.remove("calculated-value");
+
+      delete cache[k];
     }
+
+    locked.clear();
+
+    fields.loss.value = "";
+
+    fields.loss.placeholder = "";
   }
 
   // ========================================
@@ -473,15 +653,7 @@ export function initialise() {
   function put(k, n, digits, subtractionPlace = null) {
     const unit = units[k].value;
 
-    const converted = convert(
-      k,
-
-      n,
-
-      base[k],
-
-      unit,
-    );
+    const converted = convert(k, n, base[k], unit);
 
     if (converted === 0) {
       fields[k].value = "0";
@@ -495,8 +667,8 @@ export function initialise() {
       return;
     }
 
-    // For subtraction, preserve the
-    // last reliable decimal place.
+    // Preserve the last reliable
+    // decimal place after subtraction.
 
     if (subtractionPlace !== null && Number.isFinite(subtractionPlace)) {
       const p =
@@ -514,11 +686,7 @@ export function initialise() {
         return;
       }
 
-      const count = Math.max(
-        1,
-
-        Math.min(15, exponent(rounded) - p + 1),
-      );
+      const count = Math.max(1, Math.min(15, exponent(rounded) - p + 1));
 
       fields[k].value = formatToSigFigs(rounded, count);
 
@@ -533,11 +701,7 @@ export function initialise() {
       return;
     }
 
-    fields[k].value = formatToSigFigs(
-      converted,
-
-      Math.min(15, digits),
-    );
+    fields[k].value = formatToSigFigs(converted, Math.min(15, digits));
   }
 
   // ========================================
@@ -566,69 +730,55 @@ export function initialise() {
 
       if (count < 3) {
         return message(
-          `Enter three known quantities (${count}/3 entered). Leave the unknown field blank.`,
+          `Enter three known quantities (${count}/3 entered). Leave the other two fields blank.`,
         );
       }
 
       if (count > 3) {
-        throw Error("Leave exactly one of the four main quantities blank.");
+        throw Error("Enter only three of the five main quantities.");
       }
 
       const result = solveInternalResistance(known);
 
       if (result.values === null) {
-        return message(
-          result.message,
-
-          "warning",
-        );
+        return message(result.message, "warning");
       }
 
-      const { values, unknown } = result;
+      const { values, unknowns } = result;
 
-      const { d, subtractionPlace } = precision(entries, values, unknown);
+      const { d, places } = resultPrecision(entries, values, unknowns);
 
-      // Register the lock before writing
-      // to prevent stale calculated values.
+      // Display and lock both calculated fields.
 
-      locked = unknown;
+      for (const k of unknowns) {
+        locked.add(k);
 
-      put(
-        unknown,
+        put(k, values[k], d[k], places[k] ?? null);
 
-        values[unknown],
+        fields[k].readOnly = true;
 
-        d[unknown],
+        fields[k].classList.add("calculated-value");
+      }
 
-        subtractionPlace,
-      );
+      // Additional result: lost volts.
 
-      fields[unknown].readOnly = true;
-
-      fields[unknown].classList.add("calculated-value");
-
-      // Additional calculated outputs.
-
-      put("V", values.V, d.V);
-
-      put("loss", values.loss, d.loss);
+      put("loss", values.loss, d.loss, places.loss ?? null);
 
       let text = result.message;
 
-      // Detect excessive precision loss.
+      // Detect insufficient input precision.
 
-      if (sig.checked && d[unknown] <= 0 && values[unknown] !== 0) {
+      if (
+        sig.checked &&
+        [...unknowns, "loss"].some((k) => d[k] <= 0 && values[k] !== 0)
+      ) {
         text +=
-          " The inferred resistance is comparable to or smaller than the resolution of the supplied measurements. Its rounded value and dependent voltages may not be reliable; use more precise data.";
+          " An inferred quantity is below the resolution of the supplied measurements. Use more precise data.";
 
         return message(text, "warning");
       }
 
-      message(
-        text,
-
-        result.caution ? "warning" : "",
-      );
+      message(text, result.caution ? "warning" : "");
     } catch (error) {
       clearResults();
 
@@ -640,10 +790,10 @@ export function initialise() {
   // INPUT EVENTS, CONVERSIONS AND COPY
   // ========================================
 
-  for (const k of [...keys, "V", "loss"]) {
+  for (const k of [...keys, "loss"]) {
     if (keys.includes(k)) {
       fields[k].addEventListener("input", () => {
-        if (locked === k) return;
+        if (locked.has(k)) return;
 
         delete cache[k];
 
@@ -652,13 +802,13 @@ export function initialise() {
     }
 
     // Preserve the physical quantity
-    // and original significant figures.
+    // when changing units.
 
     units[k].addEventListener("change", () => {
       const entry = cache[k];
 
       if (
-        locked !== k &&
+        !locked.has(k) &&
         entry &&
         fields[k].value.trim().replace(/−/g, "-") === entry.text
       ) {
@@ -680,8 +830,7 @@ export function initialise() {
       calculate();
     });
 
-    // Copy calculated values without
-    // replacing the solution status.
+    // Click calculated values to copy.
 
     fields[k].addEventListener("click", async () => {
       if (!fields[k].readOnly || !fields[k].value) return;
@@ -720,7 +869,7 @@ export function initialise() {
 
     form.reset();
 
-    for (const k of [...keys, "V", "loss"]) {
+    for (const k of [...keys, "loss"]) {
       units[k].value = base[k];
 
       delete cache[k];
@@ -746,7 +895,11 @@ export function initialise() {
 
     String.raw`V=IR=\varepsilon-Ir`,
 
-    String.raw`V_{\mathrm{lost}}=Ir`,
+    String.raw`V_{\mathrm{lost}}=Ir=\varepsilon-V`,
+
+    String.raw`r=\frac{\varepsilon-V}{I}`,
+
+    String.raw`R=\frac{V}{I}`,
   ].forEach((eq, i) => {
     const el = $("equation" + (i + 1));
 
