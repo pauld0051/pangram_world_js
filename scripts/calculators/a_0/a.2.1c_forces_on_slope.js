@@ -330,7 +330,7 @@ export function initialise() {
   // NUMERIC VALIDATION
   // ========================================
 
-  const raw = (id) => $(id).value.trim().replace(/−/g, "-");
+  const raw = (id) => $(id).value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
   const num = (id, label, min = -Infinity, strict = false) => {
     const text = raw(id);

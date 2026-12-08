@@ -255,7 +255,7 @@ export function initialise() {
   // ========================================
 
   function read(k) {
-    const text = fields[k].value.trim().replace(/−/g, "-");
+    const text = fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k].value;
 
@@ -406,7 +406,7 @@ export function initialise() {
       if (
         locked !== k &&
         entry &&
-        fields[k].value.trim().replace(/−/g, "-") === entry.text
+        fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === entry.text
       ) {
         try {
           fields[k].value = formatPlainNumber(

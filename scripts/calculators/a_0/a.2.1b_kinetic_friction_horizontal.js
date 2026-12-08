@@ -208,7 +208,7 @@ export function initialise() {
   // ========================================
 
   function read(k) {
-    const text = fields[k].value.trim().replace(/−/g, "-");
+    const text = fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k]?.value ?? "";
 
@@ -513,7 +513,7 @@ export function initialise() {
         delete cache[other];
       }
 
-      if (directions[k]?.value === "zero" && Number(fields[k].value) > 0) {
+      if (directions[k]?.value === "zero" && Number(fields[k].value.replace(/,/g, ".")) > 0) {
         directions[k].value = "right";
       }
 
@@ -531,7 +531,7 @@ export function initialise() {
       if (
         !derived.has(k) &&
         entry &&
-        fields[k].value.trim().replace(/−/g, "-") === entry.text
+        fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === entry.text
       ) {
         try {
           fields[k].value = formatPlainNumber(

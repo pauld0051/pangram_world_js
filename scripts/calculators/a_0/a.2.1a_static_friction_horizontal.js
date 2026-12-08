@@ -259,7 +259,7 @@ export function initialise() {
   // ========================================
 
   function read(k) {
-    const text = fields[k].value.trim().replace(/−/g, "-");
+    const text = fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k]?.value ?? "";
 
@@ -663,7 +663,7 @@ export function initialise() {
     units[k].addEventListener("change", () => {
       const entry = cache[k];
 
-      if (entry && fields[k].value.trim().replace(/−/g, "-") === entry.text) {
+      if (entry && fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === entry.text) {
         try {
           const n = convert(k, entry.si, base[k], units[k].value);
 

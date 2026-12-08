@@ -543,7 +543,7 @@ export function initialise() {
 
       .trim()
 
-      .replace(/−/g, "-");
+      .replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k].value;
 
@@ -768,7 +768,7 @@ export function initialise() {
       // Recognise typed planet names.
 
       if (k === "a") {
-        const text = fields.a.value.trim().replace(/−/g, "-");
+        const text = fields.a.value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
         const name = Object.keys(planets).find(
           (p) => p.toLowerCase() === text.replace(/^[+-]/, "").toLowerCase(),
@@ -799,7 +799,7 @@ export function initialise() {
       if (
         !locked.has(k) &&
         cache[k] &&
-        fields[k].value.trim().replace(/−/g, "-") === cache[k].text
+        fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === cache[k].text
       ) {
         try {
           const entry = cache[k];

@@ -2,7 +2,7 @@
 
 function normaliseInput(value) {
   if (value == null) return "";
-  return String(value).trim();
+  return String(value).trim().replace(/−/g, "-").replace(/,/g, ".");
 }
 
 export function calculateSigFigs(value) {

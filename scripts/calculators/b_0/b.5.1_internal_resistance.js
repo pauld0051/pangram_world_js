@@ -581,7 +581,7 @@ export function initialise() {
   // ========================================
 
   function read(k) {
-    const text = fields[k].value.trim().replace(/−/g, "-");
+    const text = fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k].value;
 
@@ -597,7 +597,7 @@ export function initialise() {
 
     if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
       throw Error(
-        `${names[k]} must be a valid number. Use a decimal point or scientific notation such as 1.25e-3.`,
+        `${names[k]} must be a valid number. Use a decimal point or comma, or scientific notation such as 1.25e-3.`,
       );
     }
 
@@ -810,7 +810,7 @@ export function initialise() {
       if (
         !locked.has(k) &&
         entry &&
-        fields[k].value.trim().replace(/−/g, "-") === entry.text
+        fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === entry.text
       ) {
         try {
           fields[k].value = formatPlainNumber(

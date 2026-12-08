@@ -218,7 +218,7 @@ export function initialise() {
 
       .trim()
 
-      .replace(/−/g, "-");
+      .replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k].value;
 
@@ -391,7 +391,7 @@ export function initialise() {
 
           .trim()
 
-          .replace(/−/g, "-") === entry.text
+          .replace(/−/g, "-").replace(/,/g, ".") === entry.text
       ) {
         try {
           fields[k].value = formatPlainNumber(

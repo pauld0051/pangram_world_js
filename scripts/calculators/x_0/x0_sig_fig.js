@@ -7,7 +7,7 @@ import { calculateSigFigs } from "../../utils/sig_fig_util.js";
 function analyse(input) {
   const text = input
     .trim()
-    .replace(/−/g, "-")
+    .replace(/−/g, "-").replace(/,/g, ".")
     .replace(/\s*[×x*]\s*10\s*\^\s*/i, "e");
 
   const match = text.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:e([+-]?\d+))?$/i);
@@ -145,7 +145,7 @@ function initialise() {
 
     if (!number) {
       explanation.textContent =
-        "Enter a valid number, for example 0.00450 or 1.20e-3. Use a decimal point.";
+        "Enter a valid number, for example 0.00450 or 1.20e-3. Use a decimal point or comma.";
 
       return;
     }

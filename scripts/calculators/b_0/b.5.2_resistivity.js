@@ -292,7 +292,7 @@ export function initialise() {
 
       .trim()
 
-      .replace(/−/g, "-");
+      .replace(/−/g, "-").replace(/,/g, ".");
 
     const unit = units[k].value;
 
@@ -308,7 +308,7 @@ export function initialise() {
 
     if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) {
       throw Error(
-        `${k === "A" ? geometryLabels[mode] : names[k]} must be a valid number. Use a decimal point or scientific notation such as 1.72e-8.`,
+        `${k === "A" ? geometryLabels[mode] : names[k]} must be a valid number. Use a decimal point or comma, or scientific notation such as 1.72e-8.`,
       );
     }
 
@@ -599,7 +599,7 @@ export function initialise() {
       if (
         locked !== k &&
         entry &&
-        fields[k].value.trim().replace(/−/g, "-") === entry.text
+        fields[k].value.trim().replace(/−/g, "-").replace(/,/g, ".") === entry.text
       ) {
         try {
           fields[k].value = formatPlainNumber(display(k, entry.si));
