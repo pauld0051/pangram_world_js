@@ -324,20 +324,34 @@ export function initialise() {
     );
   }
 
-    attachGravityPresets($("inputG"), $("unitGravity"));
+  attachGravityPresets($("inputG"), $("unitGravity"));
 
   // ========================================
   // NUMERIC VALIDATION
   // ========================================
 
-  const raw = (id) => $(id).value.trim().replace(/−/g, "-").replace(/,/g, ".");
+  const inputUnitState = new Map();
+
+  const numericText = (id) =>
+    $(id).value.trim().replace(/−/g, "-").replace(/,/g, ".");
+
+  // Keep the precision of the original measurement.
+
+  const raw = (id) => {
+    const text = numericText(id);
+    const entry = inputUnitState.get(id);
+
+    return entry?.display === text ? entry.originalText : text;
+  };
 
   const num = (id, label, min = -Infinity, strict = false) => {
-    const text = raw(id);
+    const text = numericText(id);
 
     if (!text) return null;
 
-    const value = Number(text);
+    const entry = inputUnitState.get(id);
+
+    const value = entry?.display === text ? entry.value : Number(text);
 
     if (
       !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ||
@@ -416,57 +430,56 @@ export function initialise() {
     "outputAccelerationDirection",
   ];
 
-  
-const status = (text, error = false, slipping = false) => {
-  const box = $("solutionStateWrapper");
-  const heading = $("solutionStateHeading");
-  const message = $("solutionState");
-  const warning = $("slopeWarning");
+  const status = (text, error = false, slipping = false) => {
+    const box = $("solutionStateWrapper");
+    const heading = $("solutionStateHeading");
+    const message = $("solutionState");
+    const warning = $("slopeWarning");
 
-  const attention = error || slipping;
+    const attention = error || slipping;
 
-  message.textContent = text;
+    message.textContent = text;
 
-  heading.textContent = error
-    ? "Solution status: check your inputs"
-    : slipping
-      ? "Solution status: sliding begins"
-      : "Solution status";
+    heading.textContent = error
+      ? "Solution status: check your inputs"
+      : slipping
+        ? "Solution status: sliding begins"
+        : "Solution status";
 
-  // Highlight the solution status.
+    // Highlight the solution status.
 
-  box.classList.toggle("bg-light", !attention);
+    box.classList.toggle("bg-light", !attention);
 
-  box.classList.toggle("bg-danger-subtle", error);
-  box.classList.toggle("border-danger", error);
+    box.classList.toggle("bg-danger-subtle", error);
+    box.classList.toggle("border-danger", error);
 
-  box.classList.toggle("bg-warning-subtle", slipping);
-  box.classList.toggle("border-warning", slipping);
+    box.classList.toggle("bg-warning-subtle", slipping);
+    box.classList.toggle("border-warning", slipping);
 
-  box.classList.toggle("border-2", attention);
+    box.classList.toggle("border-2", attention);
 
-  message.classList.toggle("text-danger-emphasis", error);
+    message.classList.toggle("text-danger-emphasis", error);
 
-  message.classList.toggle("text-warning-emphasis", slipping);
+    message.classList.toggle("text-warning-emphasis", slipping);
 
-  message.classList.toggle("fw-semibold", attention);
+    message.classList.toggle("fw-semibold", attention);
 
-  // Display warnings above the input fields.
+    // Display warnings above the input fields.
 
-  warning.hidden = !attention;
+    warning.hidden = !attention;
 
-  warning.className = slipping
-    ? "alert alert-warning border-warning mb-3"
-    : "alert alert-danger border-danger mb-3";
+    warning.className = slipping
+      ? "alert alert-warning border-warning mb-3"
+      : "alert alert-danger border-danger mb-3";
 
-  $("slopeWarningHeading").textContent = slipping
-    ? "Static friction is insufficient"
-    : "Check your inputs";
+    $("slopeWarningHeading").textContent = slipping
+      ? "Static friction is insufficient"
+      : "Check your inputs";
 
-  $("slopeWarningText").textContent = attention ? text : "";
+    $("slopeWarningText").textContent = attention ? text : "";
 
-  $("slopeCopyFeedback").textContent = "";
-};
+    $("slopeCopyFeedback").textContent = "";
+  };
 
   function clearOutputs() {
     for (const id of outputs) {
@@ -917,7 +930,129 @@ const status = (text, error = false, slipping = false) => {
   $("massSource").addEventListener("change", () => {
     $("inputM").value = "";
     $("inputW").value = "";
+
+    inputUnitState.set("inputM", {
+      unit: $("unitMass").value,
+    });
+
+    inputUnitState.set("inputW", {
+      unit: $("unitWeight").value,
+    });
   });
+
+  // ========================================
+  // PRESERVE INPUT QUANTITIES ON UNIT CHANGE
+  // ========================================
+
+  const convertAngle = (n, from, to) =>
+    from === to
+      ? n
+      : from === "deg"
+        ? n * (Math.PI / 180)
+        : n * (180 / Math.PI);
+
+  const inputUnits = [
+    ["inputM", "unitMass", convertMass],
+    ["inputW", "unitWeight", convertForce],
+    ["inputTheta", "unitTheta", convertAngle],
+    ["inputG", "unitGravity", convertAcceleration],
+    ["inputFApp", "unitAppliedForce", convertForce],
+    ["inputA", "unitAcceleration", convertAcceleration],
+  ];
+
+  function resetUnitTracking() {
+    inputUnitState.clear();
+
+    for (const [id, unitId] of inputUnits) {
+      inputUnitState.set(id, {
+        unit: $(unitId).value,
+      });
+    }
+  }
+
+  resetUnitTracking();
+
+  for (const [id, unitId, fn] of inputUnits) {
+    const field = $(id);
+    const unit = $(unitId);
+
+    field.addEventListener("input", () => {
+      // Also handles gravity presets,
+      // which set both values.
+
+      inputUnitState.set(id, {
+        unit: unit.value,
+      });
+    });
+
+    function preserveQuantity(e) {
+      const entry = inputUnitState.get(id);
+      const nextUnit = unit.value;
+
+      if (nextUnit === entry.unit) return;
+
+      const text = numericText(id);
+
+      // Derived mass or weight is recalculated
+      // automatically by calculate().
+
+      if (
+        field.readOnly ||
+        !text ||
+        !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ||
+        !Number.isFinite(Number(text)) ||
+        (Number(text) === 0 && /[1-9]/.test(text.split(/[eE]/)[0]))
+      ) {
+        inputUnitState.set(id, {
+          unit: nextUnit,
+        });
+
+        return;
+      }
+
+      // Retain the original value and precision
+      // to avoid accumulated rounding errors.
+
+      const originalText = entry.display === text ? entry.originalText : text;
+
+      const originalUnit =
+        entry.display === text ? entry.originalUnit : entry.unit;
+
+      const n = Number(originalText);
+
+      const converted =
+        originalUnit === nextUnit ? n : fn(n, originalUnit, nextUnit);
+
+      if (!Number.isFinite(converted) || (n !== 0 && converted === 0)) {
+        unit.value = entry.unit;
+
+        e.stopPropagation();
+
+        status("Unit conversion outside the supported numeric range.", true);
+
+        return;
+      }
+
+      field.value =
+        nextUnit === originalUnit
+          ? originalText
+          : String(Number(converted.toPrecision(15)));
+
+      inputUnitState.set(id, {
+        unit: nextUnit,
+        display: numericText(id),
+        value: converted,
+        originalText,
+        originalUnit,
+      });
+    }
+
+    // Convert before either event reaches
+    // the form's calculation handler.
+
+    unit.addEventListener("input", preserveQuantity);
+    unit.addEventListener("change", preserveQuantity);
+  }
 
   // ========================================
   // GENERAL INPUT EVENTS
@@ -943,6 +1078,8 @@ const status = (text, error = false, slipping = false) => {
     for (const id of Object.keys(unitSets)) {
       $(id).selectedIndex = 0;
     }
+
+    resetUnitTracking();
 
     calculate();
 
