@@ -57,14 +57,26 @@ function getAttribute(tag, attribute) {
 }
 
 // ==========================================
-// CHECK WHETHER A PAGE SHOULD BE INDEXED
+// CLEAN HTML FOR METADATA INSPECTION
+// ==========================================
+
+function cleanHtml(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, "")
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template\s*>/gi, "");
+}
+
+// ==========================================
+// EXCLUDE NOINDEX PAGES
 // ==========================================
 
 function isNoIndex(html) {
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
 
   return metaTags.some((tag) => {
-    const name = (getAttribute(tag, "name") || "").toLowerCase();
+    const name = (getAttribute(tag, "name") || "").trim().toLowerCase();
 
     const content = (getAttribute(tag, "content") || "").toLowerCase();
 
@@ -72,6 +84,24 @@ function isNoIndex(html) {
       (name === "robots" || name === "googlebot") &&
       /\b(noindex|none)\b/.test(content)
     );
+  });
+}
+
+// ==========================================
+// DETECT HTML REDIRECT PAGES
+// ==========================================
+
+function isRedirect(html) {
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+
+  return metaTags.some((tag) => {
+    const httpEquiv = (getAttribute(tag, "http-equiv") || "")
+      .trim()
+      .toLowerCase();
+
+    const content = (getAttribute(tag, "content") || "").trim();
+
+    return httpEquiv === "refresh" && /(?:^|[;,])\s*url\s*=/i.test(content);
   });
 }
 
@@ -121,16 +151,24 @@ function walk(dir) {
       continue;
     }
 
-    // Read HTML and remove comments
-    const html = fs
-      .readFileSync(fullPath, "utf8")
-      .replace(/<!--[\s\S]*?-->/g, "");
+    // Read and clean HTML
+    const html = cleanHtml(fs.readFileSync(fullPath, "utf8"));
 
     // Exclude pages marked noindex
     if (isNoIndex(html)) {
       excludedPages.push({
         file: relPath,
         reason: "Marked noindex",
+      });
+
+      continue;
+    }
+
+    // Exclude HTML redirect pages
+    if (isRedirect(html)) {
+      excludedPages.push({
+        file: relPath,
+        reason: "HTML meta refresh redirect",
       });
 
       continue;
@@ -179,21 +217,91 @@ function toUrl(relFilePath) {
 function checkCanonical(page, expectedUrl) {
   const linkTags = page.html.match(/<link\b[^>]*>/gi) || [];
 
+  const canonicals = [];
+
   for (const tag of linkTags) {
     const rel = (getAttribute(tag, "rel") || "").toLowerCase().split(/\s+/);
 
     if (!rel.includes("canonical")) continue;
 
-    const canonical = getAttribute(tag, "href");
-
-    if (canonical !== expectedUrl) {
-      canonicalWarnings.push({
-        file: page.file,
-        current: canonical,
-        expected: expectedUrl,
-      });
-    }
+    canonicals.push(getAttribute(tag, "href"));
   }
+
+  // Warn about missing canonical tags.
+  // Keep the page in the sitemap.
+  if (canonicals.length === 0) {
+    canonicalWarnings.push({
+      file: page.file,
+      current: "Missing canonical tag",
+      expected: expectedUrl,
+    });
+
+    return true;
+  }
+
+  // Warn about multiple canonical tags.
+  // Keep the page for manual review.
+  if (canonicals.length > 1) {
+    canonicalWarnings.push({
+      file: page.file,
+      current: "Multiple canonical tags",
+      expected: expectedUrl,
+    });
+
+    return true;
+  }
+
+  const canonical = canonicals[0];
+
+  // Warn about empty canonical tags.
+  if (!canonical || !canonical.trim()) {
+    canonicalWarnings.push({
+      file: page.file,
+      current: "Empty canonical URL",
+      expected: expectedUrl,
+    });
+
+    return true;
+  }
+
+  let resolvedCanonical;
+
+  try {
+    // Support absolute and relative canonical URLs
+    const parsed = new URL(canonical.trim(), expectedUrl);
+
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      throw new Error("Invalid canonical protocol");
+    }
+
+    resolvedCanonical = parsed.href;
+  } catch {
+    canonicalWarnings.push({
+      file: page.file,
+      current: `Invalid canonical: ${canonical}`,
+      expected: expectedUrl,
+    });
+
+    return true;
+  }
+
+  // Exclude pages canonicalised to another URL
+  if (resolvedCanonical !== expectedUrl) {
+    canonicalWarnings.push({
+      file: page.file,
+      current: resolvedCanonical,
+      expected: expectedUrl,
+    });
+
+    excludedPages.push({
+      file: page.file,
+      reason: `Canonical points elsewhere: ${resolvedCanonical}`,
+    });
+
+    return false;
+  }
+
+  return true;
 }
 
 // ==========================================
@@ -221,15 +329,26 @@ if (htmlFiles.length === 0) {
 
 const uniqueUrls = new Set();
 
+let includedPages = 0;
+
 for (const page of htmlFiles) {
   const url = toUrl(page.file);
 
-  checkCanonical(page, url);
+  // Exclude pages pointing to another canonical URL
+  if (!checkCanonical(page, url)) {
+    continue;
+  }
 
+  includedPages++;
   uniqueUrls.add(url);
 }
 
 const sortedUrls = Array.from(uniqueUrls).sort();
+
+// Prevent accidental creation of an empty sitemap
+if (sortedUrls.length === 0) {
+  throw new Error("No eligible URLs found. Sitemap not overwritten.");
+}
 
 const urls = sortedUrls.map((url) => {
   return `  <url>
@@ -259,15 +378,19 @@ console.log("==========================================");
 console.log("PANGRAM-WORLD SITEMAP GENERATOR");
 console.log("==========================================");
 console.log("");
-console.log(`Public HTML pages: ${htmlFiles.length}`);
+
+console.log(`Public HTML pages: ${includedPages}`);
 console.log(`Unique URLs: ${sortedUrls.length}`);
-console.log(`Duplicate URLs removed: ${htmlFiles.length - sortedUrls.length}`);
+console.log(`Excluded HTML pages: ${excludedPages.length}`);
+console.log(`Duplicate URLs removed: ${includedPages - sortedUrls.length}`);
+
 console.log("");
 console.log(`Sitemap saved to: ${OUTPUT_FILE}`);
 
 if (excludedPages.length > 0) {
   console.log("");
   console.log("Excluded HTML pages:");
+  console.log("------------------------------------------");
 
   for (const page of excludedPages) {
     console.log(`  - ${page.file}: ${page.reason}`);
@@ -276,7 +399,7 @@ if (excludedPages.length > 0) {
 
 if (canonicalWarnings.length > 0) {
   console.log("");
-  console.log("WARNING: Canonical URL mismatches");
+  console.log("WARNING: Canonical URL issues");
   console.log("------------------------------------------");
 
   for (const warning of canonicalWarnings) {
@@ -287,6 +410,9 @@ if (canonicalWarnings.length > 0) {
   }
 
   console.log(`Total canonical warnings: ${canonicalWarnings.length}`);
+} else {
+  console.log("");
+  console.log("Canonical checks: Passed");
 }
 
 console.log("");
