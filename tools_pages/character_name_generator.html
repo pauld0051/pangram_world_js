@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free Character &amp; Fantasy Name Generator | Pangram-World</title>
+    <meta name="description" content="Find character, surname and fantasy place name inspiration from millions of real street names worldwide. Choose countries, remove road suffixes and save favourites for free.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/character_name_generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Character &amp; Fantasy Name Generator | Pangram-World">
+    <meta property="og:description" content="Find character, surname and fantasy place name inspiration from millions of real street names worldwide. Choose countries, remove road suffixes and save favourites for free.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/character_name_generator.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Character &amp; Fantasy Name Generator | Pangram-World">
+    <meta name="twitter:description" content="Find character, surname and fantasy place name inspiration from millions of real street names worldwide. Choose countries, remove road suffixes and save favourites for free.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/character_name_generator.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/character_name_generator.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/character_name_generator.html#application",
+    "name": "Character and Fantasy Name Generator",
+    "url": "https://www.pangram-world.com/tools_pages/character_name_generator.html",
+    "description": "Find character, surname and fantasy place name inspiration from millions of real street names worldwide. Choose countries, remove road suffixes and save favourites for free.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with JavaScript and internet access to the geographical dataset.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "Real street name inspiration from countries and territories worldwide",
+        "Country and regional selection",
+        "Optional street suffix removal and Latin spelling simplification",
+        "Length and word filters",
+        "Local favourites and cultural presets",
+        "Text and CSV exports"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="characterNamePage">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4" id="pw-tool-shell">
+                <section class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">history_edu</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free creative writing tools</p>
+                        <h1>Character &amp; Fantasy Name Generator</h1>
+                        <p class="pw-tool-description">Discover names hidden in real streets around the world. Find inspiration for characters, surnames, cities and fictional cultures without using generative AI.</p>
+                        <span class="pw-tool-badge" id="ng-dataset">9.7 million geographical entries · 214 countries and territories</span>
+                    </div>
+                </section>
+                <!-- Expandable user guide: no extra JavaScript required. -->
+                <details class="ng-panel pw-tool-panel ng-details mb-4" id="ng-user-guide">
+                    <summary><span class="material-symbols-outlined align-middle" aria-hidden="true">help_outline</span> Help &amp; instructions: how to use the name generator</summary>
+                    <div class="mt-3">
+                        <h2>Find your next character name</h2>
+                        <p>This generator searches a collection of real street names from around the world. Use it to find inspiration for characters, surnames, towns, kingdoms and other fictional places. It does not use generative AI or a baby-name list.</p>
+                        <h3>Quick start: generate your first list</h3>
+                        <ol class="mb-4">
+                            <li class="mb-2"><strong>Choose your inspiration.</strong> Select a geographical region, such as Nordic or Baltic. It is included immediately. Press <strong>Add another region</strong> to add a second dropdown, or remove a region using its Remove button. Overlapping regions never count the same country twice.</li>
+                            <li class="mb-2"><strong>Choose individual countries, if desired.</strong> Expand Choose individual countries, search by country name or code, and tick the countries you want. These are added to any selected regions. Press Use only individual countries to remove the regions and retain your ticked countries. Clear individual countries removes only your manual choices. Clear selection removes both regions and individual choices. Searching only changes the countries displayed. The current selection shows the combined country count and source entries, counting each country once.</li>
+                            <li class="mb-2"><strong>Shape your names.</strong> Choose a name style, spelling options, character limits and the number of words. For a first attempt, try Cleaned street names, 3 to 15 characters, Single word and Exclude names containing numbers.</li>
+                            <li class="mb-2"><strong>Generate names.</strong> Choose 5, 10, 20, 50 or 100 suggestions and press Generate names. The original street name and country appear beneath each result. Changing settings does not change the existing results until you generate again.</li>
+                            <li><strong>Keep what inspires you.</strong> Press Copy to copy a name or Save to add it to your favourites. Generate another batch whenever you want fresh inspiration. Previously saved favourites are retained.</li>
+                        </ol>
+                        <div class="row g-4 mb-3">
+                            <div class="col-12 col-md-6">
+                                <h3>What do the name styles do?</h3>
+                                <dl class="mb-3">
+                                    <dt>Original street names</dt><dd>Keep the original geographical text, subject to your optional spelling simplification and filters.</dd>
+                                    <dt>Cleaned street names</dt><dd>Attempt to remove recognised road prefixes and suffixes, e.g. Hawea Place becomes Hawea, and Bölesgatan becomes Böles.</dd>
+                                    <dt>Fantasy-inspired endings (experimental)</dt><dd>Start with a cleaned name and add a simple random ending to suitable Latin-script names, e.g. Allerup might become Allerupor. Not every name will change.</dd>
+                                    <dt>Combine two cleaned names</dt><dd>Join two independently sampled names. Single word joins them directly; other word settings use a space.</dd>
+                                </dl>
+                                <h3>Spelling and filters</h3>
+                                <p>Simplify Latin diacritics and selected letters changes spellings such as Böles to Boles and Miðleiti to Midleiti. It does not translate or transliterate other writing systems. Character limits apply to the final suggestion, including spaces and punctuation. Single word means no internal whitespace. Exclude names containing numbers helps filter out numbered streets.</p>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <h3>Country weighting</h3>
+                                <p><strong>Equal chance per country:</strong> each selected country has an equal chance of being sampled before filters are applied. This is useful for blending influences from large and small countries.</p>
+                                <p><strong>Proportional to name count:</strong> countries with larger collections are sampled more often. Useful when you want suggestions from the wider pool without equal country weighting.</p>
+                                <h3>Save your favourite names</h3>
+                                <p>Save stores a suggestion and its original geographical source in your browser. You can keep up to 500 favourites, remove them individually, copy them all or export them as CSV. Use Copy all names, TXT or CSV above the results to export the current batch.</p>
+                                <h3>Create your own fictional cultures</h3>
+                                <p>Combine the countries that inspire a fictional culture. Expand Save a fictional culture, enter a preset name and press Save selected countries. Later, choose it under Saved cultures and press Load. Delete removes a saved culture. Up to 50 presets can be stored. Presets remember the combined country selection, not the original region rows or other generation settings. Loading a saved culture restores its countries as individual selections.</p>
+                            </div>
+                        </div>
+                        <h3>Examples to try</h3>
+                        <ul>
+                            <li><strong>Nordic-inspired character:</strong> Nordic, Cleaned street names, Single word, 4 to 12 characters.</li>
+                            <li><strong>Fantasy surname:</strong> English-speaking, Cleaned street names, Single word, 4 to 16 characters.</li>
+                            <li><strong>Fictional town or kingdom:</strong> combine Nordic and Baltic regions, try Original street names or Combine two cleaned names, and allow multiple words.</li>
+                        </ul>
+                        <p class="ng-help">These are starting points, not rules. A street name can inspire any character or place.</p>
+                        <h3>Why do some suggestions look unusual?</h3>
+                        <p>Real street names include ordinary words, abbreviations, directions, multiple languages and names that are not suitable for fictional characters. Cleaning rules are approximate and sometimes remove too much or too little. There is no reliable male/female filter, and country selection is not a guarantee of linguistic origin. Treat results as inspiration and check any name you plan to publish. If fewer suggestions are returned than requested, widen the character limits, allow more words or countries, or generate again. Cancel stops an ongoing request.</p>
+                        <div class="alert alert-secondary mb-0" role="note">
+                            <strong>Important: keep a backup.</strong> Favourites and cultures are stored locally in this browser on this website address. They are not synced to other devices or accounts, and clearing site data or using private browsing may remove them. Export favourites as CSV regularly; this version does not import backups or export culture presets. Names are retrieved from a separate public database, so an internet connection is needed to generate new suggestions.
+                        </div>
+                    </div>
+                </details>
+                <noscript><p class="alert alert-warning">JavaScript is required to retrieve and generate names.</p></noscript>
+                <div class="row g-4 align-items-start" data-book-ad-after>
+                    <div class="col-12 col-lg-5">
+                        <section class="ng-panel pw-tool-panel" aria-labelledby="ng-settings-title">
+                            <h2 id="ng-settings-title">1. Choose your inspiration</h2>
+                            <fieldset class="mb-3">
+                                <legend class="form-label fs-6">Geographical regions</legend>
+                                <div id="ng-regions" class="d-grid gap-2 mb-2" aria-label="Selected regions"></div>
+                                <button class="btn ng-secondary w-100" id="ng-add" type="button" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">add</span> Add another region</button>
+                                <p class="ng-help mt-2 mb-0">Choose a region to include it immediately. Add as many regions as you like.</p>
+                            </fieldset>
+                            <details class="ng-details mb-3">
+                                <summary>Choose individual countries</summary>
+                                <p class="ng-help mt-2 mb-2">Tick countries to include them independently of your regions. Countries marked “in region” are already included; tick them if you want to keep them when removing a region.</p>
+                                <label class="form-label" for="ng-search">Find a country</label>
+                                <input id="ng-search" class="form-control mb-2" type="search" placeholder="e.g. Sweden">
+                                <p id="ng-individual-count" class="ng-help mb-2" aria-live="polite">0 individually selected</p>
+                                <div class="ng-countries mb-2" id="ng-countries" aria-label="Available countries"></div>
+                                <div class="ng-actions mb-2">
+                                    <button class="btn ng-secondary" id="ng-countries-only" type="button" disabled>Use only individual countries</button>
+                                    <button class="btn ng-secondary" id="ng-clear-countries" type="button" disabled>Clear individual countries</button>
+                                </div>
+                                <p class="ng-help mb-0">Use only individual countries removes all regions but keeps your ticked countries. Searching does not change your selection.</p>
+                            </details>
+                            <div class="ng-status mb-3">
+                                <p class="fw-bold mb-1">Current selection</p>
+                                <p id="ng-selection" class="mb-2" aria-live="polite">Loading geographical index…</p>
+                                <button class="btn ng-secondary w-100" id="ng-none" type="button" disabled>Clear selection</button>
+                            </div>
+                            <label for="ng-weight" class="form-label">Country weighting</label>
+                            <select id="ng-weight" class="form-select mb-3"><option value="equal">Equal chance per country</option><option value="size">Proportional to name count</option></select>
+                            <p class="ng-help">Equal weighting gives small countries the same chance as large ones before filtering. Proportional weighting favours larger name collections.</p>
+                            <h2>2. Shape your names</h2>
+                            <label for="ng-mode" class="form-label">Name style</label>
+                            <select class="form-select mb-2" id="ng-mode"><option value="clean">Cleaned street names</option><option value="original">Original street names</option><option value="fantasy">Fantasy-inspired endings (experimental)</option><option value="combine">Combine two cleaned names</option></select>
+                            <p class="ng-help">Cleaned names remove common road designations where recognised. Rules are approximate, not translations.</p>
+                            <label class="ng-check mb-2"><input class="form-check-input" id="ng-diacritics" type="checkbox"> Simplify Latin diacritics and selected letters</label>
+                            <label class="ng-check mb-3"><input class="form-check-input" id="ng-no-digits" type="checkbox" checked> Exclude names containing numbers</label>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6"><label class="form-label" for="ng-min">Min. characters</label><input id="ng-min" class="form-control" type="number" min="1" max="100" value="3"></div>
+                                <div class="col-6"><label class="form-label" for="ng-max">Max. characters</label><input id="ng-max" class="form-control" type="number" min="1" max="100" value="30"></div>
+                            </div>
+                            <label class="form-label" for="ng-words">Words per result</label>
+                            <select id="ng-words" class="form-select mb-3"><option value="any">Any</option><option value="one">Single word</option><option value="multi">Multiple words</option></select>
+                            <label class="form-label" for="ng-quantity">Number of suggestions</label>
+                            <select id="ng-quantity" class="form-select mb-3"><option>5</option><option>10</option><option selected>20</option><option>50</option><option>100</option></select>
+                            <div class="ng-actions"><button class="btn ng-primary" id="ng-generate" type="button" disabled>Generate names</button><button class="btn ng-secondary" id="ng-cancel" type="button" disabled>Cancel</button></div>
+                            <p id="ng-status" class="ng-status" role="status">Connecting to the worldwide database…</p>
+                            <details class="ng-details mt-3">
+                                <summary>Save a fictional culture</summary>
+                                <label class="form-label mt-2" for="ng-preset-name">Preset name</label><input id="ng-preset-name" class="form-control mb-2" maxlength="60" placeholder="e.g. Northern kingdom">
+                                <button id="ng-save-preset" type="button" class="btn ng-secondary w-100 mb-2">Save selected countries</button>
+                                <label class="form-label" for="ng-presets">Saved cultures</label><select class="form-select mb-2" id="ng-presets"></select>
+                                <div class="ng-actions"><button class="btn ng-secondary" id="ng-load-preset" type="button">Load</button><button class="btn ng-secondary" id="ng-delete-preset" type="button">Delete</button></div>
+                            </details>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <section class="ng-panel pw-tool-panel" aria-labelledby="ng-results-title">
+                            <h2 id="ng-results-title">Your name inspiration</h2>
+                            <p class="ng-help">These are geographical suggestions, not verified personal names. Expect some unusual or unsuitable results. Choose what inspires you.</p>
+                            <div class="ng-actions mb-3"><button class="btn ng-secondary" id="ng-copy" type="button" disabled>Copy all names</button><button class="btn ng-secondary" id="ng-txt" type="button" disabled>TXT</button><button class="btn ng-secondary" id="ng-csv" type="button" disabled>CSV</button></div>
+                            <div id="ng-results" class="ng-results"><p class="ng-empty">Choose a region or individual countries and generate your first list of names.</p></div>
+                            <hr class="my-4">
+                            <h2>Saved favourites <span id="ng-fav-count" class="ng-count">0</span></h2>
+                            <p class="ng-help">Stored on this browser only. Export a copy for safekeeping.</p>
+                            <div class="ng-actions mb-3"><button class="btn ng-secondary" id="ng-fav-copy" type="button" disabled>Copy favourites</button><button class="btn ng-secondary" id="ng-fav-csv" type="button" disabled>CSV</button></div>
+                            <div id="ng-favourites" class="ng-results"></div>
+                            <p id="ng-action-status" class="ng-help mt-3 mb-0" role="status"></p>
+                        </section>
+                    </div>
+                </div>
+                <section class="ng-panel pw-tool-panel mt-4" aria-labelledby="ng-about">
+                    <h2 id="ng-about">A different kind of fantasy name generator</h2>
+                    <p>Real geographical names can inspire memorable characters, family names, settlements and fictional cultures. Instead of drawing from baby-name lists or using generative AI, this tool samples named streets from a large international geographical database. The source name and country remain visible beside every suggestion.</p>
+                    <h3>Can I choose Nordic, English-speaking or other influences?</h3>
+                    <p>Yes. Choose one or more regions, individual countries, or a combination of both. Regions are geographical approximations, not reliable classifications of language or ethnicity. Multilingual countries contain names from many linguistic traditions. There is no male or female filter because street names do not reliably indicate gender.</p>
+                    <h3>How are street names adapted?</h3>
+                    <p>Original mode retains the source text. Cleaned mode attempts to remove common road prefixes and suffixes, including some joined endings. Optional Latin spelling simplification removes selected diacritics and converts a few letters; other writing systems are not transliterated. Fantasy endings and combinations are simple random rules, not authentic linguistic transformations. Combining names joins them with a space, or directly when single-word results are selected. Not every result will sound like a character name.</p>
+                    <h3>How large is the database?</h3>
+                    <p>At launch the database contains 9,716,004 country-name entries from 214 countries and territories. Entries are deduplicated within each country, but the same name can occur in multiple countries. The generator retrieves small random partitions on demand rather than downloading the whole collection. Very restrictive filters may return fewer results.</p>
+                    <h3>Data, licensing and privacy</h3>
+                    <p>Geographical data from <a href="https://openstreetdata.org/">OpenStreetData</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Derived database licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="https://pauld0051.github.io/pangram-world-name-data/">Browse the database and attribution</a>. The tool requests public name partitions from GitHub Pages; favourites and presets are stored locally, not uploaded. Ordinary network requests may be logged by hosting providers. Names are inspiration only, not a guarantee of uniqueness or suitability for publication.</p>
+                    <p class="mb-0">Related tools: <a href="/tools_pages/pangram_generator.html">Pangram generator</a> · <a href="/tools_pages/qr_generator.html">QR code generator</a> · <a href="/tools.html">All tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>
