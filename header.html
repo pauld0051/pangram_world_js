@@ -734,16 +734,21 @@
                             <img src="../images/icons/email.png" alt="Email" class="header-social-icon">
                         </a>
                     </div>
-                    <!-- SEARCH FORM - Disabled Temporarily -->
-                    <!-- <form class="d-flex header-search-form" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                        <button class="btn btn-search" type="submit">
-                            <span class="material-symbols-outlined">search</span>
-                        </button> 
-                    </form> -->
+
                 </div>
 
             </div>
         </div>
     </nav>
+    <div class="pw-search-strip">
+        <form class="pw-search-form" id="pw-header-search" action="/search.html" method="get" role="search" aria-label="Search Pangram-World">
+            <label for="pw-header-query" class="visually-hidden">Find a tool, symbol, equation or book</label>
+            <div class="pw-search-input-row">
+                <input id="pw-header-query" name="q" type="search" class="form-control" placeholder="Find a tool, symbol, equation or book…" autocomplete="off" maxlength="120" required aria-controls="pw-search-suggestions">
+                <button class="btn pw-search-button" type="submit"><span class="material-symbols-outlined" aria-hidden="true">search</span> Search</button>
+            </div>
+            <div id="pw-search-suggestions" class="pw-search-suggestions" hidden></div>
+            <span id="pw-header-search-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        </form>
+    </div>
 </header>

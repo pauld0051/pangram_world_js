@@ -125,3 +125,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+// ========================================
+// PANGRAM-WORLD UNIVERSAL SITE SEARCH
+// ========================================
+
+import("/scripts/site_search.js")
+    .catch(error => console.error("Site search:", error));

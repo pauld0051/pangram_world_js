@@ -1,0 +1,27 @@
+/* Pangram-World site search: shared header and search results */
+.pw-search-strip { background: #1f2937; padding: .55rem 1rem .7rem; }
+.pw-search-form { width: 100%; max-width: 760px; margin: auto; position: relative; }
+.pw-search-input-row { display: flex; align-items: stretch; gap: .5rem; }
+.pw-search-input-row .form-control { flex: 1 1 0; width: auto; min-width: 0; }
+.pw-search-button { display: inline-flex; align-items: center; gap: .35rem; flex: 0 0 auto; background: #ffdd57; color: #172033; font-weight: 700; padding: .55rem .9rem; border: 1px solid #e9c63a; }
+.pw-search-button:hover { background: #fcca46; color: #111827; }
+.pw-search-button:focus-visible, .pw-search-suggestions a:focus-visible, .pw-search-page-results a:focus-visible { outline: 3px solid #2862a1; outline-offset: 2px; }
+.pw-search-suggestions { position: absolute; z-index: 1100; top: calc(100% + .35rem); left: 0; right: 0; max-height: min(60vh, 480px); overflow: auto; background: #fff; color: #172033; border: 1px solid #d5dce5; border-radius: .65rem; box-shadow: 0 10px 24px #11182730; padding: .4rem; }
+.pw-search-suggestions[hidden] { display: none; }
+.pw-search-suggestions p { margin: .5rem .65rem; font-size: .9rem; }
+.pw-search-suggestions a, .pw-search-page-results a { display: block; color: #172033; text-decoration: none; padding: .65rem .8rem; border-radius: .5rem; overflow-wrap: anywhere; }
+.pw-search-suggestions a:hover, .pw-search-page-results a:hover { background: #eef4fa; }
+.pw-search-suggestions a strong, .pw-search-page-results a strong { display: block; line-height: 1.35; }
+.pw-search-suggestions a small, .pw-search-page-results a small { display: block; color: #4b5563; margin-top: .15rem; }
+.pw-search-suggestions .pw-search-all { color: #20558c; font-weight: 700; border-top: 1px solid #e2e8f0; }
+.pw-search-hero { padding: clamp(1.2rem, 3vw, 2.5rem); color: #fff; background: linear-gradient(135deg, #111827, #2b3c52); border-radius: 1rem; }
+.pw-search-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.pw-search-kicker { color: #f4d58d; font-weight: 700; margin-bottom: .6rem; }
+.pw-search-page-panel { background: #fff; border: 1px solid #e1e6ed; border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); box-shadow: 0 4px 16px #1720330b; }
+.pw-search-page-results { display: grid; gap: .6rem; }
+.pw-search-page-results a { border: 1px solid #e1e6ed; background: #f8fafc; }
+.pw-search-page-results a strong { font-size: 1.1rem; }
+.pw-search-page-results a p { margin: .45rem 0 0; color: #374151; line-height: 1.5; }
+.pw-search-category-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pw-search-category-links a { color: #1c4675; background: #f3f6fa; padding: .5rem .75rem; border: 1px solid #e1e6ed; border-radius: .5rem; }
+@media (max-width: 575.98px) { .pw-search-strip { padding-inline: .75rem; } .pw-search-button { padding-inline: .65rem; } }

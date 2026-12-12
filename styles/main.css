@@ -1,3 +1,5 @@
+@import url("/styles/site_search.css");
+
 /* Apply background image to the entire body */
 body {
     background: linear-gradient(99deg, #eef2f6 0%, #d8e0ea 100%);

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Pangram-World | Find Free Tools and Resources</title>
+    <meta name="description" content="Find tools, calculators, physics equations, alphabets, symbols and books on Pangram-World.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="stylesheet" href="/styles/bootstrap.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
+    <script src="/scripts/bootstrap.bundle.js"></script>
+    <script src="/scripts/main.js"></script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main class="container py-4 py-lg-5">
+        <section class="pw-search-hero mb-4">
+            <p class="pw-search-kicker">Pangram-World · Free resources</p>
+            <h1>Find anything on Pangram-World</h1>
+            <p class="mb-0">Search our tools, equations, calculators, symbols, alphabets and books.</p>
+        </section>
+        <section class="pw-search-page-panel" aria-labelledby="pw-search-page-title">
+            <h2 id="pw-search-page-title" class="h4">What are you looking for?</h2>
+            <form id="pw-page-search" action="/search.html" method="get" role="search" aria-label="Search all resources">
+                <label for="pw-page-query" class="visually-hidden">Search all resources</label>
+                <div class="pw-search-input-row">
+                    <input id="pw-page-query" name="q" type="search" class="form-control" maxlength="120" placeholder="e.g. fantasy names, SUVAT, QR code" autocomplete="off">
+                    <button class="btn pw-search-button" type="submit">Search</button>
+                </div>
+            </form>
+            <p class="small mt-3 mb-2">Try: <a href="/search.html?q=fantasy+names">fantasy names</a> · <a href="/search.html?q=beats">beats</a> · <a href="/search.html?q=periodic+table">periodic table</a> · <a href="/search.html?q=image+compression">image compression</a></p>
+            <p id="pw-page-status" role="status" aria-live="polite">Loading the search index…</p>
+            <div id="pw-page-results" class="pw-search-page-results"></div>
+            <noscript><p>JavaScript is required for local site search. Use the navigation menu or the category links below.</p></noscript>
+        </section>
+        <section class="pw-search-page-panel mt-4">
+            <h2 class="h5">Browse by category</h2>
+            <div class="pw-search-category-links">
+                <a href="/tools.html">All tools</a><a href="/fonts_and_styles.html">Fonts and styles</a><a href="/symbols.html">Symbols and icons</a><a href="/alphabets.html">Alphabets</a><a href="/physics_equations.html">Physics equations</a><a href="/physics_calculators.html">Physics calculators</a><a href="/bookshop.html">Books</a>
+            </div>
+        </section>
+    </main>
+    <div id="footer-container"></div>
+</body>
+</html>
