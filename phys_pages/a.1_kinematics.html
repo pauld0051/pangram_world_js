@@ -242,13 +242,68 @@
                             <span class="selected-tag">SUVAT</span>
                         </div>
 
-                        <div class="equations-stage flex-grow-1">
-                            <div id="equation1" class="equation calculator-equation"></div>
-                            <div id="equation2" class="equation calculator-equation"></div>
-                            <div id="equation3" class="equation calculator-equation"></div>
-                            <div id="equation4" class="equation calculator-equation"></div>
-                            <div id="equation5" class="equation calculator-equation"></div>
+                        <div class="equations-stage"
+                            style="grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 45%)), 1fr)); gap: .75rem;">
+                            <div class="border rounded-3 p-2" style="min-width: 0;">
+                                <h3 class="h6 mb-2">No displacement</h3>
+                                <div id="equation1" class="equation calculator-equation p-2" style="min-height: 68px;">v = u + at</div>
+                                <details class="small mt-2">
+                                    <summary>Raw LaTeX</summary>
+                                    <code class="text-break user-select-all">v=u+at</code>
+                                </details>
+                            </div>
+                            <div class="border rounded-3 p-2" style="min-width: 0;">
+                                <h3 class="h6 mb-2">No final velocity</h3>
+                                <div id="equation2" class="equation calculator-equation p-2" style="min-height: 68px;">s = ut + ½at²</div>
+                                <details class="small mt-2">
+                                    <summary>Raw LaTeX</summary>
+                                    <code class="text-break user-select-all">s=ut+\frac{1}{2}at^2</code>
+                                </details>
+                            </div>
+                            <div class="border rounded-3 p-2" style="min-width: 0;">
+                                <h3 class="h6 mb-2">No time</h3>
+                                <div id="equation3" class="equation calculator-equation p-2" style="min-height: 68px;">v² = u² + 2as</div>
+                                <details class="small mt-2">
+                                    <summary>Raw LaTeX</summary>
+                                    <code class="text-break user-select-all">v^2=u^2+2as</code>
+                                </details>
+                            </div>
+                            <div class="border rounded-3 p-2" style="min-width: 0;">
+                                <h3 class="h6 mb-2">No acceleration</h3>
+                                <div id="equation4" class="equation calculator-equation p-2" style="min-height: 68px;">s = (u + v)t/2</div>
+                                <details class="small mt-2">
+                                    <summary>Raw LaTeX</summary>
+                                    <code class="text-break user-select-all">s=\frac{u+v}{2}t</code>
+                                </details>
+                            </div>
+                            <div class="border rounded-3 p-2" style="min-width: 0;">
+                                <h3 class="h6 mb-2">No initial velocity</h3>
+                                <div id="equation5" class="equation calculator-equation p-2" style="min-height: 68px;">s = vt − ½at²</div>
+                                <details class="small mt-2">
+                                    <summary>Raw LaTeX</summary>
+                                    <code class="text-break user-select-all">s=vt-\frac{1}{2}at^2</code>
+                                </details>
+                            </div>
                         </div>
+                        
+                        <details class="border-top mt-3 pt-3">
+                            <summary class="fw-semibold">Symbols, units and raw LaTeX</summary>
+                            <div class="table-responsive mt-2">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr><th scope="col">Symbol</th><th scope="col">Raw LaTeX</th><th scope="col">Meaning</th><th scope="col">SI unit</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><th scope="row"><i>s</i></th><td><code>s</code></td><td>Displacement</td><td>m</td></tr>
+                                        <tr><th scope="row"><i>u</i></th><td><code>u</code></td><td>Initial velocity</td><td>m s⁻¹</td></tr>
+                                        <tr><th scope="row"><i>v</i></th><td><code>v</code></td><td>Final velocity</td><td>m s⁻¹</td></tr>
+                                        <tr><th scope="row"><i>a</i></th><td><code>a</code></td><td>Acceleration</td><td>m s⁻²</td></tr>
+                                        <tr><th scope="row"><i>t</i></th><td><code>t</code></td><td>Elapsed time</td><td>s</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                        <p class="small text-muted mt-3 mb-0">Choose the equation that omits the quantity you do not know and do not need. These relationships assume constant acceleration in one dimension.</p>
                     </div>
                 </div>
             </section>
