@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free UUID Generator &amp; Validator | Bulk UUID v4 | Pangram-World</title>
+    <meta name="description" content="Generate up to 10,000 random UUID v4 identifiers for free. Validate UUIDs, check duplicates and export TXT, CSV or JSON. No account or uploads required.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/uuid_generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free UUID Generator &amp; Validator | Bulk UUID v4 | Pangram-World">
+    <meta property="og:description" content="Generate up to 10,000 random UUID v4 identifiers for free. Validate UUIDs, check duplicates and export TXT, CSV or JSON. No account or uploads required.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/uuid_generator.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free UUID Generator &amp; Validator | Bulk UUID v4 | Pangram-World">
+    <meta name="twitter:description" content="Generate up to 10,000 random UUID v4 identifiers for free. Validate UUIDs, check duplicates and export TXT, CSV or JSON. No account or uploads required.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/uuid_generator.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/uuid_generator.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/uuid_generator.html#application",
+    "name": "Free UUID Generator and Validator",
+    "url": "https://www.pangram-world.com/tools_pages/uuid_generator.html",
+    "description": "Generate up to 10,000 random UUID v4 identifiers for free. Validate UUIDs, check duplicates and export TXT, CSV or JSON. No account or uploads required.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with JavaScript and Web Crypto support.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "Random UUID version 4 generation",
+        "Bulk generation of up to 10,000 UUIDs",
+        "Uppercase, compact and braced formatting",
+        "UUID format validation and duplicate detection",
+        "TXT, CSV and JSON exports",
+        "Local browser processing"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="uuidPage">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4 uu-page">
+                <section class="uu-hero">
+                    <div class="uu-icon" aria-hidden="true"><span class="material-symbols-outlined">fingerprint</span></div>
+                    <div>
+                        <p class="uu-kicker">Pangram-World · Free online tools</p>
+                        <h1>UUID Generator &amp; Validator</h1>
+                        <p>Generate random version 4 UUIDs individually or in bulk. Validate existing identifiers and find duplicates, directly in your browser.</p>
+                        <span class="uu-badge">Up to 10,000 UUIDs per batch · Local generation · No account</span>
+                    </div>
+                </section>
+                <noscript><p class="alert alert-warning">JavaScript is required for generating and checking UUIDs locally.</p></noscript>
+                <div class="row g-4 align-items-stretch" data-book-ad-after>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <section class="uu-panel w-100" aria-labelledby="uu-generator-title">
+                            <h2 id="uu-generator-title">Generate UUIDs (v4)</h2>
+                            <label class="form-label" for="uu-count">Number of UUIDs (1–10,000)</label>
+                            <input class="form-control" id="uu-count" type="number" min="1" max="10000" step="1" value="1" inputmode="numeric">
+                            <div class="uu-actions mt-2 mb-3" aria-label="Quick quantities">
+                                <button class="btn uu-secondary" type="button" data-uu-count="1">1</button>
+                                <button class="btn uu-secondary" type="button" data-uu-count="10">10</button>
+                                <button class="btn uu-secondary" type="button" data-uu-count="100">100</button>
+                                <button class="btn uu-secondary" type="button" data-uu-count="1000">1,000</button>
+                                <button class="btn uu-secondary" type="button" data-uu-count="10000">10,000</button>
+                            </div>
+                            <fieldset class="mb-3">
+                                <legend class="uu-legend">Output formatting</legend>
+                                <div class="uu-checks">
+                                    <label class="uu-check"><input class="form-check-input" id="uu-upper" type="checkbox"> Uppercase letters</label>
+                                    <label class="uu-check"><input class="form-check-input" id="uu-compact" type="checkbox"> Remove hyphens</label>
+                                    <label class="uu-check"><input class="form-check-input" id="uu-braces" type="checkbox"> Surround with braces</label>
+                                </div>
+                                <p class="uu-help mb-0">Formatting does not change the underlying identifier. Use the default hyphenated format for maximum compatibility.</p>
+                            </fieldset>
+                            <div class="uu-actions">
+                                <button class="btn uu-primary" type="button" id="uu-generate">Generate UUIDs</button>
+                                <button class="btn uu-secondary" type="button" id="uu-clear">Clear</button>
+                            </div>
+                            <p id="uu-status" class="uu-status" role="status" aria-live="polite">Ready to generate.</p>
+                            <label class="form-label" for="uu-output">Generated UUIDs</label>
+                            <textarea class="form-control uu-mono" id="uu-output" rows="6" readonly wrap="off" spellcheck="false" autocomplete="off" placeholder="Your UUIDs will appear here."></textarea>
+                            <div class="uu-actions mt-3">
+                                <button class="btn uu-primary" type="button" id="uu-copy" disabled>Copy all UUIDs</button>
+                            </div>
+                            <p class="uu-help mb-2" id="uu-copy-status" role="status"></p>
+                            <div class="uu-actions" aria-label="Download UUIDs">
+                                <button class="btn uu-secondary" type="button" id="uu-txt" disabled>TXT</button>
+                                <button class="btn uu-secondary" type="button" id="uu-csv" disabled>CSV</button>
+                                <button class="btn uu-secondary" type="button" id="uu-json" disabled>JSON</button>
+                            </div>
+                            <p class="uu-help mb-0">TXT: one per line. CSV: one column with a uuid heading. JSON: an array of strings.</p>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <section class="uu-panel w-100" aria-labelledby="uu-validator-title">
+                            <h2 id="uu-validator-title">Validate &amp; find duplicates</h2>
+                            <label class="form-label" for="uu-input">Paste UUIDs to check</label>
+                            <textarea class="form-control uu-mono" id="uu-input" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="550e8400-e29b-41d4-a716-446655440000"></textarea>
+                            <p class="uu-help">Paste up to 10,000 identifiers separated by spaces, commas, semicolons or new lines. Compact, braced and urn:uuid: forms are accepted, as are this tool's CSV and JSON exports.</p>
+                            <div class="uu-actions">
+                                <button class="btn uu-primary" type="button" id="uu-validate">Check UUIDs</button>
+                                <button class="btn uu-secondary" type="button" id="uu-check-clear">Clear</button>
+                            </div>
+                            <div class="uu-actions mt-2">
+                                <button class="btn uu-secondary" type="button" id="uu-example">Try an example</button>
+                                <button class="btn uu-secondary" type="button" id="uu-use" disabled>Check generated UUIDs</button>
+                            </div>
+                            <p id="uu-check-status" class="uu-status" role="status" aria-live="polite">Enter identifiers to check their format.</p>
+                            <dl class="uu-stats" aria-label="Validation summary">
+                                <dt>Identifiers checked</dt><dd id="uu-total">0</dd>
+                                <dt>Recognised UUIDs</dt><dd id="uu-valid">0</dd>
+                                <dt>Other variant / reserved version</dt><dd id="uu-other">0</dd>
+                                <dt>Malformed entries</dt><dd id="uu-invalid">0</dd>
+                                <dt>Repeated entries (duplicates)</dt><dd id="uu-dupes">0</dd>
+                            </dl>
+                            <label class="form-label" for="uu-report">Detailed results</label>
+                            <textarea class="form-control uu-mono" id="uu-report" rows="6" readonly wrap="off" spellcheck="false" placeholder="Validation results will appear here."></textarea>
+                            <p class="uu-help mb-0">Duplicates are compared by their 128-bit value, ignoring case, braces, prefixes and hyphens. Validation checks structure, not origin or global uniqueness.</p>
+                        </section>
+                    </div>
+                </div>
+                <section class="uu-panel mt-4" aria-labelledby="uu-about">
+                    <h2 id="uu-about">What is a UUID?</h2>
+                    <p>A Universally Unique Identifier (UUID), sometimes called a GUID, is a 128-bit identifier commonly used in databases, software, APIs and distributed systems. Its usual text representation contains 32 hexadecimal digits arranged in groups of 8-4-4-4-12, separated by hyphens.</p>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h3>What is a UUID v4?</h3>
+                            <p>Version 4 UUIDs use 122 random bits and six fixed version and variant bits. This generator uses your browser's Web Crypto API, rather than ordinary pseudo-random JavaScript functions. It also checks for repeated values within each generated batch.</p>
+                            <h3>How do I generate UUIDs in bulk?</h3>
+                            <p>Choose a quantity from 1 to 10,000, select any formatting options and generate. Copy the full list or export it as a TXT, CSV or JSON file for use in spreadsheets, databases or code.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>What does the UUID validator check?</h3>
+                            <p>The checker recognises the standard hexadecimal format, UUID versions 1 to 8 in the RFC variant (including historical version 2), and the special Nil and Max values. Other variants and reserved version values are reported separately. It cannot prove how an identifier was generated or whether it exists in a database.</p>
+                            <h3>Are UUIDs guaranteed unique?</h3>
+                            <p>No. There are 2<sup>122</sup> possible version 4 values, so collisions are extraordinarily unlikely in ordinary applications, but possible. Use database uniqueness constraints where required. UUIDs are identifiers, not substitutes for passwords or access controls.</p>
+                        </div>
+                    </div>
+                    <h3>Are my UUIDs private?</h3>
+                    <p>The generator and validator process identifiers locally. This tool does not upload, log or store your generated or pasted identifiers. The shared website may make ordinary requests for page assets, fonts and book promotions. Copying or downloading identifiers creates a copy on your device.</p>
+                    <p>Technical reference: <a href="https://www.rfc-editor.org/rfc/rfc9562.html" target="_blank" rel="noopener noreferrer">RFC 9562: Universally Unique IDentifiers</a>.</p>
+                    <p class="mb-0">Related tools: <a href="/tools_pages/password_generator.html">Password and Passphrase Generator</a> · <a href="/tools_pages/qr_generator.html">QR Code Generator</a> · <a href="/tools.html">All tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>

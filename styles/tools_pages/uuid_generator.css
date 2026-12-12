@@ -1,0 +1,75 @@
+/* UUID generator. Shared typography, navigation, footer and background are in main.css. */
+#uuidPage .uu-page { max-width: 1180px; }
+
+#uuidPage .uu-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #111827, #2b3c52);
+    color: #fff;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 .65rem 1.5rem #18263c22;
+}
+
+#uuidPage .uu-icon {
+    flex: 0 0 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4d58d;
+    border-radius: 1rem;
+    color: #f4d58d;
+    background: #ffffff0d;
+}
+
+#uuidPage .uu-kicker { color: #f4d58d; font-size: .88rem; font-weight: 700; margin-bottom: .45rem; }
+#uuidPage .uu-hero h1 { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 700; margin-bottom: .65rem; }
+#uuidPage .uu-hero p { max-width: 760px; }
+#uuidPage .uu-badge { display: inline-block; font-size: .85rem; color: #fff; background: #ffffff18; padding: .4rem .7rem; border: 1px solid #ffffff36; border-radius: .5rem; }
+
+#uuidPage .uu-panel {
+    background: #fff;
+    border: 1px solid #d5dce5;
+    border-radius: 1rem;
+    box-shadow: 0 .45rem 1.3rem #18263c12;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    min-width: 0;
+}
+
+#uuidPage .uu-panel h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 1.2rem; }
+#uuidPage .uu-panel h3 { font-size: 1.08rem; font-weight: 700; }
+#uuidPage .uu-icon .material-symbols-outlined { font-size: 46px; }
+#uuidPage .form-label { font-weight: 700; font-size: .95rem; }
+#uuidPage .uu-panel input, #uuidPage .uu-panel textarea, #uuidPage .uu-panel select { min-width: 0; }
+#uuidPage .uu-check { display: flex; gap: .55rem; align-items: center; }
+#uuidPage .uu-help { color: #526174; font-size: .9rem; line-height: 1.55; margin-top: .55rem; }
+#uuidPage .uu-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+#uuidPage .uu-actions .btn { flex: 1 1 110px; padding: .65rem .85rem; font-weight: 700; white-space: normal; }
+#uuidPage .uu-primary { background: #ffdd57; color: #212529; border: 1px solid #b89a27; }
+#uuidPage .uu-primary:hover, #uuidPage .uu-primary:focus-visible { background: #fcca46; border-color: #947a1d; }
+#uuidPage .uu-primary:disabled { background: #f2e7ba; color: #5a5440; border-color: #c9c1a6; }
+#uuidPage .uu-secondary { color: #263c55; background: #fff; border: 1px solid #aeb8c6; }
+#uuidPage .uu-secondary:hover { color: #263c55; background: #eef2f6; border-color: #73869e; }
+#uuidPage .uu-status { font-weight: 700; color: #263c55; margin: 1rem 0 .4rem; overflow-wrap: anywhere; }
+#uuidPage .uu-status[data-error="true"] { color: #8a1d21; }
+#uuidPage [hidden] { display: none !important; }
+#uuidPage :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+#uuidPage .uu-panel h3 { margin-top: 1.15rem; }
+@media (max-width: 575px) {
+    #uuidPage .uu-hero { align-items: flex-start; flex-direction: column; }
+    #uuidPage .uu-icon { flex-basis: auto; width: 62px; height: 62px; }
+}
+
+
+#uuidPage .uu-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .6rem; }
+#uuidPage .uu-check { align-items: flex-start; font-size: .94rem; }
+#uuidPage .uu-check input { flex-shrink: 0; }
+#uuidPage .uu-legend { font-size: .95rem; font-weight: 700; }
+#uuidPage .uu-mono { font-family: ui-monospace, Consolas, monospace; font-size: .93rem; background: #f7f9fb; line-height: 1.55; resize: vertical; }
+#uuidPage textarea[readonly] { cursor: text; }
+#uuidPage .uu-actions [data-uu-count] { flex: 1 1 55px; }
+#uuidPage .uu-stats { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; padding: 1rem; background: #f2f5f9; border: 1px solid #d5dce5; border-radius: .75rem; font-size: .94rem; }
+#uuidPage .uu-stats dd { text-align: right; margin: 0; font-variant-numeric: tabular-nums; }
+#uuidPage .uu-help { overflow-wrap: anywhere; }
