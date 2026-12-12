@@ -350,11 +350,143 @@ if (sortedUrls.length === 0) {
   throw new Error("No eligible URLs found. Sitemap not overwritten.");
 }
 
+// ==========================================
+// ACCURATE LAST MODIFICATION DATES
+// ==========================================
+
+const { execFileSync } = require("node:child_process");
+
+function git(args) {
+  return execFileSync("git", ["--literal-pathspecs", ...args], {
+    cwd: ROOT_DIR,
+    encoding: "utf8",
+    windowsHide: true,
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 16 * 1024 * 1024,
+  });
+}
+
+// Identify modified and newly created files.
+
+let changed;
+
+try {
+  changed = new Set(
+    git([
+      "status",
+      "--porcelain=v1",
+      "-z",
+      "--untracked-files=all",
+      "--no-renames",
+    ])
+      .split("\0")
+      .filter(Boolean)
+      .map((entry) => entry.slice(3))
+  );
+} catch {
+  console.warn("Git status unavailable; omitting lastmod dates.");
+}
+
+const pagesByUrl = new Map(
+  htmlFiles.map((page) => [toUrl(page.file), page])
+);
+
+const today = new Date().toISOString().slice(0, 10);
+
+// Determine the last modification of a page
+// and its directly linked, page-specific JavaScript.
+
+function pageLastmod(page) {
+  if (!page || !changed) return "";
+
+  const files = new Set([page.file]);
+
+  const rawHtml = fs
+    .readFileSync(path.join(ROOT_DIR, page.file), "utf8")
+    .replace(/<!--[\s\S]*?-->/g, "");
+
+  const scriptTags = rawHtml.match(/<script\b[^>]*>/gi) || [];
+
+  for (const tag of scriptTags) {
+    const src = getAttribute(tag, "src");
+
+    if (!src) continue;
+
+    try {
+      const url = new URL(src, toUrl(page.file));
+
+      if (url.origin !== SITE_URL) continue;
+
+      const file = decodeURIComponent(url.pathname.slice(1));
+
+      // Include page-specific scripts.
+      // Exclude shared libraries and general site scripts.
+
+      const pageScript =
+        /^scripts\/(tools|calculators|equations|symbols|alphabet_pages|font_pages)\/.+\.js$/i;
+
+      if (
+        pageScript.test(file) &&
+        fs.existsSync(path.join(ROOT_DIR, file))
+      ) {
+        files.add(file);
+      }
+    } catch {
+      // Ignore invalid or unsupported script URLs.
+    }
+  }
+
+  // Include new and modified files that have not
+  // yet been committed to Git.
+
+  if ([...files].some((file) => changed.has(file))) {
+    return today;
+  }
+
+  // Otherwise, obtain the latest relevant Git commit.
+
+  try {
+    const value = git([
+      "log",
+      "-1",
+      "--format=%cI",
+      "--",
+      ...files,
+    ]).trim();
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) return "";
+
+    const formatted = date.toISOString().slice(0, 10);
+
+    return formatted <= today ? formatted : "";
+  } catch {
+    return "";
+  }
+}
+
+// ==========================================
+// GENERATE SITEMAP ENTRIES WITH LASTMOD
+// ==========================================
+
+let datedPages = 0;
+
 const urls = sortedUrls.map((url) => {
+  const lastmod = pageLastmod(pagesByUrl.get(url));
+
+  if (lastmod) datedPages++;
+
   return `  <url>
-    <loc>${escapeXml(url)}</loc>
+    <loc>${escapeXml(url)}</loc>${
+      lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""
+    }
   </url>`;
 });
+
+console.log(
+  `Last modification dates: ${datedPages}/${sortedUrls.length} pages`
+);
 
 // Official XML sitemap namespace
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
