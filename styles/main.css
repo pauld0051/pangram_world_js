@@ -763,3 +763,127 @@ select[disabled] {
     line-height: 1;
     text-align: center;
 }
+
+/* ========================================
+   PANGRAM-WORLD EXPANDABLE NAVIGATION
+   ======================================== */
+
+.header-inner .pw-grouped-menu {
+    width: 25rem;
+    min-width: 0;
+    max-width: calc(100vw - 2rem);
+    max-height: min(65vh, 32rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: .5rem;
+}
+
+/* All resources link */
+
+.pw-grouped-menu .pw-menu-all {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: .4rem;
+    margin-bottom: .25rem;
+}
+
+.pw-grouped-menu .pw-menu-all>a {
+    font-weight: 700;
+    border-radius: .4rem;
+    background: #f3f5f8;
+}
+
+/* Expandable category headings */
+
+.pw-grouped-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 44px;
+    padding: .65rem .75rem;
+    border-radius: .4rem;
+    font-weight: 700;
+    color: #1f2937;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.pw-grouped-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Category expansion arrow */
+
+.pw-grouped-menu summary::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    flex: 0 0 auto;
+    margin-right: .25rem;
+}
+
+.pw-grouped-menu details[open]>summary {
+    background: #eef2f6;
+}
+
+.pw-grouped-menu details[open]>summary::after {
+    transform: rotate(45deg);
+}
+
+.pw-grouped-menu summary:hover {
+    background: #f3f5f8;
+}
+
+/* Keyboard accessibility */
+
+.pw-grouped-menu summary:focus-visible,
+.pw-grouped-menu .dropdown-item:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: -2px;
+}
+
+/* Expanded resource lists */
+
+.pw-grouped-menu .pw-menu-items {
+    list-style: none;
+    margin: .25rem 0 .5rem .65rem;
+    padding: 0 0 0 .45rem;
+    border-left: 2px solid #e5e7eb;
+}
+
+.pw-grouped-menu .dropdown-item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: .35rem;
+    padding: .55rem .65rem;
+}
+
+/* Physics topic subheadings */
+
+.pw-grouped-menu .pw-menu-subheading {
+    font-size: .75rem;
+    font-weight: 700;
+    color: #596575;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .65rem .65rem .2rem;
+}
+
+/* Mobile and tablet navigation */
+
+@media (max-width: 1399.98px) {
+    .header-inner .pw-grouped-menu {
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .pw-grouped-menu .dropdown-item {
+        min-height: 44px;
+    }
+}
