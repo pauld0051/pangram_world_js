@@ -221,6 +221,8 @@ const timeConversionRates = {
   min: 60,
   hr: 3600,
   day: 86400,
+  week: 604800,
+  month: 31536000 / 12,
   yr: 31536000,
   ms: 0.001,
   micros: 0.000001,

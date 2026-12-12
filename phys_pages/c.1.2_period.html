@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Period, Frequency and Angular Frequency Calculator | Pangram-World</title>
+<meta content="Convert period, frequency and angular frequency using T = 1/f = 2π/ω. Free IB Physics C.1 calculator with SI units, significant figures and worked examples." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Pangram World" name="author"/>
+<meta content="#7b2d39" name="theme-color"/>
+<link href="https://www.pangram-world.com/phys_pages/c.1.2_period.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Period, Frequency and Angular Frequency Calculator" property="og:title"/>
+<meta content="Convert period, frequency and angular frequency using T = 1/f = 2π/ω. Free IB Physics C.1 calculator with SI units, significant figures and worked examples." property="og:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" property="og:image"/>
+<meta content="https://www.pangram-world.com/phys_pages/c.1.2_period.html" property="og:url"/>
+<meta content="Pangram-World" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Period, Frequency and Angular Frequency Calculator" name="twitter:title"/>
+<meta content="Convert period, frequency and angular frequency using T = 1/f = 2π/ω. Free IB Physics C.1 calculator with SI units, significant figures and worked examples." name="twitter:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" name="twitter:image"/>
+<!-- Existing website styles -->
+<link href="../styles/bootstrap.css" rel="stylesheet"/>
+<link href="../styles/katex.css" rel="stylesheet"/>
+<link href="../styles/main.css" rel="stylesheet"/>
+<link href="../styles/equations/equations.css" rel="stylesheet"/>
+<link href="../styles/calculators.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Favicons -->
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../favicon-16x16.png" rel="shortcut icon" sizes="16x16" type="image/png"/>
+<link href="../favicon-32x32.png" rel="shortcut icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../android-chrome-192x192.png" rel="shortcut icon" sizes="192x192" type="image/png"/>
+<link href="../android-chrome-512x512.png" rel="shortcut icon" sizes="512x512" type="image/png"/>
+<!-- Scripts -->
+<script src="../scripts/handlebars/dist/handlebars.min.js"></script>
+<script src="../scripts/bootstrap.bundle.js"></script>
+<script defer="" src="../scripts/katex.js"></script>
+<script defer="" src="../scripts/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Period, Frequency and Angular Frequency Calculator",
+  "url": "https://www.pangram-world.com/phys_pages/c.1.2_period.html",
+  "description": "Calculate period, frequency and angular frequency from any one known quantity. Includes unit conversions and significant figures.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="module">
+try {
+    const { initialise } = await import("../scripts/calculators/c_0/c.1.2_period.js");
+    initialise();
+    if (window.katex) {
+        document.querySelectorAll("[data-equation]").forEach(el => {
+            window.katex.render(el.dataset.equation, el, { displayMode: true, throwOnError: false });
+        });
+    }
+} catch (error) {
+    document.getElementById("periodStatusHeading").textContent = "Calculator could not start";
+    document.getElementById("periodStatus").textContent = error.message;
+    document.getElementById("periodStatusBox").classList.add("border-danger", "bg-danger-subtle");
+    console.error(error);
+}
+</script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+    <section class="constants-hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-4">
+                <div>
+                    <p class="eyebrow mb-2">Physics calculator · Standard and higher level</p>
+                    <h1 class="mb-3">C.1.2 Period, Frequency and Angular Frequency</h1>
+                    <p class="lead mb-3">Calculate the time for one oscillation, the number of cycles per second, or the angular frequency of periodic motion.</p>
+                    <p class="mb-0 hero-note">Enter any one known quantity. The remaining two quantities are calculated automatically.</p>
+                </div>
+                <div aria-label="Page features" class="hero-badges">
+                    <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">calculate</span>Solves two missing values</span>
+                    <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>Unit conversion built in</span>
+                    <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">functions</span>Significant figures option</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="controls-grid calculator-layout mb-4" aria-label="Period calculator and equations" data-book-ad-after>
+        <div class="card shadow-sm border-0 control-card">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div>
+                        <h2 class="h4 mb-1">Calculator inputs</h2>
+                        <p class="text-muted mb-0">Enter one known value. Leave the other two blank.</p>
+                    </div>
+                    <button class="btn btn-help calculator-help-btn" type="button" data-bs-toggle="popover" data-bs-title="Period calculator" data-bs-html="true" data-bs-content="&lt;p&gt;Enter one positive quantity: period, frequency or angular frequency. The other two are calculated automatically.&lt;/p&gt;&lt;p&gt;Decimal points, commas and scientific notation are accepted. Changing units preserves the physical quantity and the precision of the original measurement.&lt;/p&gt;&lt;p&gt;Enable significant figures to round the results. Click a calculated value or its Copy button to copy the number. Erase the known value or press Clear to solve from a different quantity.&lt;/p&gt;">
+                        <span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help
+                    </button>
+                </div>
+                <form id="periodForm" class="calculator-form" novalidate>
+                    <div class="calculator-toggle mb-4">
+                        <input class="form-check-input" id="sigFigCheckbox" type="checkbox">
+                        <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
+                    </div>
+                    <div id="periodStatusBox" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" aria-live="polite">
+                        <h3 id="periodStatusHeading" class="h5 mb-2">Solution status</h3>
+                        <p id="periodStatus" class="mb-0">Enter one known quantity. The other two are calculated automatically.</p>
+                    </div>
+                    <div class="calculator-inputs">
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputT">Period (T)</label>
+                            <div class="row g-2">
+                                <div class="col-7">
+                                    <input id="inputT" type="text" inputmode="decimal" maxlength="128" autocomplete="off" spellcheck="false" class="form-control" aria-describedby="roleT">
+                                </div>
+                                <div class="col-5">
+                                    <select id="unitT" class="form-select" aria-label="Unit of Period (T)">
+                                        <option value="ns">ns</option>
+                                        <option value="micros">µs</option>
+                                        <option value="ms">ms</option>
+                                        <option value="s" selected>s</option>
+                                        <option value="min">min</option>
+                                        <option value="hr">h</option>
+                                        <option value="day">days</option>
+                                        <option value="week">weeks</option>
+                                        <option value="month">months (365/12 days)</option>
+                                        <option value="yr">years (365 days)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small id="roleT" class="text-muted"></small>
+                                <button type="button" id="copyT" class="btn btn-sm btn-outline-secondary" aria-label="Copy Period (T)" disabled>Copy value</button>
+                            </div>
+                        </div>
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputf">Frequency (f)</label>
+                            <div class="row g-2">
+                                <div class="col-7">
+                                    <input id="inputf" type="text" inputmode="decimal" maxlength="128" autocomplete="off" spellcheck="false" class="form-control" aria-describedby="rolef">
+                                </div>
+                                <div class="col-5">
+                                    <select id="unitf" class="form-select" aria-label="Unit of Frequency (f)">
+                                        <option value="Hz" selected>Hz</option>
+                                        <option value="kHz">kHz</option>
+                                        <option value="MHz">MHz</option>
+                                        <option value="GHz">GHz</option>
+                                        <option value="THz">THz</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small id="rolef" class="text-muted"></small>
+                                <button type="button" id="copyf" class="btn btn-sm btn-outline-secondary" aria-label="Copy Frequency (f)" disabled>Copy value</button>
+                            </div>
+                        </div>
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputomega">Angular frequency (ω)</label>
+                            <div class="row g-2">
+                                <div class="col-7">
+                                    <input id="inputomega" type="text" inputmode="decimal" maxlength="128" autocomplete="off" spellcheck="false" class="form-control" aria-describedby="roleomega">
+                                </div>
+                                <div class="col-5">
+                                    <select id="unitomega" class="form-select" aria-label="Unit of Angular frequency (ω)">
+                                        <option value="mrad_s">mrad/s</option>
+                                        <option value="rad_s" selected>rad/s</option>
+                                        <option value="krad_s">krad/s</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small id="roleomega" class="text-muted"></small>
+                                <button type="button" id="copyomega" class="btn btn-sm btn-outline-secondary" aria-label="Copy Angular frequency (ω)" disabled>Copy value</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calculator-actions mt-4 flex-wrap gap-2">
+                        <button class="bulk-btn" id="clearButton" type="button"><span class="material-symbols-outlined" aria-hidden="true">refresh</span>Clear</button>
+                        <span class="small text-muted align-self-center" id="periodCopyFeedback" role="status"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0 selected-card">
+            <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div>
+                        <h2 class="h4 mb-1">Equations used</h2>
+                        <p class="text-muted mb-0">Period, frequency and angular frequency.</p>
+                    </div>
+                    <span class="selected-tag">Simple harmonic motion</span>
+                </div>
+                <div class="equations-stage">
+                    <div>
+                        <div class="equation calculator-equation" data-equation="T=\frac{1}{f}=\frac{2\pi}{\omega}">T = 1/f = 2π/ω</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">T=\frac{1}{f}=\frac{2\pi}{\omega}</code></details>
+                    </div>
+                    <div>
+                        <div class="equation calculator-equation" data-equation="f=\frac{1}{T}=\frac{\omega}{2\pi}">f = 1/T = ω/(2π)</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">f=\frac{1}{T}=\frac{\omega}{2\pi}</code></details>
+                    </div>
+                    <div>
+                        <div class="equation calculator-equation" data-equation="\omega=2\pi f=\frac{2\pi}{T}">ω = 2πf = 2π/T</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">\omega=2\pi f=\frac{2\pi}{T}</code></details>
+                    </div>
+                    <dl class="mb-0 mt-2">
+                        <dt>T: period</dt><dd>Time for one complete oscillation, in seconds (s).</dd>
+                        <dt>f: frequency</dt><dd>Number of complete oscillations per second, in hertz (Hz).</dd>
+                        <dt>ω: angular frequency</dt><dd>Rate of change of phase, in radians per second (rad/s).</dd>
+                    </dl>
+                    <figure class="mb-0 mt-2">
+                        <svg viewBox="0 0 360 160" class="w-100" role="img" aria-labelledby="cycleTitle cycleDesc" xmlns="http://www.w3.org/2000/svg">
+                            <title id="cycleTitle">One period of simple harmonic motion</title>
+                            <desc id="cycleDesc">A sinusoidal displacement-time graph. The curve has maximum slope magnitude as it crosses zero displacement, and zero slope at its peaks and troughs. One period is marked between consecutive peaks.</desc>
+                            <defs><marker id="periodArrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#374151"/></marker><marker id="axisArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#64748b"/></marker></defs>
+                            <path d="M32 82H343" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                            <path d="M32 137V12" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                            <path d="M32 82.0 C48.000 62.103 64.000 44.000 80.000 44.000 C96.000 44.000 112.000 62.103 128.000 82.000 C144.000 101.897 160.000 120.000 176.000 120.000 C192.000 120.000 208.000 101.897 224.000 82.000 C240.000 62.103 256.000 44.000 272.000 44.000 C288.000 44.000 304.000 62.103 320.000 82.000" fill="none" stroke="#7b2d39" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M80 44V23 M272 44V23" stroke="#374151" stroke-dasharray="3 3"/>
+                            <path d="M86 25H266" stroke="#374151" marker-start="url(#periodArrow)" marker-end="url(#periodArrow)"/>
+                            <g fill="#374151" font-size="13" font-family="Roboto,sans-serif"><text x="176" y="17" text-anchor="middle">T</text><text x="337" y="100" text-anchor="end">Time</text><text x="7" y="19">x</text><text x="25" y="87" text-anchor="end" font-size="10">0</text></g>
+                        </svg>
+                        <figcaption class="small text-muted">One period is the time between two successive points in the same phase of the oscillation.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 seo-card mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h4 mb-3">Understanding period and frequency</h2>
+            <div class="row g-4">
+                <div class="col-md-4"><h3 class="h5">Period and frequency</h3><p class="mb-0">Period and frequency are reciprocals. A shorter period means a higher frequency. These relationships apply to repeating motion, not only to simple harmonic motion.</p></div>
+                <div class="col-md-4"><h3 class="h5">Angular frequency</h3><p class="mb-0">Each full cycle corresponds to 2π radians of phase. Angular frequency describes how quickly the phase advances; it is not the instantaneous angular velocity of a swinging pendulum bob.</p></div>
+                <div class="col-md-4"><h3 class="h5">Units and precision</h3><p class="mb-0">The calculator converts all quantities to SI units before calculating. When significant figures are enabled, the outputs use the precision of the known input. The factor 2π is exact. A day is 24 hours, a week is 7 days, a year is taken as 365 days and a month as one twelfth of that year. Months and years are fixed duration approximations, not calendar calculations.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 seo-card mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h4 mb-3">Worked example</h2>
+            <p>A mass oscillates with frequency 2.50 Hz. Calculate its period and angular frequency.</p>
+            <p><strong>Period:</strong> 1 / 2.50 = 0.400 s (3 significant figures).</p>
+            <p><strong>Angular frequency:</strong> 2π × 2.50 = 15.7 rad/s (3 significant figures).</p>
+            <h3 class="h5 mt-4">Measuring period experimentally</h3>
+            <p>Time several complete oscillations, starting and stopping at the same position and direction of motion. Divide the total time by the number of oscillations to obtain the mean period. Timing several cycles reduces the relative effect of reaction time.</p>
+            <p class="mb-0">Explore the <a href="/equations/C1_simple_harmonic_motion.html">C.1 simple harmonic motion equations</a>, <a href="/phys_pages/x0_uncertainty.html">uncertainty calculator</a> or <a href="/physics_calculators.html">all physics calculators</a>.</p>
+        </div>
+    </section>
+    <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+</div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>
