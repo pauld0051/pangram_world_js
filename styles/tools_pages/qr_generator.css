@@ -1,0 +1,69 @@
+/* QR code generator. Shared typography, navigation, footer and background are in main.css. */
+#qrPage .qr-page { max-width: 1180px; }
+
+#qrPage .qr-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #111827, #2b3c52);
+    color: #fff;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 .65rem 1.5rem #18263c22;
+}
+
+#qrPage .qr-icon {
+    flex: 0 0 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4d58d;
+    border-radius: 1rem;
+    color: #f4d58d;
+    background: #ffffff0d;
+}
+
+#qrPage .qr-kicker { color: #f4d58d; font-size: .88rem; font-weight: 700; margin-bottom: .45rem; }
+#qrPage .qr-hero h1 { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 700; margin-bottom: .65rem; }
+#qrPage .qr-hero p { max-width: 760px; }
+#qrPage .qr-badge { display: inline-block; font-size: .85rem; color: #fff; background: #ffffff18; padding: .4rem .7rem; border: 1px solid #ffffff36; border-radius: .5rem; }
+
+#qrPage .qr-panel {
+    background: #fff;
+    border: 1px solid #d5dce5;
+    border-radius: 1rem;
+    box-shadow: 0 .45rem 1.3rem #18263c12;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    min-width: 0;
+}
+
+#qrPage .qr-panel h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 1.2rem; }
+#qrPage .qr-panel h3 { font-size: 1.08rem; font-weight: 700; }
+#qrPage .qr-icon .material-symbols-outlined { font-size: 46px; }
+#qrPage .form-label { font-weight: 700; font-size: .95rem; }
+#qrPage .qr-panel input, #qrPage .qr-panel textarea, #qrPage .qr-panel select { min-width: 0; }
+#qrPage .qr-colours { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+#qrPage .qr-colours .form-control-color { width: 100%; min-width: 100px; height: 42px; cursor: pointer; }
+#qrPage .qr-check { display: flex; gap: .55rem; align-items: center; }
+#qrPage .qr-help { color: #526174; font-size: .9rem; line-height: 1.55; margin-top: .55rem; }
+#qrPage .qr-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+#qrPage .qr-actions .btn { flex: 1 1 110px; padding: .65rem .85rem; font-weight: 700; white-space: normal; }
+#qrPage .qr-primary { background: #ffdd57; color: #212529; border: 1px solid #b89a27; }
+#qrPage .qr-primary:hover, #qrPage .qr-primary:focus-visible { background: #fcca46; border-color: #947a1d; }
+#qrPage .qr-primary:disabled { background: #f2e7ba; color: #5a5440; border-color: #c9c1a6; }
+#qrPage .qr-secondary { color: #263c55; background: #fff; border: 1px solid #aeb8c6; }
+#qrPage .qr-secondary:hover { color: #263c55; background: #eef2f6; border-color: #73869e; }
+#qrPage .qr-stage { display: grid; place-items: center; min-height: 300px; padding: 1rem; border: 1px solid #d5dce5; border-radius: .75rem; background: #f2f5f9; text-align: center; }
+#qrPage .qr-stage img { display: block; width: min(100%, 400px); height: auto; margin: auto; }
+#qrPage .qr-stage p { color: #526174; margin: 0; }
+#qrPage .qr-status { font-weight: 700; color: #263c55; margin: 1rem 0 .4rem; overflow-wrap: anywhere; }
+#qrPage .qr-status[data-error="true"] { color: #8a1d21; }
+#qrPage [hidden] { display: none !important; }
+#qrPage :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+#qrPage .qr-panel h3 { margin-top: 1.15rem; }
+@media (max-width: 575px) {
+    #qrPage .qr-hero { align-items: flex-start; flex-direction: column; }
+    #qrPage .qr-icon { flex-basis: auto; width: 62px; height: 62px; }
+    #qrPage .qr-stage { min-height: 220px; }
+}

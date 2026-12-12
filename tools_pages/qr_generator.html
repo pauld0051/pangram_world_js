@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free QR Code Generator | Permanent Static QR Codes | Pangram-World</title>
+    <meta name="description" content="Create free, permanent static QR codes for websites, Wi-Fi, text, contacts and more. Custom colours, logos and PNG or SVG downloads. No account or redirect.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/qr_generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free QR Code Generator | Permanent Static QR Codes | Pangram-World">
+    <meta property="og:description" content="Create free, permanent static QR codes for websites, Wi-Fi, text, contacts and more. Custom colours, logos and PNG or SVG downloads. No account or redirect.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/qr_generator.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free QR Code Generator | Permanent Static QR Codes | Pangram-World">
+    <meta name="twitter:description" content="Create free, permanent static QR codes for websites, Wi-Fi, text, contacts and more. Custom colours, logos and PNG or SVG downloads. No account or redirect.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/qr_generator.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/vendor/qrcode.js"></script>
+    <script defer src="../scripts/vendor/jsQR.js"></script>
+    <script defer src="../scripts/tools/qr_generator.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/qr_generator.html#application",
+    "name": "Free QR Code Generator",
+    "url": "https://www.pangram-world.com/tools_pages/qr_generator.html",
+    "description": "Create free, permanent static QR codes for websites, Wi-Fi, text, contacts and more. Custom colours, logos and PNG or SVG downloads. No account or redirect.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and a modern browser.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "Permanent static QR codes",
+        "Website, text, Wi-Fi, email, phone, SMS, vCard, location and calendar codes",
+        "Custom colours, styles, logos and captions",
+        "PNG and SVG downloads",
+        "Local encoding and image scan verification"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="qrPage">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4 qr-page">
+                <section class="qr-hero">
+                    <div class="qr-icon" aria-hidden="true"><span class="material-symbols-outlined">qr_code_2</span></div>
+                    <div>
+                        <p class="qr-kicker">Pangram-World · Free online tools</p>
+                        <h1>Free QR Code Generator</h1>
+                        <p>Make permanent QR codes for websites, books, worksheets, Wi-Fi and more. Customise the design and download a PNG or SVG without an account.</p>
+                        <span class="qr-badge">Static codes · No expiry from Pangram-World · No redirects</span>
+                    </div>
+                </section>
+                <noscript><p class="alert alert-warning">JavaScript is required to create QR codes on your device.</p></noscript>
+                <div class="row g-4 align-items-start">
+                    <div class="col-12 col-lg-6">
+                        <section class="qr-panel" aria-labelledby="qr-settings-title">
+                            <h2 id="qr-settings-title">1. Choose what to encode</h2>
+<div class="mb-3"><label class="form-label" for="qr-type">QR code type</label><select class="form-select" id="qr-type"><option value="url">Website / URL</option><option value="text">Plain text</option><option value="wifi">Wi-Fi network</option><option value="email">Email</option><option value="phone">Telephone</option><option value="sms">SMS</option><option value="contact">Contact card (vCard)</option><option value="geo">Location</option><option value="event">Calendar event</option></select></div><div data-qr-fields="url"><div class="mb-3"><label class="form-label" for="qr-url">Website address</label><input id="qr-url" type="text" class="form-control" placeholder="https://www.example.com" autocomplete="off" inputmode="url"></div></div>
+<div data-qr-fields="text" hidden><div class="mb-3"><label class="form-label" for="qr-text">Text to encode</label><textarea id="qr-text" class="form-control" rows="5" autocomplete="off" spellcheck="false" placeholder="Type or paste your text"></textarea></div></div>
+<div data-qr-fields="wifi" hidden><div class="mb-3"><label class="form-label" for="qr-ssid">Network name (SSID)</label><input id="qr-ssid" type="text" class="form-control" placeholder="My Wi-Fi" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-security">Security</label><select class="form-select" id="qr-security"><option value="WPA">WPA / WPA2 / WPA3 (where supported)</option><option value="WEP">WEP</option><option value="nopass">Open network (no password)</option></select></div><div class="mb-3"><label class="form-label" for="qr-password">Wi-Fi password</label><input id="qr-password" type="password" class="form-control" placeholder="" autocomplete="off" ></div><label class="qr-check"><input class="form-check-input" id="qr-hidden" type="checkbox"> Hidden network</label><p class="qr-help">Anyone scanning or decoding this QR code can read the Wi-Fi credentials.</p></div>
+<div data-qr-fields="email" hidden><div class="mb-3"><label class="form-label" for="qr-email">Email address</label><input id="qr-email" type="email" class="form-control" placeholder="name@example.com" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-subject">Subject (optional)</label><input id="qr-subject" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-body">Message (optional)</label><textarea id="qr-body" class="form-control" rows="3" autocomplete="off" spellcheck="false" placeholder=""></textarea></div></div>
+<div data-qr-fields="phone" hidden><div class="mb-3"><label class="form-label" for="qr-phone">Telephone number</label><input id="qr-phone" type="tel" class="form-control" placeholder="+46 70 123 45 67" autocomplete="off" ></div></div>
+<div data-qr-fields="sms" hidden><div class="mb-3"><label class="form-label" for="qr-sms-phone">Telephone number</label><input id="qr-sms-phone" type="tel" class="form-control" placeholder="+46 70 123 45 67" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-sms-body">Message (optional)</label><textarea id="qr-sms-body" class="form-control" rows="3" autocomplete="off" spellcheck="false" placeholder=""></textarea></div></div>
+<div data-qr-fields="contact" hidden><div class="mb-3"><label class="form-label" for="qr-first">Given name</label><input id="qr-first" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-last">Family name</label><input id="qr-last" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-org">Organisation (optional)</label><input id="qr-org" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-contact-phone">Telephone (optional)</label><input id="qr-contact-phone" type="tel" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-contact-email">Email (optional)</label><input id="qr-contact-email" type="email" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-contact-url">Website (optional)</label><input id="qr-contact-url" type="text" class="form-control" placeholder="https://example.com" autocomplete="off" ></div></div>
+<div data-qr-fields="geo" hidden><div class="mb-3"><label class="form-label" for="qr-lat">Latitude (decimal degrees)</label><input id="qr-lat" type="text" class="form-control" placeholder="59.3293" autocomplete="off" inputmode="decimal"></div><div class="mb-3"><label class="form-label" for="qr-lon">Longitude (decimal degrees)</label><input id="qr-lon" type="text" class="form-control" placeholder="18.0686" autocomplete="off" inputmode="decimal"></div></div>
+<div data-qr-fields="event" hidden><div class="mb-3"><label class="form-label" for="qr-event-title">Event title</label><input id="qr-event-title" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-start">Start (your device’s local time)</label><input id="qr-start" type="datetime-local" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-end">End (your device’s local time)</label><input id="qr-end" type="datetime-local" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-location">Location (optional)</label><input id="qr-location" type="text" class="form-control" placeholder="" autocomplete="off" ></div><div class="mb-3"><label class="form-label" for="qr-event-description">Description (optional)</label><textarea id="qr-event-description" class="form-control" rows="3" autocomplete="off" spellcheck="false" placeholder=""></textarea></div><p class="qr-help">The event is encoded in UTC using your device’s time zone. Calendar importing depends on the scanning app.</p></div>
+                            <hr>
+                            <h2>2. Customise your QR code</h2>
+                            <div class="qr-colours mb-3">
+                                <div><label class="form-label" for="qr-fg">Foreground</label><input class="form-control form-control-color" id="qr-fg" type="color" value="#000000"></div>
+                                <div><label class="form-label" for="qr-bg">Background</label><input class="form-control form-control-color" id="qr-bg" type="color" value="#ffffff"></div>
+                            </div>
+                            <div class="row g-3"><div class="col-sm-6"><div class="mb-3"><label class="form-label" for="qr-style">Module style</label><select class="form-select" id="qr-style"><option value="square">Classic squares</option><option value="round">Rounded squares</option><option value="dot">Dots</option></select></div></div><div class="col-sm-6"><div class="mb-3"><label class="form-label" for="qr-ecc">Error correction</label><select class="form-select" id="qr-ecc"><option value="L">L · about 7%</option><option value="M" selected>M · about 15%</option><option value="Q">Q · about 25%</option><option value="H">H · about 30%</option></select></div></div></div>
+                            <div class="row g-3"><div class="col-sm-6"><div class="mb-3"><label class="form-label" for="qr-size">QR square size (pixels)</label><select class="form-select" id="qr-size"><option value="256">256 × 256</option><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option><option value="4096">4096 × 4096</option></select></div></div><div class="col-sm-6"><div class="mb-3"><label class="form-label" for="qr-logo">Centre logo</label><select class="form-select" id="qr-logo"><option value="none">No logo</option><option value="brand">Pangram-World</option><option value="upload">Upload your own</option></select></div></div></div>
+                            <div id="qr-upload-wrap" hidden><label class="form-label" for="qr-upload">Logo image (PNG, JPG or WebP; up to 5 MB)</label><input class="form-control" type="file" id="qr-upload" accept="image/png,image/jpeg,image/webp"><p class="qr-help">Your image is processed locally and embedded into the exported file.</p></div>
+                            <p class="qr-help">Logos automatically use error correction H. High contrast and simple designs scan most reliably.</p>
+<div class="mb-3"><label class="form-label" for="qr-caption-mode">Caption below QR code</label><select class="form-select" id="qr-caption-mode"><option value="none">None</option><option value="brand">Pangram-World</option><option value="custom">Custom text</option></select></div><div id="qr-caption-wrap" hidden><div class="mb-3"><label class="form-label" for="qr-caption">Caption</label><input id="qr-caption" type="text" class="form-control" placeholder="Scan me" autocomplete="off" maxlength="60"></div></div>
+                            <div class="qr-actions"><button class="btn qr-primary" id="qr-generate" type="button">Generate QR code</button><button class="btn qr-secondary" id="qr-reset" type="button">Reset</button></div>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <section class="qr-panel qr-preview-panel" aria-labelledby="qr-preview-title">
+                            <h2 id="qr-preview-title">3. Preview and download</h2>
+                            <div class="qr-stage"><p id="qr-placeholder">Enter your content to create a QR code.</p><img id="qr-preview" alt="Generated QR code" hidden></div>
+                            <p id="qr-status" class="qr-status" role="status" aria-live="polite">Ready to generate.</p>
+                            <p id="qr-info" class="qr-help"></p>
+                            <div class="qr-actions"><button class="btn qr-primary" id="qr-png" type="button" disabled><span class="material-symbols-outlined" aria-hidden="true">download</span> PNG</button><button class="btn qr-primary" id="qr-svg" type="button" disabled><span class="material-symbols-outlined" aria-hidden="true">download</span> SVG</button><button class="btn qr-secondary" id="qr-copy" type="button" disabled>Copy image</button></div>
+                            <p id="qr-copy-status" class="qr-help" role="status" aria-live="polite"></p>
+                            <p class="qr-help mb-0">PNG is ideal for slides, worksheets and everyday use. SVG remains sharp at any print size. Scan the downloaded code with a real phone before printing or publishing it.</p>
+                        </section>
+                    </div>
+                </div>
+                <section class="qr-panel mt-4" data-book-ad-after aria-labelledby="qr-permanent">
+                    <h2 id="qr-permanent">Do static QR codes expire?</h2>
+                    <p>No expiry date is built into a static QR code. The data is encoded directly in the pattern, not stored by the generator. Even if Pangram-World disappears, a saved QR code can still be read. A website QR code will only open its intended destination while that address remains available. Static codes cannot be edited after printing.</p>
+                    <p class="mb-0">Every code created here is free to download. There is no Pangram-World redirect, subscription, scan counter or account required.</p>
+                </section>
+                <section class="qr-panel mt-4" aria-labelledby="qr-faq">
+                    <h2 id="qr-faq">Frequently asked questions</h2>
+                    <h3>Can I add a logo or change the colours?</h3><p>Yes. Choose your own colours, select the Pangram-World logo, upload a local image, or add a caption. Logos and unusual styles reduce the margin for scanning errors. The generator checks the rendered image locally before enabling downloads, but always test it on real devices.</p>
+                    <h3>How should I print QR codes in a book or worksheet?</h3><p>Use an SVG where your publishing software supports it, or a high-resolution PNG. Preserve the blank four-module border, use a dark foreground on a light background, and test a printed sample at its intended size.</p>
+                    <h3>What does error correction mean?</h3><p>QR codes contain redundant data that can help recover information if a code is damaged. Higher levels can make codes denser; they do not guarantee that a logo or a particular percentage of physical damage will remain readable.</p>
+                    <h3>Is my information private?</h3><p>Encoding, image processing and scan verification happen in your browser. This tool does not send its inputs or generated QR codes to a server, set its own cookies, or record scans. The site uses shared navigation, local book promotions and external font requests; hosting services may log ordinary page visits. Anyone with a copy of a QR code can decode its contents, so do not encode secrets unless you intend to share them.</p>
+                    <h3>Can a QR code open a Wi-Fi network or calendar event?</h3><p>Many phone cameras recognise Wi-Fi, contact, email, telephone and SMS formats. Calendar events and locations may require a compatible scanning app. Plain text does not need internet access to be decoded.</p>
+                    <p class="qr-help mb-0">Encoding: <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="noopener noreferrer" target="_blank">qrcode-generator (MIT)</a>. Verification: <a href="https://github.com/cozmo/jsQR" rel="noopener noreferrer" target="_blank">jsQR (Apache-2.0)</a>. Related: <a href="/tools_pages/password_generator.html">Password and Passphrase Generator</a> · <a href="/tools_pages/latex_generator.html">LaTeX Renderer</a> · <a href="/tools.html">All tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>

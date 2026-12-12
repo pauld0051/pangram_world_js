@@ -297,3 +297,17 @@
         padding: 1.25rem;
     }
 }
+
+/* ========================================
+   Home page card and button alignment
+   ======================================== */
+
+.quick-start-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.quick-start-card .station-button {
+    margin-top: auto;
+}
