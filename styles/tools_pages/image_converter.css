@@ -1,0 +1,77 @@
+/* Image converter. Shared typography, navigation, footer and background are in main.css. */
+#imagePage .ic-page { max-width: 1180px; }
+
+#imagePage .ic-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #111827, #2b3c52);
+    color: #fff;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 .65rem 1.5rem #18263c22;
+}
+
+#imagePage .ic-icon {
+    flex: 0 0 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4d58d;
+    border-radius: 1rem;
+    color: #f4d58d;
+    background: #ffffff0d;
+}
+
+#imagePage .ic-kicker { color: #f4d58d; font-size: .88rem; font-weight: 700; margin-bottom: .45rem; }
+#imagePage .ic-hero h1 { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 700; margin-bottom: .65rem; }
+#imagePage .ic-hero p { max-width: 760px; }
+#imagePage .ic-badge { display: inline-block; font-size: .85rem; color: #fff; background: #ffffff18; padding: .4rem .7rem; border: 1px solid #ffffff36; border-radius: .5rem; }
+
+#imagePage .ic-panel {
+    background: #fff;
+    border: 1px solid #d5dce5;
+    border-radius: 1rem;
+    box-shadow: 0 .45rem 1.3rem #18263c12;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    min-width: 0;
+}
+
+#imagePage .ic-panel h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 1.2rem; }
+#imagePage .ic-panel h3 { font-size: 1.08rem; font-weight: 700; }
+#imagePage .ic-icon .material-symbols-outlined { font-size: 46px; }
+#imagePage .form-label { font-weight: 700; font-size: .95rem; }
+#imagePage .ic-panel input, #imagePage .ic-panel textarea, #imagePage .ic-panel select { min-width: 0; }
+#imagePage .ic-check { display: flex; gap: .55rem; align-items: center; }
+#imagePage .ic-help { color: #526174; font-size: .9rem; line-height: 1.55; margin-top: .55rem; }
+#imagePage .ic-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+#imagePage .ic-actions .btn { flex: 1 1 110px; padding: .65rem .85rem; font-weight: 700; white-space: normal; }
+#imagePage .ic-primary { background: #ffdd57; color: #212529; border: 1px solid #b89a27; }
+#imagePage .ic-primary:hover, #imagePage .ic-primary:focus-visible { background: #fcca46; border-color: #947a1d; }
+#imagePage .ic-primary:disabled { background: #f2e7ba; color: #5a5440; border-color: #c9c1a6; }
+#imagePage .ic-secondary { color: #263c55; background: #fff; border: 1px solid #aeb8c6; }
+#imagePage .ic-secondary:hover { color: #263c55; background: #eef2f6; border-color: #73869e; }
+#imagePage .ic-status { font-weight: 700; color: #263c55; margin: 1rem 0 .4rem; overflow-wrap: anywhere; }
+#imagePage .ic-status[data-error="true"] { color: #8a1d21; }
+#imagePage [hidden] { display: none !important; }
+#imagePage :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+#imagePage .ic-panel h3 { margin-top: 1.15rem; }
+@media (max-width: 575px) {
+    #imagePage .ic-hero { align-items: flex-start; flex-direction: column; }
+    #imagePage .ic-icon { flex-basis: auto; width: 62px; height: 62px; }
+}
+
+#imagePage .ic-panel { display: flex; flex-direction: column; }
+#imagePage .ic-drop { display: grid; gap: .55rem; padding: 1rem; border: 2px dashed #aeb8c6; border-radius: .75rem; background: #f5f7fa; }
+#imagePage .ic-drop > .material-symbols-outlined { font-size: 32px; color: #263c55; }
+#imagePage .ic-drop .form-label { margin-bottom: 0; }
+#imagePage .ic-drop.is-over { border-color: #185bb1; background: #e7effb; }
+#imagePage .ic-preview { display: grid; place-items: center; padding: 1rem; min-height: 100px; border: 1px solid #d5dce5; border-radius: .75rem; overflow: hidden; background: repeating-conic-gradient(#e3e7ed 0% 25%, #fff 0% 50%) 0 0 / 20px 20px; }
+#imagePage .ic-preview img, #imagePage .ic-preview canvas { display: block; max-width: 100%; max-height: 320px; width: auto; height: auto; object-fit: contain; }
+#imagePage .ic-result-stage { min-height: 300px; }
+#imagePage #ic-placeholder { background: #fff; padding: .6rem .8rem; border-radius: .4rem; margin: 0; text-align: center; }
+#imagePage .ic-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem 1rem; padding: 1rem; background: #f2f5f9; border: 1px solid #d5dce5; border-radius: .75rem; font-size: .94rem; }
+#imagePage .ic-stats dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+#imagePage .ic-help { overflow-wrap: anywhere; }
+@media (max-width: 575px) { #imagePage .ic-result-stage { min-height: 220px; } }

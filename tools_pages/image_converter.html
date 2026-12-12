@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free Image Converter &amp; Resizer | PNG, JPG, WebP | Pangram-World</title>
+    <meta name="description" content="Convert PNG, JPG (JPEG) and WebP images online for free. Resize photos, adjust compression, preserve transparency and compare file sizes locally in your browser.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/image_converter.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Image Converter &amp; Resizer | PNG, JPG, WebP | Pangram-World">
+    <meta property="og:description" content="Convert PNG, JPG (JPEG) and WebP images online for free. Resize photos, adjust compression, preserve transparency and compare file sizes locally in your browser.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/image_converter.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Image Converter &amp; Resizer | PNG, JPG, WebP | Pangram-World">
+    <meta name="twitter:description" content="Convert PNG, JPG (JPEG) and WebP images online for free. Resize photos, adjust compression, preserve transparency and compare file sizes locally in your browser.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/image_converter.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/image_converter.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/image_converter.html#application",
+    "name": "Free Image Converter and Resizer",
+    "url": "https://www.pangram-world.com/tools_pages/image_converter.html",
+    "description": "Convert PNG, JPG (JPEG) and WebP images online for free. Resize photos, adjust compression, preserve transparency and compare file sizes locally in your browser.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with JavaScript and Canvas support.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "PNG, JPEG and WebP conversion",
+        "Image resizing with aspect ratio lock",
+        "JPEG and WebP quality controls",
+        "Transparency preservation and JPEG background colour",
+        "Local image processing and file size comparison"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="imagePage">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4 ic-page">
+                <section class="ic-hero">
+                    <div class="ic-icon" aria-hidden="true"><span class="material-symbols-outlined">image</span></div>
+                    <div>
+                        <p class="ic-kicker">Pangram-World · Free online tools</p>
+                        <h1>Image Converter, Resizer &amp; Compressor</h1>
+                        <p>Convert PNG, JPG and WebP images, resize them and reduce file sizes directly on your device.</p>
+                        <span class="ic-badge">Local processing · No image uploads · No account</span>
+                    </div>
+                </section>
+                <noscript><p class="alert alert-warning">JavaScript is required to convert images locally.</p></noscript>
+                <div class="row g-4 align-items-stretch" data-book-ad-after>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <section class="ic-panel w-100" aria-labelledby="ic-settings-title">
+                            <h2 id="ic-settings-title">1. Choose an image</h2>
+                            <div id="ic-drop" class="ic-drop mb-3">
+                                <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                                <label for="ic-file" class="form-label">Choose a PNG, JPG or WebP file</label>
+                                <input id="ic-file" class="form-control" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+                                <p class="ic-help mb-0">Or drag a single image here. Maximum 50 MB and 40 megapixels (decoded).</p>
+                            </div>
+                            <div class="ic-preview" id="ic-original-wrap" hidden>
+                                <canvas id="ic-original" role="img" aria-label="Original image preview"></canvas>
+                            </div>
+                            <p id="ic-source-info" class="ic-help" aria-live="polite">No image selected.</p>
+                            <h2 class="mt-4">2. Conversion settings</h2>
+                            <fieldset id="ic-settings" disabled>
+                                <label class="form-label" for="ic-format">Output format</label>
+                                <select class="form-select mb-3" id="ic-format">
+                                    <option value="image/webp" selected>WebP (web and smaller files)</option>
+                                    <option value="image/png">PNG (lossless, supports transparency)</option>
+                                    <option value="image/jpeg">JPG / JPEG (photos)</option>
+                                </select>
+                                <div id="ic-quality-wrap" class="mb-3">
+                                    <label for="ic-quality" class="form-label">Quality: <output id="ic-quality-label" for="ic-quality">85%</output></label>
+                                    <input type="range" class="form-range" id="ic-quality" min="1" max="100" value="85" step="1">
+                                    <p class="ic-help mb-0">Lower quality usually reduces file size. 100% is not necessarily lossless.</p>
+                                </div>
+                                <div id="ic-background-wrap" class="mb-3" hidden>
+                                    <label class="form-label" for="ic-background">JPEG background colour</label>
+                                    <input class="form-control form-control-color" type="color" id="ic-background" value="#ffffff">
+                                    <p class="ic-help mb-0">JPEG cannot store transparency. Transparent areas are filled with this colour.</p>
+                                </div>
+                                <div class="row g-3 mb-2">
+                                    <div class="col-6"><label class="form-label" for="ic-width">Width (px)</label><input id="ic-width" type="number" class="form-control" min="1" max="8192" step="1" inputmode="numeric"></div>
+                                    <div class="col-6"><label class="form-label" for="ic-height">Height (px)</label><input id="ic-height" type="number" class="form-control" min="1" max="8192" step="1" inputmode="numeric"></div>
+                                </div>
+                                <label class="ic-check mb-2"><input class="form-check-input" id="ic-lock" type="checkbox" checked> Keep original aspect ratio</label>
+                                <p class="ic-help">Up to 8192 px on either side and 16 megapixels total. Unlocking the ratio may stretch the image.</p>
+                                <button class="btn ic-secondary mb-3" type="button" id="ic-original-size">Reset dimensions</button>
+                                <p class="ic-help" id="ic-format-note">WebP is useful for websites and supports transparency.</p>
+                            </fieldset>
+                            <div class="ic-actions mt-auto">
+                                <button class="btn ic-primary" type="button" id="ic-convert" disabled>Convert image</button>
+                                <button class="btn ic-secondary" type="button" id="ic-clear">Clear image</button>
+                            </div>
+                            <p id="ic-status" class="ic-status" role="status" aria-live="polite">Choose an image to begin.</p>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <section class="ic-panel w-100" aria-labelledby="ic-result-title">
+                            <h2 id="ic-result-title">3. Preview and download</h2>
+                            <div class="ic-preview ic-result-stage">
+                                <p id="ic-placeholder">Your converted image will appear here.</p>
+                                <img id="ic-preview" alt="Converted image preview" hidden>
+                            </div>
+                            <div class="ic-actions mt-3">
+                                <button type="button" class="btn ic-primary" id="ic-download" disabled>Download converted image</button>
+                            </div>
+                            <p id="ic-download-status" class="ic-help mb-0" role="status"></p>
+                            <dl class="ic-stats mt-3">
+                                <dt>Original file size</dt><dd id="ic-before">Not selected</dd>
+                                <dt>Converted file size</dt><dd id="ic-after">Not converted</dd>
+                                <dt>Size difference</dt><dd id="ic-savings">Not converted</dd>
+                                <dt>Output dimensions</dt><dd id="ic-dimensions">Not converted</dd>
+                                <dt>Output format</dt><dd id="ic-output-format">Not converted</dd>
+                            </dl>
+                            <p class="ic-help">Compare the actual encoded file sizes, not an estimate. Conversion can sometimes produce a larger file.</p>
+                        </section>
+                    </div>
+                </div>
+                <section class="ic-panel mt-4" aria-labelledby="ic-about">
+                    <h2 id="ic-about">Free PNG, JPG and WebP image conversion</h2>
+                    <p>Use this image converter to prepare photos, illustrations, book covers, website images and teaching resources. Choose a local image, select a format, adjust the dimensions or compression quality, convert and download a new file. Your original file is not modified.</p>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h3>Which image format should I choose?</h3>
+                            <p><strong>PNG</strong> uses lossless compression and supports transparent backgrounds. It is often useful for diagrams, screenshots and text.</p>
+                            <p><strong>JPG (JPEG)</strong> uses lossy compression and is widely compatible for photographs. It does not support transparency.</p>
+                            <p><strong>WebP</strong> supports transparency and can offer smaller files at comparable visual quality. It is useful for web pages and online publishing.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>How do I reduce an image's file size?</h3>
+                            <p>Try WebP or JPG, reduce the quality setting or choose smaller pixel dimensions. Compare the resulting file size and preview before downloading. PNG has no lossy quality slider here.</p>
+                            <h3>Can I keep a transparent background?</h3>
+                            <p>Yes, choose PNG or WebP. The chequered preview indicates transparent areas. For JPG, choose the background colour you want instead.</p>
+                        </div>
+                    </div>
+                    <h3>Are my images uploaded?</h3>
+                    <p>No. The converter reads the file using your browser's image decoding and Canvas APIs. The image is not sent to Pangram-World or another conversion service. The website itself may make ordinary requests for page assets, fonts and book promotions.</p>
+                    <h3>What happens to metadata and animations?</h3>
+                    <p>This tool creates a new raster image from decoded pixels, rather than copying the original metadata. It is not a dedicated metadata anonymisation tool. Animated PNG and WebP files produce a single still image. Original print resolution, colour profiles and animation are not preserved as original file data. For professional printing, verify colour and resolution separately.</p>
+                    <p class="mb-0">Related tools: <a href="/tools_pages/qr_generator.html">QR Code Generator</a> · <a href="/tools_pages/latex_generator.html">LaTeX Renderer</a> · <a href="/tools.html">All tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>
