@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/classroom_audio.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -77,20 +78,20 @@
     <div id="header-container"></div>
     <main id="soundMeterPage" class="audio-tool">
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 au-page">
-                <section class="au-hero">
-                    <div class="au-icon" aria-hidden="true"><span class="material-symbols-outlined">graphic_eq</span></div>
-                    <div>
-                        <p class="au-kicker">Pangram-World · Free classroom tools</p>
+            <div class="container my-4 au-page" id="pw-tool-shell">
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">graphic_eq</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free classroom tools</p>
                         <h1>Free Online Decibel Meter &amp; Sound Analyser</h1>
-                        <p>Measure sound in real time, investigate frequencies and collect numerical data for your physics experiments.</p>
-                        <span class="au-badge">Local microphone analysis · Optional calibration · CSV export</span>
+                        <p class="pw-tool-description">Measure sound in real time, investigate frequencies and collect numerical data for your physics experiments.</p>
+                        <p class="pw-tool-badge">Local microphone analysis · Optional calibration · CSV export</p>
                     </div>
-                </section>
+                </header>
                 <noscript><p class="alert alert-warning">JavaScript is required to use this tool.</p></noscript>
                 <div class="row g-4 align-items-stretch" data-book-ad-after>
                     <div class="col-12 col-lg-5 d-flex">
-                        <section class="au-panel w-100" aria-labelledby="dm-settings-title">
+                        <section class="au-panel w-100 pw-tool-panel" aria-labelledby="dm-settings-title">
                             <h2 id="dm-settings-title">1. Microphone &amp; measurements</h2>
                             <label class="form-label" for="dm-device">Microphone</label>
                             <select class="form-select mb-2" id="dm-device"><option value="">Default microphone</option></select>
@@ -136,7 +137,7 @@
                         </section>
                     </div>
                     <div class="col-12 col-lg-7 d-flex">
-                        <section class="au-panel w-100" aria-labelledby="dm-live-title">
+                        <section class="au-panel w-100 pw-tool-panel" aria-labelledby="dm-live-title">
                             <h2 id="dm-live-title">Live sound level</h2>
                             <div class="au-reading">
                                 <div id="dm-level" class="au-number">—</div>
@@ -162,7 +163,7 @@
                         </section>
                     </div>
                 </div>
-                <section class="au-panel mt-4" aria-labelledby="dm-about">
+                <section class="au-panel mt-4 pw-tool-panel" aria-labelledby="dm-about">
                     <h2 id="dm-about">How to use the online decibel meter</h2>
                     <p>Allow microphone access on HTTPS or localhost, then measure relative sound levels or export sampled readings for a physics experiment. Compare the sound level at different distances from a steady source, investigate acoustic attenuation, or explore frequency and harmonics. Stop the microphone when finished. Switching away from this tab stops the session and releases the microphone.</p>
                     <h3>What is the difference between dBFS, dB SPL and dBA?</h3>

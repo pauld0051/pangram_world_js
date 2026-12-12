@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/qr_generator.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -79,20 +80,20 @@
     <div id="header-container"></div>
     <main id="qrPage">
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 qr-page">
-                <section class="qr-hero">
-                    <div class="qr-icon" aria-hidden="true"><span class="material-symbols-outlined">qr_code_2</span></div>
-                    <div>
-                        <p class="qr-kicker">Pangram-World · Free online tools</p>
+            <div class="container my-4 qr-page" id="pw-tool-shell">
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">qr_code_2</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free online tools</p>
                         <h1>Free QR Code Generator</h1>
-                        <p>Make permanent QR codes for websites, books, worksheets, Wi-Fi and more. Customise the design and download a PNG or SVG without an account.</p>
-                        <span class="qr-badge">Static codes · No expiry from Pangram-World · No redirects</span>
+                        <p class="pw-tool-description">Make permanent QR codes for websites, books, worksheets, Wi-Fi and more. Customise the design and download a PNG or SVG without an account.</p>
+                        <p class="pw-tool-badge">Static codes · No expiry from Pangram-World · No redirects</p>
                     </div>
-                </section>
+                </header>
                 <noscript><p class="alert alert-warning">JavaScript is required to create QR codes on your device.</p></noscript>
                 <div class="row g-4 align-items-start">
                     <div class="col-12 col-lg-6">
-                        <section class="qr-panel" aria-labelledby="qr-settings-title">
+                        <section class="qr-panel pw-tool-panel" aria-labelledby="qr-settings-title">
                             <h2 id="qr-settings-title">1. Choose what to encode</h2>
 <div class="mb-3"><label class="form-label" for="qr-type">QR code type</label><select class="form-select" id="qr-type"><option value="url">Website / URL</option><option value="text">Plain text</option><option value="wifi">Wi-Fi network</option><option value="email">Email</option><option value="phone">Telephone</option><option value="sms">SMS</option><option value="contact">Contact card (vCard)</option><option value="geo">Location</option><option value="event">Calendar event</option></select></div><div data-qr-fields="url"><div class="mb-3"><label class="form-label" for="qr-url">Website address</label><input id="qr-url" type="text" class="form-control" placeholder="https://www.example.com" autocomplete="off" inputmode="url"></div></div>
 <div data-qr-fields="text" hidden><div class="mb-3"><label class="form-label" for="qr-text">Text to encode</label><textarea id="qr-text" class="form-control" rows="5" autocomplete="off" spellcheck="false" placeholder="Type or paste your text"></textarea></div></div>
@@ -118,7 +119,7 @@
                         </section>
                     </div>
                     <div class="col-12 col-lg-6">
-                        <section class="qr-panel qr-preview-panel" aria-labelledby="qr-preview-title">
+                        <section class="qr-panel qr-preview-panel pw-tool-panel" aria-labelledby="qr-preview-title">
                             <h2 id="qr-preview-title">3. Preview and download</h2>
                             <div class="qr-stage"><p id="qr-placeholder">Enter your content to create a QR code.</p><img id="qr-preview" alt="Generated QR code" hidden></div>
                             <p id="qr-status" class="qr-status" role="status" aria-live="polite">Ready to generate.</p>
@@ -129,12 +130,12 @@
                         </section>
                     </div>
                 </div>
-                <section class="qr-panel mt-4" data-book-ad-after aria-labelledby="qr-permanent">
+                <section class="qr-panel mt-4 pw-tool-panel" data-book-ad-after aria-labelledby="qr-permanent">
                     <h2 id="qr-permanent">Do static QR codes expire?</h2>
                     <p>No expiry date is built into a static QR code. The data is encoded directly in the pattern, not stored by the generator. Even if Pangram-World disappears, a saved QR code can still be read. A website QR code will only open its intended destination while that address remains available. Static codes cannot be edited after printing.</p>
                     <p class="mb-0">Every code created here is free to download. There is no Pangram-World redirect, subscription, scan counter or account required.</p>
                 </section>
-                <section class="qr-panel mt-4" aria-labelledby="qr-faq">
+                <section class="qr-panel mt-4 pw-tool-panel" aria-labelledby="qr-faq">
                     <h2 id="qr-faq">Frequently asked questions</h2>
                     <h3>Can I add a logo or change the colours?</h3><p>Yes. Choose your own colours, select the Pangram-World logo, upload a local image, or add a caption. Logos and unusual styles reduce the margin for scanning errors. The generator checks the rendered image locally before enabling downloads, but always test it on real devices.</p>
                     <h3>How should I print QR codes in a book or worksheet?</h3><p>Use an SVG where your publishing software supports it, or a high-resolution PNG. Preserve the blank four-module border, use a dark foreground on a light background, and test a printed sample at its intended size.</p>

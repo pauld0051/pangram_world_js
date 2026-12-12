@@ -1,0 +1,330 @@
+/* Classroom timer display. Shared cards and typography: classroom_audio.css. */
+#classroomTimerPage .ct-time-inputs,
+#classroomTimerPage .ct-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+#classroomTimerPage .ct-presets .btn {
+    padding: .55rem .25rem;
+    font-size: .9rem;
+}
+
+#classroomTimerPage .ct-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+#classroomTimerPage .ct-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+#classroomTimerPage .ct-top h2 {
+    margin: 0;
+}
+
+#classroomTimerPage .ct-top .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+#classroomTimerPage .ct-face {
+    background: #101a2b;
+    border: 1px solid #29394e;
+    border-radius: .9rem;
+    color: #f7fafc;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(.85rem, 3vw, 2rem);
+    min-height: 270px;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+#classroomTimerPage .ct-activity {
+    color: #f4d58d;
+    font-size: clamp(1.05rem, 2.8vw, 1.8rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    margin: 0 0 .45rem;
+}
+
+#classroomTimerPage .ct-direction {
+    font-weight: 700;
+    letter-spacing: .12em;
+    font-size: .85rem;
+    text-transform: uppercase;
+    color: #d1dce9;
+    margin: 0 0 .8rem;
+}
+
+#classroomTimerPage .ct-digits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) .35fr repeat(2, minmax(0, 1fr)) .35fr repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 800px;
+    align-items: center;
+    font-size: clamp(1.8rem, 8vw, 5rem);
+    font-size: clamp(1.5rem, 15cqi, 8rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+#classroomTimerPage .ct-digits b {
+    font-weight: 400;
+    color: #a7b7c9;
+}
+
+#classroomTimerPage .ct-units {
+    color: #bcc9d8;
+    font-size: .82rem;
+    margin: .6rem 0 1rem;
+}
+
+#classroomTimerPage .ct-face progress {
+    display: block;
+    width: min(100%, 550px);
+    height: .65rem;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    appearance: none;
+    background: #3a4b60;
+    accent-color: #f4d58d;
+}
+
+#classroomTimerPage .ct-face progress::-webkit-progress-bar {
+    background: #3a4b60;
+}
+
+#classroomTimerPage .ct-face progress::-webkit-progress-value {
+    background: #f4d58d;
+}
+
+#classroomTimerPage .ct-face progress::-moz-progress-bar {
+    background: #f4d58d;
+}
+
+#classroomTimerPage .ct-finished {
+    font-size: clamp(1.3rem, 4vw, 2.1rem);
+    font-weight: 700;
+    color: #f4d58d;
+    margin: 0 0 1rem;
+}
+
+#classroomTimerPage .ct-face[data-state="finished"] {
+    border: 2px solid #f4d58d;
+}
+
+#classroomTimerPage .ct-dial {
+    width: min(62%, 230px);
+    margin: 0 auto .5rem;
+}
+
+#classroomTimerPage .ct-dial svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#classroomTimerPage .ct-dial-bg {
+    fill: #18273b;
+}
+
+#classroomTimerPage .ct-ring-track {
+    stroke: #41536a;
+}
+
+#classroomTimerPage .ct-ring {
+    stroke: #f4d58d;
+}
+
+#classroomTimerPage .ct-ticks {
+    stroke: #aebed0;
+}
+
+#classroomTimerPage .ct-dial-labels {
+    fill: #f3f6fa;
+    font-family: Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#classroomTimerPage .ct-hand {
+    stroke: #f4d58d;
+}
+
+#classroomTimerPage .ct-hub {
+    fill: #f4d58d;
+}
+
+#classroomTimerPage .ct-dial-note {
+    font-size: .8rem;
+    color: #c3cfde;
+    margin: .65rem 0 0;
+}
+
+#classroomTimerPage .ct-face[data-style="analogue"] .ct-digits {
+    max-width: 340px;
+    font-size: clamp(1.5rem, 8cqi, 3rem);
+}
+
+/* Nixie-inspired neon blue glass tubes */
+#classroomTimerPage .ct-face[data-style="nixie"] {
+    background: #070d18;
+    border-color: #203d60;
+}
+
+#classroomTimerPage .ct-face[data-style="nixie"] .ct-digits {
+    gap: .035em;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(1.45rem, 13cqi, 7rem);
+}
+
+#classroomTimerPage .ct-face[data-style="nixie"] .ct-digits span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: .59;
+    padding-bottom: .07em;
+
+    color: #a6eaff;
+    text-shadow:
+        0 0 .04em #ffffff,
+        0 0 .09em #00bfff,
+        0 0 .18em #0088ff,
+        0 0 .30em #0055ff99;
+
+    background:
+        linear-gradient(90deg, #ffffff15, transparent 20%, #123a6022 70%, #ffffff12),
+        repeating-linear-gradient(90deg, transparent 0 5px, #8acfff0b 5px 6px),
+        #091727;
+
+    border: 1px solid #42698c;
+    border-bottom: .12em solid #233d59;
+    border-radius: 45% 45% 15% 15% / 23% 23% 8% 8%;
+
+    box-shadow:
+        inset 0 0 .14em #0009,
+        inset 0 0 .25em #0088ff22,
+        0 .05em .12em #0006;
+}
+
+#classroomTimerPage .ct-face[data-style="nixie"] .ct-digits b {
+    color: #a6eaff;
+    text-shadow: 0 0 .13em #00bfff;
+}
+
+#classroomTimerPage .ct-face[data-style="nixie"] .ct-direction,
+#classroomTimerPage .ct-face[data-style="nixie"] .ct-units {
+    color: #b4cde5;
+}
+
+#classroomTimerPage .ct-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+#classroomTimerPage #screen-wake-lock[aria-pressed="true"] {
+    background: #ffdd57;
+    color: #212529;
+    border-color: #b89a27;
+}
+
+#classroomTimerPage .ct-panel:fullscreen {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: clamp(.65rem, 2vw, 1.5rem);
+    overflow: auto;
+    background: #fff;
+}
+
+#classroomTimerPage .ct-panel:fullscreen .ct-face {
+    min-height: 180px;
+}
+
+#classroomTimerPage .ct-panel:fullscreen .ct-digits {
+    max-width: 1000px;
+    font-size: clamp(1.5rem, min(15cqi, 25vh), 12rem);
+}
+
+#classroomTimerPage .ct-panel:fullscreen .ct-face[data-style="nixie"] .ct-digits {
+    font-size: clamp(1.4rem, min(13cqi, 20vh), 8rem);
+    max-width: 830px;
+}
+
+#classroomTimerPage .ct-panel:fullscreen .ct-face[data-style="analogue"] .ct-dial {
+    width: min(55%, 38vh, 360px);
+}
+
+#classroomTimerPage .ct-panel:fullscreen .ct-face[data-style="analogue"] .ct-digits {
+    font-size: clamp(1.5rem, 8cqi, 3rem);
+    max-width: 340px;
+}
+
+@media (max-width: 575px) {
+    #classroomTimerPage .ct-time-inputs .form-label {
+        font-size: .8rem;
+    }
+
+    #classroomTimerPage .ct-time-inputs input {
+        padding-left: .35rem;
+        padding-right: .25rem;
+    }
+
+    #classroomTimerPage .ct-face {
+        min-height: 220px;
+    }
+}
+
+/* Reserve icon space even while the icon font is loading. */
+#classroomTimerPage .ct-top .material-symbols-outlined,
+#classroomTimerPage .ct-wake .material-symbols-outlined {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    overflow: hidden;
+}
+
+#classroomTimerPage #screen-wake-lock {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Keep the classroom display independently proportioned */
+@media (min-width: 992px) {
+    #classroomTimerPage .ct-panel:not(:fullscreen) {
+        align-self: flex-start;
+    }
+
+    #classroomTimerPage .ct-panel:not(:fullscreen) .ct-face {
+        min-height: 420px;
+        flex: 0 0 auto;
+    }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free Classroom Timer &amp; Stopwatch | Pangram-World</title>
+    <meta name="description" content="Free online classroom timer and stopwatch. Count down or up with digital, analogue and Nixie-style displays, full-screen mode, selectable alarm sounds, adjustable volume and screen wake lock.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/classroom_timer.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Classroom Timer &amp; Stopwatch | Pangram-World">
+    <meta property="og:description" content="Free online classroom timer and stopwatch. Count down or up with digital, analogue and Nixie-style displays, full-screen mode, selectable alarm sounds, adjustable volume and screen wake lock.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/classroom_timer.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Classroom Timer &amp; Stopwatch | Pangram-World">
+    <meta name="twitter:description" content="Free online classroom timer and stopwatch. Count down or up with digital, analogue and Nixie-style displays, full-screen mode, selectable alarm sounds, adjustable volume and screen wake lock.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/classroom_audio.css">
+    <link rel="stylesheet" href="../styles/tools_pages/classroom_timer.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/classroom_timer.js"></script>
+    <script defer src="../scripts/tools/screen_wake_lock.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/classroom_timer.html#application",
+    "name": "Free Classroom Timer & Stopwatch",
+    "url": "https://www.pangram-world.com/tools_pages/classroom_timer.html",
+    "description": "Free online classroom timer and stopwatch. Count down or up with digital, analogue and Nixie-style displays, full-screen mode, selectable alarm sounds, adjustable volume and screen wake lock.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with JavaScript. Fullscreen, sound and wake lock depend on device support.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "Countdown timer and count-up stopwatch",
+        "Digital, analogue and Nixie-inspired displays",
+        "Classroom presets and custom durations",
+        "Start, pause, resume and reset",
+        "Selectable chime or electronic alarm, adjustable volume, full-screen display and screen wake lock"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="classroomTimerPage" class="audio-tool">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4 au-page" id="pw-tool-shell">
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">timer</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free classroom tools</p>
+                        <h1>Free Classroom Timer &amp; Stopwatch</h1>
+                        <p class="pw-tool-description">Count down to the end of an activity or count up to measure elapsed time. Choose a digital, analogue or vintage Nixie-style clock.</p>
+                        <p class="pw-tool-badge">Three clock styles · Full-screen display · Chime or alarm</p>
+                    </div>
+                </header>
+                <noscript><p class="alert alert-warning">JavaScript is required to run the timer.</p></noscript>
+                <div class="row g-4 align-items-stretch" data-book-ad-after>
+                    <div class="col-12 col-lg-4 d-flex">
+                        <section class="au-panel w-100 pw-tool-panel" aria-labelledby="ct-settings-title">
+                            <h2 id="ct-settings-title">Timer settings</h2>
+                            <label class="form-label" for="ct-mode">Timer mode</label>
+                            <select class="form-select mb-3" id="ct-mode">
+                                <option value="down">Countdown</option>
+                                <option value="up">Count-up / stopwatch</option>
+                            </select>
+                            <fieldset id="ct-duration" class="mb-3">
+                                <legend class="au-legend">Set countdown duration</legend>
+                                <div class="ct-time-inputs">
+                                    <div><label class="form-label" for="ct-hours">Hours</label><input class="form-control" id="ct-hours" type="number" min="0" max="99" step="1" value="0" inputmode="numeric"></div>
+                                    <div><label class="form-label" for="ct-minutes">Minutes</label><input class="form-control" id="ct-minutes" type="number" min="0" max="59" step="1" value="5" inputmode="numeric"></div>
+                                    <div><label class="form-label" for="ct-seconds">Seconds</label><input class="form-control" id="ct-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></div>
+                                </div>
+                                <p class="au-help mb-2">Quick presets (minutes)</p>
+                                <div class="ct-presets">
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="1">1 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="3">3 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="5">5 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="10">10 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="15">15 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="20">20 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="30">30 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="45">45 min</button>
+                                    <button class="btn au-secondary" type="button" data-ct-minutes="60">60 min</button>
+                                </div>
+                            </fieldset>
+                            <label class="form-label" for="ct-style">Clock style</label>
+                            <select class="form-select mb-3" id="ct-style">
+                                <option value="digital">Digital</option>
+                                <option value="analogue">Analogue dial</option>
+                                <option value="nixie">Nixie tubes (retro)</option>
+                            </select>
+                            <label class="form-label" for="ct-label">Activity label (optional)</label>
+                            <input class="form-control mb-3" type="text" id="ct-label" maxlength="80" placeholder="e.g. Independent reading">
+                            <fieldset id="ct-chime-wrap" class="mb-3">
+                                <legend class="au-legend">Completion sound</legend>
+                                <label class="au-check mb-3"><input type="checkbox" class="form-check-input" id="ct-chime" checked> Play a sound when time is up</label>
+                                <div id="ct-sound-options">
+                                    <label class="form-label" for="ct-sound">Alert sound</label>
+                                    <select class="form-select mb-3" id="ct-sound">
+                                        <option value="chime">Three-note chime (repeated)</option>
+                                        <option value="alarm">Electronic alarm (repeated beeps)</option>
+                                    </select>
+                                    <label class="form-label d-flex justify-content-between gap-2" for="ct-volume"><span>Alert volume</span><output id="ct-volume-label" for="ct-volume">50%</output></label>
+                                    <input class="form-range" type="range" id="ct-volume" min="0" max="100" step="1" value="50" aria-describedby="ct-volume-help">
+                                    <p class="au-help" id="ct-volume-help">0% is silent; 100% is the maximum tool volume (50% digital peak amplitude). Start with low device volume, especially with headphones.</p>
+                                    <button class="btn au-secondary w-100" type="button" id="ct-preview-sound" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">volume_up</span> <span id="ct-preview-text">Test sound</span></button>
+                                    <p class="au-help mb-0" id="ct-sound-status" role="status">Test the selected sound before starting.</p>
+                                </div>
+                            </fieldset>
+                            <p class="au-help mb-0">Sound depends on your device volume and browser. Reset before changing the duration of a running or paused timer.</p>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-8 d-flex">
+                        <section class="au-panel w-100 ct-panel pw-tool-panel" id="ct-stage" aria-labelledby="ct-display-title">
+                            <div class="ct-top"><h2 id="ct-display-title">Classroom display</h2><button class="btn au-secondary" type="button" id="ct-fullscreen" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">fullscreen</span> <span id="ct-fullscreen-text">Full screen</span></button></div>
+                            <div class="ct-face" id="ct-face" data-style="digital" data-state="ready">
+                                <p id="ct-activity" class="ct-activity" hidden></p>
+                                <p id="ct-direction" class="ct-direction">Time remaining</p>
+                                <div id="ct-dial" class="ct-dial" hidden aria-hidden="true">
+                                    <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="120" cy="120" r="116" class="ct-dial-bg"/>
+                                        <circle cx="120" cy="120" r="109" class="ct-ring-track" fill="none" stroke-width="6"/>
+                                        <circle id="ct-ring" cx="120" cy="120" r="109" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 120 120)" class="ct-ring" fill="none" stroke-width="6"/>
+                                        <g class="ct-ticks">
+                                        <line x1="120.00" y1="28.00" x2="120.00" y2="17.00" stroke-width="2.6" />
+                                        <line x1="130.14" y1="23.53" x2="130.77" y2="17.56" stroke-width="1" />
+                                        <line x1="140.17" y1="25.12" x2="141.41" y2="19.25" stroke-width="1" />
+                                        <line x1="149.97" y1="27.75" x2="151.83" y2="22.04" stroke-width="1" />
+                                        <line x1="159.45" y1="31.39" x2="161.89" y2="25.90" stroke-width="1" />
+                                        <line x1="166.00" y1="40.33" x2="171.50" y2="30.80" stroke-width="2.6" />
+                                        <line x1="177.02" y1="41.53" x2="180.54" y2="36.67" stroke-width="1" />
+                                        <line x1="184.91" y1="47.91" x2="188.92" y2="43.46" stroke-width="1" />
+                                        <line x1="192.09" y1="55.09" x2="196.54" y2="51.08" stroke-width="1" />
+                                        <line x1="198.47" y1="62.98" x2="203.33" y2="59.46" stroke-width="1" />
+                                        <line x1="199.67" y1="74.00" x2="209.20" y2="68.50" stroke-width="2.6" />
+                                        <line x1="208.61" y1="80.55" x2="214.10" y2="78.11" stroke-width="1" />
+                                        <line x1="212.25" y1="90.03" x2="217.96" y2="88.17" stroke-width="1" />
+                                        <line x1="214.88" y1="99.83" x2="220.75" y2="98.59" stroke-width="1" />
+                                        <line x1="216.47" y1="109.86" x2="222.44" y2="109.23" stroke-width="1" />
+                                        <line x1="212.00" y1="120.00" x2="223.00" y2="120.00" stroke-width="2.6" />
+                                        <line x1="216.47" y1="130.14" x2="222.44" y2="130.77" stroke-width="1" />
+                                        <line x1="214.88" y1="140.17" x2="220.75" y2="141.41" stroke-width="1" />
+                                        <line x1="212.25" y1="149.97" x2="217.96" y2="151.83" stroke-width="1" />
+                                        <line x1="208.61" y1="159.45" x2="214.10" y2="161.89" stroke-width="1" />
+                                        <line x1="199.67" y1="166.00" x2="209.20" y2="171.50" stroke-width="2.6" />
+                                        <line x1="198.47" y1="177.02" x2="203.33" y2="180.54" stroke-width="1" />
+                                        <line x1="192.09" y1="184.91" x2="196.54" y2="188.92" stroke-width="1" />
+                                        <line x1="184.91" y1="192.09" x2="188.92" y2="196.54" stroke-width="1" />
+                                        <line x1="177.02" y1="198.47" x2="180.54" y2="203.33" stroke-width="1" />
+                                        <line x1="166.00" y1="199.67" x2="171.50" y2="209.20" stroke-width="2.6" />
+                                        <line x1="159.45" y1="208.61" x2="161.89" y2="214.10" stroke-width="1" />
+                                        <line x1="149.97" y1="212.25" x2="151.83" y2="217.96" stroke-width="1" />
+                                        <line x1="140.17" y1="214.88" x2="141.41" y2="220.75" stroke-width="1" />
+                                        <line x1="130.14" y1="216.47" x2="130.77" y2="222.44" stroke-width="1" />
+                                        <line x1="120.00" y1="212.00" x2="120.00" y2="223.00" stroke-width="2.6" />
+                                        <line x1="109.86" y1="216.47" x2="109.23" y2="222.44" stroke-width="1" />
+                                        <line x1="99.83" y1="214.88" x2="98.59" y2="220.75" stroke-width="1" />
+                                        <line x1="90.03" y1="212.25" x2="88.17" y2="217.96" stroke-width="1" />
+                                        <line x1="80.55" y1="208.61" x2="78.11" y2="214.10" stroke-width="1" />
+                                        <line x1="74.00" y1="199.67" x2="68.50" y2="209.20" stroke-width="2.6" />
+                                        <line x1="62.98" y1="198.47" x2="59.46" y2="203.33" stroke-width="1" />
+                                        <line x1="55.09" y1="192.09" x2="51.08" y2="196.54" stroke-width="1" />
+                                        <line x1="47.91" y1="184.91" x2="43.46" y2="188.92" stroke-width="1" />
+                                        <line x1="41.53" y1="177.02" x2="36.67" y2="180.54" stroke-width="1" />
+                                        <line x1="40.33" y1="166.00" x2="30.80" y2="171.50" stroke-width="2.6" />
+                                        <line x1="31.39" y1="159.45" x2="25.90" y2="161.89" stroke-width="1" />
+                                        <line x1="27.75" y1="149.97" x2="22.04" y2="151.83" stroke-width="1" />
+                                        <line x1="25.12" y1="140.17" x2="19.25" y2="141.41" stroke-width="1" />
+                                        <line x1="23.53" y1="130.14" x2="17.56" y2="130.77" stroke-width="1" />
+                                        <line x1="28.00" y1="120.00" x2="17.00" y2="120.00" stroke-width="2.6" />
+                                        <line x1="23.53" y1="109.86" x2="17.56" y2="109.23" stroke-width="1" />
+                                        <line x1="25.12" y1="99.83" x2="19.25" y2="98.59" stroke-width="1" />
+                                        <line x1="27.75" y1="90.03" x2="22.04" y2="88.17" stroke-width="1" />
+                                        <line x1="31.39" y1="80.55" x2="25.90" y2="78.11" stroke-width="1" />
+                                        <line x1="40.33" y1="74.00" x2="30.80" y2="68.50" stroke-width="2.6" />
+                                        <line x1="41.53" y1="62.98" x2="36.67" y2="59.46" stroke-width="1" />
+                                        <line x1="47.91" y1="55.09" x2="43.46" y2="51.08" stroke-width="1" />
+                                        <line x1="55.09" y1="47.91" x2="51.08" y2="43.46" stroke-width="1" />
+                                        <line x1="62.98" y1="41.53" x2="59.46" y2="36.67" stroke-width="1" />
+                                        <line x1="74.00" y1="40.33" x2="68.50" y2="30.80" stroke-width="2.6" />
+                                        <line x1="80.55" y1="31.39" x2="78.11" y2="25.90" stroke-width="1" />
+                                        <line x1="90.03" y1="27.75" x2="88.17" y2="22.04" stroke-width="1" />
+                                        <line x1="99.83" y1="25.12" x2="98.59" y2="19.25" stroke-width="1" />
+                                        <line x1="109.86" y1="23.53" x2="109.23" y2="17.56" stroke-width="1" />
+                                        </g>
+                                        <g class="ct-dial-labels" text-anchor="middle" dominant-baseline="central"><text x="120" y="34">60</text><text x="206" y="120">15</text><text x="120" y="206">30</text><text x="34" y="120">45</text></g>
+                                        <line id="ct-hand" x1="120" y1="120" x2="120" y2="45" class="ct-hand" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="120" cy="120" r="5" class="ct-hub"/>
+                                    </svg>
+                                </div>
+                                <div class="ct-digits" id="ct-digits" aria-hidden="true"><span>0</span><span>0</span><b>:</b><span>0</span><span>5</span><b>:</b><span>0</span><span>0</span></div>
+                                <div class="ct-sr-only" role="timer" aria-live="off" id="ct-accessible-time">00:05:00</div>
+                                <p class="ct-units" id="ct-units">Hours : minutes : seconds</p>
+                                <p id="ct-finished" class="ct-finished" hidden>Time is up!</p>
+                                <progress id="ct-progress" max="1" value="0" aria-label="Countdown progress"></progress>
+                                <p id="ct-dial-note" class="ct-dial-note" hidden>Hand: seconds remaining in the current minute. Outer ring: fraction of total time remaining.</p>
+                            </div>
+                            <div class="au-actions mt-3">
+                                <button class="btn au-primary" type="button" id="ct-start">Start</button>
+                                <button class="btn au-secondary" type="button" id="ct-pause" disabled>Pause</button>
+                                <button class="btn au-secondary" type="button" id="ct-reset">Reset</button>
+                                <button class="btn au-secondary" type="button" id="ct-stop-sound" hidden>Stop sound</button>
+                            </div>
+                            <p class="au-status" id="ct-status" role="status">Ready. Set a duration and press Start.</p>
+                            <div class="ct-wake mt-2">
+                                <button class="btn au-secondary d-inline-flex align-items-center gap-2" type="button" id="screen-wake-lock" aria-pressed="false" aria-describedby="screen-wake-status" disabled><span class="material-symbols-outlined" aria-hidden="true">screen_lock_portrait</span> Keep screen awake</button>
+                                <p class="au-help mb-0" id="screen-wake-status" role="status">Screen wake lock is off.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <section class="au-panel mt-4 pw-tool-panel" aria-labelledby="ct-about">
+                    <h2 id="ct-about">How to use the free online classroom timer</h2>
+                    <p>Select Countdown for timed classroom activities, revision sessions, quizzes or group work. Choose a preset or enter a custom duration up to 99 hours, 59 minutes and 59 seconds. Press Start, Pause to take a break, or Reset to return to the original duration. Use full screen for a projector or interactive whiteboard where supported.</p>
+                    <h3>Can I use it as an online stopwatch?</h3>
+                    <p>Yes. Choose Count-up / stopwatch to measure elapsed time from zero. Pause and resume without losing the elapsed time. Both modes show whole seconds and stop at their respective limits. This is a classroom timer, not a precision laboratory stopwatch.</p>
+                    <h3>What is a Nixie clock?</h3>
+                    <p>Nixie tubes are gas-discharge numerical displays with warm glowing digits. Our retro clock is a CSS recreation inspired by the look of these tubes, not a photograph or a physical tube display. Switch styles without interrupting the timer. The analogue dial shows seconds, with a circular indicator for countdown progress.</p>
+                    <h3>Can I change the countdown alarm sound and volume?</h3>
+                    <p>Yes. Choose a repeated three-note chime or an electronic alarm, adjust the alert volume and select Test sound to hear your choice. Both sounds are synthesised locally using the Web Audio API; no audio downloads or microphone access are required. Turn off the completion sound for silent assessments. The visual Time is up message is always shown when the countdown ends.</p>
+                    <h3>Will the timer keep running in another tab?</h3>
+                    <p>The timer calculates elapsed time from timestamps rather than counting screen updates, so normal browser throttling does not accumulate tick errors. Background tabs, sleeping devices and browser audio policies can delay the display or completion sound. Keep the page visible for important timed activities and enable Keep screen awake on supported devices. Do not rely on the timer for critical alarms.</p>
+                    <h3>Is the classroom timer free and private?</h3>
+                    <p>Yes. No registration is required. The timer runs in your browser without sending timer settings or activity labels to a server. It does not record audio or access your microphone. Normal site assets and book promotions load as on other Pangram-World pages.</p>
+                    <p class="mb-0">Related tools: <a href="/tools_pages/decibel_meter.html">Decibel meter and sound analyser</a> · <a href="/tools_pages/signal_generator.html">Signal and tone generator</a> · <a href="/tools.html#classroom-tools">All classroom tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/latex_generator.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -49,24 +50,22 @@
 
     <main>
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 latex-page">
+            <div class="container my-4 latex-page" id="pw-tool-shell">
 
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <div class="latex-hero text-center">
-                            <h1 class="latex-page-title">LaTeX Equation PNG Generator</h1>
-                            <p class="latex-page-subtitle">
-                                Render clean equation images from LaTeX, choose a transparent or white background,
-                                and export the result as a PNG.
-                            </p>
-                        </div>
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">function</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free online tools</p>
+                        <h1>LaTeX Equation PNG Generator</h1>
+                        <p class="pw-tool-description">Render clean equation images from LaTeX, choose a transparent or white background, and export the result as a PNG.</p>
+                        <p class="pw-tool-badge">PNG export · Transparent backgrounds · Adjustable image size</p>
                     </div>
-                </div>
+                </header>
 
                 <div class="row g-4 align-items-stretch">
 
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style latex-panel w-100">
+                        <section class="form-font-style latex-panel w-100 pw-tool-panel">
                             <h2 class="latex-panel-title">Enter your equation</h2>
 
                             <div class="mb-3">
@@ -168,7 +167,7 @@ v = d/t" aria-label="LaTeX equation input" spellcheck="false"></textarea>
                     </div>
 
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style latex-panel w-100">
+                        <section class="form-font-style latex-panel w-100 pw-tool-panel">
                             <h2 class="latex-panel-title">Preview and output</h2>
 
                             <div class="mb-3">
@@ -213,8 +212,8 @@ v = d/t" aria-label="LaTeX equation input" spellcheck="false"></textarea>
 
                 <div class="row mt-4">
                     <div class="col-12">
-                        <section class="form-font-style latex-info-panel">
-                            <h3 class="latex-info-title">What this tool does</h3>
+                        <section class="form-font-style latex-info-panel pw-tool-panel">
+                            <h2 class="latex-info-title">What this tool does</h2>
                             <p>
                                 This page is designed for rendering equation snippets as PNG images. It is not a full
                                 LaTeX editor and it does not aim to replace Overleaf or a full document workflow.

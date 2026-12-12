@@ -1,0 +1,123 @@
+/* Pangram-World: shared headings for tools and classroom tools.
+   Load after the page-specific stylesheet. Keep tool behaviour and layout in
+   the individual stylesheets; use this component for all new tool headings. */
+#pw-tool-shell {
+    max-width: 1180px;
+}
+
+#pw-tool-shell .pw-tool-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    margin: 0 0 1.5rem;
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #111827, #2b3c52);
+    color: #fff;
+    box-shadow: 0 .65rem 1.5rem #18263c22;
+    text-align: left;
+    font-family: Roboto, sans-serif;
+}
+
+#pw-tool-shell .pw-tool-icon {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4d58d;
+    border-radius: 1rem;
+    color: #f4d58d;
+    background: #ffffff0d;
+}
+
+#pw-tool-shell .pw-tool-icon .material-symbols-outlined {
+    font-size: 46px;
+    line-height: 1;
+}
+
+#pw-tool-shell .pw-tool-intro { min-width: 0; }
+
+#pw-tool-shell .pw-tool-kicker {
+    margin: 0 0 .45rem;
+    color: #f4d58d;
+    font-size: .88rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#pw-tool-shell .pw-tool-hero h1 {
+    margin: 0 0 .65rem;
+    color: #fff;
+    font-size: clamp(1.85rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+#pw-tool-shell .pw-tool-description {
+    margin: 0 0 .9rem;
+    max-width: 760px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+#pw-tool-shell .pw-tool-badge {
+    display: inline-block;
+    margin: 0;
+    padding: .4rem .7rem;
+    border: 1px solid #ffffff36;
+    border-radius: .5rem;
+    background: #ffffff18;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Same typography and alignment for headings inside the tool panels.
+   Preserve card dimensions, controls, plots and full-screen clock styling. */
+#pw-tool-shell .pw-tool-panel h2 {
+    font-family: Roboto, sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1f2937;
+    text-align: left;
+    margin: 0 0 1.2rem;
+}
+
+#pw-tool-shell .pw-tool-panel h3 {
+    font-family: Roboto, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1f2937;
+    text-align: left;
+}
+
+/* Preserve Bootstrap's intentional spacing between sections. */
+#pw-tool-shell .pw-tool-panel h2.mt-4 { margin-top: 1.5rem; }
+#pw-tool-shell .pw-tool-panel .ct-top h2 { margin: 0; }
+
+@media (max-width: 575px) {
+    #pw-tool-shell .pw-tool-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .9rem;
+        padding: 1.25rem;
+    }
+    #pw-tool-shell .pw-tool-icon {
+        flex: 0 0 auto;
+        width: 54px;
+        height: 54px;
+        border-radius: .75rem;
+    }
+    #pw-tool-shell .pw-tool-icon .material-symbols-outlined { font-size: 32px; }
+    #pw-tool-shell .pw-tool-hero h1 { font-size: clamp(1.65rem, 6vw, 1.95rem); }
+    #pw-tool-shell .pw-tool-panel h2 { font-size: 1.3rem; }
+}

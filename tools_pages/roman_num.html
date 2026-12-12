@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/roman_num.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -46,24 +47,22 @@
 
     <main>
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 roman-page">
+            <div class="container my-4 roman-page" id="pw-tool-shell">
 
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <div class="roman-hero text-center">
-                            <h1 class="roman-page-title">Roman Numeral Generator</h1>
-                            <p class="roman-page-subtitle">
-                                Convert standard Roman numerals to numbers, or whole numbers to Roman numerals, from a
-                                single input box.
-                            </p>
-                        </div>
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">calculate</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free online tools</p>
+                        <h1>Roman Numeral Generator</h1>
+                        <p class="pw-tool-description">Convert standard Roman numerals to numbers, or whole numbers to Roman numerals, from a single input box.</p>
+                        <p class="pw-tool-badge">Two-way conversion · Whole numbers from 1 to 3999</p>
                     </div>
-                </div>
+                </header>
 
                 <div class="row g-4 align-items-stretch">
 
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style roman-panel w-100">
+                        <section class="form-font-style roman-panel w-100 pw-tool-panel">
                             <h2 class="roman-panel-title">Enter a Roman numeral or number</h2>
 
                             <div class="mb-3">
@@ -94,7 +93,7 @@
                     </div>
 
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style roman-panel w-100">
+                        <section class="form-font-style roman-panel w-100 pw-tool-panel">
                             <h2 class="roman-panel-title">Result</h2>
 
                             <div class="mb-3">
@@ -136,8 +135,8 @@
 
                 <div class="row mt-4">
                     <div class="col-12">
-                        <section class="form-font-style roman-info-panel">
-                            <h3 class="roman-info-title">What this tool does</h3>
+                        <section class="form-font-style roman-info-panel pw-tool-panel">
+                            <h2 class="roman-info-title">What this tool does</h2>
                             <p>
                                 This converter auto-detects whether your input is a standard Roman numeral or a whole
                                 number, then fills in both outputs.

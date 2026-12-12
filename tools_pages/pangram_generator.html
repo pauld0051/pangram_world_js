@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/pangram_generator.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -45,15 +46,19 @@
     <div id="header-container"></div>
     <main id="pangramPage">
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 pangram-page">
-                <header class="pangram-hero text-center mb-4">
-                    <h1 class="pangram-page-title">Pangram Generator &amp; Checker</h1>
-                    <p class="pangram-page-subtitle">Create random combinations of English words containing every letter from A to Z. Choose a length, generate a pangram, or check your own text.</p>
-                    <p class="pangram-pool-size" id="pangramPoolSize">Loading English vocabulary…</p>
+            <div class="container my-4 pangram-page" id="pw-tool-shell">
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">abc</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free online tools</p>
+                        <h1>Pangram Generator &amp; Checker</h1>
+                        <p class="pw-tool-description">Create random combinations of English words containing every letter from A to Z. Choose a length, generate a pangram, or check your own text.</p>
+                        <p class="pw-tool-badge" id="pangramPoolSize">Loading English vocabulary…</p>
+                    </div>
                 </header>
                 <div class="row g-4 align-items-stretch" data-book-ad-after>
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style pangram-panel w-100" aria-labelledby="generatorHeading">
+                        <section class="form-font-style pangram-panel w-100 pw-tool-panel" aria-labelledby="generatorHeading">
                             <h2 class="pangram-panel-title" id="generatorHeading">Generate a pangram</h2>
                             <div class="mb-3">
                                 <label for="pangramLengthSelector" class="form-label">Number of words</label>
@@ -81,7 +86,7 @@
                         </section>
                     </div>
                     <div class="col-lg-6 d-flex">
-                        <section class="form-font-style pangram-panel w-100" aria-labelledby="checkerHeading">
+                        <section class="form-font-style pangram-panel w-100 pw-tool-panel" aria-labelledby="checkerHeading">
                             <h2 class="pangram-panel-title" id="checkerHeading">Check a pangram</h2>
                             <div class="mb-3">
                                 <label for="pangramCheckerInput" class="form-label">Enter or paste your text</label>
@@ -100,7 +105,7 @@
                         </section>
                     </div>
                 </div>
-                <section class="form-font-style pangram-info-panel mt-4" aria-labelledby="aboutPangrams">
+                <section class="form-font-style pangram-info-panel mt-4 pw-tool-panel" aria-labelledby="aboutPangrams">
                     <h2 id="aboutPangrams" class="pangram-info-title">What is a pangram?</h2>
                     <p>A pangram is a sentence or phrase that contains every letter of an alphabet at least once. The classic English example is <em>The quick brown fox jumps over the lazy dog.</em></p>
                     <p>Pangrams are useful for testing fonts and keyboard layouts, practising typing, and checking how every letter looks in a design. The generator combines random dictionary words using a letter index and validates all 26 English letters before presenting a result. Results are not necessarily grammatical. Choose an exact length from 8 to 15 words, or let the generator choose for you.</p>

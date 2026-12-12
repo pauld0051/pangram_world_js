@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/calculators.css">
     <link rel="stylesheet" href="../styles/tools_pages/image_converter.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet"
@@ -77,20 +78,20 @@
     <div id="header-container"></div>
     <main id="imagePage">
         <div class="outer-container mx-auto my-5">
-            <div class="container my-4 ic-page">
-                <section class="ic-hero">
-                    <div class="ic-icon" aria-hidden="true"><span class="material-symbols-outlined">image</span></div>
-                    <div>
-                        <p class="ic-kicker">Pangram-World · Free online tools</p>
+            <div class="container my-4 ic-page" id="pw-tool-shell">
+                <header class="pw-tool-hero">
+                    <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">image</span></div>
+                    <div class="pw-tool-intro">
+                        <p class="pw-tool-kicker">Pangram-World · Free online tools</p>
                         <h1>Image Converter, Resizer &amp; Compressor</h1>
-                        <p>Convert PNG, JPG and WebP images, resize them and reduce file sizes directly on your device.</p>
-                        <span class="ic-badge">Local processing · No image uploads · No account</span>
+                        <p class="pw-tool-description">Convert PNG, JPG and WebP images, resize them and reduce file sizes directly on your device.</p>
+                        <p class="pw-tool-badge">Local processing · No image uploads · No account</p>
                     </div>
-                </section>
+                </header>
                 <noscript><p class="alert alert-warning">JavaScript is required to convert images locally.</p></noscript>
                 <div class="row g-4 align-items-stretch" data-book-ad-after>
                     <div class="col-12 col-lg-6 d-flex">
-                        <section class="ic-panel w-100" aria-labelledby="ic-settings-title">
+                        <section class="ic-panel w-100 pw-tool-panel" aria-labelledby="ic-settings-title">
                             <h2 id="ic-settings-title">1. Choose an image</h2>
                             <div id="ic-drop" class="ic-drop mb-3">
                                 <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
@@ -137,7 +138,7 @@
                         </section>
                     </div>
                     <div class="col-12 col-lg-6 d-flex">
-                        <section class="ic-panel w-100" aria-labelledby="ic-result-title">
+                        <section class="ic-panel w-100 pw-tool-panel" aria-labelledby="ic-result-title">
                             <h2 id="ic-result-title">3. Preview and download</h2>
                             <div class="ic-preview ic-result-stage">
                                 <p id="ic-placeholder">Your converted image will appear here.</p>
@@ -158,7 +159,7 @@
                         </section>
                     </div>
                 </div>
-                <section class="ic-panel mt-4" aria-labelledby="ic-about">
+                <section class="ic-panel mt-4 pw-tool-panel" aria-labelledby="ic-about">
                     <h2 id="ic-about">Free PNG, JPG and WebP image conversion</h2>
                     <p>Use this image converter to prepare photos, illustrations, book covers, website images and teaching resources. Choose a local image, select a format, adjust the dimensions or compression quality, convert and download a new file. Your original file is not modified.</p>
                     <div class="row g-4">
