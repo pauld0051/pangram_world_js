@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free Online Signal &amp; Tone Generator | Pangram-World</title>
+    <meta name="description" content="Generate sine, square, triangle and sawtooth audio waves from 1 to 20,000 Hz. Explore two-tone beats, waveform graphs and frequency in your browser.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/signal_generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Online Signal &amp; Tone Generator | Pangram-World">
+    <meta property="og:description" content="Generate sine, square, triangle and sawtooth audio waves from 1 to 20,000 Hz. Explore two-tone beats, waveform graphs and frequency in your browser.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/signal_generator.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Signal &amp; Tone Generator | Pangram-World">
+    <meta name="twitter:description" content="Generate sine, square, triangle and sawtooth audio waves from 1 to 20,000 Hz. Explore two-tone beats, waveform graphs and frequency in your browser.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/classroom_audio.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/signal_generator.js"></script>
+    <script defer src="../scripts/tools/screen_wake_lock.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.pangram-world.com/tools_pages/signal_generator.html#application",
+    "name": "Free Online Signal & Tone Generator",
+    "url": "https://www.pangram-world.com/tools_pages/signal_generator.html",
+    "description": "Generate sine, square, triangle and sawtooth audio waves from 1 to 20,000 Hz. Explore two-tone beats, waveform graphs and frequency in your browser.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern browser with Web Audio API.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Pangram-World",
+        "url": "https://www.pangram-world.com/"
+    },
+    "featureList": [
+        "Sine, square, triangle and sawtooth waves",
+        "Adjustable frequencies from 1 to 20,000 Hz",
+        "Two independent equal-amplitude tones",
+        "Ideal waveform and beat envelope previews",
+        "Adjustable digital amplitude and timed playback"
+    ]
+}
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="signalGeneratorPage" class="audio-tool">
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-4 au-page">
+                <section class="au-hero">
+                    <div class="au-icon" aria-hidden="true"><span class="material-symbols-outlined">waves</span></div>
+                    <div>
+                        <p class="au-kicker">Pangram-World · Free classroom tools</p>
+                        <h1>Free Online Signal &amp; Tone Generator</h1>
+                        <p>Create audio signals for physics experiments. Explore waveforms, superposition and beats, with adjustable frequencies and amplitude.</p>
+                        <span class="au-badge">Four waveforms · Two independent tones · No microphone needed</span>
+                    </div>
+                </section>
+                <noscript><p class="alert alert-warning">JavaScript is required to use this tool.</p></noscript>
+                <div class="row g-4 align-items-stretch" data-book-ad-after>
+                    <div class="col-12 col-lg-5 d-flex">
+                        <section class="au-panel w-100" aria-labelledby="sg-controls">
+                            <h2 id="sg-controls">1. Choose your signal</h2>
+                            <label class="form-label" for="sg-wave1">Waveform</label>
+                            <select class="form-select mb-3" id="sg-wave1">
+                                <option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option>
+                            </select>
+                            <label class="form-label" for="sg-frequency1">Frequency (Hz)</label>
+                            <input class="form-control" id="sg-frequency1" type="number" min="1" max="20000" step="any" value="440" inputmode="decimal">
+                            <div class="au-actions au-presets mt-2 mb-3" aria-label="Frequency presets">
+                                <button class="btn au-secondary" type="button" data-sg-frequency="100">100 Hz</button>
+                                <button class="btn au-secondary" type="button" data-sg-frequency="256">256 Hz</button>
+                                <button class="btn au-secondary" type="button" data-sg-frequency="440">440 Hz</button>
+                                <button class="btn au-secondary" type="button" data-sg-frequency="1000">1 kHz</button>
+                            </div>
+                            <label class="au-check"><input class="form-check-input" id="sg-dual" type="checkbox"> Enable a second tone (superposition and beats)</label>
+                            <fieldset class="mt-3" id="sg-second" hidden>
+                                <legend class="au-legend">Second tone</legend>
+                                <label class="form-label" for="sg-wave2">Waveform</label>
+                                <select class="form-select mb-3" id="sg-wave2">
+                                    <option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option>
+                                </select>
+                                <label class="form-label" for="sg-frequency2">Frequency (Hz)</label>
+                                <input class="form-control" id="sg-frequency2" type="number" min="1" max="20000" step="any" value="444" inputmode="decimal">
+                                <p class="au-help">Both tones use equal amplitudes. Try 440 Hz and 444 Hz to hear approximately four beats per second.</p>
+                            </fieldset>
+                            <hr class="my-4">
+                            <h2>2. Playback</h2>
+                            <p class="au-warning">Turn your device volume down before playing. Prefer speakers to headphones. Keep sound comfortable; some waveforms and high frequencies can be unpleasant even at a low setting.</p>
+                            <label class="form-label" for="sg-volume">Digital amplitude: <output id="sg-volume-label">5%</output></label>
+                            <input class="form-range" type="range" id="sg-volume" min="0" max="25" step="1" value="5">
+                            <p class="au-help">Relative digital amplitude, not a measured sound level. The cap does not guarantee safe listening levels.</p>
+                            <label class="form-label" for="sg-duration">Playback duration</label>
+                            <select class="form-select mb-3" id="sg-duration">
+                                <option value="5">5 s</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option>
+                            </select>
+                            <div class="au-actions">
+                                <button class="btn au-primary" id="sg-start" type="button">Play signal</button>
+                                <button class="btn au-secondary" id="sg-stop" type="button" disabled>Stop</button>
+                            </div>
+                            <p class="au-status" id="sg-status" role="status">Ready. Sound plays only when you select Play signal.</p>
+                            <div class="mt-3">
+                                <button class="btn au-secondary d-inline-flex align-items-center gap-2" type="button"
+                                    id="screen-wake-lock" aria-pressed="false" aria-describedby="screen-wake-status" disabled>
+                                    <span class="material-symbols-outlined" aria-hidden="true">screen_lock_portrait</span>
+                                    Keep screen awake
+                                </button>
+                                <p class="au-help mb-0" id="screen-wake-status" role="status">Screen wake lock is off.</p>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-12 col-lg-7 d-flex">
+                        <section class="au-panel w-100" aria-labelledby="sg-preview-title">
+                            <h2 id="sg-preview-title">Waveform &amp; signal properties</h2>
+                            <div class="au-reading">
+                                <div class="au-number" id="sg-display">440 Hz</div>
+                                <div id="sg-playing">Not playing</div>
+                            </div>
+                            <dl class="au-stats mt-3">
+                                <dt>Period of tone 1</dt><dd id="sg-period1">—</dd>
+                                <dt>Period of tone 2</dt><dd id="sg-period2">—</dd>
+                                <dt>Frequency difference / beat frequency for two sine tones</dt><dd id="sg-beats">—</dd>
+                                <dt>Playback remaining</dt><dd id="sg-remaining">—</dd>
+                            </dl>
+                            <h3>Ideal waveform preview</h3>
+                            <canvas class="au-chart" id="sg-graph" width="800" height="290" role="img" aria-label="Calculated waveform versus time"></canvas>
+                            <p class="au-help" id="sg-graph-note">The graph represents the mathematical signal, not a measurement of the speaker output.</p>
+                            <div id="sg-envelope-wrap" hidden>
+                                <h3>Beat envelope (two sine tones)</h3>
+                                <canvas class="au-chart" id="sg-envelope" width="800" height="240" role="img" aria-label="Theoretical positive and negative beat amplitude envelope versus time"></canvas>
+                                <p class="au-help">The envelope shows how the amplitude of two equal sine waves varies over time. It is not a measured waveform.</p>
+                            </div>
+                            <p class="au-help mb-0">Use another device with the <a href="/tools_pages/decibel_meter.html">sound analyser</a> to measure the actual sound. Playback stops when this tab is hidden.</p>
+                        </section>
+                    </div>
+                </div>
+                <section class="au-panel mt-4" aria-labelledby="sg-about">
+                    <h2 id="sg-about">How to use the free online tone and signal generator</h2>
+                    <p>Choose a sine, square, triangle or sawtooth waveform and enter a frequency from 1 to 20,000 Hz. Adjust the digital amplitude, select a playback duration and press Play signal. You can change frequencies and waveforms while playing. Stop at any time. A second independent tone makes it easy to investigate superposition and beats.</p>
+                    <h3>What is the relationship between frequency and period?</h3>
+                    <p>Frequency is the number of cycles per second, measured in hertz. The period is the time for one cycle: T = 1/f. For two equal-amplitude sine waves of different frequencies, the beat frequency is the absolute difference between the two frequencies.</p>
+                    <h3>Which physics experiments can I do?</h3>
+                    <p>Investigate resonance, frequency and period, standing waves, harmonics and interference. Compare different waveforms using a microphone on another device. A sine wave is a single ideal frequency; the other waveforms contain harmonics. Speaker and microphone frequency responses can significantly alter the measured sound.</p>
+                    <h3>Can my speakers reproduce every frequency?</h3>
+                    <p>No. The Web Audio API generates a digital signal, not a guaranteed acoustic output. Very low or high frequencies may not be audible or reproduced accurately, and actual output depends on the device, sample rate, amplifier and speakers. The ideal graphs are normalised and do not show measured sound pressure or speaker volume.</p>
+                    <h3>Is microphone permission required?</h3>
+                    <p>No. This signal generator produces audio locally and does not access the microphone. No audio recording or upload is involved. Normal site assets and book promotions load as on other Pangram-World pages.</p>
+                    <p class="mb-0">Related tools: <a href="/tools_pages/decibel_meter.html">Live decibel meter and sound analyser</a> · <a href="/physics_equations.html">Physics equations</a> · <a href="/tools.html#classroom-tools">Classroom tools</a>.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>

@@ -484,6 +484,9 @@
     <loc>https://www.pangram-world.com/tools.html</loc>
   </url>
   <url>
+    <loc>https://www.pangram-world.com/tools_pages/decibel_meter.html</loc>
+  </url>
+  <url>
     <loc>https://www.pangram-world.com/tools_pages/image_converter.html</loc>
   </url>
   <url>
@@ -500,6 +503,9 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/tools_pages/roman_num.html</loc>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/tools_pages/signal_generator.html</loc>
   </url>
   <url>
     <loc>https://www.pangram-world.com/tools_pages/uuid_generator.html</loc>

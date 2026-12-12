@@ -1,0 +1,86 @@
+/* Classroom audio tools. Shared typography, navigation and footer are in main.css. */
+.audio-tool .au-page { max-width: 1180px; }
+
+.audio-tool .au-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #111827, #2b3c52);
+    color: #fff;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 .65rem 1.5rem #18263c22;
+}
+
+.audio-tool .au-icon {
+    flex: 0 0 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4d58d;
+    border-radius: 1rem;
+    color: #f4d58d;
+    background: #ffffff0d;
+}
+
+.audio-tool .au-kicker { color: #f4d58d; font-size: .88rem; font-weight: 700; margin-bottom: .45rem; }
+.audio-tool .au-hero h1 { font-size: clamp(1.85rem, 4vw, 3rem); font-weight: 700; margin-bottom: .65rem; }
+.audio-tool .au-hero p { max-width: 760px; }
+.audio-tool .au-badge { display: inline-block; font-size: .85rem; color: #fff; background: #ffffff18; padding: .4rem .7rem; border: 1px solid #ffffff36; border-radius: .5rem; }
+
+.audio-tool .au-panel {
+    background: #fff;
+    border: 1px solid #d5dce5;
+    border-radius: 1rem;
+    box-shadow: 0 .45rem 1.3rem #18263c12;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    min-width: 0;
+}
+
+.audio-tool .au-panel h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 1.2rem; }
+.audio-tool .au-panel h3 { font-size: 1.08rem; font-weight: 700; }
+.audio-tool .au-icon .material-symbols-outlined { font-size: 46px; }
+.audio-tool .form-label { font-weight: 700; font-size: .95rem; }
+.audio-tool .au-panel input, .audio-tool .au-panel textarea, .audio-tool .au-panel select { min-width: 0; }
+.audio-tool .au-check { display: flex; gap: .55rem; align-items: center; }
+.audio-tool .au-help { color: #526174; font-size: .9rem; line-height: 1.55; margin-top: .55rem; }
+.audio-tool .au-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.audio-tool .au-actions .btn { flex: 1 1 110px; padding: .65rem .85rem; font-weight: 700; white-space: normal; }
+.audio-tool .au-primary { background: #ffdd57; color: #212529; border: 1px solid #b89a27; }
+.audio-tool .au-primary:hover, .audio-tool .au-primary:focus-visible { background: #fcca46; border-color: #947a1d; }
+.audio-tool .au-primary:disabled { background: #f2e7ba; color: #5a5440; border-color: #c9c1a6; }
+.audio-tool .au-secondary { color: #263c55; background: #fff; border: 1px solid #aeb8c6; }
+.audio-tool .au-secondary:hover { color: #263c55; background: #eef2f6; border-color: #73869e; }
+.audio-tool .au-status { font-weight: 700; color: #263c55; margin: 1rem 0 .4rem; overflow-wrap: anywhere; }
+.audio-tool .au-status[data-error="true"] { color: #8a1d21; }
+.audio-tool [hidden] { display: none !important; }
+.audio-tool :focus-visible { outline: 3px solid #185bb1; outline-offset: 3px; }
+.audio-tool .au-panel h3 { margin-top: 1.15rem; }
+@media (max-width: 575px) {
+    .audio-tool .au-hero { align-items: flex-start; flex-direction: column; }
+    .audio-tool .au-icon { flex-basis: auto; width: 62px; height: 62px; }
+}
+
+
+
+.audio-tool .au-hero > div:last-child { min-width: 0; }
+.audio-tool .au-legend { font-size: 1rem; font-weight: 700; }
+.audio-tool .au-check input { flex-shrink: 0; }
+.audio-tool .au-check { align-items: flex-start; }
+.audio-tool .au-reading { text-align: center; padding: 1.15rem; background: #f2f5f9; border: 1px solid #d5dce5; border-radius: .75rem; color: #23364e; }
+.audio-tool .au-number { font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.audio-tool meter { width: 100%; height: 1.2rem; margin-top: .75rem; }
+.audio-tool .au-stats { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem 1rem; padding: 1rem; background: #f2f5f9; border: 1px solid #d5dce5; border-radius: .75rem; font-size: .94rem; }
+.audio-tool .au-stats dd { text-align: right; margin: 0; font-variant-numeric: tabular-nums; }
+.audio-tool .au-chart { display: block; width: 100%; height: auto; background: #f8fafc; border: 1px solid #d5dce5; border-radius: .65rem; }
+.audio-tool .au-warning { background: #fff6d8; color: #4a3912; border: 1px solid #d2b65f; padding: .8rem; border-radius: .65rem; font-size: .95rem; }
+.audio-tool .au-panel h3 { margin-top: 1.4rem; }
+.audio-tool .au-help { overflow-wrap: anywhere; }
+@media (max-width: 575px) {
+    .audio-tool .au-stats { gap: .5rem; font-size: .86rem; }
+    .audio-tool .au-stats dd { max-width: 9rem; overflow-wrap: anywhere; }
+}
+
+.audio-tool .au-actions.au-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.audio-tool .au-icon { min-width: 0; overflow: hidden; }
