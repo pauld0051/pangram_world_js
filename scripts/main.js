@@ -4,8 +4,9 @@ function loadTemplate(id, url, target, callback) {
   fetch(url)
     .then((response) => response.text())
     .then((templateSource) => {
-      const template = Handlebars.compile(templateSource);
-      const html = template();
+      const html = templateSource.includes("{{")
+        ? Handlebars.compile(templateSource)()
+        : templateSource;
       document.getElementById(target).innerHTML = html;
       if (callback) callback(); // Call the callback function if provided
     })

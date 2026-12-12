@@ -742,3 +742,22 @@ select[disabled] {
         overflow-wrap: anywhere;
     }
 }
+
+/* ========================================
+   Header dropdown icon alignment
+   ======================================== */
+
+.header-inner .dropdown-item:not(.dropdown-item-with-cover):has(> span:first-child) {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    column-gap: 6px;
+}
+
+.header-inner .dropdown-item:not(.dropdown-item-with-cover)>span:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+}
