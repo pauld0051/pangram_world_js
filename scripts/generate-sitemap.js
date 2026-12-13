@@ -607,6 +607,8 @@ console.log("==========================================");
       "spring mass oscillation simple harmonic motion period frequency calculator",
     "phys_pages/b.5.1_internal_resistance.html":
       "emf internal resistance terminal voltage battery cell calculator",
+    "phys_pages/b.5.3_resistors.html":
+      "resistor resistors resistance series parallel equivalent combined total missing unknown resistor ohm ohms law current voltage potential difference power electrical circuit calculator",
     "phys_pages/x0_sig_fig.html":
       "significant figures sig figs rounding precision calculator",
     "bookshop.html":

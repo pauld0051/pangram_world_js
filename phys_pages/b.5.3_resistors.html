@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Series and Parallel Resistor Calculator | Pangram-World</title>
+  <meta name="description" content="Free series and parallel resistor calculator. Find equivalent resistance or a missing resistor, with ohm, milliohm, kilohm and megohm conversions, circuit diagrams, current, voltage and power.">
+  <meta name="keywords" content="equivalent resistance, total resistance, series resistors, parallel resistors, missing resistor, Ohm's law, B.5 current and circuits">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="P. S. Davis">
+  <link rel="canonical" href="https://www.pangram-world.com/phys_pages/b.5.3_resistors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pangram-World">
+  <meta property="og:title" content="Series and Parallel Resistor Calculator">
+  <meta property="og:description" content="Find total resistance or a missing resistor, with live diagrams and optional current, voltage and power calculations.">
+  <meta property="og:url" content="https://www.pangram-world.com/phys_pages/b.5.3_resistors.html">
+  <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Series and Parallel Resistor Calculator">
+  <meta name="twitter:description" content="Calculate equivalent resistance or a missing resistor in series or parallel circuits.">
+  <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+  <link rel="stylesheet" href="../styles/bootstrap.css">
+  <link rel="stylesheet" href="../styles/katex.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/equations/equations.css">
+  <link rel="stylesheet" href="../styles/calculators.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+  <script defer src="../scripts/bootstrap.bundle.js"></script>
+  <script defer src="../scripts/katex.js"></script>
+  <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
+  <script defer src="../scripts/main.js"></script>
+  <script type="module" src="../scripts/calculators/b_0/b.5.3_resistors.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Series and Parallel Resistor Calculator","url":"https://www.pangram-world.com/phys_pages/b.5.3_resistors.html","description":"Calculate equivalent resistance or one missing resistor in series and parallel networks, with optional voltage, current and power.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Pangram-World"}}
+  </script>
+  <style>
+    #resistorPage .rc-row {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr) minmax(0,.8fr);gap:.5rem;align-items:stretch;margin-bottom:.6rem;}
+    #resistorPage .rc-row label {display:flex;align-items:center;padding:.5rem;border-radius:.5rem;background:var(--calc-accent-soft);color:var(--calc-accent);overflow-wrap:anywhere;}
+    #resistorPage .rc-row input,#resistorPage .rc-row select {min-width:0;width:100%;margin:0;min-height:44px;}
+    #resistorPage .rc-eq {border:1px solid #dce1e7;border-radius:.65rem;padding:1rem;margin-bottom:.75rem;overflow-wrap:anywhere;}
+    #resistorPage .rc-eq p {overflow-x:auto;}
+    #resistorPage .rc-eq code {display:block;white-space:normal;overflow-wrap:anywhere;}
+    #resistorPage .rc-diagram {border:1px solid #dce1e7;border-radius:.65rem;padding:.5rem;background:white;}
+    #resistorPage .rc-diagram svg {display:block;width:100%;height:auto;max-height:440px;margin:auto;}
+    #resistorPage .rc-output {font-size:clamp(1.25rem,3vw,2rem);font-weight:700;overflow-wrap:anywhere;}
+    #resistorPage .rc-help {position:relative;}
+    #resistorPage .rc-help summary {cursor:pointer;list-style:none;}
+    #resistorPage .rc-help summary::-webkit-details-marker {display:none;}
+    #resistorPage [hidden] {display:none!important;}
+    #resistorPage .card {min-width:0;}
+    @media(max-width:480px){#resistorPage .rc-row {grid-template-columns:minmax(0,1fr) minmax(0,.65fr);} #resistorPage .rc-row label {grid-column:1/-1;}}
+    .rc-row .calculated-value {
+    background-color: #e0efe5;
+    border-color: #9abfa6;
+    color: #234b36;
+    font-weight: 600;
+    }
+      #resistorPage .calculator-toggle {
+      width: fit-content;
+      max-width: 100%;
+      align-self: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <div id="header-container"></div>
+  <main id="resistorPage">
+    <div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+      <section class="constants-hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+          <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
+            <div>
+              <p class="eyebrow mb-2">Physics calculator · Current and circuits</p>
+              <h1 class="mb-3">B.5.3 Resistors in Series and Parallel</h1>
+              <p class="lead mb-0">Find equivalent resistance or one missing resistor. Add a known voltage or current to calculate the remaining electrical quantities.</p>
+            </div>
+            <div class="hero-badges" aria-label="Page features">
+              <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">calculate</span> 2–8 resistors</span>
+              <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span> SI unit conversions</span>
+              <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">functions</span> Worked solution</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="controls-grid calculator-layout mb-4" data-book-ad-after>
+        <div class="card shadow-sm border-0 control-card">
+          <div class="card-body p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+              <h2 class="h4 mb-0">Calculator inputs</h2>
+              <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover" data-bs-html="true"
+                data-bs-title="B.5.3 Resistors in Series and Parallel" data-bs-content="<p>Choose series or parallel and select the number of resistors.</p>
+                  <p>Enter the known resistance values and leave the unknown field blank. The calculator automatically determines the missing resistance.</p>
+                  <p>Optionally enter the total potential difference or current to calculate individual currents, potential differences and power.</p>
+                  <p>Decimal commas and scientific notation are accepted. Changing units preserves the physical quantity. Enable significant figures to round the calculated results.</p>
+                  <p>Use the Circuit Diagram Maker for mixed circuits.</p>">
+                <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+                Help
+              </button>
+            </div>
+            <div class="calculator-toggle mb-3">
+              <input class="form-check-input" id="rc-sig" type="checkbox">
+              <label class="form-check-label" for="rc-sig">Use significant figures</label>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><label for="rc-mode" class="form-label">Connection</label><select id="rc-mode" class="form-select"><option value="series">Series</option><option value="parallel">Parallel</option></select></div>
+              <div class="col-6"><label for="rc-count" class="form-label">Number of resistors</label><select id="rc-count" class="form-select"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            </div>
+            <p class="small text-muted">Leave the unknown resistance blank. Enable significant figures to round results using the precision of the entered values.</p>
+            <div id="rc-resistors"></div>
+            <div id="rc-total"></div>
+            <hr>
+            <h3 class="h5">Optional electrical quantities</h3>
+            <p class="small text-muted mb-2">Leave blank for resistance-only calculations. Enter the total potential difference or current to see current, potential difference and power for each resistor in the results at the top of the right-hand panel.</p>
+            <label for="rc-supply-mode" class="form-label">Known quantity</label>
+            <select id="rc-supply-mode" class="form-select mb-2"><option value="V">Total potential difference</option><option value="I">Total current</option></select>
+            <div id="rc-supply"></div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-outline-secondary" id="rc-example">Load example</button>
+              <button type="button" class="bulk-btn" id="clearButton"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button>
+            </div>
+            <noscript><p class="alert alert-warning mt-3">JavaScript is required for calculations.</p></noscript>
+          </div>
+        </div>
+        <div class="card shadow-sm border-0 selected-card">
+          <div class="card-body p-3 p-lg-4">
+            <h2 class="h4">Calculation results</h2>
+            <div id="rc-status-box" class="border rounded-3 bg-light p-3 mb-3" role="status">
+              <p id="rc-status" class="mb-1">Enter resistance values.</p>
+              <p id="rc-answer" class="rc-output mb-0"></p>
+            </div>
+            <section id="rc-results" class="mb-4" hidden aria-labelledby="rc-results-heading">
+              <h3 id="rc-results-heading" class="h5">Electrical quantities</h3>
+              <p class="small text-muted">Values are in SI units. A dash indicates a quantity not determined. Enter an optional total voltage or current to calculate all columns.</p>
+              <div class="table-responsive">
+                <table class="table table-sm table-striped align-middle">
+                  <thead><tr><th scope="col">Component</th><th scope="col">R (Ω)</th><th scope="col">I (A)</th><th scope="col">V (V)</th><th scope="col">P (W)</th></tr></thead>
+                  <tbody id="rc-rows"></tbody>
+                </table>
+              </div>
+            </section>
+            <div id="rc-working" class="small mb-3" style="overflow-wrap:anywhere"></div>
+            <h3 class="h5">Equations used</h3>
+            <div class="rc-eq"><strong>Series resistance</strong><p class="mb-2 mt-2">\(R_T=R_1+R_2+\dots+R_n\)</p><details><summary>Raw LaTeX</summary><code>R_T=R_1+R_2+\dots+R_n</code></details></div>
+            <div class="rc-eq"><strong>Parallel resistance</strong><p class="mb-2 mt-2">\(\frac{1}{R_T}=\frac{1}{R_1}+\frac{1}{R_2}+\dots+\frac{1}{R_n}\)</p><details><summary>Raw LaTeX</summary><code>\frac{1}{R_T}=\frac{1}{R_1}+\frac{1}{R_2}+\dots+\frac{1}{R_n}</code></details></div>
+            <div class="rc-eq"><strong>Ohm's law and power</strong><p class="mb-2 mt-2">\(V=IR,\qquad P=IV\)</p><details><summary>Raw LaTeX</summary><code>V=IR</code><code>P=IV</code></details></div>
+            <h3 class="h5 mt-4">Live circuit diagram</h3>
+            <div id="rc-diagram" class="rc-diagram mb-0"></div>
+          </div>
+        </div>
+      </section>
+      <section class="card shadow-sm border-0 seo-card mb-4">
+        <div class="card-body p-4">
+          <h2 class="h4">Series and parallel circuits</h2>
+          <p>Series resistors share the same current. Their potential differences add, and the total resistance exceeds every individual resistance. Parallel resistors share the same potential difference. Their branch currents add, and the equivalent resistance is smaller than the smallest individual resistance.</p>
+          <p>Assumptions: ideal wires, finite positive ohmic resistors and steady DC conditions. A zero-resistance short or an open circuit is outside this calculator's scope.</p>
+          <p class="mb-0">Related tools: <a href="/tools_pages/circuit_drawer.html">Circuit Diagram Maker</a> · <a href="/phys_pages/b.5.1_internal_resistance.html">Internal Resistance</a> · <a href="/phys_pages/b.5.2_resistivity.html">Resistivity</a> · <a href="/physics_calculators.html">All Physics Calculators</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+  <div id="footer-container"></div>
+</body>
+</html>
