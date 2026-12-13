@@ -556,33 +556,61 @@ console.log("==========================================");
 // ==========================================
 {
   const aliases = {
-    'tools_pages/character_name_generator.html': 'fantasy names character names surnames worldbuilding author writer novel nordic names baltic names street names place names fictional cultures',
-    'tools_pages/qr_generator.html': 'qr code qrcode isbn qr wifi link permanent static qr png svg',
-    'tools_pages/image_converter.html': 'jpg jpeg png webp image compression compress photo resize picture convert image file size',
-    'tools_pages/password_generator.html': 'password passphrase random secure password maker memorable words',
-    'tools_pages/uuid_generator.html': 'uuid guid unique identifier random id uuid v4 validator',
-    'tools_pages/latex_generator.html': 'latex equation renderer maths math png transparent equation image powerpoint google slides',
-    'tools_pages/classroom_timer.html': 'countdown count down count up stopwatch clock alarm chime nixie classroom timer',
-    'tools_pages/signal_generator.html': 'beats frequency tone sound wave oscillator sine wave superposition hertz audio signal generator',
-    'tools_pages/decibel_meter.html': 'microphone sound level db dbfs spl decibel noise audio spectrum fft oscilloscope waveform',
-    'tools_pages/pangram_generator.html': 'pangram alphabet sentence quick brown fox all letters',
-    'tools_pages/roman_num.html': 'roman numeral numbers convert roman digits',
-    'symbols_pages/periodic_table.html': 'periodic table elements isotope nuclide atom ion atomic mass atomic number chemistry carbon oxygen radioisotope',
-    'symbols_pages/chemical_equation.html': 'chemical formula chemical equation balance balancing stoichiometry reaction chemistry',
-    'symbols_pages/symbols_powers.html': 'scientific notation powers exponents superscript subscript micro mu 10ⁿ ×10',
-    'symbols_pages/greek_letters.html': 'alpha beta gamma delta epsilon theta lambda mu pi sigma omega Ω α β γ Δ θ λ µ μ π σ',
-    'alphabet_pages/greek_alphabet.html': 'greek letters alpha beta gamma delta theta lambda pi omega Ω α β γ Δ θ λ π',
-    'alphabet_pages/nordic_letters.html': 'swedish danish norwegian icelandic finnish letters å ä ö æ ø þ ð',
-    'font_pages/super_sub_text.html': 'superscript subscript super sub small raised lowered text exponent',
-    'equations/booklet_reference.html': 'ib physics data booklet formula booklet formula sheet reference equations',
-    'equations/B5_current_and_circuits.html': 'ohm ohms law voltage current resistance electrical circuits power emf',
-    'phys_pages/a.1_kinematics.html': 'suvat kinematics acceleration displacement velocity free fall motion calculator',
-    'phys_pages/a.1.0_average_velocity.html': 'average speed velocity distance displacement time calculator',
-    'phys_pages/a.2.3_hookes_law.html': 'hooke hookes law spring constant force extension calculator',
-    'phys_pages/c.1.3_spring.html': 'spring mass oscillation simple harmonic motion period frequency calculator',
-    'phys_pages/b.5.1_internal_resistance.html': 'emf internal resistance terminal voltage battery cell calculator',
-    'phys_pages/x0_sig_fig.html': 'significant figures sig figs rounding precision calculator',
-    'bookshop.html': 'fantasy books novels essence wars the seekers wrath an envious god the anvil and the throne the white beast of trie new york recovery days p s davis'
+    "tools_pages/character_name_generator.html":
+      "fantasy names character names surnames worldbuilding author writer novel nordic names baltic names street names place names fictional cultures",
+    "tools_pages/qr_generator.html":
+      "qr code qrcode isbn qr wifi link permanent static qr png svg",
+    "tools_pages/image_converter.html":
+      "jpg jpeg png webp image compression compress photo resize picture convert image file size",
+    "tools_pages/password_generator.html":
+      "password passphrase random secure password maker memorable words",
+    "tools_pages/uuid_generator.html":
+      "uuid guid unique identifier random id uuid v4 validator",
+    "tools_pages/latex_generator.html":
+      "latex equation renderer maths math png transparent equation image powerpoint google slides",
+    "tools_pages/classroom_timer.html":
+      "countdown count down count up stopwatch clock alarm chime nixie classroom timer",
+    "tools_pages/signal_generator.html":
+      "beats frequency tone sound wave oscillator sine wave superposition hertz audio signal generator",
+    "tools_pages/decibel_meter.html":
+      "microphone sound level db dbfs spl decibel noise audio spectrum fft oscilloscope waveform",
+    "tools_pages/pangram_generator.html":
+      "pangram alphabet sentence quick brown fox all letters",
+    "tools_pages/roman_num.html": "roman numeral numbers convert roman digits",
+    "tools_pages/circuit_drawer.html":
+      "circuit drawer circuit diagram maker electrical schematic series parallel resistors light bulbs lamps cells batteries ammeter voltmeter switches electricity worksheet",
+    "symbols_pages/periodic_table.html":
+      "periodic table elements isotope nuclide atom ion atomic mass atomic number chemistry carbon oxygen radioisotope",
+    "symbols_pages/chemical_equation.html":
+      "chemical formula chemical equation balance balancing stoichiometry reaction chemistry",
+    "symbols_pages/symbols_powers.html":
+      "scientific notation powers exponents superscript subscript micro mu 10ⁿ ×10",
+    "symbols_pages/greek_letters.html":
+      "alpha beta gamma delta epsilon theta lambda mu pi sigma omega Ω α β γ Δ θ λ µ μ π σ",
+    "alphabet_pages/greek_alphabet.html":
+      "greek letters alpha beta gamma delta theta lambda pi omega Ω α β γ Δ θ λ π",
+    "alphabet_pages/nordic_letters.html":
+      "swedish danish norwegian icelandic finnish letters å ä ö æ ø þ ð",
+    "font_pages/super_sub_text.html":
+      "superscript subscript super sub small raised lowered text exponent",
+    "equations/booklet_reference.html":
+      "ib physics data booklet formula booklet formula sheet reference equations",
+    "equations/B5_current_and_circuits.html":
+      "ohm ohms law voltage current resistance electrical circuits power emf",
+    "phys_pages/a.1_kinematics.html":
+      "suvat kinematics acceleration displacement velocity free fall motion calculator",
+    "phys_pages/a.1.0_average_velocity.html":
+      "average speed velocity distance displacement time calculator",
+    "phys_pages/a.2.3_hookes_law.html":
+      "hooke hookes law spring constant force extension calculator",
+    "phys_pages/c.1.3_spring.html":
+      "spring mass oscillation simple harmonic motion period frequency calculator",
+    "phys_pages/b.5.1_internal_resistance.html":
+      "emf internal resistance terminal voltage battery cell calculator",
+    "phys_pages/x0_sig_fig.html":
+      "significant figures sig figs rounding precision calculator",
+    "bookshop.html":
+      "fantasy books novels essence wars the seekers wrath an envious god the anvil and the throne the white beast of trie new york recovery days p s davis",
   };
 
   function searchText(value = '') {

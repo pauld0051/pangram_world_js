@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+
+  <title>Free Circuit Diagram Maker | Series and Parallel Circuits | Pangram-World</title>
+
+  <meta name="description"
+    content="Build series, parallel and mixed circuit diagrams with correctly connected meters. Calculate equivalent resistance, current, voltage and power, save editable circuits and export PNG or SVG images.">
+
+  <meta name="keywords"
+    content="circuit diagram maker, circuit drawer, electrical schematic, series circuit, parallel circuit, resistor, bulb, lamp, cell, battery, switch, ammeter, voltmeter, physics worksheet">
+
+  <meta name="author" content="P. S. Davis">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://www.pangram-world.com/tools_pages/circuit_drawer.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pangram-World">
+  <meta property="og:title" content="Free Circuit Diagram Maker | Pangram-World">
+  <meta property="og:description"
+    content="Draw and calculate series, parallel and mixed DC circuits with correctly connected meters. Save and export diagrams for physics lessons.">
+  <meta property="og:url" content="https://www.pangram-world.com/tools_pages/circuit_drawer.html">
+  <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Circuit Diagram Maker | Pangram-World">
+  <meta name="twitter:description" content="Draw, calculate, save and export series, parallel and mixed DC circuits.">
+  <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+
+  <!-- Website styles -->
+
+  <link rel="stylesheet" href="../styles/bootstrap.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <!-- Favicons -->
+
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Scripts -->
+
+  <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+  <script defer src="../scripts/bootstrap.bundle.js"></script>
+  <script defer src="../scripts/main.js"></script>
+  <script defer src="../scripts/tools/circuit_drawer.js"></script>
+
+  <!-- Structured data -->
+
+  <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Free Circuit Diagram Maker",
+        "url": "https://www.pangram-world.com/tools_pages/circuit_drawer.html",
+        "description": "Build and export schematic diagrams of simple series, parallel and mixed DC circuits. Calculate resistance, current, voltage and power using an ideal circuit model.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern browser with JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": 0,
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Pangram-World"
+        },
+        "featureList": [
+            "Series and parallel circuit diagrams",
+            "Cell and battery symbols",
+            "Resistors, lamps, switches and meters",
+            "Custom labels and optional component identifiers",
+            "SVG and PNG image export",
+            "Ideal DC circuit calculations",
+            "Local and JSON circuit saves",
+            "Automatic compact circuit layout"
+        ]
+    }
+    </script>
+
+  <style>
+    #circuitDrawerPage .cd-panel {
+      background: #fff;
+      border: 1px solid #dce2e9;
+      border-radius: 1rem;
+      padding: clamp(1rem, 2.4vw, 1.8rem);
+      box-shadow: 0 .4rem 1rem #18263c0d;
+      min-width: 0;
+    }
+
+    #circuitDrawerPage .cd-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    #circuitDrawerPage .cd-secondary {
+      border: 1px solid #b9c3cf;
+      color: #24374b;
+      background: white;
+      min-height: 40px;
+      white-space: normal;
+    }
+
+    #circuitDrawerPage .cd-secondary:hover:not(:disabled) {
+      background: #eef2f6;
+      color: #111827;
+    }
+
+    #circuitDrawerPage .cd-primary {
+      background: #ffdf60;
+      color: #172131;
+      border: 1px solid #d9b945;
+      font-weight: 700;
+      min-height: 44px;
+    }
+
+    #circuitDrawerPage .cd-primary:hover:not(:disabled) {
+      background: #f5d147;
+    }
+
+    #circuitDrawerPage .cd-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    #circuitDrawerPage .cd-buttons>button {
+      flex: 1 1 9rem;
+    }
+
+    #circuitDrawerPage .cd-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+    }
+
+    #circuitDrawerPage .cd-block {
+      border: 1px solid #d9e0e7;
+      border-radius: .65rem;
+      background: #f7f9fb;
+      padding: .8rem;
+      margin-bottom: .75rem;
+      min-width: 0;
+    }
+
+    #circuitDrawerPage .cd-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+
+    #circuitDrawerPage .cd-branch {
+      background: white;
+      border: 1px solid #e0e5eb;
+      border-radius: .45rem;
+      padding: .65rem;
+      margin-top: .55rem;
+    }
+
+    #circuitDrawerPage .cd-component {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+      gap: .35rem;
+      align-items: center;
+      margin: .45rem 0;
+    }
+
+    #circuitDrawerPage .cd-component .form-control,
+    #circuitDrawerPage .cd-component .form-select {
+      min-width: 0;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    #circuitDrawerPage .cd-small {
+      font-size: .875rem;
+      min-height: 36px;
+      padding: .3rem .55rem;
+    }
+
+    #circuitDrawerPage .cd-preview {
+      background: white;
+      border: 1px solid #dbe1e8;
+      border-radius: .65rem;
+      overflow: auto;
+      min-height: 230px;
+      display: grid;
+      align-items: center;
+    }
+
+    #circuitDrawerPage .cd-preview svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      flex-shrink: 0;
+    }
+
+    #circuitDrawerPage .cd-preview {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 180px;
+      max-height: 58vh;
+    }
+
+    #circuitDrawerPage .cd-preview:fullscreen {
+      background: white;
+      max-height: none;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    #circuitDrawerPage .cd-preview:fullscreen svg {
+      max-height: 100vh;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    #circuitDrawerPage .cd-component-card {
+      border-top: 1px solid #e0e5eb;
+      padding: .6rem 0;
+    }
+
+    #circuitDrawerPage .cd-component {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) auto;
+    }
+
+    #circuitDrawerPage .cd-component-card label {
+      font-size: .875rem;
+    }
+
+    #circuitDrawerPage .cd-summary {
+      padding: .75rem;
+      border-radius: .5rem;
+      background: #eef2f6;
+      overflow-wrap: anywhere;
+    }
+
+    #circuitDrawerPage .cd-summary.cd-warning {
+      background: #fff3cd;
+      color: #594200;
+    }
+
+    #circuitDrawerPage .cd-totals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: .5rem;
+    }
+
+    #circuitDrawerPage .cd-total {
+      padding: .75rem;
+      border: 1px solid #dce2e9;
+      border-radius: .5rem;
+      background: #f7f9fb;
+    }
+
+    #circuitDrawerPage .cd-total strong {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 1.15rem;
+    }
+
+    #circuitDrawerPage [hidden] {
+      display: none !important;
+    }
+
+    #circuitDrawerPage code {
+      overflow-wrap: anywhere;
+    }
+
+    #circuitDrawerPage .cd-status {
+      color: #46576b;
+      font-size: .9rem;
+      min-height: 1.5rem;
+    }
+
+    #circuitDrawerPage .cd-help {
+      color: #4b5c70;
+      font-size: .9rem;
+    }
+
+    #circuitDrawerPage .form-check-input {
+      float: none;
+    }
+
+    #circuitDrawerPage .cd-preview-panel {
+      min-width: 0;
+    }
+
+    @media (min-width: 992px) and (min-height: 760px) {
+      #circuitDrawerPage .cd-preview-panel {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+    }
+
+    #circuitDrawerPage .cd-check {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+    }
+
+    #circuitDrawerPage summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #25364a;
+    }
+
+    #circuitDrawerPage :focus-visible {
+      outline: 2px solid #245a99;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 991px) {
+      #circuitDrawerPage .cd-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #circuitDrawerPage .cd-component {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      #circuitDrawerPage .cd-component .form-select {
+        grid-column: 1 / -1;
+      }
+
+      #circuitDrawerPage .cd-presets {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* Align component controls */
+
+    #circuitDrawerPage .cd-component {
+      align-items: end;
+      gap: .5rem;
+    }
+
+    #circuitDrawerPage .cd-component > label {
+      display: block;
+      min-width: 0;
+      margin: 0;
+    }
+
+    #circuitDrawerPage .cd-component .form-select,
+    #circuitDrawerPage .cd-component .form-control,
+    #circuitDrawerPage .cd-component > button {
+      height: 44px;
+      min-height: 44px;
+      margin: 0;
+    }
+
+    #circuitDrawerPage .cd-component > button {
+      align-self: end;
+      min-width: 44px;
+      padding: .3rem;
+    }
+
+    /* Individual meter reading options */
+
+    #circuitDrawerPage .cd-reading {
+      margin-left: 1.6rem;
+      font-size: .875rem;
+    }
+
+    #circuitDrawerPage .cd-meter-options {
+      margin-bottom: .5rem;
+    }
+
+    /* Calculation table hierarchy */
+
+    #circuitDrawerPage .cd-section-result > * {
+      background: #e9eef4;
+      font-weight: 700;
+    }
+
+    #circuitDrawerPage .cd-branch-result > th {
+      padding-left: 1.25rem;
+    }
+
+    #circuitDrawerPage .cd-part-result > th {
+      padding-left: 2rem;
+      font-weight: 400;
+    }
+
+    /* Mobile component layout */
+
+    @media (max-width: 480px) {
+      #circuitDrawerPage .cd-component .cd-type-field {
+        grid-column: 1 / -1;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div id="header-container"></div>
+
+  <main id="circuitDrawerPage">
+
+    <div class="outer-container mx-auto my-5">
+
+      <div class="container my-4" id="pw-tool-shell">
+
+        <!-- ========================================
+                     SHARED TOOL HEADING
+                     ======================================== -->
+
+        <header class="pw-tool-hero">
+
+          <div class="pw-tool-icon" aria-hidden="true">
+
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M5 10H15 M33 10H43V38H27 M21 38H5V10" />
+              <rect x="15" y="6" width="18" height="8" rx="1" />
+              <path d="M21 29V47 M27 33V43" />
+
+            </svg>
+
+          </div>
+
+          <div class="pw-tool-intro">
+
+            <p class="pw-tool-kicker">
+              Pangram-World · Free classroom tools
+            </p>
+
+            <h1>Free Circuit Diagram Maker</h1>
+
+            <p class="pw-tool-description">
+              Draw clean electrical schematics for worksheets,
+              presentations and physics questions. Combine series
+              and parallel components without manually drawing wires.
+            </p>
+
+            <p class="pw-tool-badge">
+              Correct meter placement · DC calculations ·
+              Editable saves · PNG and SVG export
+            </p>
+
+          </div>
+
+        </header>
+
+        <!-- ========================================
+                     HELP AND INSTRUCTIONS
+                     ======================================== -->
+
+        <details class="cd-panel mb-4">
+
+          <summary>
+            Help &amp; instructions: how to draw a circuit
+          </summary>
+
+          <ol class="mt-3 mb-2">
+
+            <li>
+              Choose a preset or build sections. Each section
+              is connected in series; branches within a section
+              are in parallel.
+            </li>
+
+            <li>
+              Set the total supply voltage (not the voltage
+              per cell). The number of cells changes the symbol only.
+            </li>
+
+            <li>
+              Enter resistance values in ohms. Leave a value
+              blank if it is unknown. A bulb is modelled as a
+              fixed resistance, not a real temperature-dependent
+              filament.
+            </li>
+
+            <li>
+              Use the branch ammeter checkbox to measure current
+              through its components. Attach voltmeters across
+              individual components, whole sections or the source.
+              Meters are ideal.
+            </li>
+
+            <li>
+              Choose Auto or Compact layout, and zoom the preview
+              if needed. Hide calculated answers to make a question
+              diagram. Use the individual visibility controls to hide labels or readings without changing calculations.
+            </li>
+
+            <li>
+              Save a circuit in this browser or download an
+              editable JSON backup to reopen on another device.
+              PNG and SVG exports contain the entire diagram,
+              regardless of preview zoom.
+            </li>
+
+          </ol>
+
+          <p class="mb-0">
+            The solver assumes an ideal DC voltage source,
+            ideal wires and switches, ideal ammeters and voltmeters,
+            and fixed resistances. It detects short circuits and
+            open paths; some ideal-circuit voltages or currents
+            may be indeterminate. It is not a real-world electrical
+            safety or component-rating tool.
+          </p>
+
+        </details>
+
+        <noscript>
+          <p class="alert alert-warning">
+            JavaScript is required to draw and export circuits.
+          </p>
+        </noscript>
+
+        <!-- ========================================
+                     MAIN CIRCUIT BUILDER
+                     ======================================== -->
+
+        <div class="cd-layout mb-4" data-book-ad-after>
+
+          <section class="cd-panel pw-tool-panel" aria-labelledby="cd-builder-title">
+
+            <h2 id="cd-builder-title">Build your circuit</h2>
+
+            <!-- QUICK PRESETS -->
+
+            <h3>Quick presets</h3>
+
+            <p class="cd-help mb-2">
+              Presets replace the current arrangement.
+            </p>
+
+            <div class="cd-presets mb-4">
+
+              <button type="button" class="btn cd-secondary" data-cd-preset="series">
+                2 in series
+              </button>
+
+              <button type="button" class="btn cd-secondary" data-cd-preset="parallel">
+                2 in parallel
+              </button>
+
+              <button type="button" class="btn cd-secondary" data-cd-preset="mixed">
+                2 series + 2 parallel
+              </button>
+
+              <button type="button" class="btn cd-secondary" data-cd-preset="branches">
+                2 branches, 2 each
+              </button>
+
+            </div>
+
+            <!-- POWER SOURCE -->
+
+            <h3>Power source</h3>
+
+            <div class="row g-2 mb-2">
+
+              <div class="col-6">
+
+                <label class="form-label" for="cd-cells">
+                  Number of cells
+                </label>
+
+                <select class="form-select" id="cd-cells">
+                  <option value="1">1 cell</option>
+                  <option value="2">2 cells</option>
+                  <option value="3">3 cells</option>
+                  <option value="4">4 cells</option>
+                </select>
+
+              </div>
+
+              <div class="col-6">
+
+                <label class="form-label" for="cd-voltage">
+                  Total voltage (V)
+                </label>
+
+                <input id="cd-voltage" class="form-control" inputmode="decimal" maxlength="24" value="6">
+
+              </div>
+
+              <div class="col-12">
+
+                <label class="form-label" for="cd-source-label">
+                  Extra source label (optional)
+                </label>
+
+                <input id="cd-source-label" class="form-control" maxlength="24" placeholder="e.g. Ideal supply">
+
+              </div>
+
+            </div>
+
+            <label class="cd-check mb-2">
+              <input type="checkbox" id="cd-source-caption" class="form-check-input" checked>
+              Show supply label on diagram
+            </label>
+
+            <label class="cd-check mb-2">
+
+              <input type="checkbox" id="cd-total-a" class="form-check-input">
+
+              Measure total current
+
+            </label>
+            <label class="cd-check cd-reading mb-2">
+              <input type="checkbox" id="cd-total-a-reading" class="form-check-input" checked>
+              Show total ammeter reading
+            </label>
+
+            <label class="cd-check mb-4">
+
+              <input type="checkbox" id="cd-source-v" class="form-check-input">
+
+              Measure supply potential difference
+
+            </label>
+            <label class="cd-check cd-reading mb-3">
+              <input type="checkbox" id="cd-source-v-reading" class="form-check-input" checked>
+              Show supply voltmeter reading
+            </label>
+
+            <!-- COMPONENTS -->
+
+            <h3>Components</h3>
+
+            <p class="cd-help mb-2">
+              Sections are connected in series. Components within
+              a branch are in series. Meters have dedicated controls.
+            </p>
+
+            <div class="cd-buttons mb-3">
+
+              <button type="button" id="cd-add-series" class="btn cd-primary">
+                + Series section
+              </button>
+
+              <button type="button" id="cd-add-parallel" class="btn cd-primary">
+                + Parallel group
+              </button>
+
+            </div>
+
+            <div id="cd-sections"></div>
+
+            <button type="button" id="cd-clear" class="btn cd-secondary w-100 mt-2">
+              Clear circuit
+            </button>
+
+            <a class="btn cd-secondary w-100 mt-2 d-lg-none" href="#cd-preview-title">
+              View circuit ↓
+            </a>
+
+            <!-- SAVE AND RESTORE -->
+
+            <h3 class="mt-4">Save and restore</h3>
+
+            <p class="cd-help">
+              Save one editable circuit on this browser, or use
+              JSON files to keep as many circuits as you like.
+              No account or server.
+            </p>
+
+            <div class="cd-buttons">
+
+              <button type="button" class="btn cd-secondary" id="cd-save-local">
+                Save in browser
+              </button>
+
+              <button type="button" class="btn cd-secondary" id="cd-load-local">
+                Load saved circuit
+              </button>
+
+            </div>
+
+            <div class="cd-buttons mt-2">
+
+              <button type="button" class="btn cd-secondary" id="cd-save-file">
+                Download editable JSON
+              </button>
+
+              <button type="button" class="btn cd-secondary" id="cd-load-file">
+                Open JSON file
+              </button>
+
+            </div>
+
+            <input type="file" id="cd-file" accept=".json,application/json" hidden>
+
+            <p id="cd-save-status" class="cd-status mt-2 mb-0" role="status">
+            </p>
+
+            <p class="cd-help mt-3 mb-0">
+              Maximum 6 sections, 4 branches per section,
+              3 components per branch and 24 components overall.
+            </p>
+
+          </section>
+
+          <!-- ========================================
+                         CIRCUIT PREVIEW
+                         ======================================== -->
+
+          <section class="cd-panel pw-tool-panel cd-preview-panel" aria-labelledby="cd-preview-title">
+
+            <div class="cd-block-head mb-3">
+
+              <h2 id="cd-preview-title" class="mb-0">
+                Circuit preview
+              </h2>
+
+              <button type="button" class="btn cd-secondary cd-small" id="cd-fullscreen">
+                Full screen
+              </button>
+
+            </div>
+
+            <!-- LAYOUT AND ZOOM -->
+
+            <div class="row g-2 mb-3">
+
+              <div class="col-6">
+
+                <label for="cd-layout" class="form-label">
+                  Circuit layout
+                </label>
+
+                <select id="cd-layout" class="form-select">
+                  <option value="auto">Automatic</option>
+                  <option value="compact">Compact loop</option>
+                  <option value="wide">Wide</option>
+                </select>
+
+              </div>
+
+              <div class="col-6">
+
+                <label for="cd-zoom" class="form-label">
+                  Preview zoom
+                </label>
+
+                <select id="cd-zoom" class="form-select">
+                  <option value="fit">Fit entire circuit</option>
+                  <option value="1">Actual size</option>
+                  <option value="1.5">150%</option>
+                  <option value="2">200%</option>
+                </select>
+
+              </div>
+
+            </div>
+
+            <!-- GENERATED SVG -->
+
+            <div id="cd-preview" class="cd-preview" aria-label="Generated electrical schematic">
+
+              <p class="p-3 text-muted m-0">
+                Loading circuit builder…
+              </p>
+
+            </div>
+
+            <p id="cd-count" class="cd-help mt-2 mb-3" aria-live="polite">
+            </p>
+
+            <!-- DIAGRAM APPEARANCE -->
+
+            <div class="row g-3 mb-3">
+
+              <div class="col-sm-6">
+
+                <label for="cd-style" class="form-label">
+                  Resistor symbol
+                </label>
+
+                <select id="cd-style" class="form-select">
+                  <option value="iec">Rectangle (IEC)</option>
+                  <option value="ansi">Zigzag (US)</option>
+                </select>
+
+              </div>
+
+              <div class="col-sm-6">
+
+                <label for="cd-background" class="form-label">
+                  Export background
+                </label>
+
+                <select id="cd-background" class="form-select">
+                  <option value="white">White</option>
+                  <option value="transparent">Transparent</option>
+                </select>
+
+              </div>
+
+            </div>
+
+            <!-- LABEL AND ANSWER VISIBILITY -->
+
+            <label class="cd-check mb-3">
+
+              <input type="checkbox" id="cd-identifiers" class="form-check-input" checked>
+
+              Show automatic component identifiers (R1, R2, L1…)
+
+            </label>
+
+            <label class="cd-check mb-2">
+
+              <input type="checkbox" id="cd-values" class="form-check-input" checked>
+
+              Show known resistance and supply values
+
+            </label>
+
+            <label class="cd-check mb-3">
+
+              <input type="checkbox" id="cd-answers" class="form-check-input" checked>
+
+              Show calculated answers (table and meter readings)
+
+            </label>
+
+            <label class="cd-check mb-2">
+              <input type="checkbox" id="cd-meter-readings" class="form-check-input" checked>
+              Show meter readings on diagram
+            </label>
+
+            <p class="cd-help">
+                Hide meter readings without hiding the calculation table.
+                Individual component and meter settings control which labels appear.
+            </p>
+
+            <!-- CALCULATION SUMMARY -->
+
+            <p id="cd-summary" class="cd-summary mb-3" role="status">
+            </p>
+
+            <p class="mb-3">
+
+              <a href="#cd-results-title" id="cd-result-link">
+                View detailed calculations ↓
+              </a>
+
+            </p>
+
+            <!-- IMAGE EXPORT -->
+
+            <div class="cd-buttons">
+
+              <button type="button" id="cd-png" class="btn cd-primary" disabled>
+                Download PNG
+              </button>
+
+              <button type="button" id="cd-copy" class="btn cd-secondary" disabled>
+                Copy image
+              </button>
+
+              <button type="button" id="cd-svg" class="btn cd-secondary" disabled>
+                Download SVG
+              </button>
+
+            </div>
+
+            <p class="cd-status mt-2 mb-0" id="cd-status" role="status">
+              Images are generated in your browser.
+            </p>
+
+            <p class="cd-help mt-3 mb-0">
+              PNG is suitable for worksheets and slides.
+              SVG is a scalable vector image. Fit shows the
+              entire circuit. Zoom and full screen are for
+              inspection; exports retain the complete diagram.
+            </p>
+
+          </section>
+
+        </div>
+
+        <!-- ========================================
+                     DETAILED CIRCUIT CALCULATIONS
+                     ======================================== -->
+
+        <section id="cd-results" class="cd-panel pw-tool-panel mb-4" aria-labelledby="cd-results-title">
+
+          <h2 id="cd-results-title" tabindex="-1">
+            Circuit calculations
+          </h2>
+
+          <p class="cd-help">
+            Ideal DC model. All results are in SI units and
+            rounded to up to four significant figures for display.
+            Entered values are treated as exact for the calculation.
+          </p>
+
+          <p id="cd-solve-status" role="status"></p>
+
+          <div class="cd-totals mb-3" id="cd-totals"></div>
+
+          <div class="table-responsive">
+
+            <table class="table table-sm align-middle" id="cd-table">
+
+              <caption>
+                Potential differences are magnitudes.
+                A dash means not determined.
+              </caption>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Component / path</th>
+                  <th scope="col">Resistance (Ω)</th>
+                  <th scope="col">Current (A)</th>
+                  <th scope="col">Voltage (V)</th>
+                  <th scope="col">Power (W)</th>
+                </tr>
+
+              </thead>
+
+              <tbody id="cd-rows"></tbody>
+
+            </table>
+
+          </div>
+
+          <!-- EQUATIONS AND RAW LATEX -->
+
+          <details>
+
+            <summary>Equations and raw LaTeX</summary>
+
+            <p class="mt-2 mb-1">
+              Series: R<sub>T</sub> = R₁ + R₂ + …
+            </p>
+
+            <code>R_T=R_1+R_2+\dots</code>
+
+            <p class="mt-2 mb-1">
+              Parallel: 1/R<sub>T</sub> = 1/R₁ + 1/R₂ + …
+            </p>
+
+            <code>\frac{1}{R_T}=\frac{1}{R_1}+\frac{1}{R_2}+\dots</code>
+
+            <p class="mt-2 mb-1">
+              Ohm's law: V = IR
+            </p>
+
+            <code>V=IR</code>
+
+            <p class="mt-2 mb-1">
+              Power: P = IV
+            </p>
+
+            <code>P=IV</code>
+
+          </details>
+
+        </section>
+
+        <!-- ========================================
+                     EDUCATIONAL INFORMATION AND SEO
+                     ======================================== -->
+
+        <section class="cd-panel pw-tool-panel mb-4">
+
+          <h2>Series, parallel and mixed circuits</h2>
+
+          <div class="row g-3">
+
+            <div class="col-md-4">
+
+              <h3>Series circuits</h3>
+
+              <p class="mb-0">
+                Components share a single current path.
+                A break in that path stops the current
+                around the loop.
+              </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+              <h3>Parallel circuits</h3>
+
+              <p class="mb-0">
+                Branches connect between the same two junctions.
+                Components directly across the same junctions
+                have the same potential difference.
+              </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+              <h3>Mixed circuits</h3>
+
+              <p class="mb-0">
+                Combine series sections and parallel branches
+                to build more challenging classroom diagrams.
+                Add values or leave them blank for students
+                to determine.
+              </p>
+
+            </div>
+
+          </div>
+
+          <p class="mt-3 mb-0">
+
+            Related resources:
+
+            <a href="/equations/B5_current_and_circuits.html">
+              Current and circuits equations
+            </a>
+
+            ·
+
+            <a href="/phys_pages/b.5.1_internal_resistance.html">
+              Internal resistance calculator
+            </a>
+
+            ·
+
+            <a href="/tools.html">All tools</a>
+
+          </p>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+  <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top">
+    <span class="material-symbols-outlined" aria-hidden="true">
+      arrow_upward
+    </span>
+  </button>
+  <div id="footer-container"></div>
+
+</body>
+
+</html>
