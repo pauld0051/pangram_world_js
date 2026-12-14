@@ -6,7 +6,6 @@
     https://www.pangram-world.com
     See LICENSE for usage permissions.
 -->
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -42,9 +41,65 @@
     <meta name="twitter:title" content="Pangram World - Astronomical Symbols">
     <meta name="twitter:description" content="Find symbols associated with astronomy and celestial objects. Copy and paste Unicode symbols or emojis into your own text.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #astronomy-content [hidden] { display: none !important; }
+        #astronomy-content .astro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+            gap: .55rem;
+            align-items: stretch;
+        }
+        #astronomy-content .astro-tile { min-width: 0; display: flex; flex-direction: column; }
+        #astronomy-content .astro-key {
+            width: 100%; height: auto; min-height: 100px;
+            margin: 0; padding: .65rem .35rem; flex: 1;
+            color: #212529;
+        }
+        #astronomy-content .astro-key .letter {
+            font-family: 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'Segoe UI Symbol',
+                'Apple Symbols', 'DejaVu Sans', 'Segoe UI Emoji', 'Apple Color Emoji',
+                'Noto Color Emoji', Arial, sans-serif;
+            font-size: 30px; font-weight: 400; line-height: 1.25;
+            overflow-wrap: anywhere; max-width: 100%;
+        }
+        #astronomy-content .astro-key .name {
+            font-size: .82rem; line-height: 1.3; color: #495057;
+            overflow-wrap: anywhere; max-width: 100%;
+        }
+        #astronomy-content .astro-notation .letter { font-size: 25px; }
+        #astronomy-content .astro-notation .astro-key {
+            border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+        }
+        #astronomy-content .astro-latex {
+            border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0;
+            min-height: 44px; width: 100%; overflow-wrap: anywhere;
+        }
+        #astronomy-content .astro-key:focus-visible,
+        #astronomy-content .astro-latex:focus-visible {
+            outline: 2px solid #245a99; outline-offset: 2px; z-index: 1;
+        }
+        #astronomy-content .astro-copied { background: #e2e6ea; }
+        #astronomy-content .astro-note { font-size: .9rem; color: #495057; }
+        #astronomy-content .astro-search-box {
+            background: white; border: 1px solid #ddd;
+            border-radius: 8px; padding: 1rem;
+        }
+        #astronomy-content #astro-search { min-width: 0; flex: 1 1 12rem; }
+        #astronomy-content #astro-status { min-height: 1.5rem; }
+        @media (max-width: 575px) {
+            #astronomy-page .outer-container { max-width: 94%; padding: 12px; }
+            #astronomy-page .main-heading h1 { font-size: 1.65rem; overflow-wrap: anywhere; }
+            #astronomy-page .main-heading p { font-size: 1rem; }
+            #astronomy-content .astro-grid {
+                grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+            }
+            #astronomy-content .astro-key { min-height: 100px; }
+            #astronomy-content .card-body { padding: .75rem; }
+        }
+    </style>
 </head>
 <body>
-<main>
+<main id="astronomy-page">
     <div id="header-container"></div>
     <!-- New outer container for newspaper-like look -->
     <div class="outer-container mx-auto my-5">
@@ -64,45 +119,99 @@
                 </div>
             </div>
 
-            <!-- Astronomical Symbols Cards -->
-            <div class="row mb-4">
-                <!-- Classical Planets Card -->
-                <div class="col-md-6">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Classical Planets
-                        </div>
-                        <div class="card-body text-center" id="classical-planets-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
+            <div id="astronomy-content">
+            <div class="astro-search-box mb-4">
+                <label class="form-label fw-bold" for="astro-search">Find an astronomical symbol</label>
+                <div class="d-flex gap-2 flex-wrap">
+                    <input type="search" class="form-control flex-grow-1 w-auto" id="astro-search" placeholder="e.g. Moon, Eris, U+2604" autocomplete="off">
+                    <button type="button" class="btn btn-outline-secondary" id="astro-clear">Clear</button>
                 </div>
-
-                <!-- Dwarf Planets and Asteroids Card -->
-                <div class="col-md-6">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Dwarf Planets and Asteroids
-                        </div>
-                        <div class="card-body text-center" id="dwarf-planets-asteroids-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
+                <p class="astro-note mt-2 mb-1" id="astro-count" aria-live="polite"></p>
+                <p class="astro-note mb-1">Click a symbol to copy it. Hover to see its Unicode code points. Some newer symbols require a compatible font.</p>
+                <p class="mb-0 small" id="astro-status" role="status" aria-live="polite"></p>
+                <div id="astro-manual" class="mt-2" hidden>
+                    <label class="form-label" for="astro-manual-value">Text to copy manually</label>
+                    <input type="text" class="form-control" id="astro-manual-value" readonly>
                 </div>
             </div>
+            <noscript><p class="alert alert-warning">JavaScript is required to display and copy the symbols.</p></noscript>
+            <p id="astro-no-results" class="alert alert-secondary" hidden>No matching symbols. Try a different search.</p>
 
-            <div class="row mb-4">
-                <!-- Astronomical Phenomena Card -->
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Astronomical Phenomena
+            <div class="row mb-4 g-3">
+                <div class="col-lg-6" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="classical-planets-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="classical-planets-heading">Classical Planets</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">The Sun, Moon and eight planets, with alternative symbols.</p>
+                            <div class="astro-grid" id="classical-planets-container"></div>
                         </div>
-                        <div class="card-body text-center" id="astronomical-phenomena-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
+                    </section>
                 </div>
+                <div class="col-lg-6" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="dwarf-planets-asteroids-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="dwarf-planets-asteroids-heading">Dwarf Planets and Asteroids</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">Includes the five recognised dwarf planets, asteroids, centaurs and other distant Solar System objects. Several signs are historical or astrological conventions.</p>
+                            <div class="astro-grid" id="dwarf-planets-asteroids-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="lunar-phases-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="lunar-phases-heading">Lunar Phases</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">The eight phases are shown in cycle order, using the conventional Northern Hemisphere orientation. Traditional crescent signs and monochrome alternatives follow.</p>
+                            <div class="astro-grid" id="lunar-phases-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="astronomical-phenomena-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="astronomical-phenomena-heading">Astronomical Phenomena</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">Orbital nodes, alignments, eclipses, comets and stars.</p>
+                            <div class="astro-grid" id="astronomical-phenomena-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="astronomical-notation-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="astronomical-notation-heading">Astronomical Quantities and Notation</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">Click the symbol for plain text, or Copy LaTeX for mathematical formatting. Text forms such as M☉ and M♃ are shorthand; LaTeX uses conventional subscripts. Symbols can have different meanings in different contexts.</p>
+                            <div class="astro-grid" id="astronomical-notation-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="space-emoji-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="space-emoji-heading">Space and Astronomy Emoji</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">Emoji appearance varies between devices and fonts.</p>
+                            <div class="astro-grid" id="space-emoji-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12" data-astro-panel>
+                    <section class="card alphabet-card" aria-labelledby="historical-symbols-heading">
+                        <h2 class="card-header text-center fs-6 mb-0" id="historical-symbols-heading">Historical and Astrological Symbols</h2>
+                        <div class="card-body text-center">
+                            <p class="astro-note mb-3">These legacy signs are included for reference and writing, not as additional physical planets or scientific quantities.</p>
+                            <div class="astro-grid" id="historical-symbols-container"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
             </div>
 
             <!-- Instruction Card -->
@@ -114,6 +223,8 @@
                             <p class="card-text">Click on any astronomical symbol above to copy it to your clipboard.
                                 Then, you can paste it into your social media posts, comments, or any other platform.
                                 It's that simple!</p>
+                            <p class="card-text mb-2">For typeset scientific notation, use the separate LaTeX buttons above and paste into the <a href="/tools_pages/latex_generator.html">LaTeX Generator</a>. See also our <a href="/equations/constants.html">physical constants</a>.</p>
+                            <p class="card-text small mb-0">Symbol references: <a href="https://www.unicode.org/charts/nameslist/n_2600.html" target="_blank" rel="noopener noreferrer">Miscellaneous Symbols</a>, <a href="https://www.unicode.org/charts/nameslist/n_2B00.html" target="_blank" rel="noopener noreferrer">Miscellaneous Symbols and Arrows</a>, <a href="https://www.unicode.org/charts/nameslist/n_1F700.html" target="_blank" rel="noopener noreferrer">Alchemical Symbols</a> and <a href="https://www.unicode.org/charts/nameslist/n_1F300.html" target="_blank" rel="noopener noreferrer">Miscellaneous Symbols and Pictographs</a> (Unicode).</p>
                         </div>
                     </div>
                 </div>
@@ -123,7 +234,7 @@
 </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
