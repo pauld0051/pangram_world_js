@@ -1,3 +1,11 @@
+/*
+ * Pangram World
+ * Copyright © 2026 Paul S. Davis
+ * All rights reserved.
+ * https://www.pangram-world.com
+ * See LICENSE for usage permissions.
+ */
+
 document.addEventListener("DOMContentLoaded", function () {
   const katakanaBasic = [
     { letter: "ア", unicode: "ア", name: "A", id: "basic-a" },

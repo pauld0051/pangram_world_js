@@ -1,3 +1,11 @@
+/*
+ * Pangram World
+ * Copyright © 2026 Paul S. Davis
+ * All rights reserved.
+ * https://www.pangram-world.com
+ * See LICENSE for usage permissions.
+ */
+
 /* Pangram generator and checker; shared site styles remain unchanged. */
 #pangramPage .pangram-page { max-width: 1180px; }
 #pangramPage .pangram-hero { padding: 1rem 0 .5rem; }

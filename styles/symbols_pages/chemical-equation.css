@@ -1,3 +1,11 @@
+/*
+ * Pangram World
+ * Copyright © 2026 Paul S. Davis
+ * All rights reserved.
+ * https://www.pangram-world.com
+ * See LICENSE for usage permissions.
+ */
+
 #chemicalEquationPage .outer-container { width: min(97%, 1200px); max-width: 1200px; padding: clamp(8px,2vw,24px); }
 #chemicalEquationPage .ce-input { font-size: 1.15rem; resize: vertical; }
 #chemicalEquationPage .ce-preview { overflow-x: auto; min-height: 100px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; display: flex; align-items: center; }

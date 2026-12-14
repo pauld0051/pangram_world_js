@@ -1,3 +1,11 @@
+/*
+ * Pangram World
+ * Copyright © 2026 Paul S. Davis
+ * All rights reserved.
+ * https://www.pangram-world.com
+ * See LICENSE for usage permissions.
+ */
+
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
