@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radioactive Decay Equation Builder and Worksheet Generator | Pangram-World</title>
+  <meta name="description" content="Generate and practise balanced nuclear decay equations from evaluated nuclear data. Alpha, beta minus, beta plus, gamma, neutron and proton emission, electron capture and beta-delayed neutron emission. Copy LaTeX, export PNG and print worksheets with answers.">
+  <meta name="keywords" content="radioactive decay equation generator, nuclear equation balancer, missing isotope, alpha decay, beta decay, gamma decay, neutron emission, electron capture, nuclear notation, isotope worksheet, IB physics E3">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="P. S. Davis">
+  <link rel="canonical" href="https://www.pangram-world.com/tools_pages/radioactive_decay.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pangram-World">
+  <meta property="og:title" content="Radioactive Decay Equation Builder">
+  <meta property="og:description" content="Build real nuclear decay equations, hide missing terms and generate printable practice worksheets with answers.">
+  <meta property="og:url" content="https://www.pangram-world.com/tools_pages/radioactive_decay.html">
+  <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radioactive Decay Equation Builder">
+  <meta name="twitter:description" content="Build real nuclear decay equations, copy LaTeX and print practice worksheets.">
+  <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+  <link rel="stylesheet" href="../styles/bootstrap.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+  <link rel="stylesheet" href="../styles/katex.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+  <script defer src="../scripts/bootstrap.bundle.js"></script>
+  <script defer src="../scripts/katex.js"></script>
+  <script defer src="../scripts/html-to-image/dist/html-to-image.js"></script>
+  <script defer src="../scripts/main.js"></script>
+  <script defer src="../scripts/tools/radioactive_decay.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Radioactive Decay Equation Builder","url":"https://www.pangram-world.com/tools_pages/radioactive_decay.html","description":"Generate nuclear equations from evaluated decay data, hide terms for practice, copy LaTeX and print worksheets with answer keys.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Pangram-World"}}
+  </script>
+  <style>
+    #decayPage [hidden]{display:none!important}
+    #decayPage .rd-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:1.25rem;align-items:start}
+    #decayPage .rd-panel{background:white;border:1px solid #dce2e9;border-radius:1rem;padding:clamp(1rem,2.4vw,1.75rem);min-width:0;box-shadow:0 .4rem 1rem #18263c0d}
+    #decayPage .rd-panel h2{font-size:1.35rem;margin-bottom:1rem}
+    #decayPage .rd-panel h3{font-size:1.1rem}
+    #decayPage .rd-primary{background:#ffdf60;color:#172131;border:1px solid #d9b945;font-weight:700;min-height:44px}
+    #decayPage .rd-primary:hover{background:#f5d147}
+    #decayPage .rd-secondary{border:1px solid #b9c3cf;color:#24374b;background:white;min-height:40px}
+    #decayPage .rd-secondary:hover:not(:disabled){background:#eef2f6}
+    #decayPage .rd-options{display:flex;align-items:flex-start;gap:.55rem;margin:.75rem 0}
+    #decayPage .rd-options input{flex-shrink:0;float:none}
+    #decayPage .rd-buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+    #decayPage .rd-buttons button{flex:1 1 9rem}
+    #decayPage .rd-preview{min-height:128px;border:1px solid #dbe1e8;border-radius:.65rem;overflow-x:auto;background:white;display:flex;align-items:center;padding:1rem}
+    #decayPage .rd-image{display:inline-block;flex:none;width:max-content;max-width:none;padding:.75rem;color:#171717;font-size:clamp(1.15rem,2.4vw,1.8rem);margin-inline:auto;line-height:1.6}
+    #decayPage .rd-raw{font-family:monospace;font-size:.85rem;resize:vertical}
+    #decayPage .rd-status{font-size:.9rem;min-height:1.5rem;color:#46576b}
+    #decayPage .rd-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+    #decayPage .rd-check div{border:1px solid #dce2e9;border-radius:.5rem;padding:.65rem;background:#f7f9fb}
+    #decayPage .rd-list{padding-left:2rem;margin:0}
+    #decayPage .rd-list li{padding:.75rem .25rem .75rem .4rem;border-bottom:1px solid #e3e7ed;break-inside:avoid}
+    #decayPage .rd-sheet-math{overflow-x:auto;padding:.4rem 0;font-size:1.15rem;color:#171717}
+    #decayPage .rd-source{overflow-wrap:anywhere}
+    @media(max-width:991px){#decayPage .rd-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){#decayPage .rd-check{grid-template-columns:1fr}}
+    @media print {
+      @page {size:A4;margin:16mm}
+      body{background:white!important;color:black!important}
+      body > :not(#decayPage), #decayPage > :not(.outer-container),
+      #pw-tool-shell > :not(#rd-worksheet-panel), #rd-worksheet-panel > :not(#rd-print){display:none!important}
+      #decayPage .outer-container,#pw-tool-shell,#rd-worksheet-panel,#rd-print{display:block;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:white!important;color:black!important;box-shadow:none!important;border:0!important}
+      #rd-print .rd-list li{break-inside:avoid;padding:8mm 0;border-bottom:1px solid #ddd}
+      #rd-print .rd-sheet-math{overflow:visible!important;font-size:11pt!important}
+      #rd-print .rd-answer-key{break-before:page}
+      #rd-print [hidden]{display:none!important}
+      #rd-print:not(.rd-print-key) .rd-answer-key{display:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div id="header-container"></div>
+  <main id="decayPage">
+    <div class="outer-container mx-auto my-5">
+      <div class="container my-4" id="pw-tool-shell">
+        <header class="pw-tool-hero">
+          <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined" style="font-size:44px">science</span></div>
+          <div class="pw-tool-intro">
+            <p class="pw-tool-kicker">Pangram-World · Free classroom tools</p>
+            <h1>Radioactive Decay Equation Builder</h1>
+            <p class="pw-tool-description">Build real nuclear decay equations, practise missing nuclides or particles, and create printable worksheets with answer keys.</p>
+            <p class="pw-tool-badge">Evaluated decay data · Nuclear notation · LaTeX and PNG · Worksheets</p>
+          </div>
+        </header>
+        <div class="rd-grid mb-4" data-book-ad-after>
+          <section class="rd-panel pw-tool-panel" aria-labelledby="rd-settings-heading">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <h2 class="mb-0" id="rd-settings-heading">Build an equation</h2>
+              <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-toggle="popover" data-bs-html="true" data-bs-title="Radioactive decay equations" data-bs-content="&lt;p&gt;Choose a decay family and a library. Select an isotope manually or generate a random equation. Practice mode hides one chosen part; reveal the answer when ready.&lt;/p&gt;&lt;p&gt;The worksheet generator draws distinct entries from the selected pool. Keep the decay type set to All types when asking students to identify the particle.&lt;/p&gt;&lt;p&gt;Equations show net nuclear transformations rather than complete level schemes. Neutrinos can be included or omitted for classroom convention.&lt;/p&gt;"><span aria-hidden="true" class="material-symbols-outlined align-middle">help_outline</span> Help</button>
+            </div>
+            <label class="form-label" for="rd-library">Nuclide library</label>
+            <select class="form-select mb-3" id="rd-library"><option value="all">All evaluated examples</option><option value="common">Familiar classroom examples</option><option value="u238">Uranium-238 series</option><option value="u235">Uranium-235 series (actinium)</option><option value="th232">Thorium-232 series</option><option value="np237">Neptunium-237 series</option></select>
+            <label class="form-label" for="rd-type">Decay type</label>
+            <select class="form-select mb-2" id="rd-type"><option value="all">All types</option><option value="a">Alpha (α)</option><option value="bm">Beta minus (β⁻)</option><option value="bp">Beta plus (β⁺)</option><option value="g">Gamma (γ)</option><option value="n">Neutron emission</option><option value="p">Proton emission</option><option value="ec">Electron capture</option><option value="bn">Beta-delayed neutron emission</option></select>
+            <p class="rd-status mb-3" id="rd-count" role="status">Loading decay library…</p>
+            <label class="form-label" for="rd-mode">Display mode</label>
+            <select class="form-select mb-3" id="rd-mode"><option value="manual">Choose an isotope</option><option value="random">Random balanced equation</option><option value="practice" selected>Practice: missing information</option></select>
+            <div id="rd-manual-controls" hidden>
+              <label class="form-label" for="rd-isotope-search">Find a parent isotope</label>
+              <input class="form-control mb-2" type="search" id="rd-isotope-search" placeholder="e.g. U, U-238, 238U, 14" autocomplete="off" maxlength="24">
+              <label class="form-label" for="rd-isotope">Parent nuclide and decay</label>
+              <select class="form-select mb-3" id="rd-isotope"></select>
+            </div>
+            <div id="rd-blank-controls">
+              <label class="form-label" for="rd-blank">Hide in practice and worksheet questions</label>
+              <select class="form-select mb-3" id="rd-blank"><option value="random">Random part</option><option value="parent">Parent nuclide</option><option value="daughter">Daughter nuclide</option><option value="particle">Emitted / captured particle</option><option value="mass">Mass number (A)</option><option value="atomic">Atomic number (Z)</option><option value="symbol">Element symbol (X)</option></select>
+            </div>
+            <label class="rd-options"><input class="form-check-input" type="checkbox" id="rd-neutrino" checked> Include neutrinos and antineutrinos</label>
+            <label class="rd-options"><input class="form-check-input" type="checkbox" id="rd-mix" checked> Balance the mix of decay types when randomising</label>
+            <button type="button" id="rd-next" class="btn rd-primary w-100">New equation</button>
+            <p class="small text-muted mt-3 mb-0">All examples represent supported nuclear transformations. Random selection is not weighted by physical branching probabilities.</p>
+          </section>
+          <section class="rd-panel pw-tool-panel" aria-labelledby="rd-preview-heading">
+            <h2 id="rd-preview-heading">Nuclear equation</h2>
+            <p class="rd-status mb-2" id="rd-prompt" role="status">Complete the missing information.</p>
+            <div class="rd-preview mb-3"><div class="rd-image" id="rd-equation" role="img" aria-label="Nuclear decay equation"></div></div>
+            <div class="rd-buttons mb-3">
+              <button type="button" id="rd-reveal" class="btn rd-primary">Reveal answer</button>
+              <button type="button" id="rd-copy" class="btn rd-secondary">Copy LaTeX</button>
+            </div>
+            <label for="rd-latex" class="form-label">Raw LaTeX</label>
+            <textarea id="rd-latex" class="form-control rd-raw mb-3" readonly rows="3"></textarea>
+            <div class="rd-buttons mb-2">
+              <button type="button" id="rd-png" class="btn rd-secondary">Download PNG</button>
+              <button type="button" id="rd-copy-png" class="btn rd-secondary">Copy PNG</button>
+            </div>
+            <label class="rd-options"><input class="form-check-input" type="checkbox" id="rd-transparent" checked> Transparent PNG background</label>
+            <p id="rd-feedback" class="rd-status mb-2" role="status"></p>
+            <div id="rd-solution" hidden>
+              <h3 id="rd-mode-name" class="mb-2">Conservation check</h3>
+              <div class="rd-check mb-2"><div id="rd-a-check"></div><div id="rd-z-check"></div></div>
+              <p class="small text-muted mb-0" id="rd-explanation"></p>
+            </div>
+          </section>
+        </div>
+        <section id="rd-worksheet-panel" class="rd-panel pw-tool-panel mb-4" aria-labelledby="rd-sheet-heading">
+          <h2 id="rd-sheet-heading">Worksheet generator</h2>
+          <p>Generate distinct practice equations from the selected library and decay type. The missing-part and neutrino settings above also apply to the worksheet.</p>
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-sm-4"><label for="rd-length" class="form-label">Number of questions (1–30)</label><input id="rd-length" class="form-control" type="number" min="1" max="30" step="1" value="10"></div>
+            <div class="col-12 col-sm-8"><button type="button" id="rd-generate" class="btn rd-primary w-100">Generate worksheet</button></div>
+          </div>
+          <div id="rd-worksheet-controls" hidden>
+            <div class="rd-buttons mb-2"><button type="button" id="rd-copy-questions" class="btn rd-secondary">Copy questions (LaTeX)</button><button type="button" id="rd-copy-answers" class="btn rd-secondary">Copy answer key (LaTeX)</button><button type="button" id="rd-print-button" class="btn rd-secondary">Print / save PDF</button></div>
+            <label class="rd-options"><input class="form-check-input" id="rd-show-key" type="checkbox"> Show and print answer key</label>
+            <p id="rd-sheet-feedback" class="rd-status" role="status"></p>
+          </div>
+          <div id="rd-print" hidden>
+            <h3>Radioactive decay equations</h3>
+            <p>Name: ______________________________ &nbsp; Date: __________________</p>
+            <p>Complete each equation. Conserve nucleon number and electric charge.</p>
+            <ol class="rd-list" id="rd-questions"></ol>
+            <section id="rd-key" class="rd-answer-key" hidden><h3 class="mt-4">Answer key</h3><ol id="rd-answers" class="rd-list"></ol></section>
+          </div>
+        </section>
+        <section class="rd-panel pw-tool-panel rd-source mb-4">
+          <h2>About the data and notation</h2>
+          <p>The main library is a filtered educational extraction of <a href="https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt" target="_blank" rel="noopener noreferrer">NUBASE2020</a>: F. G. Kondev, M. Wang, W. J. Huang, S. Naimi and G. Audi, Chinese Physics C <strong>45</strong>, 030001 (2021), <a href="https://doi.org/10.1088/1674-1137/abddae" target="_blank" rel="noopener noreferrer">doi:10.1088/1674-1137/abddae</a>. Only selected reported branches with numeric positive intensities, discovered parent and daughter nuclides and no explicitly extrapolated parent half-life are used. Beta-minus records with reported or suspected delayed particle emission are conservatively excluded from the simple beta-minus set. The data are transformed into parent nucleon number, atomic number and decay type, not a complete decay library. No branching ratios or half-lives are displayed.</p>
+          <p>Positron examples are separately selected from documented positron emitters because NUBASE groups positron emission and electron capture under B+. Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4894854/" target="_blank" rel="noopener noreferrer">Physics of pure and non-pure positron emitters for PET</a>, <a href="https://pubs.rsc.org/en/content/articlehtml/2021/cs/d0cs00384k" target="_blank" rel="noopener noreferrer">Radiolabelling of nanomaterials for medical imaging and therapy</a>, and <a href="https://www.lnhb.fr/home/nuclear-data/nuclear-data-table/" target="_blank" rel="noopener noreferrer">LNHB radionuclide tables</a>. Selected gamma examples use documented nuclear de-excitations (LNHB, <a href="https://www-nds.iaea.org/IRDFF/Recomm-DecayData-IRDFF-II.pdf" target="_blank" rel="noopener noreferrer">IAEA IRDFF-II</a>, <a href="https://doi.org/10.1002/andp.202100284" target="_blank" rel="noopener noreferrer">Gamma Factory review</a> and NIST iron-57 reference data). A gamma equation describes a photon-emitting de-excitation, not a claim that every transition emits a single photon or that internal conversion is absent.</p>
+          <p>The equations track mass number A (nucleon count) and charge number Z. They describe net nuclide transformations, not complete level-resolved decay schemes, atomic relaxation or all secondary radiation. Excited daughter states are generally not distinguished outside the gamma examples. Beta-delayed neutron emission represents two successive processes in one net equation. The gamma examples use m for a metastable parent or an asterisk for an excited parent. Neutrinos may be omitted for simplified classroom notation, but are required in full weak-decay descriptions.</p>
+          <p class="mb-0">Related resources: <a href="../equations/E3_radioactive_decay.html">E.3 Radioactive decay equations</a> · <a href="../tools_pages/latex_generator.html">LaTeX equation PNG generator</a> · <a href="../symbols_pages/periodic_table.html">Periodic table</a> · <a href="../symbols_pages/chemical_equation.html">Chemical equation editor</a>.</p>
+        </section>
+      </div>
+    </div>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+  </main>
+  <div id="footer-container"></div>
+  <script type="application/json" id="rd-data">{
+  "a": "4:8 52:104-109 53:108-112 54:108-112 55:114 56:114 60:144 61:145 62:146-148 63:147-148,151 64:148-152 65:149,151 66:150-154 67:151-154 68:152-156 69:153-157 70:154-156,158 71:155-156,158 72:156-162,174 73:157-159,162 74:158-164,166-168,180 75:160,162-163,165-169 76:161-174,186 77:166-177 78:165-186,188,190 79:170,172-186 80:170-186,188 81:177-181,184 82:178-192,194,210 83:184,186-196,209-214 84:186-219 85:191-220 86:193-200,202-222 87:197-221,223 88:201-211,213-224,226 89:205-227 90:208,210-230,232 91:211-231 92:216-219,221-236,238 93:219-220,222-229,231,233,235-237 94:228-231,233-242,244 95:223,229,233-241,243 96:233-236,238-248 97:233,243-245,247,249 98:237-254 99:240,242-249,251-255 100:243,245-257 101:244-251,253,255-258 102:251-257,259 103:252-260 104:255-259,261 105:256,258-263,270 106:259-261,263,267,269,271 107:260-262,264,266-267,270-272,274 108:263-266,268-270,273,275 109:266,268,270,274-276,278 110:267,269-271,273,277,279,281-282 111:272,274,278-282 112:277,281,283,285-286 113:278,282-286,290 114:285-290 115:287-290 116:290-293 117:293-294 118:294-295",
+  "bm": "1:3 4:10 6:14-15 8:19-20 9:20-21 10:23-25 11:24-26 12:27-29 13:28-30 14:31-34 15:32-35 16:35,37-40 17:36,38-41 18:39,41-46 19:40,42-47 20:45,47,49-50 21:46-50 22:51-54 23:52-55 24:55-59 25:54,56-60 26:59-64 27:60-65 28:63,65-71 29:64,66-72 30:69,71-77 31:70,72-78 32:75,77-82 33:74,76-83 34:79,81,83-85 35:80,82-86 36:85,87-90 37:84,86-90 38:89-95 39:90-96 40:93,95,97-102 41:94-102 42:99,101-107 43:98-108 44:103,105-113 45:102,104-114 46:107,109,111-118 47:108,110-119 48:113,115,117-126 49:112,114-126 50:121,123,125-132 51:122,124-133 52:127,129,131-135 53:126,128-136 54:133,135,137-140 55:130,132,134-140 56:139-146,154 57:138,140-146 58:141,143-152 59:142-152 60:147,149,151-158,162 61:146-159 62:151,153,155-163,166 63:152,154-164 64:159,161-168 65:158,160-168 66:165-172 67:166-174 68:169,171-175 69:168,170-177 70:175,177-180 71:176-184 72:181-186 73:180,182-188,190 74:185,187-190 75:186-192,194-195 76:191,193-200 77:192,194-199,201-202 78:197,199-204 79:196,198-206 80:203,205-208 81:204,206-208 82:209-218 83:210-211,213,215-218 84:215,217-219,221-222 85:217,219-224 86:221,223-229 87:220-232 88:225,227-234 89:226-236 90:231,233-238 91:230,232-239 92:237,239-240,242 93:236,238-244 94:241,243,245-247 95:242,244-247 96:249,251 97:249-251 98:253,255 99:254-257",
+  "n": "1:4 2:5,7,9 3:10 4:15 5:18,20 8:25 9:28",
+  "p": "3:4-5 5:7,9 7:11 9:15-16 11:17,19 17:28-30 21:39 35:69 37:73 53:108-109 55:112-113 57:117 63:130-131 67:141 69:145-147 71:150 73:155-157 75:160-161 77:166-167 79:170-171 81:176",
+  "ec": "4:7 11:22 18:37 20:41 22:44 23:49 24:51 25:53-54 26:55 27:57-58 31:67,70 32:68,71 33:73 34:72,75 36:81 37:83,86 38:82,85 40:88 41:91 42:93 43:97,100 45:100-101 46:100,103 47:110 48:109 49:111,116 50:110 51:119 52:117-119,123 53:119,122,125 54:119,122,127 55:131,134 56:128,133 57:137 58:134,139 59:140,142 60:140-141 61:142-146 62:143,145 63:140,142,149,154 64:140,142,146,151,153 65:142,155,157 66:142,152,159 67:161,163-164 68:158,160,165 69:164,167,170 70:164,166,169 71:173 72:168,170,172,175 73:179-180 74:176,178,181 75:183,186 76:182,185 77:189,192 78:188,191,193 79:195 80:192,194,197 81:201-202 82:200,202-203,205 85:211 89:226 91:227,229 92:228,231 93:228,235-236 94:234,237 95:239,242 96:241,243 97:245 98:244,247 99:251-252 100:253 101:257 102:259",
+  "bn": "2:8 3:9,11 4:12,14 5:13-15,17,19 6:16-20,22 7:17-23 8:23-24 9:25-27,29 10:26-30 11:27-34 12:31-36 13:32-35,37-39 14:36-40 15:38-43 16:43-45 17:45-46 18:48-50 19:48-53 20:53 21:54-55 23:61 25:64-69 27:71,73-74 28:75-77 29:73-81 30:79-84 31:79-87 32:84-86 33:84-87 34:87-89,91 35:87-94 36:92-99 37:92-102 38:97-102 39:97-99,101,103-104 41:104-110 42:109-110 43:109-114 45:118-119 46:123-126 47:121-128 48:130-132 49:128-134 50:133-138 51:135-140 52:136-138 53:137-141 54:141-146 55:141-150 56:147-150 57:147-150 80:210-211 81:210-215",
+  "bp": "6:11 7:13 8:15 9:18 11:22 21:44 25:52 29:62,64 31:68 35:76 37:82 39:86 40:89 53:124",
+  "g": "26:57 28:60 43:99 49:113,115 56:137"
+}</script>
+</body>
+</html>

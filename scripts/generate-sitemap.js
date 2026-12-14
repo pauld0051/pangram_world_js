@@ -579,6 +579,8 @@ console.log("==========================================");
     "tools_pages/roman_num.html": "roman numeral numbers convert roman digits",
     "tools_pages/circuit_drawer.html":
       "circuit drawer circuit diagram maker electrical schematic series parallel resistors light bulbs lamps cells batteries ammeter voltmeter switches electricity worksheet",
+    "tools_pages/radioactive_decay.html":
+      "radioactive decay nuclear equation builder generator balancer alpha beta minus plus gamma neutron proton emission electron capture neutrino antineutrino isotope nuclide daughter parent mass atomic number decay chain uranium thorium worksheet practice quiz latex physics E3",
     "symbols_pages/periodic_table.html":
       "periodic table elements isotope nuclide atom ion atomic mass atomic number chemistry carbon oxygen radioisotope",
     "symbols_pages/chemical_equation.html":
@@ -662,9 +664,13 @@ console.log("==========================================");
       return 'Author tools';
     }
 
-    if (/^tools_pages\/(classroom_timer|decibel_meter|signal_generator)\.html$/.test(file)) {
-      return 'Classroom tools';
-    }
+   if (
+     /^tools_pages\/(classroom_timer|decibel_meter|signal_generator|circuit_drawer|radioactive_decay)\.html$/.test(
+       file,
+     )
+   ) {
+     return "Classroom tools";
+   }
 
     if (/^tools_pages\//.test(file)) return 'General tools';
     if (/^phys_pages\//.test(file)) return 'Physics calculators';
