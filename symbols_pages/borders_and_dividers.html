@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Pangram World - Borders and Dividers">
-    <meta property="og:description" content="Copy decorative borders, separators and dividers. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:description" content="Copy decorative borders, chapter dividers, box drawing symbols, blocks and ornaments. Create custom text frames and separators.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/borders_and_dividers.html">
     <title>Pangram World - Borders and Dividers</title>
@@ -35,16 +35,39 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/borders_and_dividers.html">
-    <meta name="description" content="Copy decorative borders, separators and dividers. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy decorative borders, chapter dividers, box drawing symbols, blocks and ornaments. Create custom text frames and separators.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pangram World - Borders and Dividers">
-    <meta name="twitter:description" content="Copy decorative borders, separators and dividers. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:description" content="Copy decorative borders, chapter dividers, box drawing symbols, blocks and ornaments. Create custom text frames and separators.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono&amp;family=Noto+Sans+Symbols&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+    <style>
+        #border-page [hidden] {display:none!important;}
+        #border-page .border-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,125px),1fr));gap:.6rem;}
+        #border-page .border-grid.wide {grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));}
+        #border-page .alphabet-key {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:auto;min-height:108px;margin:0;padding:.6rem;min-width:0;color:#212529;}
+        #border-page .letter,#border-page .border-preview {font-family:'Noto Sans Mono','DejaVu Sans Mono',Consolas,'Noto Sans Symbols 2','Noto Sans Symbols','Segoe UI Symbol',monospace;font-size:30px;font-weight:400;line-height:1.35;}
+        #border-page .wide .letter,#border-page #ornament-container .letter {font-family:'Noto Sans Symbols 2','Noto Sans Symbols','DejaVu Sans','Segoe UI Symbol',sans-serif;}
+        #border-page .wide .letter {font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;}
+        #border-page .name,#border-page .border-code {font-size:.82rem;line-height:1.3;overflow-wrap:anywhere;max-width:100%;color:#495057;}
+        /* Override the shared two-line label clipping for this collection. */
+        #border-page .alphabet-key .name {display:block;width:100%;height:auto;max-height:none;min-height:0;flex:0 0 auto;overflow:visible;white-space:normal;text-align:center;}
+        #border-page .alphabet-key .letter {height:auto;min-height:1.35em;flex-shrink:0;margin-bottom:0;}
+        #border-page .alphabet-key .border-code {flex-shrink:0;}
+        #border-page .border-code {font-size:.75rem;}
+        #border-page .alphabet-key:focus-visible {outline:2px solid #245a99;outline-offset:2px;}
+        #border-page .border-preview {font-size:18px;white-space:pre;overflow-x:auto;background:#f7f8fa;border:1px solid #ddd;border-radius:.5rem;padding:1rem;margin:0;min-height:3rem;}
+        #border-page .border-copied {background:#e2e6ea;}
+        #border-page .border-search {background:white;border:1px solid #ddd;border-radius:8px;padding:1rem;}
+        #border-page #border-search {min-width:0;flex:1 1 12rem;}
+        #border-page .border-builder-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.75rem;}
+        @media(max-width:575px){#border-page .outer-container{max-width:94%;padding:12px;}#border-page .main-heading h1{font-size:1.65rem;overflow-wrap:anywhere;}#border-page .main-heading p{font-size:1rem;}}
+    </style>
 </head>
 <body>
-    <main>
+    <main id="border-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -60,34 +83,86 @@
                     </div>
                 </div>
     
-                <!-- Box Drawing Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
+                <div class="border-search mb-4">
+                    <label class="form-label" for="border-search">Find a border, divider or symbol</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input type="search" class="form-control w-auto" id="border-search" placeholder="e.g. floral, double, U+2500" autocomplete="off">
+                        <button type="button" class="btn btn-outline-secondary" id="border-clear">Clear</button>
+                    </div>
+                    <p class="small mt-2 mb-1" id="border-count" aria-live="polite"></p>
+                    <p class="small mb-0" id="border-font-note" hidden></p>
+                    <p class="small mb-0" id="border-status" role="status">Select a symbol or divider to copy it.</p>
+                    <div id="border-manual" class="mt-2" hidden>
+                        <label for="border-manual-value" class="form-label">Copy manually</label>
+                        <textarea id="border-manual-value" class="form-control" rows="3" readonly></textarea>
+                    </div>
+                </div>
+                <p id="border-no-results" class="alert alert-secondary" hidden>No matching symbols or dividers.</p>
+                <div class="row mb-4" data-border-panel>
+                    <div class="col-12">
                         <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Box Drawing Symbols
-                            </div>
-                            <div class="card-body text-center" id="box-drawing-container">
-                                <!-- Keys will be injected here by JavaScript -->
+                            <div class="card-header text-center">Decorative Dividers</div>
+                            <div class="card-body">
+                                <p class="text-muted small">Ready-made ornaments for chapter breaks, scene changes, social posts and headings.</p>
+                                <div class="border-grid wide" id="fancy-divider-container"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-    
-                <!-- Block Elements Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
+                <div class="row mb-4" id="border-builder-row" data-book-ad-early>
+                    <div class="col-12">
                         <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Block Elements
-                            </div>
-                            <div class="card-body text-center" id="block-elements-container">
-                                <!-- Keys will be injected here by JavaScript -->
+                            <div class="card-header text-center">Custom Border and Divider Builder</div>
+                            <div class="card-body">
+                                <p>Choose a style and size to create a copyable plain-text divider or empty frame.</p>
+                                <div class="border-builder-grid mb-3">
+                                    <div><label class="form-label" for="border-style">Style</label><select class="form-select" id="border-style">
+                                        <option value="floral">Floral divider</option><option value="stars">Star divider</option><option value="diamond">Diamond divider</option><option value="dots">Dotted divider</option><option value="light">Light line</option><option value="heavy">Heavy line</option><option value="double">Double line</option><option value="dash">Dashed line</option><option value="box-light">Light frame</option><option value="box-heavy">Heavy frame</option><option value="box-double">Double frame</option><option value="box-round">Rounded frame</option>
+                                    </select></div>
+                                    <div><label class="form-label" for="border-width">Width (character positions)</label><input class="form-control" type="number" id="border-width" min="8" max="80" step="1" value="24"></div>
+                                    <div id="border-height-wrap" hidden><label class="form-label" for="border-height">Interior rows</label><input class="form-control" type="number" id="border-height" min="1" max="15" step="1" value="3"></div>
+                                </div>
+                                <pre id="border-preview" class="border-preview" aria-label="Generated border preview"></pre>
+                                <p id="border-builder-error" class="small text-danger mt-2 mb-2" role="status"></p>
+                                <button type="button" class="btn btn-outline-secondary" id="border-copy">Copy border or divider</button>
+                                <p class="small text-muted mt-2 mb-0">For aligned frames, paste into a monospaced font (such as Consolas or Courier New). Character spacing and line height may differ in other apps.</p>
                             </div>
                         </div>
                     </div>
                 </div>
-    
+                <div class="row mb-4" data-border-panel>
+                    <div class="col-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Box Drawing Symbols</div>
+                            <div class="card-body">
+                                <p class="text-muted small">All 128 standard box-drawing characters: light, heavy, double, mixed, dashed, rounded and diagonal lines.</p>
+                                <div class="border-grid" id="box-drawing-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-4" data-border-panel>
+                    <div class="col-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Block Elements</div>
+                            <div class="card-body">
+                                <p class="text-muted small">All 32 standard blocks, shades and quadrants.</p>
+                                <div class="border-grid" id="block-elements-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-4" data-border-panel>
+                    <div class="col-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Decorative Ornaments and Border Endings</div>
+                            <div class="card-body">
+                                <p class="text-muted small">Combine flowers, stars, diamonds, brackets and other ornaments to make your own designs.</p>
+                                <div class="border-grid" id="ornament-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
@@ -108,12 +183,1063 @@
     </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
+    <script id="border-data" type="application/json">
+{
+  "fancy-divider-container": [
+    [
+      "──────────────",
+      "Fine rule"
+    ],
+    [
+      "━━━━━━━━━━━━━━",
+      "Heavy rule"
+    ],
+    [
+      "══════════════",
+      "Double rule"
+    ],
+    [
+      "┄┄┄┄┄┄┄┄┄┄┄┄",
+      "Dashed rule"
+    ],
+    [
+      "────── ❦ ──────",
+      "Floral heart"
+    ],
+    [
+      "☙ ─────── ❧",
+      "Facing floral ornaments"
+    ],
+    [
+      "══════ ◈ ══════",
+      "Double diamond"
+    ],
+    [
+      "─── ✦ ✧ ✦ ───",
+      "Celestial stars"
+    ],
+    [
+      "⋆ · ✧ · ⋆ · ✧ · ⋆",
+      "Stardust"
+    ],
+    [
+      "• • • • • • •",
+      "Dotted divider"
+    ],
+    [
+      "◇ ◆ ◇ ◆ ◇ ◆ ◇",
+      "Alternating diamonds"
+    ],
+    [
+      "✿ ❀ ✿ ❀ ✿",
+      "Flower chain"
+    ],
+    [
+      "───── ❖ ─────",
+      "Diamond ornament"
+    ],
+    [
+      "───── ⁂ ─────",
+      "Asterism"
+    ],
+    [
+      "✣ ━━━━━ ✣",
+      "Ornamental ends"
+    ],
+    [
+      "░▒▓████▓▒░",
+      "Shaded divider"
+    ],
+    [
+      "▁▂▃▄▅▆▇█▇▆▅▄▃▂▁",
+      "Rising and falling blocks"
+    ],
+    [
+      "❬❬─────❭❭",
+      "Angled ornaments"
+    ],
+    [
+      "╭───── ✧ ─────╮",
+      "Rounded decorative top"
+    ],
+    [
+      "╰───── ✧ ─────╯",
+      "Rounded decorative bottom"
+    ],
+    [
+      "✧ · ⋆ · ✧ · ⋆ · ✧",
+      "Sparkling trail"
+    ],
+    [
+      "◆ ── ◇ ── ◆",
+      "Gemstone divider"
+    ]
+  ],
+  "box-drawing-container": [
+    [
+      "─",
+      "Light Horizontal",
+      "light-horizontal"
+    ],
+    [
+      "━",
+      "Heavy Horizontal"
+    ],
+    [
+      "│",
+      "Light Vertical",
+      "light-vertical"
+    ],
+    [
+      "┃",
+      "Heavy Vertical"
+    ],
+    [
+      "┄",
+      "Light Triple Dash Horizontal"
+    ],
+    [
+      "┅",
+      "Heavy Triple Dash Horizontal"
+    ],
+    [
+      "┆",
+      "Light Triple Dash Vertical"
+    ],
+    [
+      "┇",
+      "Heavy Triple Dash Vertical"
+    ],
+    [
+      "┈",
+      "Light Quadruple Dash Horizontal"
+    ],
+    [
+      "┉",
+      "Heavy Quadruple Dash Horizontal"
+    ],
+    [
+      "┊",
+      "Light Quadruple Dash Vertical"
+    ],
+    [
+      "┋",
+      "Heavy Quadruple Dash Vertical"
+    ],
+    [
+      "┌",
+      "Light Down And Right",
+      "light-down-and-right"
+    ],
+    [
+      "┍",
+      "Down Light And Right Heavy"
+    ],
+    [
+      "┎",
+      "Down Heavy And Right Light"
+    ],
+    [
+      "┏",
+      "Heavy Down And Right"
+    ],
+    [
+      "┐",
+      "Light Down And Left",
+      "light-down-and-left"
+    ],
+    [
+      "┑",
+      "Down Light And Left Heavy"
+    ],
+    [
+      "┒",
+      "Down Heavy And Left Light"
+    ],
+    [
+      "┓",
+      "Heavy Down And Left"
+    ],
+    [
+      "└",
+      "Light Up And Right",
+      "light-up-and-right"
+    ],
+    [
+      "┕",
+      "Up Light And Right Heavy"
+    ],
+    [
+      "┖",
+      "Up Heavy And Right Light"
+    ],
+    [
+      "┗",
+      "Heavy Up And Right"
+    ],
+    [
+      "┘",
+      "Light Up And Left",
+      "light-up-and-left"
+    ],
+    [
+      "┙",
+      "Up Light And Left Heavy"
+    ],
+    [
+      "┚",
+      "Up Heavy And Left Light"
+    ],
+    [
+      "┛",
+      "Heavy Up And Left"
+    ],
+    [
+      "├",
+      "Light Vertical And Right",
+      "light-vertical-right"
+    ],
+    [
+      "┝",
+      "Vertical Light And Right Heavy"
+    ],
+    [
+      "┞",
+      "Up Heavy And Right Down Light"
+    ],
+    [
+      "┟",
+      "Down Heavy And Right Up Light"
+    ],
+    [
+      "┠",
+      "Vertical Heavy And Right Light"
+    ],
+    [
+      "┡",
+      "Down Light And Right Up Heavy"
+    ],
+    [
+      "┢",
+      "Up Light And Right Down Heavy"
+    ],
+    [
+      "┣",
+      "Heavy Vertical And Right"
+    ],
+    [
+      "┤",
+      "Light Vertical And Left",
+      "light-vertical-left"
+    ],
+    [
+      "┥",
+      "Vertical Light And Left Heavy"
+    ],
+    [
+      "┦",
+      "Up Heavy And Left Down Light"
+    ],
+    [
+      "┧",
+      "Down Heavy And Left Up Light"
+    ],
+    [
+      "┨",
+      "Vertical Heavy And Left Light"
+    ],
+    [
+      "┩",
+      "Down Light And Left Up Heavy"
+    ],
+    [
+      "┪",
+      "Up Light And Left Down Heavy"
+    ],
+    [
+      "┫",
+      "Heavy Vertical And Left"
+    ],
+    [
+      "┬",
+      "Light Down And Horizontal",
+      "light-down-horizontal"
+    ],
+    [
+      "┭",
+      "Left Heavy And Right Down Light"
+    ],
+    [
+      "┮",
+      "Right Heavy And Left Down Light"
+    ],
+    [
+      "┯",
+      "Down Light And Horizontal Heavy"
+    ],
+    [
+      "┰",
+      "Down Heavy And Horizontal Light"
+    ],
+    [
+      "┱",
+      "Right Light And Left Down Heavy"
+    ],
+    [
+      "┲",
+      "Left Light And Right Down Heavy"
+    ],
+    [
+      "┳",
+      "Heavy Down And Horizontal"
+    ],
+    [
+      "┴",
+      "Light Up And Horizontal",
+      "light-up-horizontal"
+    ],
+    [
+      "┵",
+      "Left Heavy And Right Up Light"
+    ],
+    [
+      "┶",
+      "Right Heavy And Left Up Light"
+    ],
+    [
+      "┷",
+      "Up Light And Horizontal Heavy"
+    ],
+    [
+      "┸",
+      "Up Heavy And Horizontal Light"
+    ],
+    [
+      "┹",
+      "Right Light And Left Up Heavy"
+    ],
+    [
+      "┺",
+      "Left Light And Right Up Heavy"
+    ],
+    [
+      "┻",
+      "Heavy Up And Horizontal"
+    ],
+    [
+      "┼",
+      "Light Vertical And Horizontal",
+      "light-vertical-horizontal"
+    ],
+    [
+      "┽",
+      "Left Heavy And Right Vertical Light"
+    ],
+    [
+      "┾",
+      "Right Heavy And Left Vertical Light"
+    ],
+    [
+      "┿",
+      "Vertical Light And Horizontal Heavy"
+    ],
+    [
+      "╀",
+      "Up Heavy And Down Horizontal Light"
+    ],
+    [
+      "╁",
+      "Down Heavy And Up Horizontal Light"
+    ],
+    [
+      "╂",
+      "Vertical Heavy And Horizontal Light"
+    ],
+    [
+      "╃",
+      "Left Up Heavy And Right Down Light"
+    ],
+    [
+      "╄",
+      "Right Up Heavy And Left Down Light"
+    ],
+    [
+      "╅",
+      "Left Down Heavy And Right Up Light"
+    ],
+    [
+      "╆",
+      "Right Down Heavy And Left Up Light"
+    ],
+    [
+      "╇",
+      "Down Light And Up Horizontal Heavy"
+    ],
+    [
+      "╈",
+      "Up Light And Down Horizontal Heavy"
+    ],
+    [
+      "╉",
+      "Right Light And Left Vertical Heavy"
+    ],
+    [
+      "╊",
+      "Left Light And Right Vertical Heavy"
+    ],
+    [
+      "╋",
+      "Heavy Vertical And Horizontal"
+    ],
+    [
+      "╌",
+      "Light Double Dash Horizontal"
+    ],
+    [
+      "╍",
+      "Heavy Double Dash Horizontal"
+    ],
+    [
+      "╎",
+      "Light Double Dash Vertical"
+    ],
+    [
+      "╏",
+      "Heavy Double Dash Vertical"
+    ],
+    [
+      "═",
+      "Double Horizontal",
+      "double-horizontal"
+    ],
+    [
+      "║",
+      "Double Vertical",
+      "double-vertical"
+    ],
+    [
+      "╒",
+      "Down Single And Right Double"
+    ],
+    [
+      "╓",
+      "Down Double And Right Single",
+      "double-down-and-right"
+    ],
+    [
+      "╔",
+      "Double Down And Right"
+    ],
+    [
+      "╕",
+      "Down Single And Left Double"
+    ],
+    [
+      "╖",
+      "Down Double And Left Single",
+      "double-down-and-left"
+    ],
+    [
+      "╗",
+      "Double Down And Left"
+    ],
+    [
+      "╘",
+      "Up Single And Right Double"
+    ],
+    [
+      "╙",
+      "Up Double And Right Single",
+      "double-up-and-right"
+    ],
+    [
+      "╚",
+      "Double Up And Right"
+    ],
+    [
+      "╛",
+      "Up Single And Left Double"
+    ],
+    [
+      "╜",
+      "Up Double And Left Single",
+      "double-up-and-left"
+    ],
+    [
+      "╝",
+      "Double Up And Left"
+    ],
+    [
+      "╞",
+      "Vertical Single And Right Double"
+    ],
+    [
+      "╟",
+      "Vertical Double And Right Single"
+    ],
+    [
+      "╠",
+      "Double Vertical And Right"
+    ],
+    [
+      "╡",
+      "Vertical Single And Left Double"
+    ],
+    [
+      "╢",
+      "Vertical Double And Left Single"
+    ],
+    [
+      "╣",
+      "Double Vertical And Left"
+    ],
+    [
+      "╤",
+      "Down Single And Horizontal Double"
+    ],
+    [
+      "╥",
+      "Down Double And Horizontal Single"
+    ],
+    [
+      "╦",
+      "Double Down And Horizontal"
+    ],
+    [
+      "╧",
+      "Up Single And Horizontal Double"
+    ],
+    [
+      "╨",
+      "Up Double And Horizontal Single"
+    ],
+    [
+      "╩",
+      "Double Up And Horizontal"
+    ],
+    [
+      "╪",
+      "Vertical Single And Horizontal Double"
+    ],
+    [
+      "╫",
+      "Vertical Double And Horizontal Single"
+    ],
+    [
+      "╬",
+      "Double Vertical And Horizontal",
+      "double-vertical-horizontal"
+    ],
+    [
+      "╭",
+      "Light Arc Down And Right"
+    ],
+    [
+      "╮",
+      "Light Arc Down And Left"
+    ],
+    [
+      "╯",
+      "Light Arc Up And Left"
+    ],
+    [
+      "╰",
+      "Light Arc Up And Right"
+    ],
+    [
+      "╱",
+      "Light Diagonal Upper Right To Lower Left"
+    ],
+    [
+      "╲",
+      "Light Diagonal Upper Left To Lower Right"
+    ],
+    [
+      "╳",
+      "Light Diagonal Cross"
+    ],
+    [
+      "╴",
+      "Light Left"
+    ],
+    [
+      "╵",
+      "Light Up"
+    ],
+    [
+      "╶",
+      "Light Right"
+    ],
+    [
+      "╷",
+      "Light Down"
+    ],
+    [
+      "╸",
+      "Heavy Left"
+    ],
+    [
+      "╹",
+      "Heavy Up"
+    ],
+    [
+      "╺",
+      "Heavy Right"
+    ],
+    [
+      "╻",
+      "Heavy Down"
+    ],
+    [
+      "╼",
+      "Light Left And Heavy Right"
+    ],
+    [
+      "╽",
+      "Light Up And Heavy Down"
+    ],
+    [
+      "╾",
+      "Heavy Left And Light Right"
+    ],
+    [
+      "╿",
+      "Heavy Up And Light Down"
+    ]
+  ],
+  "block-elements-container": [
+    [
+      "▀",
+      "Upper Half Block"
+    ],
+    [
+      "▁",
+      "Lower One Eighth Block"
+    ],
+    [
+      "▂",
+      "Lower One Quarter Block",
+      "lower-one-quarter-block"
+    ],
+    [
+      "▃",
+      "Lower Three Eighths Block",
+      "lower-one-third-block"
+    ],
+    [
+      "▄",
+      "Lower Half Block",
+      "lower-one-half-block"
+    ],
+    [
+      "▅",
+      "Lower Five Eighths Block",
+      "lower-two-thirds-block"
+    ],
+    [
+      "▆",
+      "Lower Three Quarters Block",
+      "lower-three-quarters-block"
+    ],
+    [
+      "▇",
+      "Lower Seven Eighths Block",
+      "lower-seven-eighths-block"
+    ],
+    [
+      "█",
+      "Full Block",
+      "full-block"
+    ],
+    [
+      "▉",
+      "Left Seven Eighths Block",
+      "left-seven-eighths-block"
+    ],
+    [
+      "▊",
+      "Left Three Quarters Block",
+      "left-three-quarters-block"
+    ],
+    [
+      "▋",
+      "Left Five Eighths Block",
+      "left-five-eighths-block"
+    ],
+    [
+      "▌",
+      "Left Half Block",
+      "left-half-block"
+    ],
+    [
+      "▍",
+      "Left Three Eighths Block",
+      "left-three-eighths-block"
+    ],
+    [
+      "▎",
+      "Left One Quarter Block",
+      "left-one-quarter-block"
+    ],
+    [
+      "▏",
+      "Left One Eighth Block",
+      "left-one-eighth-block"
+    ],
+    [
+      "▐",
+      "Right Half Block"
+    ],
+    [
+      "░",
+      "Light Shade",
+      "light-shade"
+    ],
+    [
+      "▒",
+      "Medium Shade",
+      "medium-shade"
+    ],
+    [
+      "▓",
+      "Dark Shade",
+      "dark-shade"
+    ],
+    [
+      "▔",
+      "Upper One Eighth Block"
+    ],
+    [
+      "▕",
+      "Right One Eighth Block"
+    ],
+    [
+      "▖",
+      "Quadrant Lower Left"
+    ],
+    [
+      "▗",
+      "Quadrant Lower Right"
+    ],
+    [
+      "▘",
+      "Quadrant Upper Left"
+    ],
+    [
+      "▙",
+      "Quadrant Upper Left And Lower Left And Lower Right"
+    ],
+    [
+      "▚",
+      "Quadrant Upper Left And Lower Right"
+    ],
+    [
+      "▛",
+      "Quadrant Upper Left And Upper Right And Lower Left"
+    ],
+    [
+      "▜",
+      "Quadrant Upper Left And Upper Right And Lower Right"
+    ],
+    [
+      "▝",
+      "Quadrant Upper Right"
+    ],
+    [
+      "▞",
+      "Quadrant Upper Right And Lower Left"
+    ],
+    [
+      "▟",
+      "Quadrant Upper Right And Lower Left And Lower Right"
+    ]
+  ],
+  "ornament-container": [
+    [
+      "❦",
+      "Floral Heart"
+    ],
+    [
+      "❧",
+      "Rotated Floral Heart"
+    ],
+    [
+      "☙",
+      "Reversed Floral Heart"
+    ],
+    [
+      "✦",
+      "Black Four Pointed Star"
+    ],
+    [
+      "✧",
+      "White Four Pointed Star"
+    ],
+    [
+      "✶",
+      "Six Pointed Black Star"
+    ],
+    [
+      "✷",
+      "Eight-Point Rectilinear Star"
+    ],
+    [
+      "✸",
+      "Heavy Eight-Point Rectilinear Star"
+    ],
+    [
+      "✹",
+      "Twelve Pointed Black Star"
+    ],
+    [
+      "✺",
+      "Sixteen Pointed Asterisk"
+    ],
+    [
+      "✻",
+      "Teardrop-Spoked Asterisk"
+    ],
+    [
+      "✼",
+      "Open-Centre Teardrop Asterisk"
+    ],
+    [
+      "✽",
+      "Heavy Teardrop-Spoked Asterisk"
+    ],
+    [
+      "✾",
+      "Six-Petal Two-Tone Flower"
+    ],
+    [
+      "✿",
+      "Black Florette"
+    ],
+    [
+      "❀",
+      "White Florette"
+    ],
+    [
+      "❁",
+      "Eight-Petal Outlined Flower"
+    ],
+    [
+      "❂",
+      "Circled Eight-Point Star"
+    ],
+    [
+      "❃",
+      "Heavy Pinwheel Asterisk"
+    ],
+    [
+      "❋",
+      "Eight-Spoke Propeller Asterisk"
+    ],
+    [
+      "❖",
+      "Black Diamond Minus White X"
+    ],
+    [
+      "◆",
+      "Black Diamond"
+    ],
+    [
+      "◇",
+      "White Diamond"
+    ],
+    [
+      "◈",
+      "Diamond Within Diamond"
+    ],
+    [
+      "◊",
+      "Lozenge"
+    ],
+    [
+      "●",
+      "Black Circle"
+    ],
+    [
+      "○",
+      "White Circle"
+    ],
+    [
+      "◉",
+      "Fisheye"
+    ],
+    [
+      "◌",
+      "Dotted Circle"
+    ],
+    [
+      "◍",
+      "Circle With Vertical Fill"
+    ],
+    [
+      "▪",
+      "Black Small Square"
+    ],
+    [
+      "▫",
+      "White Small Square"
+    ],
+    [
+      "■",
+      "Black Square"
+    ],
+    [
+      "□",
+      "White Square"
+    ],
+    [
+      "✣",
+      "Four Balloon-Spoked Asterisk"
+    ],
+    [
+      "✤",
+      "Heavy Four-Spoke Asterisk"
+    ],
+    [
+      "✥",
+      "Four Club-Spoked Asterisk"
+    ],
+    [
+      "✢",
+      "Four Teardrop-Spoked Asterisk"
+    ],
+    [
+      "✵",
+      "Eight Pointed Pinwheel Star"
+    ],
+    [
+      "✴",
+      "Eight Pointed Black Star"
+    ],
+    [
+      "✳",
+      "Eight Spoked Asterisk"
+    ],
+    [
+      "✱",
+      "Heavy Asterisk"
+    ],
+    [
+      "★",
+      "Black Star"
+    ],
+    [
+      "☆",
+      "White Star"
+    ],
+    [
+      "⋆",
+      "Star Operator"
+    ],
+    [
+      "·",
+      "Middle Dot"
+    ],
+    [
+      "•",
+      "Bullet"
+    ],
+    [
+      "∙",
+      "Bullet Operator"
+    ],
+    [
+      "⋅",
+      "Dot Operator"
+    ],
+    [
+      "⁂",
+      "Asterism"
+    ],
+    [
+      "❘",
+      "Light Vertical Bar"
+    ],
+    [
+      "❙",
+      "Medium Vertical Bar"
+    ],
+    [
+      "❚",
+      "Heavy Vertical Bar"
+    ],
+    [
+      "❛",
+      "Heavy Opening Single Quote"
+    ],
+    [
+      "❜",
+      "Heavy Closing Single Quote"
+    ],
+    [
+      "❝",
+      "Heavy Opening Double Quote"
+    ],
+    [
+      "❞",
+      "Heavy Closing Double Quote"
+    ],
+    [
+      "❬",
+      "Medium Left Angle Bracket"
+    ],
+    [
+      "❭",
+      "Medium Right Angle Bracket"
+    ],
+    [
+      "❮",
+      "Heavy Left Angle Quote"
+    ],
+    [
+      "❯",
+      "Heavy Right Angle Quote"
+    ],
+    [
+      "❰",
+      "Heavy Left Angle Bracket"
+    ],
+    [
+      "❱",
+      "Heavy Right Angle Bracket"
+    ],
+    [
+      "❲",
+      "Light Left Tortoise Bracket"
+    ],
+    [
+      "❳",
+      "Light Right Tortoise Bracket"
+    ],
+    [
+      "❴",
+      "Medium Left Curly Bracket"
+    ],
+    [
+      "❵",
+      "Medium Right Curly Bracket"
+    ],
+    [
+      "⟦",
+      "Left White Square Bracket"
+    ],
+    [
+      "⟧",
+      "Right White Square Bracket"
+    ]
+  ]
+}
+    </script>
     <script src="../scripts/symbols/borders_and_dividers.js" defer></script>
 </body>
 </html>

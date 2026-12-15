@@ -592,12 +592,8 @@
   // ========================================
 
   function placeCharacterAdvert() {
-    // The Fraction Generator uses text
-    // output boxes.
-
     if (page === "fraction_gen.html") {
       placeFontAdvert();
-
       return;
     }
 
@@ -607,16 +603,102 @@
 
     if (!container) return;
 
-    const characterRows = Array.from(container.children).filter(
+    const content = container.querySelector("#astronomy-content") || container;
+
+    const characterRows = Array.from(content.children).filter(
       (row) =>
-        row.classList.contains("row") && row.querySelector(".alphabet-card"),
+        row.classList.contains("row") &&
+        row.querySelector(".alphabet-card .card-header"),
     );
 
     if (!characterRows.length) return;
 
-    // Never interrupt the character collection.
+    const lastRow = characterRows[characterRows.length - 1];
 
-    insertAdvert(characterRows[characterRows.length - 1]);
+    let earlyAnchor = null;
+
+    switch (page) {
+      case "arrows_and_pointers.html":
+      case "astronomical_symbols.html":
+        if (characterRows.length > 1) {
+          earlyAnchor = characterRows[0];
+        }
+
+        break;
+
+      case "alchemy_letters.html":
+        earlyAnchor = document
+          .getElementById("planetary-metals-container")
+          ?.closest("[data-alchemy-panel]");
+
+        break;
+
+      case "mathematics_symbols.html": {
+        // Separate the first pair of cards to allow
+        // a full-width advertisement between categories.
+
+        const firstRow = characterRows[0];
+
+        const left = document
+          .getElementById("common-units-container")
+          ?.closest(".alphabet-card");
+
+        const right = document
+          .getElementById("common-fractions-container")
+          ?.closest(".alphabet-card");
+
+        if (
+          left?.parentElement?.parentElement === firstRow &&
+          right?.parentElement?.parentElement === firstRow &&
+          left.parentElement !== right.parentElement
+        ) {
+          const topRow = firstRow.cloneNode(false);
+
+          topRow.removeAttribute("id");
+
+          for (const card of [left, right]) {
+            const column = card.parentElement.cloneNode(false);
+
+            column.removeAttribute("id");
+
+            column.append(card);
+
+            topRow.append(column);
+          }
+
+          firstRow.before(topRow);
+
+          earlyAnchor = topRow;
+        }
+
+        break;
+      }
+    }
+
+    // Select the first book using existing weights.
+
+    const firstBook = chooseBook();
+
+    // Insert the earlier advertisement.
+
+    if (earlyAnchor) {
+      const advert = createAdvert(firstBook);
+
+      advert.classList.add("my-4");
+
+      earlyAnchor.after(advert);
+    }
+
+    // Insert the bottom advertisement.
+    // Avoid promoting the same book twice.
+
+    const bottomAdvert = createAdvert(
+      earlyAnchor ? chooseBook(firstBook) : firstBook,
+    );
+
+    bottomAdvert.classList.add("my-4");
+
+    lastRow.after(bottomAdvert);
   }
 
   // ========================================

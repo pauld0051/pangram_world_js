@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Pangram World - Mathematical Symbols">
-    <meta property="og:description" content="Find mathematical operators, relations and other notation to copy. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:description" content="Copy mathematical operators, fractions, inequalities, set notation, Greek letters and calculus symbols. Search Unicode characters and create custom fractions and ordinal superscripts.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/mathematics_symbols.html">
     <title>Pangram World - Mathematical Symbols</title>
@@ -35,20 +35,43 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/mathematics_symbols.html">
-    <meta name="description" content="Find mathematical operators, relations and other notation to copy. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy mathematical operators, fractions, inequalities, set notation, Greek letters and calculus symbols. Search Unicode characters and create custom fractions and ordinal superscripts.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pangram World - Mathematical Symbols">
-    <meta name="twitter:description" content="Find mathematical operators, relations and other notation to copy. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:description" content="Copy mathematical operators, fractions, inequalities, set notation, Greek letters and calculus symbols. Search Unicode characters and create custom fractions and ordinal superscripts.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&amp;family=Noto+Sans+Symbols&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+    <style>
+        #math-content [hidden] { display: none !important; }
+        #math-content .math-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; padding: 12px; }
+        #math-content .math-grid .alphabet-key { width: 100%; min-width: 0; height: auto; min-height: 118px; margin: 0; padding: 8px 5px; color: #212529; }
+        #math-content .math-grid .letter, #math-content .math-preview { font-family: 'Noto Sans Math', 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'Segoe UI Symbol', 'DejaVu Sans', Arial, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.4; height: auto; overflow-wrap: anywhere; max-width: 100%; }
+        #math-content .math-grid .name { font-size: 13px; line-height: 1.25; height: auto; min-height: 30px; overflow: visible; overflow-wrap: anywhere; }
+        #math-content .math-code { font-size: 11px; color: #53606d; margin-top: 5px; overflow-wrap: anywhere; max-width: 100%; }
+        #math-content .math-copied { background: #e4ecf1; border-color: #53606d; }
+        #math-content .alphabet-key:focus-visible { outline: 2px solid #264a69; outline-offset: 2px; }
+        #math-content .math-builder { margin: 12px; padding: 12px; border: 1px solid #dee2e6; border-radius: 8px; background: #f8f9fa; }
+        #math-content .math-builder .form-control { min-width: 0; }
+        #math-content .math-preview { font-size: 26px; min-height: 44px; margin: 6px 0; }
+        #math-content #math-ordinal-formatted { font-family: Roboto, Arial, sans-serif; }
+        #math-content #math-ordinal-formatted sup { font-size: .65em; }
+        #math-content .math-search { max-width: 720px; margin: auto; }
+        #math-content .main-heading h1 { overflow-wrap: anywhere; }
+        #math-content .math-builder, #math-content .math-builder .row > div { min-width: 0; }
+        #math-content .math-builder button { white-space: normal; max-width: 100%; }
+        #math-content .math-builder label, #math-content .math-builder p { overflow-wrap: anywhere; }
+        @media (max-width: 480px) { #math-content .math-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; } #math-content .main-heading h1 { font-size: 1.65rem; } #math-content .math-builder { padding: 8px; margin: 8px; } #math-content .math-builder .row > div { width: 100%; } }
+        @media print { #math-content .math-builder, #math-content .math-search, #scrollToTopButton { display: none !important; } #math-content .alphabet-key { break-inside: avoid; } }
+    </style>
 </head>
 <body>
     <main>
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
-            <div class="container my-5">
+            <div class="container my-5" id="math-content">
                 <!-- Main Heading Section -->
                 <div class="row mb-5">
                     <div class="col-md-12">
@@ -60,124 +83,175 @@
                     </div>
                 </div>
 
+                <div class="card alphabet-card mb-4">
+                    <div class="card-body math-search w-100">
+                        <label for="math-search" class="form-label">Find a mathematical symbol</label>
+                        <div class="input-group mb-2">
+                            <input type="search" id="math-search" class="form-control" placeholder="Name, symbol or Unicode code point" autocomplete="off">
+                            <button type="button" class="btn btn-outline-secondary" id="math-clear">Clear</button>
+                        </div>
+                        <p id="math-count" class="small mb-1" aria-live="polite"></p>
+                        <p id="math-status" class="small mb-0" role="status">Select a symbol to copy it.</p>
+                        <p id="math-font-note" class="small mb-0" hidden></p>
+                        <div id="math-manual" class="mt-2" hidden>
+                            <label for="math-manual-value" class="form-label">Copy manually</label>
+                            <input id="math-manual-value" class="form-control" readonly>
+                        </div>
+                    </div>
+                </div>
+                <p id="math-no-results" class="text-center" hidden>No matching symbols. Try another search.</p>
+
                 <!-- Two-column layout for cards -->
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Common Units and Symbols
                             </div>
-                            <div class="card-body text-center" id="common-units-container">
+                            <div class="card-body text-center math-grid" id="common-units-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Less Common Fractions
                             </div>
-                            <div class="card-body text-center" id="less-common-fractions-container">
+                            <div class="math-builder">
+                                <h6>Make any fraction</h6>
+                                <div class="row g-2">
+                                    <div class="col-6"><label class="form-label" for="math-numerator">Numerator</label><input id="math-numerator" class="form-control" inputmode="numeric" maxlength="9" value="5"></div>
+                                    <div class="col-6"><label class="form-label" for="math-denominator">Denominator</label><input id="math-denominator" class="form-control" inputmode="numeric" maxlength="9" value="12"></div>
+                                </div>
+                                <div id="math-fraction-preview" class="math-preview text-center" aria-live="polite"></div>
+                                <p id="math-fraction-error" class="small mb-2" role="status"></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button id="math-fraction-copy" type="button" class="btn btn-outline-secondary btn-sm">Copy fraction</button>
+                                    <button id="math-fraction-latex" type="button" class="btn btn-outline-secondary btn-sm">Copy LaTeX</button>
+                                </div>
+                                <p class="small mt-2 mb-0">Uses a single fraction character where available; otherwise uses raised and lowered digits. Does not simplify fractions.</p>
+                                <p id="math-fraction-status" class="small mb-0" role="status"></p>
+                                <input id="math-fraction-manual" class="form-control mt-2" aria-label="Fraction to copy manually" readonly hidden>
+                            </div>
+                            <div class="card-body text-center math-grid" id="less-common-fractions-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Advanced Arithmetic Operators
                             </div>
-                            <div class="card-body text-center" id="advanced-arithmetic-container">
+                            <div class="card-body text-center math-grid" id="advanced-arithmetic-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Set Theory Symbols
                             </div>
-                            <div class="card-body text-center" id="set-theory-container">
+                            <div class="card-body text-center math-grid" id="set-theory-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Algebraic Symbols
                             </div>
-                            <div class="card-body text-center" id="algebraic-symbols-container">
+                            <div class="card-body text-center math-grid" id="algebraic-symbols-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Calculus and Analysis Symbols
                             </div>
-                            <div class="card-body text-center" id="calculus-symbols-container">
+                            <div class="card-body text-center math-grid" id="calculus-symbols-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Ordinal Number Superscripts
                             </div>
-                            <div class="card-body text-center" id="ordinal-superscripts-container">
+                            <div class="math-builder">
+                                <h6>Make any ordinal number</h6>
+                                <label class="form-label" for="math-ordinal">Whole number (0–999999999)</label>
+                                <input id="math-ordinal" class="form-control" inputmode="numeric" maxlength="9" value="2">
+                                <div class="d-flex flex-wrap justify-content-around gap-2 mt-2 text-center">
+                                    <div><small>Unicode text</small><div class="math-preview" id="math-ordinal-preview"></div></div>
+                                    <div><small>Formatted superscript</small><div class="math-preview" id="math-ordinal-formatted"></div></div>
+                                </div>
+                                <p id="math-ordinal-error" class="small mb-2" role="status"></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" id="math-ordinal-copy" class="btn btn-outline-secondary btn-sm">Copy Unicode</button>
+                                    <button type="button" id="math-ordinal-rich" class="btn btn-outline-secondary btn-sm">Copy formatted</button>
+                                </div>
+                                <p class="small mt-2 mb-0">Unicode uses modifier letters and may look uneven. Formatted copying uses real superscript styling where the destination app supports rich text; plain-text destinations receive ordinary text (e.g. 2nd).</p>
+                                <p id="math-ordinal-status" class="small mb-0" role="status"></p>
+                                <input id="math-ordinal-manual" class="form-control mt-2" aria-label="Ordinal to copy manually" readonly hidden>
+                            </div>
+                            <div class="card-body text-center math-grid" id="ordinal-superscripts-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
                     </div>
                     <div class="col-lg-6 col-md-12">
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Common Fractions
                             </div>
-                            <div class="card-body text-center" id="common-fractions-container">
+                            <div class="card-body text-center math-grid" id="common-fractions-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Basic Arithmetic Operators
                             </div>
-                            <div class="card-body text-center" id="basic-arithmetic-container">
+                            <div class="card-body text-center math-grid" id="basic-arithmetic-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Equality and Inequality Symbols
                             </div>
-                            <div class="card-body text-center" id="equality-inequality-container">
+                            <div class="card-body text-center math-grid" id="equality-inequality-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Logical and Conditional Symbols
                             </div>
-                            <div class="card-body text-center" id="logical-conditional-container">
+                            <div class="card-body text-center math-grid" id="logical-conditional-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Geometry Symbols
                             </div>
-                            <div class="card-body text-center" id="geometry-symbols-container">
+                            <div class="card-body text-center math-grid" id="geometry-symbols-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
 
-                        <div class="card alphabet-card mb-3">
+                        <div class="card alphabet-card mb-3" data-math-panel>
                             <div class="card-header text-center">
                                 Miscellaneous Mathematical Symbols
                             </div>
-                            <div class="card-body text-center" id="miscellaneous-math-container">
+                            <div class="card-body text-center math-grid" id="miscellaneous-math-container">
                                 <!-- Keys will be injected here by JavaScript -->
                             </div>
                         </div>
@@ -195,6 +269,7 @@
                                     Then, you can paste it into your social media posts, comments, or any other
                                     platform.
                                     It's that simple!</p>
+                                <p class="small mb-0">Font support varies between applications. Check your manuscript font and final PDF or e-book. The page hides previews it detects as missing glyphs. For proper mathematical typesetting, try the <a href="/tools_pages/latex_generator.html">LaTeX Generator</a>.</p>
                             </div>
                         </div>
                     </div>
@@ -210,6 +285,467 @@
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
+    <script type="application/json" id="math-data">
+{
+    "common-units-container": [
+        ["°", "Degree"],
+        ["℃", "Degree Celsius"],
+        ["℉", "Degree Fahrenheit"],
+        ["∞", "Infinity"],
+        ["∝", "Proportional To"],
+        ["≈", "Approximately Equal"],
+        ["≠", "Not Equal"],
+        ["≡", "Identically Equal"],
+        ["°C", "Degrees Celsius (standard notation)"],
+        ["°F", "Degrees Fahrenheit (standard notation)"],
+        ["K", "Kelvin"],
+        ["%", "Percent"],
+        ["‰", "Per mille"],
+        ["‱", "Per ten thousand"],
+        ["µ", "Micro prefix"],
+        ["Ω", "Ohm"],
+        ["ℓ", "Script l (length or litre)"],
+        ["′", "Arcminute / prime"],
+        ["″", "Arcsecond / double prime"],
+        ["Å", "Ångström (non-SI unit)"],
+        ["m²", "Square metre"],
+        ["m³", "Cubic metre"],
+        ["s⁻¹", "Inverse second"],
+        ["m s⁻¹", "Metres per second"],
+        ["m s⁻²", "Metres per second squared"],
+        ["Ω m", "Ohm metre"]
+    ],
+    "common-fractions-container": [
+        ["½", "One Half"],
+        ["⅓", "One Third"],
+        ["⅔", "Two Thirds"],
+        ["¼", "One Quarter"],
+        ["¾", "Three Quarters"],
+        ["⅕", "One Fifth"],
+        ["⅖", "Two Fifths"],
+        ["⅗", "Three Fifths"],
+        ["⅘", "Four Fifths"],
+        ["⅙", "One Sixth"],
+        ["⅚", "Five Sixths"],
+        ["⅐", "One Seventh"],
+        ["⅛", "One Eighth"],
+        ["⅜", "Three Eighths"],
+        ["⅝", "Five Eighths"],
+        ["⅞", "Seven Eighths"],
+        ["⅑", "One Ninth"],
+        ["⅒", "One Tenth"],
+        ["↉", "Zero thirds"],
+        ["⅟", "Fraction numerator one"],
+        ["⁄", "Fraction slash"]
+    ],
+    "less-common-fractions-container": [
+        ["²⁄₇", "Two Sevenths"],
+        ["³⁄₇", "Three Sevenths"],
+        ["⁴⁄₇", "Four Sevenths"],
+        ["⁵⁄₇", "Five Sevenths"],
+        ["⁶⁄₇", "Six Sevenths"],
+        ["¹⁄₁₁", "One Eleventh"],
+        ["²⁄₁₁", "Two Elevenths"],
+        ["³⁄₁₁", "Three Elevenths"],
+        ["⁴⁄₁₁", "Four Elevenths"],
+        ["⁵⁄₁₁", "Five Elevenths"],
+        ["⁶⁄₁₁", "Six Elevenths"],
+        ["⁷⁄₁₁", "Seven Elevenths"],
+        ["⁸⁄₁₁", "Eight Elevenths"],
+        ["⁹⁄₁₁", "Nine Elevenths"],
+        ["¹⁰⁄₁₁", "Ten Elevenths"],
+        ["¹⁄₁₂", "One Twelfth"],
+        ["⁵⁄₁₂", "Five Twelfths"],
+        ["⁷⁄₁₂", "Seven Twelfths"],
+        ["¹¹⁄₁₂", "Eleven Twelfths"],
+        ["¹⁄₁₃", "One Thirteenth"],
+        ["²⁄₁₃", "Two Thirteenths"],
+        ["³⁄₁₃", "Three Thirteenths"],
+        ["⁴⁄₁₃", "Four Thirteenths"],
+        ["⁵⁄₁₃", "Five Thirteenths"],
+        ["⁶⁄₁₃", "Six Thirteenths"],
+        ["⁷⁄₁₃", "Seven Thirteenths"],
+        ["⁸⁄₁₃", "Eight Thirteenths"],
+        ["⁹⁄₁₃", "Nine Thirteenths"],
+        ["¹⁰⁄₁₃", "Ten Thirteenths"],
+        ["¹¹⁄₁₃", "Eleven Thirteenths"],
+        ["¹²⁄₁₃", "Twelve Thirteenths"],
+        ["⁴⁄₃", "Four Thirds"],
+        ["⁵⁄₃", "Five Thirds"],
+        ["⁷⁄₄", "Seven Quarters"],
+        ["¹¹⁄₄", "Eleven Quarters"],
+        ["⁶⁄₅", "Six Fifths"],
+        ["⁷⁄₅", "Seven Fifths"],
+        ["⁸⁄₅", "Eight Fifths"],
+        ["⁹⁄₅", "Nine Fifths"],
+        ["⁷⁄₆", "Seven Sixths"],
+        ["¹³⁄₁₀", "Thirteen Tenths"]
+    ],
+    "basic-arithmetic-container": [
+        ["+", "Plus"],
+        ["−", "Minus"],
+        ["±", "Plus-Minus"],
+        ["×", "Multiplication"],
+        ["÷", "Division"],
+        ["∗", "Asterisk Operator"],
+        ["∕", "Division Slash"],
+        ["∓", "Minus-plus"],
+        ["·", "Middle dot (multiplication)"],
+        ["⋅", "Dot operator"],
+        ["⁄", "Fraction slash"],
+        ["/", "Solidus (division)"],
+        ["!", "Factorial"],
+        ["∶", "Ratio"],
+        ["∷", "Proportion"],
+        ["mod", "Modulo"]
+    ],
+    "advanced-arithmetic-container": [
+        ["√", "Square Root"],
+        ["∛", "Cube Root"],
+        ["∜", "Fourth Root"],
+        ["∑", "Summation"],
+        ["∏", "Product"],
+        ["∫", "Integral"],
+        ["∬", "Double Integral"],
+        ["∂", "Partial Differential"],
+        ["∐", "Coproduct"],
+        ["∘", "Composition / ring operator"],
+        ["∔", "Dot plus"],
+        ["∸", "Dot minus"],
+        ["⊕", "Circled plus / direct sum"],
+        ["⊖", "Circled minus"],
+        ["⊗", "Circled times / tensor product"],
+        ["⊘", "Circled division"],
+        ["⊙", "Circled dot"],
+        ["⌈", "Left ceiling"],
+        ["⌉", "Right ceiling"],
+        ["⌊", "Left floor"],
+        ["⌋", "Right floor"],
+        ["⟨", "Left angle bracket"],
+        ["⟩", "Right angle bracket"],
+        ["‖", "Double vertical line / norm"],
+        ["|", "Vertical line / absolute value"]
+    ],
+    "equality-inequality-container": [
+        ["=", "Equals"],
+        ["≠", "Not Equal To"],
+        ["≡", "Identical To"],
+        ["≢", "Not Identical To"],
+        ["≤", "Less Than or Equal To"],
+        ["≥", "Greater Than or Equal To"],
+        ["≈", "Approximately Equal To"],
+        ["≲", "Less Than or Equivalent To"],
+        ["<", "Less than"],
+        [">", "Greater than"],
+        ["≳", "Greater than or equivalent to"],
+        ["≪", "Much less than"],
+        ["≫", "Much greater than"],
+        ["≮", "Not less than"],
+        ["≯", "Not greater than"],
+        ["≰", "Neither less than nor equal to"],
+        ["≱", "Neither greater than nor equal to"],
+        ["≉", "Not approximately equal"],
+        ["≃", "Asymptotically equal"],
+        ["≄", "Not asymptotically equal"],
+        ["≅", "Congruent / approximately equal"],
+        ["≇", "Neither approximately nor actually equal"],
+        ["∼", "Similar to / tilde operator"],
+        ["≁", "Not similar to"],
+        ["≔", "Defined as (colon equals)"],
+        ["≕", "Equals colon"],
+        ["≜", "Delta equal to"],
+        ["≝", "Equal by definition"],
+        ["≟", "Questioned equality"],
+        ["≺", "Precedes"],
+        ["≻", "Succeeds"],
+        ["≼", "Precedes or equal"],
+        ["≽", "Succeeds or equal"],
+        ["⩽", "Less than or slanted equal"],
+        ["⩾", "Greater than or slanted equal"]
+    ],
+    "set-theory-container": [
+        ["∈", "Element Of"],
+        ["∉", "Not an Element Of"],
+        ["∋", "Contains As Member"],
+        ["∅", "Empty Set"],
+        ["∩", "Intersection"],
+        ["∪", "Union"],
+        ["⊂", "Subset Of"],
+        ["⊃", "Superset Of"],
+        ["∌", "Does not contain as member"],
+        ["⊆", "Subset or equal"],
+        ["⊇", "Superset or equal"],
+        ["⊄", "Not a subset"],
+        ["⊅", "Not a superset"],
+        ["⊈", "Neither subset nor equal"],
+        ["⊉", "Neither superset nor equal"],
+        ["⊊", "Proper subset (not equal)"],
+        ["⊋", "Proper superset (not equal)"],
+        ["∖", "Set difference"],
+        ["∁", "Complement"],
+        ["⋃", "Generalised union"],
+        ["⋂", "Generalised intersection"],
+        ["⊎", "Multiset union"],
+        ["ℕ", "Natural numbers"],
+        ["ℤ", "Integers"],
+        ["ℚ", "Rational numbers"],
+        ["ℝ", "Real numbers"],
+        ["ℂ", "Complex numbers"],
+        ["ℙ", "Double-struck P (prime numbers, by convention)"],
+        ["ℵ", "Aleph (cardinality)"],
+        ["ℶ", "Beth (cardinality)"]
+    ],
+    "logical-conditional-container": [
+        ["∧", "Logical And"],
+        ["∨", "Logical Or"],
+        ["¬", "Not"],
+        ["⇒", "Implies"],
+        ["⇔", "If and Only If"],
+        ["∀", "For All"],
+        ["∃", "There Exists"],
+        ["∴", "Therefore"],
+        ["∵", "Because"],
+        ["∄", "There does not exist"],
+        ["∃!", "There exists exactly one"],
+        ["⊢", "Proves / syntactic entailment"],
+        ["⊬", "Does not prove"],
+        ["⊨", "Semantic entailment"],
+        ["⊭", "Does not semantically entail"],
+        ["⊤", "Truth / top"],
+        ["⊥", "Falsehood / bottom"],
+        ["⊻", "Exclusive or (XOR)"],
+        ["⊼", "NAND"],
+        ["⊽", "NOR"],
+        ["⋀", "Generalised logical AND"],
+        ["⋁", "Generalised logical OR"],
+        ["↔", "Biconditional arrow"],
+        ["⇏", "Does not imply"],
+        ["⇎", "Not equivalent (double arrow)"],
+        ["∎", "End of proof"],
+        ["↦", "Maps to"]
+    ],
+    "miscellaneous-math-container": [
+        ["⊕", "Direct Sum"],
+        ["⊗", "Tensor Product"],
+        ["⊥", "Perpendicular"],
+        ["∮", "Contour Integral"],
+        ["∅", "Empty Set"],
+        ["ℕ", "Set of Natural Numbers"],
+        ["ℤ", "Set of Integers"],
+        ["ℚ", "Set of Rational Numbers", "rational-number-key"],
+        ["ℝ", "Set of Real Numbers"],
+        ["ℂ", "Set of Complex Numbers", "complex-number-key"],
+        ["π", "Pi"],
+        ["ℵ", "Aleph"],
+        ["⊖", "Circled Minus"],
+        ["⊙", "Circled Dot Operator"],
+        ["⊚", "Circled Ring Operator"],
+        ["⊨", "Entails"],
+        ["ℏ", "Reduced Planck constant (h-bar)"],
+        ["ℎ", "Planck constant / mathematical italic h"],
+        ["ℇ", "Euler constant symbol"],
+        ["ℜ", "Real part"],
+        ["ℑ", "Imaginary part"],
+        ["℘", "Weierstrass p"],
+        ["⊘", "Circled division slash"],
+        ["⊞", "Squared plus"],
+        ["⊟", "Squared minus"],
+        ["⊠", "Squared times"],
+        ["⊡", "Squared dot"],
+        ["…", "Horizontal ellipsis"],
+        ["⋯", "Midline ellipsis"],
+        ["⋮", "Vertical ellipsis"],
+        ["⋰", "Upward diagonal ellipsis"],
+        ["⋱", "Downward diagonal ellipsis"],
+        ["ℓ", "Script l"],
+        ["℮", "Estimated sign"]
+    ],
+    "algebraic-symbols-container": [
+        ["𝑥", "Variable x"],
+        ["𝑎", "Variable a"],
+        ["𝑏", "Variable b"],
+        ["𝑦", "Variable y"],
+        ["𝑧", "Variable z"],
+        ["𝑐", "Variable c"],
+        ["𝑑", "Variable d"],
+        ["𝛼", "Alpha"],
+        ["𝛽", "Beta"],
+        ["𝛾", "Gamma"],
+        ["𝜆", "Lambda"],
+        ["𝜇", "Mu"],
+        ["𝜎", "Sigma"],
+        ["𝜃", "Theta"],
+        ["𝑛", "Variable n"],
+        ["𝑚", "Variable m (Slope)"],
+        ["𝑘", "Variable k (Constant)"],
+        ["𝑓", "Function f"],
+        ["𝑔", "Function g"],
+        ["𝜋", "Pi"],
+        ["𝑒", "Variable e / Euler's number"],
+        ["𝑖", "Imaginary Unit (i)"],
+        ["𝐴", "Italic variable A"],
+        ["𝐵", "Italic variable B"],
+        ["𝐶", "Italic variable C"],
+        ["𝐷", "Italic variable D"],
+        ["𝐸", "Italic variable E"],
+        ["𝐹", "Italic variable F"],
+        ["𝐺", "Italic variable G"],
+        ["𝐻", "Italic variable H"],
+        ["ℎ", "Italic variable h"],
+        ["𝐼", "Italic variable I"],
+        ["𝐽", "Italic variable J"],
+        ["𝑗", "Italic variable j"],
+        ["𝐾", "Italic variable K"],
+        ["𝐿", "Italic variable L"],
+        ["𝑙", "Italic variable l"],
+        ["𝑀", "Italic variable M"],
+        ["𝑁", "Italic variable N"],
+        ["𝑂", "Italic variable O"],
+        ["𝑜", "Italic variable o"],
+        ["𝑃", "Italic variable P"],
+        ["𝑝", "Italic variable p"],
+        ["𝑄", "Italic variable Q"],
+        ["𝑞", "Italic variable q"],
+        ["𝑅", "Italic variable R"],
+        ["𝑟", "Italic variable r"],
+        ["𝑆", "Italic variable S"],
+        ["𝑠", "Italic variable s"],
+        ["𝑇", "Italic variable T"],
+        ["𝑡", "Italic variable t"],
+        ["𝑈", "Italic variable U"],
+        ["𝑢", "Italic variable u"],
+        ["𝑉", "Italic variable V"],
+        ["𝑣", "Italic variable v"],
+        ["𝑊", "Italic variable W"],
+        ["𝑤", "Italic variable w"],
+        ["𝑋", "Italic variable X"],
+        ["𝑌", "Italic variable Y"],
+        ["𝑍", "Italic variable Z"],
+        ["𝛿", "Delta (italic)"],
+        ["𝜀", "Epsilon (italic)"],
+        ["𝜁", "Zeta (italic)"],
+        ["𝜂", "Eta (italic)"],
+        ["𝜄", "Iota (italic)"],
+        ["𝜅", "Kappa (italic)"],
+        ["𝜈", "Nu (italic)"],
+        ["𝜉", "Xi (italic)"],
+        ["𝜊", "Omicron (italic)"],
+        ["𝜌", "Rho (italic)"],
+        ["𝜍", "Final Sigma (italic)"],
+        ["𝜏", "Tau (italic)"],
+        ["𝜐", "Upsilon (italic)"],
+        ["𝜑", "Phi (italic)"],
+        ["𝜒", "Chi (italic)"],
+        ["𝜓", "Psi (italic)"],
+        ["𝜔", "Omega (italic)"],
+        ["𝜕", "Partial Differential (italic)"],
+        ["𝜖", "Epsilon Symbol (italic)"],
+        ["𝜗", "Theta Symbol (italic)"],
+        ["𝜘", "Kappa Symbol (italic)"],
+        ["𝜙", "Phi Symbol (italic)"],
+        ["𝜚", "Rho Symbol (italic)"],
+        ["𝜛", "Pi Symbol (italic)"],
+        ["Δ", "Greek capital delta (change)"],
+        ["Ω", "Greek capital omega"],
+        ["θ", "Theta (plain Greek)"],
+        ["φ", "Phi (plain Greek)"],
+        ["ϕ", "Phi symbol (variant)"],
+        ["ϑ", "Theta symbol (variant)"],
+        ["ϵ", "Epsilon symbol (variant)"]
+    ],
+    "geometry-symbols-container": [
+        ["∠", "Angle"],
+        ["∥", "Parallel"],
+        ["⊥", "Perpendicular"],
+        ["⊿", "Right Triangle"],
+        ["△", "Triangle"],
+        ["◯", "Circle"],
+        ["∟", "Right Angle"],
+        ["⊓", "Square Cap"],
+        ["⊔", "Square Cup"],
+        ["∢", "Spherical angle"],
+        ["∣", "Divides"],
+        ["≡", "Identical To"],
+        ["≠", "Not Equal To"],
+        ["≅", "Congruent (geometry)"],
+        ["⊂", "Subset (notation varies)"],
+        ["⊃", "Superset (notation varies)"],
+        ["⊆", "Subset or Equal"],
+        ["∡", "Measured angle"],
+        ["⦜", "Right angle variant with square"],
+        ["∦", "Not parallel"],
+        ["∤", "Does not divide"],
+        ["⟂", "Perpendicular (alternative)"],
+        ["≇", "Not congruent"],
+        ["□", "Square"],
+        ["▱", "Parallelogram"],
+        ["◇", "Diamond"],
+        ["⌀", "Diameter sign"],
+        ["⌒", "Arc"],
+        ["⌓", "Segment"],
+        ["⊾", "Right angle with arc"],
+        ["∼", "Similar (geometry)"]
+    ],
+    "calculus-symbols-container": [
+        ["∂", "Partial Derivative"],
+        ["∇", "Nabla"],
+        ["∫", "Integral"],
+        ["∬", "Double Integral"],
+        ["∭", "Triple Integral"],
+        ["∮", "Contour Integral"],
+        ["∯", "Surface Integral"],
+        ["∰", "Volume Integral"],
+        ["∞", "Infinity"],
+        ["𝑓", "Function"],
+        ["′", "Prime"],
+        ["″", "Double Prime"],
+        ["∏", "Product"],
+        ["Σ", "Greek capital sigma (not the summation operator)"],
+        ["∆", "Increment (delta-shaped)"],
+        ["∑", "Summation operator"],
+        ["Δ", "Greek capital delta (change)"],
+        ["‴", "Triple prime"],
+        ["⁗", "Quadruple prime"],
+        ["∱", "Clockwise integral"],
+        ["∲", "Clockwise contour integral"],
+        ["∳", "Anticlockwise contour integral"],
+        ["∇²", "Laplacian"],
+        ["d/dx", "Derivative operator"],
+        ["∂/∂x", "Partial derivative operator"],
+        ["dy/dx", "First derivative"],
+        ["d²y/dx²", "Second derivative"],
+        ["lim", "Limit"],
+        ["→", "Approaches"],
+        ["↦", "Maps to"]
+    ],
+    "ordinal-superscripts-container": [
+        ["1ˢᵗ", "First"],
+        ["2ⁿᵈ", "Second"],
+        ["3ʳᵈ", "Third"],
+        ["4ᵗʰ", "Fourth"],
+        ["5ᵗʰ", "Fifth"],
+        ["6ᵗʰ", "Sixth"],
+        ["7ᵗʰ", "Seventh"],
+        ["8ᵗʰ", "Eighth"],
+        ["9ᵗʰ", "Ninth"],
+        ["10ᵗʰ", "Tenth"],
+        ["0ᵗʰ", "Zeroth"],
+        ["ˢᵗ", "Superscript st"],
+        ["ⁿᵈ", "Superscript nd"],
+        ["ʳᵈ", "Superscript rd"],
+        ["ᵗʰ", "Superscript th"],
+        ["11ᵗʰ", "11th"],
+        ["12ᵗʰ", "12th"],
+        ["13ᵗʰ", "13th"],
+        ["20ᵗʰ", "20th"],
+        ["21ˢᵗ", "21st"],
+        ["22ⁿᵈ", "22nd"],
+        ["23ʳᵈ", "23rd"],
+        ["100ᵗʰ", "100th"],
+        ["101ˢᵗ", "101st"]
+    ]
+}
+    </script>
     <script src="../scripts/symbols/mathematics_symbols.js" defer></script>
 </body>
 </html>

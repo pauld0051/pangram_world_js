@@ -6,297 +6,460 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const boxDrawingSymbols = [
-    {
-      letter: "─",
-      unicode: "\u2500",
-      name: "Box Drawings Light Horizontal",
-      id: "light-horizontal",
-    },
-    {
-      letter: "═",
-      unicode: "\u2550",
-      name: "Box Drawings Double Horizontal",
-      id: "double-horizontal",
-    },
-    {
-      letter: "│",
-      unicode: "\u2502",
-      name: "Box Drawings Light Vertical",
-      id: "light-vertical",
-    },
-    {
-      letter: "║",
-      unicode: "\u2551",
-      name: "Box Drawings Double Vertical",
-      id: "double-vertical",
-    },
-    {
-      letter: "┌",
-      unicode: "\u250C",
-      name: "Box Drawings Light Down and Right",
-      id: "light-down-and-right",
-    },
-    {
-      letter: "┐",
-      unicode: "\u2510",
-      name: "Box Drawings Light Down and Left",
-      id: "light-down-and-left",
-    },
-    {
-      letter: "└",
-      unicode: "\u2514",
-      name: "Box Drawings Light Up and Right",
-      id: "light-up-and-right",
-    },
-    {
-      letter: "┘",
-      unicode: "\u2518",
-      name: "Box Drawings Light Up and Left",
-      id: "light-up-and-left",
-    },
-    {
-      letter: "┼",
-      unicode: "\u253C",
-      name: "Box Drawings Light Vertical and Horizontal",
-      id: "light-vertical-horizontal",
-    },
-    {
-      letter: "╬",
-      unicode: "\u256C",
-      name: "Box Drawings Double Vertical and Horizontal",
-      id: "double-vertical-horizontal",
-    },
-    {
-      letter: "┴",
-      unicode: "\u2534",
-      name: "Box Drawings Light Up and Horizontal",
-      id: "light-up-horizontal",
-    },
-    {
-      letter: "┬",
-      unicode: "\u252C",
-      name: "Box Drawings Light Down and Horizontal",
-      id: "light-down-horizontal",
-    },
-    {
-      letter: "├",
-      unicode: "\u251C",
-      name: "Box Drawings Light Vertical and Right",
-      id: "light-vertical-right",
-    },
-    {
-      letter: "┤",
-      unicode: "\u2524",
-      name: "Box Drawings Light Vertical and Left",
-      id: "light-vertical-left",
-    },
-    {
-      letter: "╓",
-      unicode: "\u2553",
-      name: "Box Drawings Double Down and Right",
-      id: "double-down-and-right",
-    },
-    {
-      letter: "╖",
-      unicode: "\u2556",
-      name: "Box Drawings Double Down and Left",
-      id: "double-down-and-left",
-    },
-    {
-      letter: "╙",
-      unicode: "\u2559",
-      name: "Box Drawings Double Up and Right",
-      id: "double-up-and-right",
-    },
-    {
-      letter: "╜",
-      unicode: "\u255C",
-      name: "Box Drawings Double Up and Left",
-      id: "double-up-and-left",
-    },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  const blockElements = [
-    { letter: "█", unicode: "\u2588", name: "Full Block", id: "full-block" },
-    { letter: "▓", unicode: "\u2593", name: "Dark Shade", id: "dark-shade" },
-    {
-      letter: "▒",
-      unicode: "\u2592",
-      name: "Medium Shade",
-      id: "medium-shade",
-    },
-    {
-      letter: "░",
-      unicode: "\u2591",
-      name: "Light Shade",
-      id: "light-shade",
-    },
-    {
-      letter: "▂",
-      unicode: "\u2582",
-      name: "Lower One Quarter Block",
-      id: "lower-one-quarter-block",
-    },
-    {
-      letter: "▃",
-      unicode: "\u2583",
-      name: "Lower One Third Block",
-      id: "lower-one-third-block",
-    },
-    {
-      letter: "▄",
-      unicode: "\u2584",
-      name: "Lower One Half Block",
-      id: "lower-one-half-block",
-    },
-    {
-      letter: "▅",
-      unicode: "\u2585",
-      name: "Lower Two Thirds Block",
-      id: "lower-two-thirds-block",
-    },
-    {
-      letter: "▆",
-      unicode: "\u2586",
-      name: "Lower Three Quarters Block",
-      id: "lower-three-quarters-block",
-    },
-    {
-      letter: "▇",
-      unicode: "\u2587",
-      name: "Lower Seven Eighths Block",
-      id: "lower-seven-eighths-block",
-    },
-    {
-      letter: "▉",
-      unicode: "\u2589",
-      name: "Left Seven Eighths Block",
-      id: "left-seven-eighths-block",
-    },
-    {
-      letter: "▊",
-      unicode: "\u258A",
-      name: "Left Three Quarters Block",
-      id: "left-three-quarters-block",
-    },
-    {
-      letter: "▋",
-      unicode: "\u258B",
-      name: "Left Five Eighths Block",
-      id: "left-five-eighths-block",
-    },
-    {
-      letter: "▌",
-      unicode: "\u258C",
-      name: "Left Half Block",
-      id: "left-half-block",
-    },
-    {
-      letter: "▍",
-      unicode: "\u258D",
-      name: "Left Three Eighths Block",
-      id: "left-three-eighths-block",
-    },
-    {
-      letter: "▎",
-      unicode: "\u258E",
-      name: "Left One Quarter Block",
-      id: "left-one-quarter-block",
-    },
-    {
-      letter: "▏",
-      unicode: "\u258F",
-      name: "Left One Eighth Block",
-      id: "left-one-eighth-block",
-    },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const groups = JSON.parse($("border-data").textContent);
+  const panels = [];
+  const timers = new WeakMap();
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  let copyRequest = 0;
+  let generated = "";
+  let glyphSupport = () => true;
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  const codePoints = (text) =>
+    Array.from(
+      text,
+      (c) =>
+        "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"),
+    ).join(" ");
+
+  // ========================================
+  // COPY EXACTLY WHAT IS DISPLAYED
+  // ========================================
+
+  async function copy(value, name, button) {
+    const request = ++copyRequest;
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(value);
+
+      ok = true;
+    } catch {
+      if (request !== copyRequest) return;
+
+      const previous = document.activeElement;
+
+      const field = document.createElement("textarea");
+
+      field.value = value;
+
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
+      }
+    }
+
+    if (request !== copyRequest) return;
+
+    $("border-manual").hidden = ok;
+
+    $("border-status").textContent = ok
+      ? `Copied: ${name}`
+      : "Clipboard unavailable. Copy the selected text manually.";
+
+    if (!ok) {
+      const field = $("border-manual-value");
+
+      field.value = value;
+
+      field.focus();
+
+      field.select();
+
+      return;
+    }
+
+    clearTimeout(timers.get(button));
+
+    const label = button.querySelector(".name") || button;
+
+    label.textContent = "Copied!";
+
+    button.classList.add("border-copied");
+
+    timers.set(
+      button,
+      setTimeout(() => {
+        label.textContent = button.dataset.label;
+
+        button.classList.remove("border-copied");
+      }, 1400),
+    );
+  }
+
+  // ========================================
+  // SYMBOL COLLECTIONS
+  // ========================================
+
+  for (const [id, records] of Object.entries(groups)) {
+    const container = $(id);
+
+    const panel = container.closest("[data-border-panel]");
+
+    const category = panel.querySelector(".card-header").textContent;
+
+    const items = [];
+
+    for (const [value, name, legacyId] of records) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className = "alphabet-key";
+
+      if (legacyId) button.id = legacyId;
+
+      button.dataset.unicode = value;
+
+      button.dataset.label = name;
+
+      const code = codePoints(value);
+
+      button.title = `${name} (${code})`;
+
+      button.setAttribute("aria-label", `Copy ${name}`);
+
+      const letter = document.createElement("span");
+
+      letter.className = "letter";
+
+      letter.textContent = value;
+
+      letter.setAttribute("aria-hidden", "true");
+
+      const caption = document.createElement("span");
+
+      caption.className = "name";
+
+      caption.textContent = name;
+
+      button.append(letter, caption);
+
+      if (Array.from(value).length === 1) {
+        const codeLabel = document.createElement("span");
+
+        codeLabel.className = "border-code";
+
+        codeLabel.textContent = code;
+
+        button.append(codeLabel);
       }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+      button.addEventListener("click", () => copy(value, name, button));
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+      container.append(button);
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+      items.push({
+        button,
 
-      key.dataset.unicode = item.unicode;
+        letter,
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
+        value,
+
+        supported: true,
+
+        text: `${name} ${category} ${code} ${value}`.toLowerCase(),
+      });
+    }
+
+    panels.push({ panel, items });
+  }
+
+  // ========================================
+  // SEARCH AND COUNTS
+  // ========================================
+
+  function filter() {
+    const terms = $("border-search")
+      .value.toLowerCase()
+
+      .trim()
+
+      .split(/\s+/)
+
+      .filter(Boolean);
+
+    let shown = 0;
+
+    let total = 0;
+
+    for (const { panel, items } of panels) {
+      let matches = 0;
+
+      for (const item of items) {
+        if (item.supported) total++;
+
+        const visible =
+          item.supported && terms.every((t) => item.text.includes(t));
+
+        item.button.hidden = !visible;
+
+        if (visible) matches++;
+      }
+
+      panel.hidden = matches === 0;
+
+      shown += matches;
+    }
+
+    $("border-count").textContent =
+      `${shown} of ${total} available symbols and dividers`;
+
+    $("border-no-results").hidden = shown !== 0;
+  }
+
+  $("border-search").addEventListener("input", filter);
+
+  $("border-clear").addEventListener("click", () => {
+    $("border-search").value = "";
+
+    filter();
+
+    $("border-search").focus();
+  });
+
+  // ========================================
+  // CUSTOM BORDER AND DIVIDER BUILDER
+  // ========================================
+
+  const lines = {
+    light: "─",
+
+    heavy: "━",
+
+    double: "═",
+
+    dash: "┄",
+
+    dots: "·",
+  };
+
+  const centres = {
+    floral: " ❦ ",
+
+    stars: " ✦ ✧ ✦ ",
+
+    diamond: " ◈ ",
+  };
+
+  // Top-left, top-right, bottom-left,
+  // bottom-right, horizontal, vertical.
+
+  const frames = {
+    "box-light": "┌┐└┘─│",
+
+    "box-heavy": "┏┓┗┛━┃",
+
+    "box-double": "╔╗╚╝═║",
+
+    "box-round": "╭╮╰╯─│",
+  };
+
+  const copyButton = $("border-copy");
+
+  copyButton.dataset.label = copyButton.textContent;
+
+  function updateBuilder() {
+    const style = $("border-style").value;
+
+    const frame = frames[style];
+
+    const width = $("border-width").valueAsNumber;
+
+    const height = $("border-height").valueAsNumber;
+
+    const preview = $("border-preview");
+
+    $("border-height-wrap").hidden = !frame;
+
+    generated = "";
+
+    let error = "";
+
+    if (!Number.isInteger(width) || width < 8 || width > 80) {
+      error = "Enter a whole-number width from 8 to 80.";
+    } else if (
+      frame &&
+      (!Number.isInteger(height) || height < 1 || height > 15)
+    ) {
+      error = "Enter 1 to 15 interior rows.";
+    } else if (frame) {
+      const [tl, tr, bl, br, h, v] = frame;
+
+      generated = [
+        tl + h.repeat(width - 2) + tr,
+
+        ...Array(height).fill(v + " ".repeat(width - 2) + v),
+
+        bl + h.repeat(width - 2) + br,
+      ].join("\n");
+    } else if (centres[style]) {
+      const centre = centres[style];
+
+      const remaining = width - centre.length;
+
+      const left = Math.floor(remaining / 2);
+
+      generated = "─".repeat(left) + centre + "─".repeat(remaining - left);
+    } else if (lines[style]) {
+      generated = lines[style].repeat(width);
+    }
+
+    if (generated && !glyphSupport(generated, preview)) {
+      error =
+        "A character in this style may be unavailable in your browser. Choose another style.";
+
+      generated = "";
+    }
+
+    preview.textContent = generated;
+
+    $("border-builder-error").textContent = error;
+
+    copyButton.disabled = !generated;
+  }
+
+  $("border-style").addEventListener("change", updateBuilder);
+
+  $("border-width").addEventListener("input", updateBuilder);
+
+  $("border-height").addEventListener("input", updateBuilder);
+
+  copyButton.addEventListener("click", () => {
+    if (generated) {
+      copy(generated, "Custom border or divider", copyButton);
+    }
+  });
+
+  // ========================================
+  // BEST-EFFORT MISSING GLYPH CHECK
+  // ========================================
+
+  // Check individual characters rather than
+  // entire decorative sequences.
+
+  function checkGlyphs() {
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 120;
+
+    canvas.height = 100;
+
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true,
+    });
+
+    if (!ctx) return;
+
+    const fonts = new Map();
+
+    function pixels(c) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillText(c, 30, 50);
+
+      return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    try {
+      const supports = (value, element) => {
+        const family = getComputedStyle(element).fontFamily;
+
+        ctx.font = `400 32px ${family}`;
+
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#000";
+
+        if (!fonts.has(family)) {
+          fonts.set(family, {
+            missing: ["\u0378", "\u0380", "\u{10FFFF}", "\uFFFD"].map(pixels),
+
+            cache: new Map(),
+          });
+        }
+
+        const { missing, cache } = fonts.get(family);
+
+        return Array.from(value).every((c) => {
+          if (/\s/u.test(c)) return true;
+
+          if (!cache.has(c)) {
+            const data = pixels(c);
+
+            const blank = !data.some((v, i) => i % 4 === 3 && v !== 0);
+
+            const tofu = missing.some((sample) =>
+              data.every((v, i) => v === sample[i]),
+            );
+
+            cache.set(c, !blank && !tofu);
+          }
+
+          return cache.get(c);
+        });
       };
 
-      container.appendChild(key);
-    });
-  }
+      let hidden = 0;
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
-  }
+      for (const { items } of panels) {
+        for (const item of items) {
+          item.supported = supports(item.value, item.letter);
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
-
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
+          if (!item.supported) hidden++;
+        }
       }
-    }, 1500);
+
+      glyphSupport = supports;
+
+      $("border-font-note").hidden = hidden === 0;
+
+      $("border-font-note").textContent =
+        `${hidden} entries hidden because a usable glyph could not be detected.`;
+
+      filter();
+
+      updateBuilder();
+    } catch {
+      // Canvas may be restricted by privacy settings.
+      // Retain normal font fallbacks.
+    }
   }
 
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
+  // ========================================
+  // INITIALISE
+  // ========================================
 
-  // Create keys for all categories
-  createKeys("box-drawing-container", boxDrawingSymbols);
-  createKeys("block-elements-container", blockElements);
+  filter();
+
+  updateBuilder();
+
+  requestAnimationFrame(() => {
+    if (document.fonts) {
+      document.fonts.ready
+
+        .then(checkGlyphs)
+
+        .catch(() => {});
+    } else {
+      checkGlyphs();
+    }
+  });
 });
