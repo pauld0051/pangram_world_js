@@ -6,119 +6,152 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const standardZodiacSymbols = [
-    { letter: "♈", unicode: "♈", name: "Aries" },
-    { letter: "♉", unicode: "♉", name: "Taurus" },
-    { letter: "♊", unicode: "♊", name: "Gemini" },
-    { letter: "♋", unicode: "♋", name: "Cancer" },
-    { letter: "♌", unicode: "♌", name: "Leo" },
-    { letter: "♍", unicode: "♍", name: "Virgo" },
-    { letter: "♎", unicode: "♎", name: "Libra" },
-    { letter: "♏", unicode: "♏", name: "Scorpio" },
-    { letter: "♐", unicode: "♐", name: "Sagittarius" },
-    { letter: "♑", unicode: "♑", name: "Capricorn" },
-    { letter: "♒", unicode: "♒", name: "Aquarius" },
-    { letter: "♓", unicode: "♓", name: "Pisces" },
-    { letter: "⛎", unicode: "⛎", name: "Ophiuchus" },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  // Text presentation zodiac symbols
-  const textZodiacSymbols = [
-    { letter: "♈︎", unicode: "♈︎", name: "Aries" },
-    { letter: "♉︎", unicode: "♉︎", name: "Taurus" },
-    { letter: "♊︎", unicode: "♊︎", name: "Gemini" },
-    { letter: "♋︎", unicode: "♋︎", name: "Cancer" },
-    { letter: "♌︎", unicode: "♌︎", name: "Leo" },
-    { letter: "♍︎", unicode: "♍︎", name: "Virgo" },
-    { letter: "♎︎", unicode: "♎︎", name: "Libra" },
-    { letter: "♏︎", unicode: "♏︎", name: "Scorpio" },
-    { letter: "♐︎", unicode: "♐︎", name: "Sagittarius" },
-    { letter: "♑︎", unicode: "♑︎", name: "Capricorn" },
-    { letter: "♒︎", unicode: "♒︎", name: "Aquarius" },
-    { letter: "♓︎", unicode: "♓︎", name: "Pisces" },
-    { letter: "⛎︎", unicode: "⛎︎", name: "Ophiuchus" },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const page = $("symbol-page");
+  if (!page) return;
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  const search = $("symbol-search");
+  const rows = [...page.querySelectorAll("[data-symbol-row]")];
 
-      if (item.id) {
-        key.id = item.id;
-      }
+  const fold = (text) =>
+    text
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, (mark) => (/[\uFE0E\uFE0F]/u.test(mark) ? mark : ""))
+      .toLowerCase();
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+  const entries = [...page.querySelectorAll("button[data-copy-symbol]")].map(
+    (button) => ({
+      button,
+      value: button.dataset.copySymbol,
+      search: fold(button.dataset.search),
+      caption: button.querySelector(".name"),
+      name: button.querySelector(".name").textContent,
+    }),
+  );
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+  // Search and filter
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
 
-      key.dataset.unicode = item.unicode;
+    const visible = entries.filter((item) => {
+      const match = terms.every((term) => item.search.includes(term));
 
-      key.onclick = function (event) {
-        copyToClipboard(item.letter);
-        showTooltip("Copied", event);
-      };
+      item.button.hidden = !match;
 
-      container.appendChild(key);
+      return match;
     });
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-copy-symbol]:not([hidden])");
+    }
+
+    const unique = new Set(visible.map((item) => item.value)).size;
+
+    $("symbol-count").textContent =
+      `${visible.length} of ${entries.length} tiles (${unique} unique sequences)`;
+
+    $("symbol-no-results").hidden = visible.length !== 0;
   }
 
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  search.addEventListener("input", filter);
+
+  $("symbol-clear").addEventListener("click", () => {
+    search.value = "";
+
+    filter();
+
+    search.focus();
+  });
+
+  // Clipboard and copy feedback
+
+  let sequence = 0;
+  let last = null;
+  let timer;
+
+  function clearFeedback() {
+    if (!last) return;
+
+    last.caption.textContent = last.name;
+
+    last.button.classList.remove("symbol-copied");
+
+    last = null;
   }
 
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  async function copy(item) {
+    const request = ++sequence;
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
+    clearTimeout(timer);
+    clearFeedback();
 
-    document.body.appendChild(tooltip);
+    let ok = false;
 
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`;
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`;
+    try {
+      await navigator.clipboard.writeText(item.value);
 
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
       }
-    }, 1500);
+    }
+
+    if (request !== sequence) return;
+
+    $("symbol-manual").hidden = ok;
+
+    $("symbol-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
+
+    if (!ok) {
+      const field = $("symbol-manual-value");
+
+      field.value = item.value;
+      field.focus();
+      field.select();
+
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+
+    item.button.classList.add("symbol-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  createKeys("standard-zodiac-container", standardZodiacSymbols);
-  createKeys("vs16-zodiac-container", textZodiacSymbols);
+  filter();
 });

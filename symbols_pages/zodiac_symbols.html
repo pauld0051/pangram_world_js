@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Zodiac Symbols">
-    <meta property="og:description" content="Find the twelve zodiac signs and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Zodiac Symbols | Pangram World">
+    <meta property="og:description" content="Copy Western zodiac signs in standard, text and emoji presentations, plus Chinese zodiac animals and earthly branches.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/zodiac_symbols.html">
-    <title>Pangram World - Zodiac Symbols</title>
+    <title>Zodiac Symbols | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,81 +35,145 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/zodiac_symbols.html">
-    <meta name="description" content="Find the twelve zodiac signs and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy Western zodiac signs in standard, text and emoji presentations, plus Chinese zodiac animals and earthly branches.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Zodiac Symbols">
-    <meta name="twitter:description" content="Find the twelve zodiac signs and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Zodiac Symbols | Pangram World">
+    <meta name="twitter:description" content="Copy Western zodiac signs in standard, text and emoji presentations, plus Chinese zodiac animals and earthly branches.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #symbol-page .symbol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr)); gap:.55rem; }
+        #symbol-page .symbol-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #symbol-page .symbol-grid .letter { font-family:"Segoe UI Symbol","Noto Sans Symbols",Arial,sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #symbol-page .symbol-grid .emoji-glyph { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        #symbol-page .symbol-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #symbol-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #symbol-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #symbol-page .symbol-grid .symbol-copied { background:#d1e7dd; border-color:#146c43; }
+        #symbol-page [hidden] { display:none !important; }
+        #symbol-page #symbol-status { overflow-wrap:anywhere; }
+        #symbol-page .symbol-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #symbol-page .symbol-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr)); } #symbol-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
-        <div id="header-container"></div>
-        <!-- New outer container for newspaper-like look -->
-        <div class="outer-container mx-auto my-5">
-            <div class="container my-5">
-                <!-- Main Heading Section -->
-                <div class="row mb-5">
-                    <div class="col-md-12">
-                        <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Zodiac Symbols Copy Tool ⛎︎</h1>
-                            <p class="lead text-light">Easily copy Zodiac symbols for use on social media or other
-                                platforms.</p>
-                        </div>
-                    </div>
-                </div>
-    
-                <div class="row mb-4">
-                    <!-- Standard Zodiac Symbols Card -->
-                    <div class="col-md-6">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Standard Zodiac Symbols
-                            </div>
-                            <div class="card-body text-center" id="standard-zodiac-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                    <!-- VS16 Zodiac Symbols Card -->
-                    <div class="col-md-6">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                VS16 Zodiac Symbols
-                            </div>
-                            <div class="card-body text-center" id="vs16-zodiac-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- Instruction Card -->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card instruction-card text-center p-4">
-                            <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any Zodiac symbol above to copy it to your clipboard. Then,
-                                    you can paste it into your social media posts, comments, or any other platform. It's
-                                    that simple!</p>
-                                    <small>Note: Depending on your display, the two sets of zodiac symbols may appear the same. This can not be controlled by the app.</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<main id="symbol-page" data-unit="symbols">
+    <div id="header-container"></div>
+    <div class="outer-container mx-auto my-5"><div class="container my-5">
+        <div class="row mb-5"><div class="col-12"><div class="main-heading text-center p-4">
+            <h1 class="display-4 text-white">Zodiac Symbols Copy Tool ♈ ♉ ♊</h1><p class="lead text-light">Copy Western zodiac signs in standard, text and emoji presentations, plus Chinese zodiac animals and earthly branches.</p>
+        </div></div></div>
+        <div class="row mb-4"><div class="col-12"><section class="card symbol-search-card p-3 p-md-4">
+            <label class="form-label" for="symbol-search">Find a symbol</label>
+            <div class="input-group"><input class="form-control" id="symbol-search" type="search" placeholder="Name, character or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="symbol-clear">Clear</button></div>
+            <p class="small mt-3 mb-1" id="symbol-count" aria-live="polite">63 tiles (63 unique sequences)</p>
+            <p class="small mb-1" id="symbol-status" role="status">Select any tile to copy its symbol.</p>
+            <div id="symbol-manual" hidden class="mt-2"><label for="symbol-manual-value" class="form-label">Manual copy</label><input id="symbol-manual-value" class="form-control" readonly></div>
+            <p id="symbol-no-results" class="mb-0 mt-2" hidden>No matching symbols. Try another search term.</p>
+            <noscript><p>JavaScript is required for automatic copying and filtering. The symbols remain available as text.</p></noscript>
+        </section></div></div>
+        <p class="small">The Western astrological zodiac traditionally has 12 signs. Ophiuchus is an additional constellation crossed by the Sun’s apparent annual path, not one of those 12 signs. Astrology is a cultural tradition, not a scientifically validated predictive system.</p>
+        <div class="row mb-4" data-symbol-row data-book-ad-early><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Standard zodiac characters</h2>
+            <p class="small text-center px-3 pt-3 mb-0">The 12 traditional Western signs, plus Ophiuchus. These are unmodified Unicode characters.</p>
+            <div class="card-body symbol-grid" id="standard-zodiac-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="♈" data-search="♈ Aries ram zodiac Standard zodiac characters ARIES Standard zodiac characters U+2648 2648" title="Aries · U+2648" aria-label="Copy Aries (U+2648)"><span class="letter emoji-glyph" aria-hidden="true">♈</span><span class="name">Aries</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♉" data-search="♉ Taurus bull zodiac Standard zodiac characters TAURUS Standard zodiac characters U+2649 2649" title="Taurus · U+2649" aria-label="Copy Taurus (U+2649)"><span class="letter emoji-glyph" aria-hidden="true">♉</span><span class="name">Taurus</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♊" data-search="♊ Gemini twins zodiac Standard zodiac characters GEMINI Standard zodiac characters U+264A 264A" title="Gemini · U+264A" aria-label="Copy Gemini (U+264A)"><span class="letter emoji-glyph" aria-hidden="true">♊</span><span class="name">Gemini</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♋" data-search="♋ Cancer crab zodiac Standard zodiac characters CANCER Standard zodiac characters U+264B 264B" title="Cancer · U+264B" aria-label="Copy Cancer (U+264B)"><span class="letter emoji-glyph" aria-hidden="true">♋</span><span class="name">Cancer</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♌" data-search="♌ Leo lion zodiac Standard zodiac characters LEO Standard zodiac characters U+264C 264C" title="Leo · U+264C" aria-label="Copy Leo (U+264C)"><span class="letter emoji-glyph" aria-hidden="true">♌</span><span class="name">Leo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♍" data-search="♍ Virgo maiden virgin zodiac Standard zodiac characters VIRGO Standard zodiac characters U+264D 264D" title="Virgo · U+264D" aria-label="Copy Virgo (U+264D)"><span class="letter emoji-glyph" aria-hidden="true">♍</span><span class="name">Virgo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♎" data-search="♎ Libra scales balance zodiac Standard zodiac characters LIBRA Standard zodiac characters U+264E 264E" title="Libra · U+264E" aria-label="Copy Libra (U+264E)"><span class="letter emoji-glyph" aria-hidden="true">♎</span><span class="name">Libra</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♏" data-search="♏ Scorpio scorpion scorpius zodiac Standard zodiac characters SCORPIUS Standard zodiac characters U+264F 264F" title="Scorpio · U+264F" aria-label="Copy Scorpio (U+264F)"><span class="letter emoji-glyph" aria-hidden="true">♏</span><span class="name">Scorpio</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♐" data-search="♐ Sagittarius archer zodiac Standard zodiac characters SAGITTARIUS Standard zodiac characters U+2650 2650" title="Sagittarius · U+2650" aria-label="Copy Sagittarius (U+2650)"><span class="letter emoji-glyph" aria-hidden="true">♐</span><span class="name">Sagittarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♑" data-search="♑ Capricorn sea goat capricornus zodiac Standard zodiac characters CAPRICORN Standard zodiac characters U+2651 2651" title="Capricorn · U+2651" aria-label="Copy Capricorn (U+2651)"><span class="letter emoji-glyph" aria-hidden="true">♑</span><span class="name">Capricorn</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♒" data-search="♒ Aquarius water bearer zodiac Standard zodiac characters AQUARIUS Standard zodiac characters U+2652 2652" title="Aquarius · U+2652" aria-label="Copy Aquarius (U+2652)"><span class="letter emoji-glyph" aria-hidden="true">♒</span><span class="name">Aquarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♓" data-search="♓ Pisces fish zodiac Standard zodiac characters PISCES Standard zodiac characters U+2653 2653" title="Pisces · U+2653" aria-label="Copy Pisces (U+2653)"><span class="letter emoji-glyph" aria-hidden="true">♓</span><span class="name">Pisces</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="⛎" data-search="⛎ Ophiuchus serpent bearer snake constellation zodiac Standard zodiac characters OPHIUCHUS Standard zodiac characters U+26CE 26CE" title="Ophiuchus · U+26CE" aria-label="Copy Ophiuchus (U+26CE)"><span class="letter emoji-glyph" aria-hidden="true">⛎</span><span class="name">Ophiuchus</span></button>
             </div>
-        </div>
-    </main>
-
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
-    <div id="footer-container"></div>
-    <script src="../scripts/symbols/zodiac_symbols.js" defer></script>
-</body>
-</html>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Text presentation (VS15)</h2>
+            <p class="small text-center px-3 pt-3 mb-0">U+FE0E requests text-style rendering. The historical container ID is retained for compatibility.</p>
+            <div class="card-body symbol-grid" id="vs16-zodiac-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="♈︎" data-search="♈︎ Aries ram zodiac Text presentation (VS15) ARIES Text presentation (VS15) U+2648 U+FE0E 2648 FE0E" title="Aries · U+2648 U+FE0E" aria-label="Copy Aries (U+2648 U+FE0E)"><span class="letter" aria-hidden="true">♈︎</span><span class="name">Aries</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♉︎" data-search="♉︎ Taurus bull zodiac Text presentation (VS15) TAURUS Text presentation (VS15) U+2649 U+FE0E 2649 FE0E" title="Taurus · U+2649 U+FE0E" aria-label="Copy Taurus (U+2649 U+FE0E)"><span class="letter" aria-hidden="true">♉︎</span><span class="name">Taurus</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♊︎" data-search="♊︎ Gemini twins zodiac Text presentation (VS15) GEMINI Text presentation (VS15) U+264A U+FE0E 264A FE0E" title="Gemini · U+264A U+FE0E" aria-label="Copy Gemini (U+264A U+FE0E)"><span class="letter" aria-hidden="true">♊︎</span><span class="name">Gemini</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♋︎" data-search="♋︎ Cancer crab zodiac Text presentation (VS15) CANCER Text presentation (VS15) U+264B U+FE0E 264B FE0E" title="Cancer · U+264B U+FE0E" aria-label="Copy Cancer (U+264B U+FE0E)"><span class="letter" aria-hidden="true">♋︎</span><span class="name">Cancer</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♌︎" data-search="♌︎ Leo lion zodiac Text presentation (VS15) LEO Text presentation (VS15) U+264C U+FE0E 264C FE0E" title="Leo · U+264C U+FE0E" aria-label="Copy Leo (U+264C U+FE0E)"><span class="letter" aria-hidden="true">♌︎</span><span class="name">Leo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♍︎" data-search="♍︎ Virgo maiden virgin zodiac Text presentation (VS15) VIRGO Text presentation (VS15) U+264D U+FE0E 264D FE0E" title="Virgo · U+264D U+FE0E" aria-label="Copy Virgo (U+264D U+FE0E)"><span class="letter" aria-hidden="true">♍︎</span><span class="name">Virgo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♎︎" data-search="♎︎ Libra scales balance zodiac Text presentation (VS15) LIBRA Text presentation (VS15) U+264E U+FE0E 264E FE0E" title="Libra · U+264E U+FE0E" aria-label="Copy Libra (U+264E U+FE0E)"><span class="letter" aria-hidden="true">♎︎</span><span class="name">Libra</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♏︎" data-search="♏︎ Scorpio scorpion scorpius zodiac Text presentation (VS15) SCORPIUS Text presentation (VS15) U+264F U+FE0E 264F FE0E" title="Scorpio · U+264F U+FE0E" aria-label="Copy Scorpio (U+264F U+FE0E)"><span class="letter" aria-hidden="true">♏︎</span><span class="name">Scorpio</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♐︎" data-search="♐︎ Sagittarius archer zodiac Text presentation (VS15) SAGITTARIUS Text presentation (VS15) U+2650 U+FE0E 2650 FE0E" title="Sagittarius · U+2650 U+FE0E" aria-label="Copy Sagittarius (U+2650 U+FE0E)"><span class="letter" aria-hidden="true">♐︎</span><span class="name">Sagittarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♑︎" data-search="♑︎ Capricorn sea goat capricornus zodiac Text presentation (VS15) CAPRICORN Text presentation (VS15) U+2651 U+FE0E 2651 FE0E" title="Capricorn · U+2651 U+FE0E" aria-label="Copy Capricorn (U+2651 U+FE0E)"><span class="letter" aria-hidden="true">♑︎</span><span class="name">Capricorn</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♒︎" data-search="♒︎ Aquarius water bearer zodiac Text presentation (VS15) AQUARIUS Text presentation (VS15) U+2652 U+FE0E 2652 FE0E" title="Aquarius · U+2652 U+FE0E" aria-label="Copy Aquarius (U+2652 U+FE0E)"><span class="letter" aria-hidden="true">♒︎</span><span class="name">Aquarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♓︎" data-search="♓︎ Pisces fish zodiac Text presentation (VS15) PISCES Text presentation (VS15) U+2653 U+FE0E 2653 FE0E" title="Pisces · U+2653 U+FE0E" aria-label="Copy Pisces (U+2653 U+FE0E)"><span class="letter" aria-hidden="true">♓︎</span><span class="name">Pisces</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="⛎︎" data-search="⛎︎ Ophiuchus serpent bearer snake constellation zodiac Text presentation (VS15) OPHIUCHUS Text presentation (VS15) U+26CE U+FE0E 26CE FE0E" title="Ophiuchus · U+26CE U+FE0E" aria-label="Copy Ophiuchus (U+26CE U+FE0E)"><span class="letter" aria-hidden="true">⛎︎</span><span class="name">Ophiuchus</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Emoji presentation (VS16)</h2>
+            <p class="small text-center px-3 pt-3 mb-0">U+FE0F requests emoji-style rendering. A font or app may ignore the selector.</p>
+            <div class="card-body symbol-grid" id="emoji-zodiac-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="♈️" data-search="♈️ Aries ram zodiac Emoji presentation (VS16) ARIES Emoji presentation (VS16) U+2648 U+FE0F 2648 FE0F" title="Aries · U+2648 U+FE0F" aria-label="Copy Aries (U+2648 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♈️</span><span class="name">Aries</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♉️" data-search="♉️ Taurus bull zodiac Emoji presentation (VS16) TAURUS Emoji presentation (VS16) U+2649 U+FE0F 2649 FE0F" title="Taurus · U+2649 U+FE0F" aria-label="Copy Taurus (U+2649 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♉️</span><span class="name">Taurus</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♊️" data-search="♊️ Gemini twins zodiac Emoji presentation (VS16) GEMINI Emoji presentation (VS16) U+264A U+FE0F 264A FE0F" title="Gemini · U+264A U+FE0F" aria-label="Copy Gemini (U+264A U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♊️</span><span class="name">Gemini</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♋️" data-search="♋️ Cancer crab zodiac Emoji presentation (VS16) CANCER Emoji presentation (VS16) U+264B U+FE0F 264B FE0F" title="Cancer · U+264B U+FE0F" aria-label="Copy Cancer (U+264B U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♋️</span><span class="name">Cancer</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♌️" data-search="♌️ Leo lion zodiac Emoji presentation (VS16) LEO Emoji presentation (VS16) U+264C U+FE0F 264C FE0F" title="Leo · U+264C U+FE0F" aria-label="Copy Leo (U+264C U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♌️</span><span class="name">Leo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♍️" data-search="♍️ Virgo maiden virgin zodiac Emoji presentation (VS16) VIRGO Emoji presentation (VS16) U+264D U+FE0F 264D FE0F" title="Virgo · U+264D U+FE0F" aria-label="Copy Virgo (U+264D U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♍️</span><span class="name">Virgo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♎️" data-search="♎️ Libra scales balance zodiac Emoji presentation (VS16) LIBRA Emoji presentation (VS16) U+264E U+FE0F 264E FE0F" title="Libra · U+264E U+FE0F" aria-label="Copy Libra (U+264E U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♎️</span><span class="name">Libra</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♏️" data-search="♏️ Scorpio scorpion scorpius zodiac Emoji presentation (VS16) SCORPIUS Emoji presentation (VS16) U+264F U+FE0F 264F FE0F" title="Scorpio · U+264F U+FE0F" aria-label="Copy Scorpio (U+264F U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♏️</span><span class="name">Scorpio</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♐️" data-search="♐️ Sagittarius archer zodiac Emoji presentation (VS16) SAGITTARIUS Emoji presentation (VS16) U+2650 U+FE0F 2650 FE0F" title="Sagittarius · U+2650 U+FE0F" aria-label="Copy Sagittarius (U+2650 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♐️</span><span class="name">Sagittarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♑️" data-search="♑️ Capricorn sea goat capricornus zodiac Emoji presentation (VS16) CAPRICORN Emoji presentation (VS16) U+2651 U+FE0F 2651 FE0F" title="Capricorn · U+2651 U+FE0F" aria-label="Copy Capricorn (U+2651 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♑️</span><span class="name">Capricorn</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♒️" data-search="♒️ Aquarius water bearer zodiac Emoji presentation (VS16) AQUARIUS Emoji presentation (VS16) U+2652 U+FE0F 2652 FE0F" title="Aquarius · U+2652 U+FE0F" aria-label="Copy Aquarius (U+2652 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♒️</span><span class="name">Aquarius</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="♓️" data-search="♓️ Pisces fish zodiac Emoji presentation (VS16) PISCES Emoji presentation (VS16) U+2653 U+FE0F 2653 FE0F" title="Pisces · U+2653 U+FE0F" aria-label="Copy Pisces (U+2653 U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">♓️</span><span class="name">Pisces</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="⛎️" data-search="⛎️ Ophiuchus serpent bearer snake constellation zodiac Emoji presentation (VS16) OPHIUCHUS Emoji presentation (VS16) U+26CE U+FE0F 26CE FE0F" title="Ophiuchus · U+26CE U+FE0F" aria-label="Copy Ophiuchus (U+26CE U+FE0F)"><span class="letter emoji-glyph" aria-hidden="true">⛎️</span><span class="name">Ophiuchus</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Chinese zodiac animals</h2>
+            <p class="small text-center px-3 pt-3 mb-0">The 12 animals in their customary cycle. These are ordinary animal emojis, not a separate set of zodiac-specific Unicode characters.</p>
+            <div class="card-body symbol-grid" id="chinese-zodiac-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="🐀" data-search="🐀 Rat Chinese zodiac lunar year 子  Chinese zodiac animals U+1F400 1F400" title="Rat · U+1F400" aria-label="Copy Rat (U+1F400)"><span class="letter emoji-glyph" aria-hidden="true">🐀</span><span class="name">Rat</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐂" data-search="🐂 Ox Chinese zodiac lunar year 丑  Chinese zodiac animals U+1F402 1F402" title="Ox · U+1F402" aria-label="Copy Ox (U+1F402)"><span class="letter emoji-glyph" aria-hidden="true">🐂</span><span class="name">Ox</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐅" data-search="🐅 Tiger Chinese zodiac lunar year 寅  Chinese zodiac animals U+1F405 1F405" title="Tiger · U+1F405" aria-label="Copy Tiger (U+1F405)"><span class="letter emoji-glyph" aria-hidden="true">🐅</span><span class="name">Tiger</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐇" data-search="🐇 Rabbit Chinese zodiac lunar year 卯  Chinese zodiac animals U+1F407 1F407" title="Rabbit · U+1F407" aria-label="Copy Rabbit (U+1F407)"><span class="letter emoji-glyph" aria-hidden="true">🐇</span><span class="name">Rabbit</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐉" data-search="🐉 Dragon Chinese zodiac lunar year 辰  Chinese zodiac animals U+1F409 1F409" title="Dragon · U+1F409" aria-label="Copy Dragon (U+1F409)"><span class="letter emoji-glyph" aria-hidden="true">🐉</span><span class="name">Dragon</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐍" data-search="🐍 Snake Chinese zodiac lunar year 巳  Chinese zodiac animals U+1F40D 1F40D" title="Snake · U+1F40D" aria-label="Copy Snake (U+1F40D)"><span class="letter emoji-glyph" aria-hidden="true">🐍</span><span class="name">Snake</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐎" data-search="🐎 Horse Chinese zodiac lunar year 午  Chinese zodiac animals U+1F40E 1F40E" title="Horse · U+1F40E" aria-label="Copy Horse (U+1F40E)"><span class="letter emoji-glyph" aria-hidden="true">🐎</span><span class="name">Horse</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐐" data-search="🐐 Goat Chinese zodiac lunar year 未 sheep ram Chinese zodiac animals U+1F410 1F410" title="Goat · U+1F410" aria-label="Copy Goat (U+1F410)"><span class="letter emoji-glyph" aria-hidden="true">🐐</span><span class="name">Goat</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐒" data-search="🐒 Monkey Chinese zodiac lunar year 申  Chinese zodiac animals U+1F412 1F412" title="Monkey · U+1F412" aria-label="Copy Monkey (U+1F412)"><span class="letter emoji-glyph" aria-hidden="true">🐒</span><span class="name">Monkey</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐓" data-search="🐓 Rooster Chinese zodiac lunar year 酉 cock chicken Chinese zodiac animals U+1F413 1F413" title="Rooster · U+1F413" aria-label="Copy Rooster (U+1F413)"><span class="letter emoji-glyph" aria-hidden="true">🐓</span><span class="name">Rooster</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐕" data-search="🐕 Dog Chinese zodiac lunar year 戌  Chinese zodiac animals U+1F415 1F415" title="Dog · U+1F415" aria-label="Copy Dog (U+1F415)"><span class="letter emoji-glyph" aria-hidden="true">🐕</span><span class="name">Dog</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="🐖" data-search="🐖 Pig Chinese zodiac lunar year 亥  Chinese zodiac animals U+1F416 1F416" title="Pig · U+1F416" aria-label="Copy Pig (U+1F416)"><span class="letter emoji-glyph" aria-hidden="true">🐖</span><span class="name">Pig</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Chinese earthly branches</h2>
+            <p class="small text-center px-3 pt-3 mb-0">The 12 traditional written cycle signs associated with the zodiac animals.</p>
+            <div class="card-body symbol-grid" id="earthly-branches-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="子" data-search="子 Rat branch Chinese zodiac earthly branch Rat Chinese earthly branches U+5B50 5B50" title="Rat branch · U+5B50" aria-label="Copy Rat branch (U+5B50)"><span class="letter" aria-hidden="true">子</span><span class="name">Rat branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="丑" data-search="丑 Ox branch Chinese zodiac earthly branch Ox Chinese earthly branches U+4E11 4E11" title="Ox branch · U+4E11" aria-label="Copy Ox branch (U+4E11)"><span class="letter" aria-hidden="true">丑</span><span class="name">Ox branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="寅" data-search="寅 Tiger branch Chinese zodiac earthly branch Tiger Chinese earthly branches U+5BC5 5BC5" title="Tiger branch · U+5BC5" aria-label="Copy Tiger branch (U+5BC5)"><span class="letter" aria-hidden="true">寅</span><span class="name">Tiger branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="卯" data-search="卯 Rabbit branch Chinese zodiac earthly branch Rabbit Chinese earthly branches U+536F 536F" title="Rabbit branch · U+536F" aria-label="Copy Rabbit branch (U+536F)"><span class="letter" aria-hidden="true">卯</span><span class="name">Rabbit branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="辰" data-search="辰 Dragon branch Chinese zodiac earthly branch Dragon Chinese earthly branches U+8FB0 8FB0" title="Dragon branch · U+8FB0" aria-label="Copy Dragon branch (U+8FB0)"><span class="letter" aria-hidden="true">辰</span><span class="name">Dragon branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="巳" data-search="巳 Snake branch Chinese zodiac earthly branch Snake Chinese earthly branches U+5DF3 5DF3" title="Snake branch · U+5DF3" aria-label="Copy Snake branch (U+5DF3)"><span class="letter" aria-hidden="true">巳</span><span class="name">Snake branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="午" data-search="午 Horse branch Chinese zodiac earthly branch Horse Chinese earthly branches U+5348 5348" title="Horse branch · U+5348" aria-label="Copy Horse branch (U+5348)"><span class="letter" aria-hidden="true">午</span><span class="name">Horse branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="未" data-search="未 Goat branch Chinese zodiac earthly branch Goat Chinese earthly branches U+672A 672A" title="Goat branch · U+672A" aria-label="Copy Goat branch (U+672A)"><span class="letter" aria-hidden="true">未</span><span class="name">Goat branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="申" data-search="申 Monkey branch Chinese zodiac earthly branch Monkey Chinese earthly branches U+7533 7533" title="Monkey branch · U+7533" aria-label="Copy Monkey branch (U+7533)"><span class="letter" aria-hidden="true">申</span><span class="name">Monkey branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="酉" data-search="酉 Rooster branch Chinese zodiac earthly branch Rooster Chinese earthly branches U+9149 9149" title="Rooster branch · U+9149" aria-label="Copy Rooster branch (U+9149)"><span class="letter" aria-hidden="true">酉</span><span class="name">Rooster branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="戌" data-search="戌 Dog branch Chinese zodiac earthly branch Dog Chinese earthly branches U+620C 620C" title="Dog branch · U+620C" aria-label="Copy Dog branch (U+620C)"><span class="letter" aria-hidden="true">戌</span><span class="name">Dog branch</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="亥" data-search="亥 Pig branch Chinese zodiac earthly branch Pig Chinese earthly branches U+4EA5 4EA5" title="Pig branch · U+4EA5" aria-label="Copy Pig branch (U+4EA5)"><span class="letter" aria-hidden="true">亥</span><span class="name">Pig branch</span></button>
+            </div>
+        </section></div></div>
+        <div class="row"><div class="col-12"><div class="card instruction-card text-center p-4"><div class="card-body">
+            <h2 class="card-title h5">How to Use</h2><p>Select a tile to copy its exact Unicode character or sequence. Search by name, character or code point. Hover over a tile to see the code point sequence. Font support and appearance may differ between devices.</p>
+            <p>Related pages: <a href="/symbols_pages/astronomical_symbols.html">Astronomical symbols</a>, <a href="/symbols_pages/emoji_animals.html">Animal emojis</a> and <a href="/symbols.html">Symbols</a>.</p><p>References: <a href="https://www.unicode.org/emoji/charts/emoji-variants.html" target="_blank" rel="noopener noreferrer">Unicode presentation sequences</a>.</p>
+        </div></div></div></div>
+    </div></div>
+</main>
+<button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+<div id="footer-container"></div>
+<script src="/scripts/symbols/zodiac_symbols.js" defer></script>
+</body></html>

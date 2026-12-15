@@ -6,297 +6,154 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const peopleEmojis = [
-    { letter: "🥷", unicode: "🥷", name: "Ninja", id: "ninja" },
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-    { letter: "🦸", unicode: "🦸", name: "Superhero", id: "superhero" },
-    {
-      letter: "🦸‍♀️",
-      unicode: "🦸‍♀️",
-      name: "Woman Superhero",
-      id: "woman-superhero",
-    },
-    { letter: "🦸‍♂️", unicode: "🦸‍♂️", name: "Man Superhero", id: "man-superhero" },
+  const $ = (id) => document.getElementById(id);
+  const page = $("people-page");
+  if (!page) return;
 
-    { letter: "🦹", unicode: "🦹", name: "Supervillain", id: "supervillain" },
-    {
-      letter: "🦹‍♀️",
-      unicode: "🦹‍♀️",
-      name: "Woman Supervillain",
-      id: "woman-supervillain",
-    },
-    {
-      letter: "🦹‍♂️",
-      unicode: "🦹‍♂️",
-      name: "Man Supervillain",
-      id: "man-supervillain",
-    },
+  const search = $("people-search");
+  const tone = $("people-tone");
+  const rows = [...page.querySelectorAll("[data-people-row]")];
 
-    { letter: "🤶", unicode: "🤶", name: "Mrs Claus", id: "mrs-claus" },
-    { letter: "🎅", unicode: "🎅", name: "Santa Claus", id: "santa-claus" },
-    { letter: "🧑‍🎄", unicode: "🧑‍🎄", name: "Mx Claus", id: "mx-claus" },
+  const fold = (text) =>
+    text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
-    { letter: "🧙", unicode: "🧙", name: "Mage", id: "mage" },
-    { letter: "🧙‍♀️", unicode: "🧙‍♀️", name: "Woman Mage", id: "woman-mage" },
-    { letter: "🧙‍♂️", unicode: "🧙‍♂️", name: "Man Mage", id: "man-mage" },
+  const entries = [...page.querySelectorAll("button[data-people]")].map(
+    (button) => ({
+      button,
+      value: button.dataset.people,
+      tone: button.dataset.tone,
+      mod: button.dataset.mod === "1",
+      search: fold(button.dataset.search),
+      caption: button.querySelector(".name"),
+      name: button.getAttribute("aria-label").replace(/^Copy /, ""),
+      label: button.querySelector(".name").textContent,
+    }),
+  );
 
-    { letter: "🧝", unicode: "🧝", name: "Elf", id: "elf" },
-    { letter: "🧝‍♀️", unicode: "🧝‍♀️", name: "Woman Elf", id: "woman-elf" },
-    { letter: "🧝‍♂️", unicode: "🧝‍♂️", name: "Man Elf", id: "man-elf" },
+  // SEARCH AND SKIN-TONE FILTER
 
-    { letter: "🧌", unicode: "🧌", name: "Troll", id: "troll" },
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+    const selected = tone.value;
 
-    { letter: "🧛", unicode: "🧛", name: "Vampire", id: "vampire" },
-    { letter: "🧛‍♀️", unicode: "🧛‍♀️", name: "Woman Vampire", id: "woman-vampire" },
-    { letter: "🧛‍♂️", unicode: "🧛‍♂️", name: "Man Vampire", id: "man-vampire" },
+    let count = 0;
+    let available = 0;
 
-    { letter: "🧟", unicode: "🧟", name: "Zombie", id: "zombie" },
-    { letter: "🧟‍♀️", unicode: "🧟‍♀️", name: "Woman Zombie", id: "woman-zombie" },
-    { letter: "🧟‍♂️", unicode: "🧟‍♂️", name: "Man Zombie", id: "man-zombie" },
+    for (const item of entries) {
+      const eligible =
+        selected === "all" || (item.mod ? item.tone === selected : true);
 
-    { letter: "🧞", unicode: "🧞", name: "Genie", id: "genie" },
-    { letter: "🧞‍♀️", unicode: "🧞‍♀️", name: "Woman Genie", id: "woman-genie" },
-    { letter: "🧞‍♂️", unicode: "🧞‍♂️", name: "Man Genie", id: "man-genie" },
+      const visible = eligible && terms.every((t) => item.search.includes(t));
 
-    { letter: "🧜", unicode: "🧜", name: "Merperson", id: "merperson" },
-    { letter: "🧜‍♀️", unicode: "🧜‍♀️", name: "Mermaid", id: "mermaid" },
-    { letter: "🧜‍♂️", unicode: "🧜‍♂️", name: "Merman", id: "merman" },
+      item.button.hidden = !visible;
 
-    { letter: "🧚", unicode: "🧚", name: "Fairy", id: "fairy" },
-    { letter: "🧚‍♀️", unicode: "🧚‍♀️", name: "Woman Fairy", id: "woman-fairy" },
-    { letter: "🧚‍♂️", unicode: "🧚‍♂️", name: "Man Fairy", id: "man-fairy" },
+      if (eligible) available++;
+      if (visible) count++;
+    }
 
-    { letter: "👼", unicode: "👼", name: "Baby Angel", id: "baby-angel" },
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-people]:not([hidden])");
+    }
 
-    {
-      letter: "🤰",
-      unicode: "🤰",
-      name: "Pregnant Woman",
-      id: "pregnant-woman",
-    },
-    { letter: "🫃", unicode: "🫃", name: "Pregnant Man", id: "pregnant-man" },
-    {
-      letter: "🫄",
-      unicode: "🫄",
-      name: "Pregnant Person",
-      id: "pregnant-person",
-    },
+    $("people-count").textContent =
+      `${count} of ${available} emojis (${entries.length} total including variants)`;
 
-    { letter: "🤱", unicode: "🤱", name: "Breastfeeding", id: "breastfeeding" },
-    {
-      letter: "🧑‍🍼",
-      unicode: "🧑‍🍼",
-      name: "Person Feeding Baby",
-      id: "person-feeding-baby",
-    },
-    {
-      letter: "👩‍🍼",
-      unicode: "👩‍🍼",
-      name: "Woman Feeding Baby",
-      id: "woman-feeding-baby",
-    },
-    {
-      letter: "👨‍🍼",
-      unicode: "👨‍🍼",
-      name: "Man Feeding Baby",
-      id: "man-feeding-baby",
-    },
+    $("people-no-results").hidden = count !== 0;
+  }
 
-    { letter: "🙇", unicode: "🙇", name: "Person Bowing", id: "person-bowing" },
-    { letter: "🙇‍♀️", unicode: "🙇‍♀️", name: "Woman Bowing", id: "woman-bowing" },
-    { letter: "🙇‍♂️", unicode: "🙇‍♂️", name: "Man Bowing", id: "man-bowing" },
+  search.addEventListener("input", filter);
+  tone.addEventListener("change", filter);
 
-    {
-      letter: "💁",
-      unicode: "💁",
-      name: "Person Tipping Hand",
-      id: "person-tipping-hand",
-    },
-    {
-      letter: "💁‍♀️",
-      unicode: "💁‍♀️",
-      name: "Woman Tipping Hand",
-      id: "woman-tipping-hand",
-    },
-    {
-      letter: "💁‍♂️",
-      unicode: "💁‍♂️",
-      name: "Man Tipping Hand",
-      id: "man-tipping-hand",
-    },
+  $("people-clear").addEventListener("click", () => {
+    search.value = "";
+    filter();
+    search.focus();
+  });
 
-    {
-      letter: "🙅",
-      unicode: "🙅",
-      name: "Person Gesturing No",
-      id: "person-gesturing-no",
-    },
-    {
-      letter: "🙅‍♀️",
-      unicode: "🙅‍♀️",
-      name: "Woman Gesturing No",
-      id: "woman-gesturing-no",
-    },
-    {
-      letter: "🙅‍♂️",
-      unicode: "🙅‍♂️",
-      name: "Man Gesturing No",
-      id: "man-gesturing-no",
-    },
+  // CLIPBOARD AND COPY FEEDBACK
 
-    {
-      letter: "🙆",
-      unicode: "🙆",
-      name: "Person Gesturing OK",
-      id: "person-gesturing-ok",
-    },
-    {
-      letter: "🙆‍♀️",
-      unicode: "🙆‍♀️",
-      name: "Woman Gesturing OK",
-      id: "woman-gesturing-ok",
-    },
-    {
-      letter: "🙆‍♂️",
-      unicode: "🙆‍♂️",
-      name: "Man Gesturing OK",
-      id: "man-gesturing-ok",
-    },
+  let sequence = 0;
+  let last = null;
+  let timer;
 
-    {
-      letter: "🙋",
-      unicode: "🙋",
-      name: "Person Raising Hand",
-      id: "person-raising-hand",
-    },
-    {
-      letter: "🙋‍♀️",
-      unicode: "🙋‍♀️",
-      name: "Woman Raising Hand",
-      id: "woman-raising-hand",
-    },
-    {
-      letter: "🙋‍♂️",
-      unicode: "🙋‍♂️",
-      name: "Man Raising Hand",
-      id: "man-raising-hand",
-    },
+  function clearFeedback() {
+    if (!last) return;
 
-    { letter: "👋", unicode: "👋", name: "Waving Hand", id: "waving-hand" },
+    last.caption.textContent = last.label;
+    last.button.classList.remove("people-copied");
+    last = null;
+  }
 
-    {
-      letter: "🤦",
-      unicode: "🤦",
-      name: "Person Facepalming",
-      id: "person-facepalming",
-    },
-    {
-      letter: "🤦‍♀️",
-      unicode: "🤦‍♀️",
-      name: "Woman Facepalming",
-      id: "woman-facepalming",
-    },
-    {
-      letter: "🤦‍♂️",
-      unicode: "🤦‍♂️",
-      name: "Man Facepalming",
-      id: "man-facepalming",
-    },
+  async function copy(item) {
+    const request = ++sequence;
 
-    {
-      letter: "🤷",
-      unicode: "🤷",
-      name: "Person Shrugging",
-      id: "person-shrugging",
-    },
-    {
-      letter: "🤷‍♀️",
-      unicode: "🤷‍♀️",
-      name: "Woman Shrugging",
-      id: "woman-shrugging",
-    },
-    { letter: "🤷‍♂️", unicode: "🤷‍♂️", name: "Man Shrugging", id: "man-shrugging" },
-  ];
+    clearTimeout(timer);
+    clearFeedback();
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+    let ok = false;
 
-      if (item.id) {
-        key.id = item.id;
+    try {
+      await navigator.clipboard.writeText(item.value);
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+      field.readOnly = true;
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (request !== sequence) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("people-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("people-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("people-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = item.value;
+      field.focus();
+      field.select();
 
-      container.appendChild(key);
-    });
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+    item.button.classList.add("people-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  // INITIALISE
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`;
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`;
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
-
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
-
-  createKeys("people-emojis-container", peopleEmojis);
+  filter();
 });

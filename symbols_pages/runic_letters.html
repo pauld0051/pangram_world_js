@@ -11,22 +11,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Runic Letters">
-    <meta property="og:description" content="Explore runic characters and copy individual letters. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Runic Letters | Pangram World">
+    <meta property="og:description" content="Copy all 89 assigned Unicode Runic characters, including Elder Futhark, Younger Futhark, Anglo-Saxon Futhorc and historical extensions.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/runic_letters.html">
-    <title>Pangram World - Runic Letters</title>
+    <title>Runic Letters | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/symbols.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -36,123 +35,238 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/runic_letters.html">
-    <meta name="description" content="Explore runic characters and copy individual letters. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy all 89 assigned Unicode Runic characters, including Elder Futhark, Younger Futhark, Anglo-Saxon Futhorc and historical extensions.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Runic Letters">
-    <meta name="twitter:description" content="Explore runic characters and copy individual letters. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Runic Letters | Pangram World">
+    <meta name="twitter:description" content="Copy all 89 assigned Unicode Runic characters, including Elder Futhark, Younger Futhark, Anglo-Saxon Futhorc and historical extensions.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&amp;display=swap">
+<style>
+        #symbol-page .symbol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr)); gap:.55rem; }
+        #symbol-page .symbol-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #symbol-page .symbol-grid .letter { font-family:"Segoe UI Symbol","Noto Sans Symbols",Arial,sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #symbol-page .symbol-grid .rune-glyph { font-family:"Noto Sans Runic","Segoe UI Symbol","Noto Sans Symbols 2",sans-serif; font-weight:normal; }
+        #symbol-page .symbol-grid .emoji-glyph { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        #symbol-page .symbol-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #symbol-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #symbol-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #symbol-page .symbol-grid .symbol-copied { background:#d1e7dd; border-color:#146c43; }
+        #symbol-page [hidden] { display:none !important; }
+        #symbol-page #symbol-status { overflow-wrap:anywhere; }
+        #symbol-page .symbol-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #symbol-page .symbol-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr)); } #symbol-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
-        <div id="header-container"></div>
-        <div class="outer-container mx-auto my-5">
-            <div class="container my-5">
-                <!-- Main Heading Section -->
-                <div class="row mb-3">
-                    <div class="col-md-12">
-                        <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Runic Alphabet Copy Tool ᛢ</h1>
-                            <p class="lead text-light">Easily copy runic letters for use on social media or other
-                                platforms.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Two-column layout for Runic Letters -->
-                <div class="row">
-                    <div class="col-lg-6 col-md-12">
-                        <!-- Elder Futhark Letters Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Elder Futhark Letters
-                            </div>
-                            <div class="card-body text-center" id="elder-futhark-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <!-- Anglo-Saxon Futhorc Letters Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Anglo-Saxon Futhorc Letters
-                            </div>
-                            <div class="card-body text-center" id="anglo-saxon-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <!-- Tolkienian Extensions Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Tolkienian Extensions
-                            </div>
-                            <div class="card-body text-center" id="tolkienian-extensions-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <!-- Younger Futhark Letters Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Younger Futhark Letters
-                            </div>
-                            <div class="card-body text-center" id="younger-futhark-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <!-- Medieval Runes and Punctuation Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Medieval Runes and Punctuation
-                            </div>
-                            <div class="card-body text-center" id="medieval-runes-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <!-- Cryptogrammic Letters Card -->
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Cryptogrammic Letters
-                            </div>
-                            <div class="card-body text-center" id="cryptogrammic-letters-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Instruction Card -->
-                <div class="row mt-5">
-                    <div class="col-md-12">
-                        <div class="card instruction-card text-center p-4">
-                            <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any runic letter above to copy it to your clipboard. Then,
-                                    you
-                                    can paste it into your social media posts, comments, or any other platform. It's
-                                    that
-                                    simple!</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<main id="symbol-page" data-unit="symbols">
+    <div id="header-container"></div>
+    <div class="outer-container mx-auto my-5"><div class="container my-5">
+        <div class="row mb-5"><div class="col-12"><div class="main-heading text-center p-4">
+            <h1 class="display-4 text-white">Runic Alphabet Copy Tool ᚠ ᚢ ᚦ</h1><p class="lead text-light">Copy all 89 assigned Unicode Runic characters, including Elder Futhark, Younger Futhark, Anglo-Saxon Futhorc and historical extensions.</p>
+        </div></div></div>
+        <div class="row mb-4"><div class="col-12"><section class="card symbol-search-card p-3 p-md-4">
+            <label class="form-label" for="symbol-search">Find a symbol</label>
+            <div class="input-group"><input class="form-control" id="symbol-search" type="search" placeholder="Name, character or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="symbol-clear">Clear</button></div>
+            <p class="small mt-3 mb-1" id="symbol-count" aria-live="polite">124 tiles (89 unique sequences)</p>
+            <p class="small mb-1" id="symbol-status" role="status">Select any tile to copy its symbol.</p>
+            <div id="symbol-manual" hidden class="mt-2"><label for="symbol-manual-value" class="form-label">Manual copy</label><input id="symbol-manual-value" class="form-control" readonly></div>
+            <p id="symbol-no-results" class="mb-0 mt-2" hidden>No matching symbols. Try another search term.</p>
+            <noscript><p>JavaScript is required for automatic copying and filtering. The symbols remain available as text.</p></noscript>
+        </section></div></div>
+        <p class="small">All 89 assigned characters in the Unicode Runic block are represented. Some occur in more than one historical alphabet; repeated tiles are intentional. Rune names and forms vary across sources. The unassigned positions U+16F9–U+16FF are not included.</p>
+        <div class="row mb-4" data-symbol-row data-book-ad-early><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Elder Futhark</h2>
+            <p class="small text-center px-3 pt-3 mb-0">The conventional 24-letter sequence. Historical glyph forms can vary.</p>
+            <div class="card-body symbol-grid" id="elder-futhark-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚠ" data-search="ᚠ Fehu  RUNIC LETTER FEHU FEOH FE F  Elder Futhark U+16A0 16A0" title="Fehu · U+16A0" aria-label="Copy Fehu (U+16A0)"><span class="letter rune-glyph" aria-hidden="true">ᚠ</span><span class="name">Fehu</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚢ" data-search="ᚢ Uruz  RUNIC LETTER URUZ UR U  Elder Futhark U+16A2 16A2" title="Uruz · U+16A2" aria-label="Copy Uruz (U+16A2)"><span class="letter rune-glyph" aria-hidden="true">ᚢ</span><span class="name">Uruz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚦ" data-search="ᚦ Thurisaz  RUNIC LETTER THURISAZ THURS THORN  Elder Futhark U+16A6 16A6" title="Thurisaz · U+16A6" aria-label="Copy Thurisaz (U+16A6)"><span class="letter rune-glyph" aria-hidden="true">ᚦ</span><span class="name">Thurisaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚨ" data-search="ᚨ Ansuz  RUNIC LETTER ANSUZ A  Elder Futhark U+16A8 16A8" title="Ansuz · U+16A8" aria-label="Copy Ansuz (U+16A8)"><span class="letter rune-glyph" aria-hidden="true">ᚨ</span><span class="name">Ansuz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚱ" data-search="ᚱ Raidho  RUNIC LETTER RAIDO RAD REID R Raido Elder Futhark U+16B1 16B1" title="Raidho · U+16B1" aria-label="Copy Raidho (U+16B1)"><span class="letter rune-glyph" aria-hidden="true">ᚱ</span><span class="name">Raidho</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚲ" data-search="ᚲ Kaunan  RUNIC LETTER KAUNA Kenaz Kauna Elder Futhark U+16B2 16B2" title="Kaunan · U+16B2" aria-label="Copy Kaunan (U+16B2)"><span class="letter rune-glyph" aria-hidden="true">ᚲ</span><span class="name">Kaunan</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚷ" data-search="ᚷ Gebo  RUNIC LETTER GEBO GYFU G  Elder Futhark U+16B7 16B7" title="Gebo · U+16B7" aria-label="Copy Gebo (U+16B7)"><span class="letter rune-glyph" aria-hidden="true">ᚷ</span><span class="name">Gebo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚹ" data-search="ᚹ Wunjo  RUNIC LETTER WUNJO WYNN W  Elder Futhark U+16B9 16B9" title="Wunjo · U+16B9" aria-label="Copy Wunjo (U+16B9)"><span class="letter rune-glyph" aria-hidden="true">ᚹ</span><span class="name">Wunjo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚺ" data-search="ᚺ Hagalaz  RUNIC LETTER HAGLAZ H  Elder Futhark U+16BA 16BA" title="Hagalaz · U+16BA" aria-label="Copy Hagalaz (U+16BA)"><span class="letter rune-glyph" aria-hidden="true">ᚺ</span><span class="name">Hagalaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚾ" data-search="ᚾ Nauthiz  RUNIC LETTER NAUDIZ NYD NAUD N Naudiz Elder Futhark U+16BE 16BE" title="Nauthiz · U+16BE" aria-label="Copy Nauthiz (U+16BE)"><span class="letter rune-glyph" aria-hidden="true">ᚾ</span><span class="name">Nauthiz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛁ" data-search="ᛁ Isa  RUNIC LETTER ISAZ IS ISS I Isaz Elder Futhark U+16C1 16C1" title="Isa · U+16C1" aria-label="Copy Isa (U+16C1)"><span class="letter rune-glyph" aria-hidden="true">ᛁ</span><span class="name">Isa</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛃ" data-search="ᛃ Jera  RUNIC LETTER JERAN J  Elder Futhark U+16C3 16C3" title="Jera · U+16C3" aria-label="Copy Jera (U+16C3)"><span class="letter rune-glyph" aria-hidden="true">ᛃ</span><span class="name">Jera</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛇ" data-search="ᛇ Eihwaz  RUNIC LETTER IWAZ EOH Ihwaz Iwaz Elder Futhark U+16C7 16C7" title="Eihwaz · U+16C7" aria-label="Copy Eihwaz (U+16C7)"><span class="letter rune-glyph" aria-hidden="true">ᛇ</span><span class="name">Eihwaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛈ" data-search="ᛈ Pertho  RUNIC LETTER PERTHO PEORTH P Perthro Elder Futhark U+16C8 16C8" title="Pertho · U+16C8" aria-label="Copy Pertho (U+16C8)"><span class="letter rune-glyph" aria-hidden="true">ᛈ</span><span class="name">Pertho</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛉ" data-search="ᛉ Algiz  RUNIC LETTER ALGIZ EOLHX  Elder Futhark U+16C9 16C9" title="Algiz · U+16C9" aria-label="Copy Algiz (U+16C9)"><span class="letter rune-glyph" aria-hidden="true">ᛉ</span><span class="name">Algiz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛊ" data-search="ᛊ Sowilo  RUNIC LETTER SOWILO S Sowilu Elder Futhark U+16CA 16CA" title="Sowilo · U+16CA" aria-label="Copy Sowilo (U+16CA)"><span class="letter rune-glyph" aria-hidden="true">ᛊ</span><span class="name">Sowilo</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛏ" data-search="ᛏ Tiwaz  RUNIC LETTER TIWAZ TIR TYR T  Elder Futhark U+16CF 16CF" title="Tiwaz · U+16CF" aria-label="Copy Tiwaz (U+16CF)"><span class="letter rune-glyph" aria-hidden="true">ᛏ</span><span class="name">Tiwaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛒ" data-search="ᛒ Berkano  RUNIC LETTER BERKANAN BEORC BJARKAN B Berkanan Elder Futhark U+16D2 16D2" title="Berkano · U+16D2" aria-label="Copy Berkano (U+16D2)"><span class="letter rune-glyph" aria-hidden="true">ᛒ</span><span class="name">Berkano</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛖ" data-search="ᛖ Ehwaz  RUNIC LETTER EHWAZ EH E  Elder Futhark U+16D6 16D6" title="Ehwaz · U+16D6" aria-label="Copy Ehwaz (U+16D6)"><span class="letter rune-glyph" aria-hidden="true">ᛖ</span><span class="name">Ehwaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛗ" data-search="ᛗ Mannaz  RUNIC LETTER MANNAZ MAN M  Elder Futhark U+16D7 16D7" title="Mannaz · U+16D7" aria-label="Copy Mannaz (U+16D7)"><span class="letter rune-glyph" aria-hidden="true">ᛗ</span><span class="name">Mannaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛚ" data-search="ᛚ Laguz  RUNIC LETTER LAUKAZ LAGU LOGR L Laukaz Elder Futhark U+16DA 16DA" title="Laguz · U+16DA" aria-label="Copy Laguz (U+16DA)"><span class="letter rune-glyph" aria-hidden="true">ᛚ</span><span class="name">Laguz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛜ" data-search="ᛜ Ingwaz  RUNIC LETTER INGWAZ  Elder Futhark U+16DC 16DC" title="Ingwaz · U+16DC" aria-label="Copy Ingwaz (U+16DC)"><span class="letter rune-glyph" aria-hidden="true">ᛜ</span><span class="name">Ingwaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛞ" data-search="ᛞ Dagaz  RUNIC LETTER DAGAZ DAEG D  Elder Futhark U+16DE 16DE" title="Dagaz · U+16DE" aria-label="Copy Dagaz (U+16DE)"><span class="letter rune-glyph" aria-hidden="true">ᛞ</span><span class="name">Dagaz</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛟ" data-search="ᛟ Othala  RUNIC LETTER OTHALAN ETHEL O Othalan Odal Elder Futhark U+16DF 16DF" title="Othala · U+16DF" aria-label="Copy Othala (U+16DF)"><span class="letter rune-glyph" aria-hidden="true">ᛟ</span><span class="name">Othala</span></button>
             </div>
-        </div>
-    </main>
-
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
-    <div id="footer-container"></div>
-    <script src="../scripts/symbols/runic_letters.js" defer></script>
-</body>
-</html>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Younger Futhark: long-branch</h2>
+            <p class="small text-center px-3 pt-3 mb-0">The 16-letter Viking Age row in long-branch forms.</p>
+            <div class="card-body symbol-grid" id="younger-futhark-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚠ" data-search="ᚠ Fé  RUNIC LETTER FEHU FEOH FE F long branch younger futhark viking age Fe Younger Futhark: long-branch U+16A0 16A0" title="Fé · U+16A0" aria-label="Copy Fé (U+16A0)"><span class="letter rune-glyph" aria-hidden="true">ᚠ</span><span class="name">Fé</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚢ" data-search="ᚢ Úr  RUNIC LETTER URUZ UR U long branch younger futhark viking age Ur Younger Futhark: long-branch U+16A2 16A2" title="Úr · U+16A2" aria-label="Copy Úr (U+16A2)"><span class="letter rune-glyph" aria-hidden="true">ᚢ</span><span class="name">Úr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚦ" data-search="ᚦ Þurs  RUNIC LETTER THURISAZ THURS THORN long branch younger futhark viking age Thurs Younger Futhark: long-branch U+16A6 16A6" title="Þurs · U+16A6" aria-label="Copy Þurs (U+16A6)"><span class="letter rune-glyph" aria-hidden="true">ᚦ</span><span class="name">Þurs</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚬ" data-search="ᚬ Óss  RUNIC LETTER LONG-BRANCH-OSS O long branch younger futhark viking age As Younger Futhark: long-branch U+16AC 16AC" title="Óss · U+16AC" aria-label="Copy Óss (U+16AC)"><span class="letter rune-glyph" aria-hidden="true">ᚬ</span><span class="name">Óss</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚱ" data-search="ᚱ Reið  RUNIC LETTER RAIDO RAD REID R long branch younger futhark viking age Reid Younger Futhark: long-branch U+16B1 16B1" title="Reið · U+16B1" aria-label="Copy Reið (U+16B1)"><span class="letter rune-glyph" aria-hidden="true">ᚱ</span><span class="name">Reið</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚴ" data-search="ᚴ Kaun  RUNIC LETTER KAUN K long branch younger futhark viking age Kaun Younger Futhark: long-branch U+16B4 16B4" title="Kaun · U+16B4" aria-label="Copy Kaun (U+16B4)"><span class="letter rune-glyph" aria-hidden="true">ᚴ</span><span class="name">Kaun</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚼ" data-search="ᚼ Hagall  RUNIC LETTER LONG-BRANCH-HAGALL H long branch younger futhark viking age Hagall Younger Futhark: long-branch U+16BC 16BC" title="Hagall · U+16BC" aria-label="Copy Hagall (U+16BC)"><span class="letter rune-glyph" aria-hidden="true">ᚼ</span><span class="name">Hagall</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚾ" data-search="ᚾ Nauð  RUNIC LETTER NAUDIZ NYD NAUD N long branch younger futhark viking age Naud Younger Futhark: long-branch U+16BE 16BE" title="Nauð · U+16BE" aria-label="Copy Nauð (U+16BE)"><span class="letter rune-glyph" aria-hidden="true">ᚾ</span><span class="name">Nauð</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛁ" data-search="ᛁ Íss  RUNIC LETTER ISAZ IS ISS I long branch younger futhark viking age Is Younger Futhark: long-branch U+16C1 16C1" title="Íss · U+16C1" aria-label="Copy Íss (U+16C1)"><span class="letter rune-glyph" aria-hidden="true">ᛁ</span><span class="name">Íss</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛅ" data-search="ᛅ Ár  RUNIC LETTER LONG-BRANCH-AR AE long branch younger futhark viking age Ar Younger Futhark: long-branch U+16C5 16C5" title="Ár · U+16C5" aria-label="Copy Ár (U+16C5)"><span class="letter rune-glyph" aria-hidden="true">ᛅ</span><span class="name">Ár</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛋ" data-search="ᛋ Sól  RUNIC LETTER SIGEL LONG-BRANCH-SOL S long branch younger futhark viking age Sol Younger Futhark: long-branch U+16CB 16CB" title="Sól · U+16CB" aria-label="Copy Sól (U+16CB)"><span class="letter rune-glyph" aria-hidden="true">ᛋ</span><span class="name">Sól</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛏ" data-search="ᛏ Týr  RUNIC LETTER TIWAZ TIR TYR T long branch younger futhark viking age Tyr Younger Futhark: long-branch U+16CF 16CF" title="Týr · U+16CF" aria-label="Copy Týr (U+16CF)"><span class="letter rune-glyph" aria-hidden="true">ᛏ</span><span class="name">Týr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛒ" data-search="ᛒ Bjarkan  RUNIC LETTER BERKANAN BEORC BJARKAN B long branch younger futhark viking age Bjarkan Younger Futhark: long-branch U+16D2 16D2" title="Bjarkan · U+16D2" aria-label="Copy Bjarkan (U+16D2)"><span class="letter rune-glyph" aria-hidden="true">ᛒ</span><span class="name">Bjarkan</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛘ" data-search="ᛘ Maðr  RUNIC LETTER LONG-BRANCH-MADR M long branch younger futhark viking age Madhr Younger Futhark: long-branch U+16D8 16D8" title="Maðr · U+16D8" aria-label="Copy Maðr (U+16D8)"><span class="letter rune-glyph" aria-hidden="true">ᛘ</span><span class="name">Maðr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛚ" data-search="ᛚ Lǫgr  RUNIC LETTER LAUKAZ LAGU LOGR L long branch younger futhark viking age Logr Younger Futhark: long-branch U+16DA 16DA" title="Lǫgr · U+16DA" aria-label="Copy Lǫgr (U+16DA)"><span class="letter rune-glyph" aria-hidden="true">ᛚ</span><span class="name">Lǫgr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛦ" data-search="ᛦ Ýr  RUNIC LETTER LONG-BRANCH-YR long branch younger futhark viking age Yr Younger Futhark: long-branch U+16E6 16E6" title="Ýr · U+16E6" aria-label="Copy Ýr (U+16E6)"><span class="letter rune-glyph" aria-hidden="true">ᛦ</span><span class="name">Ýr</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Younger Futhark: short-twig</h2>
+            <p class="small text-center px-3 pt-3 mb-0">A second 16-letter row. Some letters share the same Unicode character as the long-branch forms.</p>
+            <div class="card-body symbol-grid" id="younger-short-twig-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚠ" data-search="ᚠ Fé  RUNIC LETTER FEHU FEOH FE F short twig younger futhark viking age Fe Younger Futhark: short-twig U+16A0 16A0" title="Fé · U+16A0" aria-label="Copy Fé (U+16A0)"><span class="letter rune-glyph" aria-hidden="true">ᚠ</span><span class="name">Fé</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚢ" data-search="ᚢ Úr  RUNIC LETTER URUZ UR U short twig younger futhark viking age Ur Younger Futhark: short-twig U+16A2 16A2" title="Úr · U+16A2" aria-label="Copy Úr (U+16A2)"><span class="letter rune-glyph" aria-hidden="true">ᚢ</span><span class="name">Úr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚦ" data-search="ᚦ Þurs  RUNIC LETTER THURISAZ THURS THORN short twig younger futhark viking age Thurs Younger Futhark: short-twig U+16A6 16A6" title="Þurs · U+16A6" aria-label="Copy Þurs (U+16A6)"><span class="letter rune-glyph" aria-hidden="true">ᚦ</span><span class="name">Þurs</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚭ" data-search="ᚭ Óss  RUNIC LETTER SHORT-TWIG-OSS O short twig younger futhark viking age As Younger Futhark: short-twig U+16AD 16AD" title="Óss · U+16AD" aria-label="Copy Óss (U+16AD)"><span class="letter rune-glyph" aria-hidden="true">ᚭ</span><span class="name">Óss</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚱ" data-search="ᚱ Reið  RUNIC LETTER RAIDO RAD REID R short twig younger futhark viking age Reid Younger Futhark: short-twig U+16B1 16B1" title="Reið · U+16B1" aria-label="Copy Reið (U+16B1)"><span class="letter rune-glyph" aria-hidden="true">ᚱ</span><span class="name">Reið</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚴ" data-search="ᚴ Kaun  RUNIC LETTER KAUN K short twig younger futhark viking age Kaun Younger Futhark: short-twig U+16B4 16B4" title="Kaun · U+16B4" aria-label="Copy Kaun (U+16B4)"><span class="letter rune-glyph" aria-hidden="true">ᚴ</span><span class="name">Kaun</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚽ" data-search="ᚽ Hagall  RUNIC LETTER SHORT-TWIG-HAGALL H short twig younger futhark viking age Hagall Younger Futhark: short-twig U+16BD 16BD" title="Hagall · U+16BD" aria-label="Copy Hagall (U+16BD)"><span class="letter rune-glyph" aria-hidden="true">ᚽ</span><span class="name">Hagall</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚿ" data-search="ᚿ Nauð  RUNIC LETTER SHORT-TWIG-NAUD N short twig younger futhark viking age Naud Younger Futhark: short-twig U+16BF 16BF" title="Nauð · U+16BF" aria-label="Copy Nauð (U+16BF)"><span class="letter rune-glyph" aria-hidden="true">ᚿ</span><span class="name">Nauð</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛁ" data-search="ᛁ Íss  RUNIC LETTER ISAZ IS ISS I short twig younger futhark viking age Is Younger Futhark: short-twig U+16C1 16C1" title="Íss · U+16C1" aria-label="Copy Íss (U+16C1)"><span class="letter rune-glyph" aria-hidden="true">ᛁ</span><span class="name">Íss</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛆ" data-search="ᛆ Ár  RUNIC LETTER SHORT-TWIG-AR A short twig younger futhark viking age Ar Younger Futhark: short-twig U+16C6 16C6" title="Ár · U+16C6" aria-label="Copy Ár (U+16C6)"><span class="letter rune-glyph" aria-hidden="true">ᛆ</span><span class="name">Ár</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛌ" data-search="ᛌ Sól  RUNIC LETTER SHORT-TWIG-SOL S short twig younger futhark viking age Sol Younger Futhark: short-twig U+16CC 16CC" title="Sól · U+16CC" aria-label="Copy Sól (U+16CC)"><span class="letter rune-glyph" aria-hidden="true">ᛌ</span><span class="name">Sól</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛐ" data-search="ᛐ Týr  RUNIC LETTER SHORT-TWIG-TYR T short twig younger futhark viking age Tyr Younger Futhark: short-twig U+16D0 16D0" title="Týr · U+16D0" aria-label="Copy Týr (U+16D0)"><span class="letter rune-glyph" aria-hidden="true">ᛐ</span><span class="name">Týr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛓ" data-search="ᛓ Bjarkan  RUNIC LETTER SHORT-TWIG-BJARKAN B short twig younger futhark viking age Bjarkan Younger Futhark: short-twig U+16D3 16D3" title="Bjarkan · U+16D3" aria-label="Copy Bjarkan (U+16D3)"><span class="letter rune-glyph" aria-hidden="true">ᛓ</span><span class="name">Bjarkan</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛙ" data-search="ᛙ Maðr  RUNIC LETTER SHORT-TWIG-MADR M short twig younger futhark viking age Madhr Younger Futhark: short-twig U+16D9 16D9" title="Maðr · U+16D9" aria-label="Copy Maðr (U+16D9)"><span class="letter rune-glyph" aria-hidden="true">ᛙ</span><span class="name">Maðr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛚ" data-search="ᛚ Lǫgr  RUNIC LETTER LAUKAZ LAGU LOGR L short twig younger futhark viking age Logr Younger Futhark: short-twig U+16DA 16DA" title="Lǫgr · U+16DA" aria-label="Copy Lǫgr (U+16DA)"><span class="letter rune-glyph" aria-hidden="true">ᛚ</span><span class="name">Lǫgr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛧ" data-search="ᛧ Ýr  RUNIC LETTER SHORT-TWIG-YR short twig younger futhark viking age Yr Younger Futhark: short-twig U+16E7 16E7" title="Ýr · U+16E7" aria-label="Copy Ýr (U+16E7)"><span class="letter rune-glyph" aria-hidden="true">ᛧ</span><span class="name">Ýr</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Anglo-Saxon Futhorc</h2>
+            <p class="small text-center px-3 pt-3 mb-0">A conventional expanded 29-rune reference row; historical inventories and spellings vary.</p>
+            <div class="card-body symbol-grid" id="anglo-saxon-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚠ" data-search="ᚠ Feoh  RUNIC LETTER FEHU FEOH FE F  Anglo-Saxon Futhorc U+16A0 16A0" title="Feoh · U+16A0" aria-label="Copy Feoh (U+16A0)"><span class="letter rune-glyph" aria-hidden="true">ᚠ</span><span class="name">Feoh</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚢ" data-search="ᚢ Ur  RUNIC LETTER URUZ UR U  Anglo-Saxon Futhorc U+16A2 16A2" title="Ur · U+16A2" aria-label="Copy Ur (U+16A2)"><span class="letter rune-glyph" aria-hidden="true">ᚢ</span><span class="name">Ur</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚦ" data-search="ᚦ Thorn  RUNIC LETTER THURISAZ THURS THORN  Anglo-Saxon Futhorc U+16A6 16A6" title="Thorn · U+16A6" aria-label="Copy Thorn (U+16A6)"><span class="letter rune-glyph" aria-hidden="true">ᚦ</span><span class="name">Thorn</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚩ" data-search="ᚩ Os  RUNIC LETTER OS O  Anglo-Saxon Futhorc U+16A9 16A9" title="Os · U+16A9" aria-label="Copy Os (U+16A9)"><span class="letter rune-glyph" aria-hidden="true">ᚩ</span><span class="name">Os</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚱ" data-search="ᚱ Rad  RUNIC LETTER RAIDO RAD REID R  Anglo-Saxon Futhorc U+16B1 16B1" title="Rad · U+16B1" aria-label="Copy Rad (U+16B1)"><span class="letter rune-glyph" aria-hidden="true">ᚱ</span><span class="name">Rad</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚳ" data-search="ᚳ Cen  RUNIC LETTER CEN  Anglo-Saxon Futhorc U+16B3 16B3" title="Cen · U+16B3" aria-label="Copy Cen (U+16B3)"><span class="letter rune-glyph" aria-hidden="true">ᚳ</span><span class="name">Cen</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚷ" data-search="ᚷ Gyfu  RUNIC LETTER GEBO GYFU G  Anglo-Saxon Futhorc U+16B7 16B7" title="Gyfu · U+16B7" aria-label="Copy Gyfu (U+16B7)"><span class="letter rune-glyph" aria-hidden="true">ᚷ</span><span class="name">Gyfu</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚹ" data-search="ᚹ Wynn  RUNIC LETTER WUNJO WYNN W  Anglo-Saxon Futhorc U+16B9 16B9" title="Wynn · U+16B9" aria-label="Copy Wynn (U+16B9)"><span class="letter rune-glyph" aria-hidden="true">ᚹ</span><span class="name">Wynn</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚻ" data-search="ᚻ Hægl  RUNIC LETTER HAEGL H Hagel Anglo-Saxon Futhorc U+16BB 16BB" title="Hægl · U+16BB" aria-label="Copy Hægl (U+16BB)"><span class="letter rune-glyph" aria-hidden="true">ᚻ</span><span class="name">Hægl</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚾ" data-search="ᚾ Nyd  RUNIC LETTER NAUDIZ NYD NAUD N  Anglo-Saxon Futhorc U+16BE 16BE" title="Nyd · U+16BE" aria-label="Copy Nyd (U+16BE)"><span class="letter rune-glyph" aria-hidden="true">ᚾ</span><span class="name">Nyd</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛁ" data-search="ᛁ Is  RUNIC LETTER ISAZ IS ISS I  Anglo-Saxon Futhorc U+16C1 16C1" title="Is · U+16C1" aria-label="Copy Is (U+16C1)"><span class="letter rune-glyph" aria-hidden="true">ᛁ</span><span class="name">Is</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛄ" data-search="ᛄ Ger  RUNIC LETTER GER  Anglo-Saxon Futhorc U+16C4 16C4" title="Ger · U+16C4" aria-label="Copy Ger (U+16C4)"><span class="letter rune-glyph" aria-hidden="true">ᛄ</span><span class="name">Ger</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛇ" data-search="ᛇ Eoh  RUNIC LETTER IWAZ EOH  Anglo-Saxon Futhorc U+16C7 16C7" title="Eoh · U+16C7" aria-label="Copy Eoh (U+16C7)"><span class="letter rune-glyph" aria-hidden="true">ᛇ</span><span class="name">Eoh</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛈ" data-search="ᛈ Peorth  RUNIC LETTER PERTHO PEORTH P  Anglo-Saxon Futhorc U+16C8 16C8" title="Peorth · U+16C8" aria-label="Copy Peorth (U+16C8)"><span class="letter rune-glyph" aria-hidden="true">ᛈ</span><span class="name">Peorth</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛉ" data-search="ᛉ Eolhx  RUNIC LETTER ALGIZ EOLHX Elux Anglo-Saxon Futhorc U+16C9 16C9" title="Eolhx · U+16C9" aria-label="Copy Eolhx (U+16C9)"><span class="letter rune-glyph" aria-hidden="true">ᛉ</span><span class="name">Eolhx</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛋ" data-search="ᛋ Sigel  RUNIC LETTER SIGEL LONG-BRANCH-SOL S  Anglo-Saxon Futhorc U+16CB 16CB" title="Sigel · U+16CB" aria-label="Copy Sigel (U+16CB)"><span class="letter rune-glyph" aria-hidden="true">ᛋ</span><span class="name">Sigel</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛏ" data-search="ᛏ Tir  RUNIC LETTER TIWAZ TIR TYR T  Anglo-Saxon Futhorc U+16CF 16CF" title="Tir · U+16CF" aria-label="Copy Tir (U+16CF)"><span class="letter rune-glyph" aria-hidden="true">ᛏ</span><span class="name">Tir</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛒ" data-search="ᛒ Beorc  RUNIC LETTER BERKANAN BEORC BJARKAN B  Anglo-Saxon Futhorc U+16D2 16D2" title="Beorc · U+16D2" aria-label="Copy Beorc (U+16D2)"><span class="letter rune-glyph" aria-hidden="true">ᛒ</span><span class="name">Beorc</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛖ" data-search="ᛖ Eh  RUNIC LETTER EHWAZ EH E  Anglo-Saxon Futhorc U+16D6 16D6" title="Eh · U+16D6" aria-label="Copy Eh (U+16D6)"><span class="letter rune-glyph" aria-hidden="true">ᛖ</span><span class="name">Eh</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛗ" data-search="ᛗ Mann  RUNIC LETTER MANNAZ MAN M  Anglo-Saxon Futhorc U+16D7 16D7" title="Mann · U+16D7" aria-label="Copy Mann (U+16D7)"><span class="letter rune-glyph" aria-hidden="true">ᛗ</span><span class="name">Mann</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛚ" data-search="ᛚ Lagu  RUNIC LETTER LAUKAZ LAGU LOGR L  Anglo-Saxon Futhorc U+16DA 16DA" title="Lagu · U+16DA" aria-label="Copy Lagu (U+16DA)"><span class="letter rune-glyph" aria-hidden="true">ᛚ</span><span class="name">Lagu</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛝ" data-search="ᛝ Ing  RUNIC LETTER ING  Anglo-Saxon Futhorc U+16DD 16DD" title="Ing · U+16DD" aria-label="Copy Ing (U+16DD)"><span class="letter rune-glyph" aria-hidden="true">ᛝ</span><span class="name">Ing</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛞ" data-search="ᛞ Dæg  RUNIC LETTER DAGAZ DAEG D Daeg Anglo-Saxon Futhorc U+16DE 16DE" title="Dæg · U+16DE" aria-label="Copy Dæg (U+16DE)"><span class="letter rune-glyph" aria-hidden="true">ᛞ</span><span class="name">Dæg</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛟ" data-search="ᛟ Ethel  RUNIC LETTER OTHALAN ETHEL O Oethel Anglo-Saxon Futhorc U+16DF 16DF" title="Ethel · U+16DF" aria-label="Copy Ethel (U+16DF)"><span class="letter rune-glyph" aria-hidden="true">ᛟ</span><span class="name">Ethel</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚪ" data-search="ᚪ Ac  RUNIC LETTER AC A  Anglo-Saxon Futhorc U+16AA 16AA" title="Ac · U+16AA" aria-label="Copy Ac (U+16AA)"><span class="letter rune-glyph" aria-hidden="true">ᚪ</span><span class="name">Ac</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚫ" data-search="ᚫ Æsc  RUNIC LETTER AESC Aesc Ash Anglo-Saxon Futhorc U+16AB 16AB" title="Æsc · U+16AB" aria-label="Copy Æsc (U+16AB)"><span class="letter rune-glyph" aria-hidden="true">ᚫ</span><span class="name">Æsc</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚣ" data-search="ᚣ Yr  RUNIC LETTER YR  Anglo-Saxon Futhorc U+16A3 16A3" title="Yr · U+16A3" aria-label="Copy Yr (U+16A3)"><span class="letter rune-glyph" aria-hidden="true">ᚣ</span><span class="name">Yr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛡ" data-search="ᛡ Ior  RUNIC LETTER IOR  Anglo-Saxon Futhorc U+16E1 16E1" title="Ior · U+16E1" aria-label="Copy Ior (U+16E1)"><span class="letter rune-glyph" aria-hidden="true">ᛡ</span><span class="name">Ior</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛠ" data-search="ᛠ Ear  RUNIC LETTER EAR  Anglo-Saxon Futhorc U+16E0 16E0" title="Ear · U+16E0" aria-label="Copy Ear (U+16E0)"><span class="letter rune-glyph" aria-hidden="true">ᛠ</span><span class="name">Ear</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Additional Anglo-Saxon runes and variants</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Later or less widely attested forms, including the separately encoded Cealc.</p>
+            <div class="card-body symbol-grid" id="anglo-saxon-extra-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛢ" data-search="ᛢ Cweorth  RUNIC LETTER CWEORTH Additional Anglo-Saxon runes and variants U+16E2 16E2" title="Cweorth · U+16E2" aria-label="Copy Cweorth (U+16E2)"><span class="letter rune-glyph" aria-hidden="true">ᛢ</span><span class="name">Cweorth</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛣ" data-search="ᛣ Calc  RUNIC LETTER CALC Additional Anglo-Saxon runes and variants U+16E3 16E3" title="Calc · U+16E3" aria-label="Copy Calc (U+16E3)"><span class="letter rune-glyph" aria-hidden="true">ᛣ</span><span class="name">Calc</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛥ" data-search="ᛥ Stan  RUNIC LETTER STAN Additional Anglo-Saxon runes and variants U+16E5 16E5" title="Stan · U+16E5" aria-label="Copy Stan (U+16E5)"><span class="letter rune-glyph" aria-hidden="true">ᛥ</span><span class="name">Stan</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚸ" data-search="ᚸ Gar  RUNIC LETTER GAR Additional Anglo-Saxon runes and variants U+16B8 16B8" title="Gar · U+16B8" aria-label="Copy Gar (U+16B8)"><span class="letter rune-glyph" aria-hidden="true">ᚸ</span><span class="name">Gar</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛤ" data-search="ᛤ Cealc  RUNIC LETTER CEALC Additional Anglo-Saxon runes and variants U+16E4 16E4" title="Cealc · U+16E4" aria-label="Copy Cealc (U+16E4)"><span class="letter rune-glyph" aria-hidden="true">ᛤ</span><span class="name">Cealc</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Other runic letters and medieval forms</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Remaining encoded runic letters and variants; this is a Unicode reference, not a single historical alphabet.</p>
+            <div class="card-body symbol-grid" id="medieval-runes-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚡ" data-search="ᚡ V  RUNIC LETTER V Other runic letters and medieval forms U+16A1 16A1" title="V · U+16A1" aria-label="Copy V (U+16A1)"><span class="letter rune-glyph" aria-hidden="true">ᚡ</span><span class="name">V</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚤ" data-search="ᚤ Y  RUNIC LETTER Y Other runic letters and medieval forms U+16A4 16A4" title="Y · U+16A4" aria-label="Copy Y (U+16A4)"><span class="letter rune-glyph" aria-hidden="true">ᚤ</span><span class="name">Y</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚥ" data-search="ᚥ W  RUNIC LETTER W Other runic letters and medieval forms U+16A5 16A5" title="W · U+16A5" aria-label="Copy W (U+16A5)"><span class="letter rune-glyph" aria-hidden="true">ᚥ</span><span class="name">W</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚧ" data-search="ᚧ Eth  RUNIC LETTER ETH Other runic letters and medieval forms U+16A7 16A7" title="Eth · U+16A7" aria-label="Copy Eth (U+16A7)"><span class="letter rune-glyph" aria-hidden="true">ᚧ</span><span class="name">Eth</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚮ" data-search="ᚮ O  RUNIC LETTER O Other runic letters and medieval forms U+16AE 16AE" title="O · U+16AE" aria-label="Copy O (U+16AE)"><span class="letter rune-glyph" aria-hidden="true">ᚮ</span><span class="name">O</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚯ" data-search="ᚯ Oe  RUNIC LETTER OE Other runic letters and medieval forms U+16AF 16AF" title="Oe · U+16AF" aria-label="Copy Oe (U+16AF)"><span class="letter rune-glyph" aria-hidden="true">ᚯ</span><span class="name">Oe</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚰ" data-search="ᚰ On  RUNIC LETTER ON Other runic letters and medieval forms U+16B0 16B0" title="On · U+16B0" aria-label="Copy On (U+16B0)"><span class="letter rune-glyph" aria-hidden="true">ᚰ</span><span class="name">On</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚵ" data-search="ᚵ G  RUNIC LETTER G Other runic letters and medieval forms U+16B5 16B5" title="G · U+16B5" aria-label="Copy G (U+16B5)"><span class="letter rune-glyph" aria-hidden="true">ᚵ</span><span class="name">G</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᚶ" data-search="ᚶ Eng  RUNIC LETTER ENG Other runic letters and medieval forms U+16B6 16B6" title="Eng · U+16B6" aria-label="Copy Eng (U+16B6)"><span class="letter rune-glyph" aria-hidden="true">ᚶ</span><span class="name">Eng</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛀ" data-search="ᛀ Dotted-N  RUNIC LETTER DOTTED-N Other runic letters and medieval forms U+16C0 16C0" title="Dotted-N · U+16C0" aria-label="Copy Dotted-N (U+16C0)"><span class="letter rune-glyph" aria-hidden="true">ᛀ</span><span class="name">Dotted-N</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛂ" data-search="ᛂ E  RUNIC LETTER E Other runic letters and medieval forms U+16C2 16C2" title="E · U+16C2" aria-label="Copy E (U+16C2)"><span class="letter rune-glyph" aria-hidden="true">ᛂ</span><span class="name">E</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛍ" data-search="ᛍ C  RUNIC LETTER C Other runic letters and medieval forms U+16CD 16CD" title="C · U+16CD" aria-label="Copy C (U+16CD)"><span class="letter rune-glyph" aria-hidden="true">ᛍ</span><span class="name">C</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛎ" data-search="ᛎ Z  RUNIC LETTER Z Other runic letters and medieval forms U+16CE 16CE" title="Z · U+16CE" aria-label="Copy Z (U+16CE)"><span class="letter rune-glyph" aria-hidden="true">ᛎ</span><span class="name">Z</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛑ" data-search="ᛑ D  RUNIC LETTER D Other runic letters and medieval forms U+16D1 16D1" title="D · U+16D1" aria-label="Copy D (U+16D1)"><span class="letter rune-glyph" aria-hidden="true">ᛑ</span><span class="name">D</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛔ" data-search="ᛔ Dotted-P  RUNIC LETTER DOTTED-P Other runic letters and medieval forms U+16D4 16D4" title="Dotted-P · U+16D4" aria-label="Copy Dotted-P (U+16D4)"><span class="letter rune-glyph" aria-hidden="true">ᛔ</span><span class="name">Dotted-P</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛕ" data-search="ᛕ Open-P  RUNIC LETTER OPEN-P Other runic letters and medieval forms U+16D5 16D5" title="Open-P · U+16D5" aria-label="Copy Open-P (U+16D5)"><span class="letter rune-glyph" aria-hidden="true">ᛕ</span><span class="name">Open-P</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛛ" data-search="ᛛ Dotted-L  RUNIC LETTER DOTTED-L Other runic letters and medieval forms U+16DB 16DB" title="Dotted-L · U+16DB" aria-label="Copy Dotted-L (U+16DB)"><span class="letter rune-glyph" aria-hidden="true">ᛛ</span><span class="name">Dotted-L</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛨ" data-search="ᛨ Icelandic-Yr  RUNIC LETTER ICELANDIC-YR Other runic letters and medieval forms U+16E8 16E8" title="Icelandic-Yr · U+16E8" aria-label="Copy Icelandic-Yr (U+16E8)"><span class="letter rune-glyph" aria-hidden="true">ᛨ</span><span class="name">Icelandic-Yr</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛩ" data-search="ᛩ Q  RUNIC LETTER Q Other runic letters and medieval forms U+16E9 16E9" title="Q · U+16E9" aria-label="Copy Q (U+16E9)"><span class="letter rune-glyph" aria-hidden="true">ᛩ</span><span class="name">Q</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛪ" data-search="ᛪ X  RUNIC LETTER X Other runic letters and medieval forms U+16EA 16EA" title="X · U+16EA" aria-label="Copy X (U+16EA)"><span class="letter rune-glyph" aria-hidden="true">ᛪ</span><span class="name">X</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Runic punctuation</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Three separately encoded punctuation characters.</p>
+            <div class="card-body symbol-grid" id="runic-punctuation-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="᛫" data-search="᛫ Single punctuation  RUNIC SINGLE PUNCTUATION Runic punctuation U+16EB 16EB" title="Single punctuation · U+16EB" aria-label="Copy Single punctuation (U+16EB)"><span class="letter rune-glyph" aria-hidden="true">᛫</span><span class="name">Single punctuation</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="᛬" data-search="᛬ Multiple punctuation  RUNIC MULTIPLE PUNCTUATION Runic punctuation U+16EC 16EC" title="Multiple punctuation · U+16EC" aria-label="Copy Multiple punctuation (U+16EC)"><span class="letter rune-glyph" aria-hidden="true">᛬</span><span class="name">Multiple punctuation</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="᛭" data-search="᛭ Cross punctuation  RUNIC CROSS PUNCTUATION Runic punctuation U+16ED 16ED" title="Cross punctuation · U+16ED" aria-label="Copy Cross punctuation (U+16ED)"><span class="letter rune-glyph" aria-hidden="true">᛭</span><span class="name">Cross punctuation</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Runic calendar signs</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Additional golden-number signs for 17, 18 and 19, respectively.</p>
+            <div class="card-body symbol-grid" id="runic-calendar-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛮ" data-search="ᛮ Arlaug  RUNIC ARLAUG SYMBOL Runic calendar signs U+16EE 16EE" title="Arlaug · U+16EE" aria-label="Copy Arlaug (U+16EE)"><span class="letter rune-glyph" aria-hidden="true">ᛮ</span><span class="name">Arlaug</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛯ" data-search="ᛯ Tvimadur  RUNIC TVIMADUR SYMBOL Runic calendar signs U+16EF 16EF" title="Tvimadur · U+16EF" aria-label="Copy Tvimadur (U+16EF)"><span class="letter rune-glyph" aria-hidden="true">ᛯ</span><span class="name">Tvimadur</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛰ" data-search="ᛰ Belgthor  RUNIC BELGTHOR SYMBOL Runic calendar signs U+16F0 16F0" title="Belgthor · U+16F0" aria-label="Copy Belgthor (U+16F0)"><span class="letter rune-glyph" aria-hidden="true">ᛰ</span><span class="name">Belgthor</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Tolkienian extensions</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Three letters used by J. R. R. Tolkien in his adapted runic writing.</p>
+            <div class="card-body symbol-grid" id="tolkienian-extensions-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛱ" data-search="ᛱ K  RUNIC LETTER K Tolkienian extensions U+16F1 16F1" title="K · U+16F1" aria-label="Copy K (U+16F1)"><span class="letter rune-glyph" aria-hidden="true">ᛱ</span><span class="name">K</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛲ" data-search="ᛲ Sh  RUNIC LETTER SH Tolkienian extensions U+16F2 16F2" title="Sh · U+16F2" aria-label="Copy Sh (U+16F2)"><span class="letter rune-glyph" aria-hidden="true">ᛲ</span><span class="name">Sh</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛳ" data-search="ᛳ Oo  RUNIC LETTER OO Tolkienian extensions U+16F3 16F3" title="Oo · U+16F3" aria-label="Copy Oo (U+16F3)"><span class="letter rune-glyph" aria-hidden="true">ᛳ</span><span class="name">Oo</span></button>
+            </div>
+        </section></div></div>
+        <div class="row mb-4" data-symbol-row><div class="col-12"><section class="card alphabet-card">
+            <h2 class="card-header text-center h6 mb-0">Franks Casket cryptogrammic letters</h2>
+            <p class="small text-center px-3 pt-3 mb-0">Five encoded vowel forms from the Franks Casket inscription.</p>
+            <div class="card-body symbol-grid" id="cryptogrammic-letters-container">
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛴ" data-search="ᛴ Franks Casket Os  RUNIC LETTER FRANKS CASKET OS Franks Casket cryptogrammic letters U+16F4 16F4" title="Franks Casket Os · U+16F4" aria-label="Copy Franks Casket Os (U+16F4)"><span class="letter rune-glyph" aria-hidden="true">ᛴ</span><span class="name">Franks Casket Os</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛵ" data-search="ᛵ Franks Casket Is  RUNIC LETTER FRANKS CASKET IS Franks Casket cryptogrammic letters U+16F5 16F5" title="Franks Casket Is · U+16F5" aria-label="Copy Franks Casket Is (U+16F5)"><span class="letter rune-glyph" aria-hidden="true">ᛵ</span><span class="name">Franks Casket Is</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛶ" data-search="ᛶ Franks Casket Eh  RUNIC LETTER FRANKS CASKET EH Franks Casket cryptogrammic letters U+16F6 16F6" title="Franks Casket Eh · U+16F6" aria-label="Copy Franks Casket Eh (U+16F6)"><span class="letter rune-glyph" aria-hidden="true">ᛶ</span><span class="name">Franks Casket Eh</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛷ" data-search="ᛷ Franks Casket Ac  RUNIC LETTER FRANKS CASKET AC Franks Casket cryptogrammic letters U+16F7 16F7" title="Franks Casket Ac · U+16F7" aria-label="Copy Franks Casket Ac (U+16F7)"><span class="letter rune-glyph" aria-hidden="true">ᛷ</span><span class="name">Franks Casket Ac</span></button>
+                <button type="button" class="alphabet-key" data-copy-symbol="ᛸ" data-search="ᛸ Franks Casket Aesc  RUNIC LETTER FRANKS CASKET AESC Franks Casket cryptogrammic letters U+16F8 16F8" title="Franks Casket Aesc · U+16F8" aria-label="Copy Franks Casket Aesc (U+16F8)"><span class="letter rune-glyph" aria-hidden="true">ᛸ</span><span class="name">Franks Casket Aesc</span></button>
+            </div>
+        </section></div></div>
+        <div class="row"><div class="col-12"><div class="card instruction-card text-center p-4"><div class="card-body">
+            <h2 class="card-title h5">How to Use</h2><p>Select a tile to copy its exact Unicode character or sequence. Search by name, character or code point. Hover over a tile to see the code point sequence. Font support and appearance may differ between devices.</p>
+            <p>Related pages: <a href="/symbols.html">Symbols</a> and <a href="/alphabets.html">Alphabets</a>.</p><p>References: <a href="https://www.unicode.org/charts/nameslist/n_16A0.html" target="_blank" rel="noopener noreferrer">Unicode Runic block</a> and <a href="https://www.menota.org/handbook/v4/ch18" target="_blank" rel="noopener noreferrer">Menota handbook: Runic inscriptions</a>.</p>
+        </div></div></div></div>
+    </div></div>
+</main>
+<button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+<div id="footer-container"></div>
+<script src="/scripts/symbols/runic_letters.js" defer></script>
+</body></html>

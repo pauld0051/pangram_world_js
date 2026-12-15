@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Travel and Places">
-    <meta property="og:description" content="Browse travel, transport and place-related emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Travel and Place Emojis | Pangram World">
+    <meta property="og:description" content="Copy 282 travel and place emojis, including transport, landmarks, buildings, maps, landscapes and weather. Search by name, emoji or Unicode code point.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_travel_and_places.html">
-    <title>Pangram World - Travel and Places</title>
+    <title>Travel and Place Emojis | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,16 +35,29 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_travel_and_places.html">
-    <meta name="description" content="Browse travel, transport and place-related emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 282 travel and place emojis, including transport, landmarks, buildings, maps, landscapes and weather. Search by name, emoji or Unicode code point.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Travel and Places">
-    <meta name="twitter:description" content="Browse travel, transport and place-related emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Travel and Place Emojis | Pangram World">
+    <meta name="twitter:description" content="Copy 282 travel and place emojis, including transport, landmarks, buildings, maps, landscapes and weather. Search by name, emoji or Unicode code point.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #travel-page .travel-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #travel-page .travel-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #travel-page .travel-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #travel-page .travel-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #travel-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #travel-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #travel-page .travel-grid .travel-copied { background:#d1e7dd; border-color:#146c43; }
+        #travel-page [hidden] { display:none !important; }
+        #travel-page #travel-status { overflow-wrap:anywhere; }
+        #travel-page .travel-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #travel-page .travel-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #travel-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
+    <main id="travel-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -53,164 +66,444 @@
                 <div class="row mb-5">
                     <div class="col-md-12">
                         <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Emoji Copy Tool 🚀🏝️🌺</h1>
-                            <p class="lead text-light">Easily copy various categories of emojis for use on social media or
-                                other platforms.</p>
+                            <h1 class="display-4 text-white">Travel and Places Emoji Copy Tool ✈️🏝️🗺️</h1>
+                            <p class="lead text-light">Find and copy transport, landmarks, destinations, landscapes, weather and travel essentials.
+                            </p>
                         </div>
                     </div>
                 </div>
     
-                <!-- Air Travel Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Air Travel Emojis
-                            </div>
-                            <div class="card-body text-center" id="air-travel-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card travel-search-card p-3 p-md-4">
+                        <label class="form-label" for="travel-search">Find a travel or place emoji</label>
+                        <div class="input-group"><input class="form-control" id="travel-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="travel-clear">Clear</button></div>
+                        <p class="small mt-3 mb-1" id="travel-count" aria-live="polite">282 emojis</p>
+                        <p class="small mb-1" id="travel-status" role="status">Select any emoji to copy it.</p>
+                        <div id="travel-manual" hidden class="mt-2"><label for="travel-manual-value" class="form-label">Manual copy</label><input id="travel-manual-value" class="form-control" readonly></div>
+                        <p id="travel-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another search term.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis below manually.</p></noscript>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Air and space travel</h2>
+                        <div class="card-body travel-grid" id="air-travel-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="✈️" data-search="✈️ Aeroplane airplane plane flight Airplane Air and space travel U+2708 U+FE0F 2708 FE0F" id="airplane" title="Aeroplane · U+2708 U+FE0F" aria-label="Copy Aeroplane"><span class="letter" aria-hidden="true">✈️</span><span class="name">Aeroplane</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛩️" data-search="🛩️ Small aeroplane airplane private jet Small Airplane Air and space travel U+1F6E9 U+FE0F 1F6E9 FE0F" id="small-airplane" title="Small aeroplane · U+1F6E9 U+FE0F" aria-label="Copy Small aeroplane"><span class="letter" aria-hidden="true">🛩️</span><span class="name">Small aeroplane</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛫" data-search="🛫 Aeroplane departure airplane takeoff take off airport Airplane Departure Air and space travel U+1F6EB 1F6EB" id="airplane-departure" title="Aeroplane departure · U+1F6EB" aria-label="Copy Aeroplane departure"><span class="letter" aria-hidden="true">🛫</span><span class="name">Aeroplane departure</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛬" data-search="🛬 Aeroplane arrival airplane landing airport Airplane Arrival Air and space travel U+1F6EC 1F6EC" id="airplane-arrival" title="Aeroplane arrival · U+1F6EC" aria-label="Copy Aeroplane arrival"><span class="letter" aria-hidden="true">🛬</span><span class="name">Aeroplane arrival</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚁" data-search="🚁 Helicopter chopper Helicopter Air and space travel U+1F681 1F681" id="helicopter" title="Helicopter · U+1F681" aria-label="Copy Helicopter"><span class="letter" aria-hidden="true">🚁</span><span class="name">Helicopter</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪂" data-search="🪂 Parachute skydiving  Air and space travel U+1FA82 1FA82" id="parachute" title="Parachute · U+1FA82" aria-label="Copy Parachute"><span class="letter" aria-hidden="true">🪂</span><span class="name">Parachute</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💺" data-search="💺 Seat airline chair  Air and space travel U+1F4BA 1F4BA" id="seat" title="Seat · U+1F4BA" aria-label="Copy Seat"><span class="letter" aria-hidden="true">💺</span><span class="name">Seat</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛰️" data-search="🛰️ Satellite space orbit  Air and space travel U+1F6F0 U+FE0F 1F6F0 FE0F" id="satellite" title="Satellite · U+1F6F0 U+FE0F" aria-label="Copy Satellite"><span class="letter" aria-hidden="true">🛰️</span><span class="name">Satellite</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚀" data-search="🚀 Rocket space launch Rocket Air and space travel U+1F680 1F680" id="rocket" title="Rocket · U+1F680" aria-label="Copy Rocket"><span class="letter" aria-hidden="true">🚀</span><span class="name">Rocket</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛸" data-search="🛸 Flying saucer UFO spacecraft Flying Saucer Air and space travel U+1F6F8 1F6F8" id="flying-saucer" title="Flying saucer · U+1F6F8" aria-label="Copy Flying saucer"><span class="letter" aria-hidden="true">🛸</span><span class="name">Flying saucer</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Road Travel Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Road Travel Emojis
-                            </div>
-                            <div class="card-body text-center" id="road-travel-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Road transport</h2>
+                        <div class="card-body travel-grid" id="road-travel-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🚗" data-search="🚗 Car automobile motor vehicle Car Road transport U+1F697 1F697" id="car" title="Car · U+1F697" aria-label="Copy Car"><span class="letter" aria-hidden="true">🚗</span><span class="name">Car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚘" data-search="🚘 Oncoming car automobile front  Road transport U+1F698 1F698" id="oncoming-car" title="Oncoming car · U+1F698" aria-label="Copy Oncoming car"><span class="letter" aria-hidden="true">🚘</span><span class="name">Oncoming car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚕" data-search="🚕 Taxi cab Taxi Road transport U+1F695 1F695" id="taxi" title="Taxi · U+1F695" aria-label="Copy Taxi"><span class="letter" aria-hidden="true">🚕</span><span class="name">Taxi</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚖" data-search="🚖 Oncoming taxi cab front  Road transport U+1F696 1F696" id="oncoming-taxi" title="Oncoming taxi · U+1F696" aria-label="Copy Oncoming taxi"><span class="letter" aria-hidden="true">🚖</span><span class="name">Oncoming taxi</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚙" data-search="🚙 Sport utility vehicle SUV 4WD four wheel drive SUV Road transport U+1F699 1F699" id="suv" title="Sport utility vehicle · U+1F699" aria-label="Copy Sport utility vehicle"><span class="letter" aria-hidden="true">🚙</span><span class="name">Sport utility vehicle</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚌" data-search="🚌 Bus coach Bus Road transport U+1F68C 1F68C" id="bus" title="Bus · U+1F68C" aria-label="Copy Bus"><span class="letter" aria-hidden="true">🚌</span><span class="name">Bus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚍" data-search="🚍 Oncoming bus front  Road transport U+1F68D 1F68D" id="double-decker-bus" title="Oncoming bus · U+1F68D" aria-label="Copy Oncoming bus"><span class="letter" aria-hidden="true">🚍</span><span class="name">Oncoming bus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚎" data-search="🚎 Trolleybus electric bus Trolleybus Road transport U+1F68E 1F68E" id="trolleybus" title="Trolleybus · U+1F68E" aria-label="Copy Trolleybus"><span class="letter" aria-hidden="true">🚎</span><span class="name">Trolleybus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚐" data-search="🚐 Minibus minivan van Minivan Minivan Road transport U+1F690 1F690" id="minivan" title="Minibus · U+1F690" aria-label="Copy Minibus"><span class="letter" aria-hidden="true">🚐</span><span class="name">Minibus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛻" data-search="🛻 Pickup truck ute utility vehicle Pickup Truck Road transport U+1F6FB 1F6FB" id="pickup-truck" title="Pickup truck · U+1F6FB" aria-label="Copy Pickup truck"><span class="letter" aria-hidden="true">🛻</span><span class="name">Pickup truck</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚚" data-search="🚚 Delivery lorry truck van freight Delivery Truck Road transport U+1F69A 1F69A" id="delivery-truck" title="Delivery lorry · U+1F69A" aria-label="Copy Delivery lorry"><span class="letter" aria-hidden="true">🚚</span><span class="name">Delivery lorry</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚛" data-search="🚛 Articulated lorry truck semi trailer HGV Articulated Truck Road transport U+1F69B 1F69B" id="articulated-truck" title="Articulated lorry · U+1F69B" aria-label="Copy Articulated lorry"><span class="letter" aria-hidden="true">🚛</span><span class="name">Articulated lorry</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚜" data-search="🚜 Tractor farm Tractor Road transport U+1F69C 1F69C" id="tractor" title="Tractor · U+1F69C" aria-label="Copy Tractor"><span class="letter" aria-hidden="true">🚜</span><span class="name">Tractor</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚑" data-search="🚑 Ambulance emergency Ambulance Road transport U+1F691 1F691" id="ambulance" title="Ambulance · U+1F691" aria-label="Copy Ambulance"><span class="letter" aria-hidden="true">🚑</span><span class="name">Ambulance</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚒" data-search="🚒 Fire engine fire truck emergency Fire Engine Road transport U+1F692 1F692" id="fire-engine" title="Fire engine · U+1F692" aria-label="Copy Fire engine"><span class="letter" aria-hidden="true">🚒</span><span class="name">Fire engine</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚓" data-search="🚓 Police car patrol Police Car Road transport U+1F693 1F693" id="police-car" title="Police car · U+1F693" aria-label="Copy Police car"><span class="letter" aria-hidden="true">🚓</span><span class="name">Police car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚔" data-search="🚔 Oncoming police car front emergency  Road transport U+1F694 1F694" id="police-car-light" title="Oncoming police car · U+1F694" aria-label="Copy Oncoming police car"><span class="letter" aria-hidden="true">🚔</span><span class="name">Oncoming police car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏎️" data-search="🏎️ Racing car race formula one Racing Car Road transport U+1F3CE U+FE0F 1F3CE FE0F" id="racing-car" title="Racing car · U+1F3CE U+FE0F" aria-label="Copy Racing car"><span class="letter" aria-hidden="true">🏎️</span><span class="name">Racing car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏍️" data-search="🏍️ Motorcycle motorbike Motorcycle Road transport U+1F3CD U+FE0F 1F3CD FE0F" id="motorcycle" title="Motorcycle · U+1F3CD U+FE0F" aria-label="Copy Motorcycle"><span class="letter" aria-hidden="true">🏍️</span><span class="name">Motorcycle</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛵" data-search="🛵 Motor scooter moped Motor Scooter Road transport U+1F6F5 1F6F5" id="motor-scooter" title="Motor scooter · U+1F6F5" aria-label="Copy Motor scooter"><span class="letter" aria-hidden="true">🛵</span><span class="name">Motor scooter</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛺" data-search="🛺 Auto rickshaw tuk tuk Auto Rickshaw Road transport U+1F6FA 1F6FA" id="auto-rickshaw" title="Auto rickshaw · U+1F6FA" aria-label="Copy Auto rickshaw"><span class="letter" aria-hidden="true">🛺</span><span class="name">Auto rickshaw</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Rail Travel Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Rail Travel Emojis
-                            </div>
-                            <div class="card-body text-center" id="rail-travel-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Cycling and personal mobility</h2>
+                        <div class="card-body travel-grid" id="mobility-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🚲" data-search="🚲 Bicycle bike cycle Bicycle Cycling and personal mobility U+1F6B2 1F6B2" id="bicycle" title="Bicycle · U+1F6B2" aria-label="Copy Bicycle"><span class="letter" aria-hidden="true">🚲</span><span class="name">Bicycle</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛴" data-search="🛴 Kick scooter scooter Kick Scooter Cycling and personal mobility U+1F6F4 1F6F4" id="kick-scooter" title="Kick scooter · U+1F6F4" aria-label="Copy Kick scooter"><span class="letter" aria-hidden="true">🛴</span><span class="name">Kick scooter</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛹" data-search="🛹 Skateboard skating Skateboard Cycling and personal mobility U+1F6F9 1F6F9" id="skateboard" title="Skateboard · U+1F6F9" aria-label="Copy Skateboard"><span class="letter" aria-hidden="true">🛹</span><span class="name">Skateboard</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛼" data-search="🛼 Roller skate roller skates Roller Skates Cycling and personal mobility U+1F6FC 1F6FC" id="roller-skates" title="Roller skate · U+1F6FC" aria-label="Copy Roller skate"><span class="letter" aria-hidden="true">🛼</span><span class="name">Roller skate</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🦽" data-search="🦽 Manual wheelchair accessibility mobility Manual Wheelchair Cycling and personal mobility U+1F9BD 1F9BD" id="manual-wheelchair" title="Manual wheelchair · U+1F9BD" aria-label="Copy Manual wheelchair"><span class="letter" aria-hidden="true">🦽</span><span class="name">Manual wheelchair</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🦼" data-search="🦼 Motorised wheelchair motorized electric power chair accessibility Motorized Wheelchair Cycling and personal mobility U+1F9BC 1F9BC" id="motorized-wheelchair" title="Motorised wheelchair · U+1F9BC" aria-label="Copy Motorised wheelchair"><span class="letter" aria-hidden="true">🦼</span><span class="name">Motorised wheelchair</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🦯" data-search="🦯 White cane blind accessibility  Cycling and personal mobility U+1F9AF 1F9AF" id="white-cane" title="White cane · U+1F9AF" aria-label="Copy White cane"><span class="letter" aria-hidden="true">🦯</span><span class="name">White cane</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Water Travel Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Water Travel Emojis
-                            </div>
-                            <div class="card-body text-center" id="water-travel-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Rail and cable transport</h2>
+                        <div class="card-body travel-grid" id="rail-travel-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🚂" data-search="🚂 Locomotive steam engine railway railroad Locomotive Rail and cable transport U+1F682 1F682" id="locomotive" title="Locomotive · U+1F682" aria-label="Copy Locomotive"><span class="letter" aria-hidden="true">🚂</span><span class="name">Locomotive</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚃" data-search="🚃 Railway carriage railway car coach railroad Railway Car Rail and cable transport U+1F683 1F683" id="railway-car" title="Railway carriage · U+1F683" aria-label="Copy Railway carriage"><span class="letter" aria-hidden="true">🚃</span><span class="name">Railway carriage</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚄" data-search="🚄 High-speed train express rail High-Speed Train Rail and cable transport U+1F684 1F684" id="high-speed-train" title="High-speed train · U+1F684" aria-label="Copy High-speed train"><span class="letter" aria-hidden="true">🚄</span><span class="name">High-speed train</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚅" data-search="🚅 Bullet train shinkansen Bullet Train Rail and cable transport U+1F685 1F685" id="bullet-train" title="Bullet train · U+1F685" aria-label="Copy Bullet train"><span class="letter" aria-hidden="true">🚅</span><span class="name">Bullet train</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚆" data-search="🚆 Train railway railroad Train Rail and cable transport U+1F686 1F686" id="train" title="Train · U+1F686" aria-label="Copy Train"><span class="letter" aria-hidden="true">🚆</span><span class="name">Train</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚇" data-search="🚇 Metro subway underground tube tunnelbana Subway Rail and cable transport U+1F687 1F687" id="subway" title="Metro · U+1F687" aria-label="Copy Metro"><span class="letter" aria-hidden="true">🚇</span><span class="name">Metro</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚈" data-search="🚈 Light rail transit Light Rail Rail and cable transport U+1F688 1F688" id="light-rail" title="Light rail · U+1F688" aria-label="Copy Light rail"><span class="letter" aria-hidden="true">🚈</span><span class="name">Light rail</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚉" data-search="🚉 Station railway train platform Station Rail and cable transport U+1F689 1F689" id="station" title="Station · U+1F689" aria-label="Copy Station"><span class="letter" aria-hidden="true">🚉</span><span class="name">Station</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚊" data-search="🚊 Tram streetcar Tram Rail and cable transport U+1F68A 1F68A" id="tram" title="Tram · U+1F68A" aria-label="Copy Tram"><span class="letter" aria-hidden="true">🚊</span><span class="name">Tram</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚝" data-search="🚝 Monorail rail Monorail Rail and cable transport U+1F69D 1F69D" id="monorail" title="Monorail · U+1F69D" aria-label="Copy Monorail"><span class="letter" aria-hidden="true">🚝</span><span class="name">Monorail</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚞" data-search="🚞 Mountain railway railroad Mountain Railway Rail and cable transport U+1F69E 1F69E" id="mountain-railway" title="Mountain railway · U+1F69E" aria-label="Copy Mountain railway"><span class="letter" aria-hidden="true">🚞</span><span class="name">Mountain railway</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚋" data-search="🚋 Tram car streetcar trolley Streetcar Rail and cable transport U+1F68B 1F68B" id="streetcar" title="Tram car · U+1F68B" aria-label="Copy Tram car"><span class="letter" aria-hidden="true">🚋</span><span class="name">Tram car</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚟" data-search="🚟 Suspension railway hanging train Suspension Railway Rail and cable transport U+1F69F 1F69F" id="suspension-railway" title="Suspension railway · U+1F69F" aria-label="Copy Suspension railway"><span class="letter" aria-hidden="true">🚟</span><span class="name">Suspension railway</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚠" data-search="🚠 Mountain cableway gondola ski lift Mountain Cableway Rail and cable transport U+1F6A0 1F6A0" id="mountain-cableway" title="Mountain cableway · U+1F6A0" aria-label="Copy Mountain cableway"><span class="letter" aria-hidden="true">🚠</span><span class="name">Mountain cableway</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚡" data-search="🚡 Aerial tramway cable car gondola Aerial Tramway Rail and cable transport U+1F6A1 1F6A1" id="aerial-tramway" title="Aerial tramway · U+1F6A1" aria-label="Copy Aerial tramway"><span class="letter" aria-hidden="true">🚡</span><span class="name">Aerial tramway</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Nature Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Nature Emojis
-                            </div>
-                            <div class="card-body text-center" id="nature-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Boats and maritime travel</h2>
+                        <div class="card-body travel-grid" id="water-travel-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="⚓" data-search="⚓ Anchor harbour port harbor  Boats and maritime travel U+2693 2693" id="anchor" title="Anchor · U+2693" aria-label="Copy Anchor"><span class="letter" aria-hidden="true">⚓</span><span class="name">Anchor</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛟" data-search="🛟 Lifebuoy life ring ring buoy flotation  Boats and maritime travel U+1F6DF 1F6DF" id="lifebuoy" title="Lifebuoy · U+1F6DF" aria-label="Copy Lifebuoy"><span class="letter" aria-hidden="true">🛟</span><span class="name">Lifebuoy</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛵" data-search="⛵ Sailboat sailing yacht Sailboat Boats and maritime travel U+26F5 26F5" id="sailboat" title="Sailboat · U+26F5" aria-label="Copy Sailboat"><span class="letter" aria-hidden="true">⛵</span><span class="name">Sailboat</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛶" data-search="🛶 Canoe kayak paddle Canoe Boats and maritime travel U+1F6F6 1F6F6" id="canoe" title="Canoe · U+1F6F6" aria-label="Copy Canoe"><span class="letter" aria-hidden="true">🛶</span><span class="name">Canoe</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚤" data-search="🚤 Speedboat boat Speedboat Boats and maritime travel U+1F6A4 1F6A4" id="speedboat" title="Speedboat · U+1F6A4" aria-label="Copy Speedboat"><span class="letter" aria-hidden="true">🚤</span><span class="name">Speedboat</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛥️" data-search="🛥️ Motor boat motorboat yacht Motor Boat Boats and maritime travel U+1F6E5 U+FE0F 1F6E5 FE0F" id="motor-boat" title="Motor boat · U+1F6E5 U+FE0F" aria-label="Copy Motor boat"><span class="letter" aria-hidden="true">🛥️</span><span class="name">Motor boat</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛳️" data-search="🛳️ Passenger ship cruise liner Passenger Ship Boats and maritime travel U+1F6F3 U+FE0F 1F6F3 FE0F" id="passenger-ship" title="Passenger ship · U+1F6F3 U+FE0F" aria-label="Copy Passenger ship"><span class="letter" aria-hidden="true">🛳️</span><span class="name">Passenger ship</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛴️" data-search="⛴️ Ferry boat crossing Ferry Boats and maritime travel U+26F4 U+FE0F 26F4 FE0F" id="ferry" title="Ferry · U+26F4 U+FE0F" aria-label="Copy Ferry"><span class="letter" aria-hidden="true">⛴️</span><span class="name">Ferry</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚢" data-search="🚢 Ship cargo ocean liner Ship Boats and maritime travel U+1F6A2 1F6A2" id="ship" title="Ship · U+1F6A2" aria-label="Copy Ship"><span class="letter" aria-hidden="true">🚢</span><span class="name">Ship</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Water Bodies Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Water Body Emojis
-                            </div>
-                            <div class="card-body text-center" id="water-body-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Roads, signs and travel facilities</h2>
+                        <div class="card-body travel-grid" id="transport-signs-container">
+                            <button type="button" class="alphabet-key" data-travel="🚏" data-search="🚏 Bus stop public transport Bus Stop Roads, signs and travel facilities U+1F68F 1F68F" id="bus-stop" title="Bus stop · U+1F68F" aria-label="Copy Bus stop"><span class="letter" aria-hidden="true">🚏</span><span class="name">Bus stop</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛣️" data-search="🛣️ Motorway highway freeway road Motorway Roads, signs and travel facilities U+1F6E3 U+FE0F 1F6E3 FE0F" id="motorway" title="Motorway · U+1F6E3 U+FE0F" aria-label="Copy Motorway"><span class="letter" aria-hidden="true">🛣️</span><span class="name">Motorway</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛤️" data-search="🛤️ Railway track railroad tracks Railway Track Railway Track Roads, signs and travel facilities U+1F6E4 U+FE0F 1F6E4 FE0F" id="railway-track" title="Railway track · U+1F6E4 U+FE0F" aria-label="Copy Railway track"><span class="letter" aria-hidden="true">🛤️</span><span class="name">Railway track</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛢️" data-search="🛢️ Oil drum barrel fuel Oil Drum Roads, signs and travel facilities U+1F6E2 U+FE0F 1F6E2 FE0F" id="oil-drum" title="Oil drum · U+1F6E2 U+FE0F" aria-label="Copy Oil drum"><span class="letter" aria-hidden="true">🛢️</span><span class="name">Oil drum</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛽" data-search="⛽ Fuel pump petrol gas station diesel Fuel Pump Roads, signs and travel facilities U+26FD 26FD" id="fuel-pump" title="Fuel pump · U+26FD" aria-label="Copy Fuel pump"><span class="letter" aria-hidden="true">⛽</span><span class="name">Fuel pump</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛞" data-search="🛞 Wheel tyre tire  Roads, signs and travel facilities U+1F6DE 1F6DE" id="wheel" title="Wheel · U+1F6DE" aria-label="Copy Wheel"><span class="letter" aria-hidden="true">🛞</span><span class="name">Wheel</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚨" data-search="🚨 Emergency light siren police car light Siren Roads, signs and travel facilities U+1F6A8 1F6A8" id="siren" title="Emergency light · U+1F6A8" aria-label="Copy Emergency light"><span class="letter" aria-hidden="true">🚨</span><span class="name">Emergency light</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚥" data-search="🚥 Horizontal traffic light signal  Roads, signs and travel facilities U+1F6A5 1F6A5" id="horizontal-traffic-light" title="Horizontal traffic light · U+1F6A5" aria-label="Copy Horizontal traffic light"><span class="letter" aria-hidden="true">🚥</span><span class="name">Horizontal traffic light</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚦" data-search="🚦 Vertical traffic light signal Traffic Light Roads, signs and travel facilities U+1F6A6 1F6A6" id="traffic-light" title="Vertical traffic light · U+1F6A6" aria-label="Copy Vertical traffic light"><span class="letter" aria-hidden="true">🚦</span><span class="name">Vertical traffic light</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛑" data-search="🛑 Stop sign traffic Stop Sign Roads, signs and travel facilities U+1F6D1 1F6D1" id="stop-sign" title="Stop sign · U+1F6D1" aria-label="Copy Stop sign"><span class="letter" aria-hidden="true">🛑</span><span class="name">Stop sign</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚧" data-search="🚧 Roadworks construction barrier Construction Roads, signs and travel facilities U+1F6A7 1F6A7" id="construction" title="Roadworks · U+1F6A7" aria-label="Copy Roadworks"><span class="letter" aria-hidden="true">🚧</span><span class="name">Roadworks</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🅿️" data-search="🅿️ Parking car park  Roads, signs and travel facilities U+1F17F U+FE0F 1F17F FE0F" id="parking" title="Parking · U+1F17F U+FE0F" aria-label="Copy Parking"><span class="letter" aria-hidden="true">🅿️</span><span class="name">Parking</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚸" data-search="🚸 Children crossing school pedestrian  Roads, signs and travel facilities U+1F6B8 1F6B8" id="children-crossing" title="Children crossing · U+1F6B8" aria-label="Copy Children crossing"><span class="letter" aria-hidden="true">🚸</span><span class="name">Children crossing</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚷" data-search="🚷 No pedestrians walking prohibited  Roads, signs and travel facilities U+1F6B7 1F6B7" id="no-pedestrians" title="No pedestrians · U+1F6B7" aria-label="Copy No pedestrians"><span class="letter" aria-hidden="true">🚷</span><span class="name">No pedestrians</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚳" data-search="🚳 No bicycles cycling prohibited  Roads, signs and travel facilities U+1F6B3 1F6B3" id="no-bicycles" title="No bicycles · U+1F6B3" aria-label="Copy No bicycles"><span class="letter" aria-hidden="true">🚳</span><span class="name">No bicycles</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚯" data-search="🚯 No littering rubbish trash  Roads, signs and travel facilities U+1F6AF 1F6AF" id="no-littering" title="No littering · U+1F6AF" aria-label="Copy No littering"><span class="letter" aria-hidden="true">🚯</span><span class="name">No littering</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛔" data-search="⛔ No entry road sign  Roads, signs and travel facilities U+26D4 26D4" id="no-entry" title="No entry · U+26D4" aria-label="Copy No entry"><span class="letter" aria-hidden="true">⛔</span><span class="name">No entry</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚫" data-search="🚫 Prohibited no entry restriction  Roads, signs and travel facilities U+1F6AB 1F6AB" id="prohibited" title="Prohibited · U+1F6AB" aria-label="Copy Prohibited"><span class="letter" aria-hidden="true">🚫</span><span class="name">Prohibited</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⚠️" data-search="⚠️ Warning caution danger  Roads, signs and travel facilities U+26A0 U+FE0F 26A0 FE0F" id="warning" title="Warning · U+26A0 U+FE0F" aria-label="Copy Warning"><span class="letter" aria-hidden="true">⚠️</span><span class="name">Warning</span></button>
+                            <button type="button" class="alphabet-key" data-travel="♿" data-search="♿ Wheelchair symbol accessibility disabled access  Roads, signs and travel facilities U+267F 267F" id="wheelchair-symbol" title="Wheelchair symbol · U+267F" aria-label="Copy Wheelchair symbol"><span class="letter" aria-hidden="true">♿</span><span class="name">Wheelchair symbol</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚾" data-search="🚾 Water closet WC toilet restroom  Roads, signs and travel facilities U+1F6BE 1F6BE" id="water-closet" title="Water closet · U+1F6BE" aria-label="Copy Water closet"><span class="letter" aria-hidden="true">🚾</span><span class="name">Water closet</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚻" data-search="🚻 Restroom toilet bathroom  Roads, signs and travel facilities U+1F6BB 1F6BB" id="restroom" title="Restroom · U+1F6BB" aria-label="Copy Restroom"><span class="letter" aria-hidden="true">🚻</span><span class="name">Restroom</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚹" data-search="🚹 Men&#x27;s room toilet  Roads, signs and travel facilities U+1F6B9 1F6B9" id="men-s-room" title="Men&#x27;s room · U+1F6B9" aria-label="Copy Men&#x27;s room"><span class="letter" aria-hidden="true">🚹</span><span class="name">Men&#x27;s room</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚺" data-search="🚺 Women&#x27;s room toilet  Roads, signs and travel facilities U+1F6BA 1F6BA" id="women-s-room" title="Women&#x27;s room · U+1F6BA" aria-label="Copy Women&#x27;s room"><span class="letter" aria-hidden="true">🚺</span><span class="name">Women&#x27;s room</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚰" data-search="🚰 Potable water drinking water  Roads, signs and travel facilities U+1F6B0 1F6B0" id="potable-water" title="Potable water · U+1F6B0" aria-label="Copy Potable water"><span class="letter" aria-hidden="true">🚰</span><span class="name">Potable water</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🚱" data-search="🚱 Non-potable water not drinking water  Roads, signs and travel facilities U+1F6B1 1F6B1" id="non-potable-water" title="Non-potable water · U+1F6B1" aria-label="Copy Non-potable water"><span class="letter" aria-hidden="true">🚱</span><span class="name">Non-potable water</span></button>
+                            <button type="button" class="alphabet-key" data-travel="ℹ️" data-search="ℹ️ Information tourist help  Roads, signs and travel facilities U+2139 U+FE0F 2139 FE0F" id="information" title="Information · U+2139 U+FE0F" aria-label="Copy Information"><span class="letter" aria-hidden="true">ℹ️</span><span class="name">Information</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛂" data-search="🛂 Passport control immigration border  Roads, signs and travel facilities U+1F6C2 1F6C2" id="passport-control" title="Passport control · U+1F6C2" aria-label="Copy Passport control"><span class="letter" aria-hidden="true">🛂</span><span class="name">Passport control</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛃" data-search="🛃 Customs border airport  Roads, signs and travel facilities U+1F6C3 1F6C3" id="customs" title="Customs · U+1F6C3" aria-label="Copy Customs"><span class="letter" aria-hidden="true">🛃</span><span class="name">Customs</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛄" data-search="🛄 Baggage claim luggage carousel  Roads, signs and travel facilities U+1F6C4 1F6C4" id="baggage-claim" title="Baggage claim · U+1F6C4" aria-label="Copy Baggage claim"><span class="letter" aria-hidden="true">🛄</span><span class="name">Baggage claim</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛅" data-search="🛅 Left luggage baggage storage locker  Roads, signs and travel facilities U+1F6C5 1F6C5" id="left-luggage" title="Left luggage · U+1F6C5" aria-label="Copy Left luggage"><span class="letter" aria-hidden="true">🛅</span><span class="name">Left luggage</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Flora Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Flora Emojis
-                            </div>
-                            <div class="card-body text-center" id="flora-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Maps and navigation</h2>
+                        <div class="card-body travel-grid" id="map-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌍" data-search="🌍 Globe showing Europe and Africa earth world planet  Maps and navigation U+1F30D 1F30D" id="globe-showing-europe-and-africa" title="Globe showing Europe and Africa · U+1F30D" aria-label="Copy Globe showing Europe and Africa"><span class="letter" aria-hidden="true">🌍</span><span class="name">Globe showing Europe and Africa</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌎" data-search="🌎 Globe showing the Americas earth world planet  Maps and navigation U+1F30E 1F30E" id="globe-showing-the-americas" title="Globe showing the Americas · U+1F30E" aria-label="Copy Globe showing the Americas"><span class="letter" aria-hidden="true">🌎</span><span class="name">Globe showing the Americas</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌏" data-search="🌏 Globe showing Asia and Australia earth world planet oceania  Maps and navigation U+1F30F 1F30F" id="globe-showing-asia-and-australia" title="Globe showing Asia and Australia · U+1F30F" aria-label="Copy Globe showing Asia and Australia"><span class="letter" aria-hidden="true">🌏</span><span class="name">Globe showing Asia and Australia</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌐" data-search="🌐 Globe with meridians world internet longitude latitude  Maps and navigation U+1F310 1F310" id="globe-with-meridians" title="Globe with meridians · U+1F310" aria-label="Copy Globe with meridians"><span class="letter" aria-hidden="true">🌐</span><span class="name">Globe with meridians</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🗺️" data-search="🗺️ World map atlas geography  Maps and navigation U+1F5FA U+FE0F 1F5FA FE0F" id="world-map" title="World map · U+1F5FA U+FE0F" aria-label="Copy World map"><span class="letter" aria-hidden="true">🗺️</span><span class="name">World map</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🗾" data-search="🗾 Map of Japan geography Map of Japan Maps and navigation U+1F5FE 1F5FE" id="map-of-japan" title="Map of Japan · U+1F5FE" aria-label="Copy Map of Japan"><span class="letter" aria-hidden="true">🗾</span><span class="name">Map of Japan</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🧭" data-search="🧭 Compass direction navigation  Maps and navigation U+1F9ED 1F9ED" id="compass" title="Compass · U+1F9ED" aria-label="Copy Compass"><span class="letter" aria-hidden="true">🧭</span><span class="name">Compass</span></button>
+                            <button type="button" class="alphabet-key" data-travel="📍" data-search="📍 Round pushpin location map marker pin  Maps and navigation U+1F4CD 1F4CD" id="round-pushpin" title="Round pushpin · U+1F4CD" aria-label="Copy Round pushpin"><span class="letter" aria-hidden="true">📍</span><span class="name">Round pushpin</span></button>
+                            <button type="button" class="alphabet-key" data-travel="📌" data-search="📌 Pushpin map marker drawing pin  Maps and navigation U+1F4CC 1F4CC" id="pushpin" title="Pushpin · U+1F4CC" aria-label="Copy Pushpin"><span class="letter" aria-hidden="true">📌</span><span class="name">Pushpin</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Flower Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Flower Emojis
-                            </div>
-                            <div class="card-body text-center" id="flower-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Natural landscapes and outdoor destinations</h2>
+                        <div class="card-body travel-grid" id="nature-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🏔️" data-search="🏔️ Snow-capped mountain snow mountain alpine  Natural landscapes and outdoor destinations U+1F3D4 U+FE0F 1F3D4 FE0F" id="mountain" title="Snow-capped mountain · U+1F3D4 U+FE0F" aria-label="Copy Snow-capped mountain"><span class="letter" aria-hidden="true">🏔️</span><span class="name">Snow-capped mountain</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛰️" data-search="⛰️ Mountain hiking summit  Natural landscapes and outdoor destinations U+26F0 U+FE0F 26F0 FE0F" id="mountain-with-snow" title="Mountain · U+26F0 U+FE0F" aria-label="Copy Mountain"><span class="letter" aria-hidden="true">⛰️</span><span class="name">Mountain</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌋" data-search="🌋 Volcano eruption lava Volcano Volcano Natural landscapes and outdoor destinations U+1F30B 1F30B" id="volcano" title="Volcano · U+1F30B" aria-label="Copy Volcano"><span class="letter" aria-hidden="true">🌋</span><span class="name">Volcano</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🗻" data-search="🗻 Mount Fuji Japan mountain  Natural landscapes and outdoor destinations U+1F5FB 1F5FB" id="mount-fuji" title="Mount Fuji · U+1F5FB" aria-label="Copy Mount Fuji"><span class="letter" aria-hidden="true">🗻</span><span class="name">Mount Fuji</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏕️" data-search="🏕️ Camping camp tent outdoors Camping Natural landscapes and outdoor destinations U+1F3D5 U+FE0F 1F3D5 FE0F" id="camping" title="Camping · U+1F3D5 U+FE0F" aria-label="Copy Camping"><span class="letter" aria-hidden="true">🏕️</span><span class="name">Camping</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏖️" data-search="🏖️ Beach with umbrella holiday seaside vacation Beach with Umbrella Natural landscapes and outdoor destinations U+1F3D6 U+FE0F 1F3D6 FE0F" id="beach-with-umbrella" title="Beach with umbrella · U+1F3D6 U+FE0F" aria-label="Copy Beach with umbrella"><span class="letter" aria-hidden="true">🏖️</span><span class="name">Beach with umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏜️" data-search="🏜️ Desert sand dunes Desert Natural landscapes and outdoor destinations U+1F3DC U+FE0F 1F3DC FE0F" id="desert" title="Desert · U+1F3DC U+FE0F" aria-label="Copy Desert"><span class="letter" aria-hidden="true">🏜️</span><span class="name">Desert</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏝️" data-search="🏝️ Desert island tropical deserted island Deserted Island Natural landscapes and outdoor destinations U+1F3DD U+FE0F 1F3DD FE0F" id="deserted-island" title="Desert island · U+1F3DD U+FE0F" aria-label="Copy Desert island"><span class="letter" aria-hidden="true">🏝️</span><span class="name">Desert island</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏞️" data-search="🏞️ National park river landscape nature scenery National Park River Natural landscapes and outdoor destinations U+1F3DE U+FE0F 1F3DE FE0F" id="national-park" title="National park · U+1F3DE U+FE0F" aria-label="Copy National park"><span id="river" aria-hidden="true" style="position:absolute;top:0;left:0"></span><span class="letter" aria-hidden="true">🏞️</span><span class="name">National park</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛺" data-search="⛺ Tent camping  Natural landscapes and outdoor destinations U+26FA 26FA" id="tent" title="Tent · U+26FA" aria-label="Copy Tent"><span class="letter" aria-hidden="true">⛺</span><span class="name">Tent</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛱️" data-search="⛱️ Beach umbrella umbrella on ground parasol Umbrella on Ground Natural landscapes and outdoor destinations U+26F1 U+FE0F 26F1 FE0F" id="umbrella-on-ground" title="Beach umbrella · U+26F1 U+FE0F" aria-label="Copy Beach umbrella"><span class="letter" aria-hidden="true">⛱️</span><span class="name">Beach umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-travel="♨️" data-search="♨️ Hot springs onsen thermal spa  Natural landscapes and outdoor destinations U+2668 U+FE0F 2668 FE0F" id="hot-springs" title="Hot springs · U+2668 U+FE0F" aria-label="Copy Hot springs"><span class="letter" aria-hidden="true">♨️</span><span class="name">Hot springs</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- In-Nature Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                In-Nature Emojis
-                            </div>
-                            <div class="card-body text-center" id="in-nature-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Water and natural materials</h2>
+                        <div class="card-body travel-grid" id="water-body-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌊" data-search="🌊 Water wave ocean sea surf Water Wave Ocean Water and natural materials U+1F30A 1F30A" id="water-wave" title="Water wave · U+1F30A" aria-label="Copy Water wave"><span id="ocean" aria-hidden="true" style="position:absolute;top:0;left:0"></span><span class="letter" aria-hidden="true">🌊</span><span class="name">Water wave</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💧" data-search="💧 Water droplet drop rain Droplet Water and natural materials U+1F4A7 1F4A7" id="droplet" title="Water droplet · U+1F4A7" aria-label="Copy Water droplet"><span class="letter" aria-hidden="true">💧</span><span class="name">Water droplet</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🐚" data-search="🐚 Spiral shell seashell beach Seashell Water and natural materials U+1F41A 1F41A" id="seashell" title="Spiral shell · U+1F41A" aria-label="Copy Spiral shell"><span class="letter" aria-hidden="true">🐚</span><span class="name">Spiral shell</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪨" data-search="🪨 Rock stone boulder Rock Water and natural materials U+1FAA8 1FAA8" id="rock" title="Rock · U+1FAA8" aria-label="Copy Rock"><span class="letter" aria-hidden="true">🪨</span><span class="name">Rock</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪵" data-search="🪵 Wood log timber lumber  Water and natural materials U+1FAB5 1FAB5" id="wood" title="Wood · U+1FAB5" aria-label="Copy Wood"><span class="letter" aria-hidden="true">🪵</span><span class="name">Wood</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🧱" data-search="🧱 Brick masonry  Water and natural materials U+1F9F1 1F9F1" id="brick" title="Brick · U+1F9F1" aria-label="Copy Brick"><span class="letter" aria-hidden="true">🧱</span><span class="name">Brick</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪸" data-search="🪸 Coral reef ocean  Water and natural materials U+1FAB8 1FAB8" id="coral" title="Coral · U+1FAB8" aria-label="Copy Coral"><span class="letter" aria-hidden="true">🪸</span><span class="name">Coral</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Landmark Emojis Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Landmark Emojis
-                            </div>
-                            <div class="card-body text-center" id="landmark-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Trees, plants and leaves</h2>
+                        <div class="card-body travel-grid" id="flora-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌲" data-search="🌲 Evergreen tree pine fir forest Evergreen Tree Trees, plants and leaves U+1F332 1F332" id="evergreen-tree" title="Evergreen tree · U+1F332" aria-label="Copy Evergreen tree"><span class="letter" aria-hidden="true">🌲</span><span class="name">Evergreen tree</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌳" data-search="🌳 Deciduous tree forest woodland Deciduous Tree Trees, plants and leaves U+1F333 1F333" id="deciduous-tree" title="Deciduous tree · U+1F333" aria-label="Copy Deciduous tree"><span class="letter" aria-hidden="true">🌳</span><span class="name">Deciduous tree</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌴" data-search="🌴 Palm tree tropical coconut Palm Tree Trees, plants and leaves U+1F334 1F334" id="palm-tree" title="Palm tree · U+1F334" aria-label="Copy Palm tree"><span class="letter" aria-hidden="true">🌴</span><span class="name">Palm tree</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌱" data-search="🌱 Seedling sprout plant Seedling Trees, plants and leaves U+1F331 1F331" id="seedling" title="Seedling · U+1F331" aria-label="Copy Seedling"><span class="letter" aria-hidden="true">🌱</span><span class="name">Seedling</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌿" data-search="🌿 Herb green leaf Herb Trees, plants and leaves U+1F33F 1F33F" id="herb" title="Herb · U+1F33F" aria-label="Copy Herb"><span class="letter" aria-hidden="true">🌿</span><span class="name">Herb</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🍃" data-search="🍃 Leaf fluttering in wind leaves breeze Leaf Fluttering in Wind Leaf Fluttering Trees, plants and leaves U+1F343 1F343" id="leaf-fluttering" title="Leaf fluttering in wind · U+1F343" aria-label="Copy Leaf fluttering in wind"><span class="letter" aria-hidden="true">🍃</span><span class="name">Leaf fluttering in wind</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌵" data-search="🌵 Cactus desert succulent Cactus Trees, plants and leaves U+1F335 1F335" id="cactus" title="Cactus · U+1F335" aria-label="Copy Cactus"><span class="letter" aria-hidden="true">🌵</span><span class="name">Cactus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎋" data-search="🎋 Tanabata tree Japanese festival bamboo Tanabata Tree Trees, plants and leaves U+1F38B 1F38B" id="tanabata-tree" title="Tanabata tree · U+1F38B" aria-label="Copy Tanabata tree"><span class="letter" aria-hidden="true">🎋</span><span class="name">Tanabata tree</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎍" data-search="🎍 Pine decoration kadomatsu Japanese new year Pine Decoration Trees, plants and leaves U+1F38D 1F38D" id="pine-decoration" title="Pine decoration · U+1F38D" aria-label="Copy Pine decoration"><span class="letter" aria-hidden="true">🎍</span><span class="name">Pine decoration</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪴" data-search="🪴 Potted plant houseplant  Trees, plants and leaves U+1FAB4 1FAB4" id="potted-plant" title="Potted plant · U+1FAB4" aria-label="Copy Potted plant"><span class="letter" aria-hidden="true">🪴</span><span class="name">Potted plant</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☘️" data-search="☘️ Shamrock three leaf clover Ireland  Trees, plants and leaves U+2618 U+FE0F 2618 FE0F" id="shamrock" title="Shamrock · U+2618 U+FE0F" aria-label="Copy Shamrock"><span class="letter" aria-hidden="true">☘️</span><span class="name">Shamrock</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🍀" data-search="🍀 Four-leaf clover luck Four-Leaf Clover Trees, plants and leaves U+1F340 1F340" id="four-leaf-clover" title="Four-leaf clover · U+1F340" aria-label="Copy Four-leaf clover"><span class="letter" aria-hidden="true">🍀</span><span class="name">Four-leaf clover</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🍁" data-search="🍁 Maple leaf autumn fall Canada Maple Leaf Trees, plants and leaves U+1F341 1F341" id="maple-leaf" title="Maple leaf · U+1F341" aria-label="Copy Maple leaf"><span class="letter" aria-hidden="true">🍁</span><span class="name">Maple leaf</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🍂" data-search="🍂 Fallen leaf falling leaf autumn fall Falling Leaf Trees, plants and leaves U+1F342 1F342" id="falling-leaf" title="Fallen leaf · U+1F342" aria-label="Copy Fallen leaf"><span class="letter" aria-hidden="true">🍂</span><span class="name">Fallen leaf</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌾" data-search="🌾 Sheaf of rice grain field  Trees, plants and leaves U+1F33E 1F33E" id="sheaf-of-rice" title="Sheaf of rice · U+1F33E" aria-label="Copy Sheaf of rice"><span class="letter" aria-hidden="true">🌾</span><span class="name">Sheaf of rice</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪷" data-search="🪷 Lotus water flower  Trees, plants and leaves U+1FAB7 1FAB7" id="lotus" title="Lotus · U+1FAB7" aria-label="Copy Lotus"><span class="letter" aria-hidden="true">🪷</span><span class="name">Lotus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪻" data-search="🪻 Hyacinth flower spring  Trees, plants and leaves U+1FABB 1FABB" id="hyacinth" title="Hyacinth · U+1FABB" aria-label="Copy Hyacinth"><span class="letter" aria-hidden="true">🪻</span><span class="name">Hyacinth</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🍄" data-search="🍄 Mushroom fungus woodland  Trees, plants and leaves U+1F344 1F344" id="mushroom" title="Mushroom · U+1F344" aria-label="Copy Mushroom"><span class="letter" aria-hidden="true">🍄</span><span class="name">Mushroom</span></button>
                         </div>
-                    </div>
-                </div>
-    
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Flowers</h2>
+                        <div class="card-body travel-grid" id="flower-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌷" data-search="🌷 Tulip spring Tulip Flowers U+1F337 1F337" id="tulip" title="Tulip · U+1F337" aria-label="Copy Tulip"><span class="letter" aria-hidden="true">🌷</span><span class="name">Tulip</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌹" data-search="🌹 Rose love flower Rose Flowers U+1F339 1F339" id="rose" title="Rose · U+1F339" aria-label="Copy Rose"><span class="letter" aria-hidden="true">🌹</span><span class="name">Rose</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌻" data-search="🌻 Sunflower summer Sunflower Flowers U+1F33B 1F33B" id="sunflower" title="Sunflower · U+1F33B" aria-label="Copy Sunflower"><span class="letter" aria-hidden="true">🌻</span><span class="name">Sunflower</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌼" data-search="🌼 Blossom daisy flower Blossom Flowers U+1F33C 1F33C" id="blossom" title="Blossom · U+1F33C" aria-label="Copy Blossom"><span class="letter" aria-hidden="true">🌼</span><span class="name">Blossom</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💐" data-search="💐 Bouquet flowers Bouquet Flowers U+1F490 1F490" id="bouquet" title="Bouquet · U+1F490" aria-label="Copy Bouquet"><span class="letter" aria-hidden="true">💐</span><span class="name">Bouquet</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌸" data-search="🌸 Cherry blossom sakura Japan  Flowers U+1F338 1F338" id="cherry-blossom" title="Cherry blossom · U+1F338" aria-label="Copy Cherry blossom"><span class="letter" aria-hidden="true">🌸</span><span class="name">Cherry blossom</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌺" data-search="🌺 Hibiscus tropical flower  Flowers U+1F33A 1F33A" id="hibiscus" title="Hibiscus · U+1F33A" aria-label="Copy Hibiscus"><span class="letter" aria-hidden="true">🌺</span><span class="name">Hibiscus</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🥀" data-search="🥀 Wilted flower dead rose  Flowers U+1F940 1F940" id="wilted-flower" title="Wilted flower · U+1F940" aria-label="Copy Wilted flower"><span class="letter" aria-hidden="true">🥀</span><span class="name">Wilted flower</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💮" data-search="💮 White flower blossom  Flowers U+1F4AE 1F4AE" id="white-flower" title="White flower · U+1F4AE" aria-label="Copy White flower"><span class="letter" aria-hidden="true">💮</span><span class="name">White flower</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Buildings and urban destinations</h2>
+                        <div class="card-body travel-grid" id="landmark-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🏠" data-search="🏠 House home House Buildings and urban destinations U+1F3E0 1F3E0" id="house" title="House · U+1F3E0" aria-label="Copy House"><span class="letter" aria-hidden="true">🏠</span><span class="name">House</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏡" data-search="🏡 House with garden home yard House with Garden House with Garden Buildings and urban destinations U+1F3E1 1F3E1" id="house-with-garden" title="House with garden · U+1F3E1" aria-label="Copy House with garden"><span class="letter" aria-hidden="true">🏡</span><span class="name">House with garden</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏘️" data-search="🏘️ Houses housing complex neighbourhood neighborhood Housing Complex Buildings and urban destinations U+1F3D8 U+FE0F 1F3D8 FE0F" id="housing-complex" title="Houses · U+1F3D8 U+FE0F" aria-label="Copy Houses"><span class="letter" aria-hidden="true">🏘️</span><span class="name">Houses</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏚️" data-search="🏚️ Derelict house abandoned haunted Derelict House Buildings and urban destinations U+1F3DA U+FE0F 1F3DA FE0F" id="derelict-house" title="Derelict house · U+1F3DA U+FE0F" aria-label="Copy Derelict house"><span class="letter" aria-hidden="true">🏚️</span><span class="name">Derelict house</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛖" data-search="🛖 Hut cabin shelter  Buildings and urban destinations U+1F6D6 1F6D6" id="hut" title="Hut · U+1F6D6" aria-label="Copy Hut"><span class="letter" aria-hidden="true">🛖</span><span class="name">Hut</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏢" data-search="🏢 Office building business work Office Building Buildings and urban destinations U+1F3E2 1F3E2" id="office-building" title="Office building · U+1F3E2" aria-label="Copy Office building"><span class="letter" aria-hidden="true">🏢</span><span class="name">Office building</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏣" data-search="🏣 Japanese post office mail  Buildings and urban destinations U+1F3E3 1F3E3" id="japanese-post-office" title="Japanese post office · U+1F3E3" aria-label="Copy Japanese post office"><span class="letter" aria-hidden="true">🏣</span><span class="name">Japanese post office</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏤" data-search="🏤 Post office mail postal  Buildings and urban destinations U+1F3E4 1F3E4" id="post-office" title="Post office · U+1F3E4" aria-label="Copy Post office"><span class="letter" aria-hidden="true">🏤</span><span class="name">Post office</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏥" data-search="🏥 Hospital medical Hospital Buildings and urban destinations U+1F3E5 1F3E5" id="hospital" title="Hospital · U+1F3E5" aria-label="Copy Hospital"><span class="letter" aria-hidden="true">🏥</span><span class="name">Hospital</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏦" data-search="🏦 Bank finance Bank Buildings and urban destinations U+1F3E6 1F3E6" id="bank" title="Bank · U+1F3E6" aria-label="Copy Bank"><span class="letter" aria-hidden="true">🏦</span><span class="name">Bank</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏨" data-search="🏨 Hotel accommodation lodging  Buildings and urban destinations U+1F3E8 1F3E8" id="hotel" title="Hotel · U+1F3E8" aria-label="Copy Hotel"><span class="letter" aria-hidden="true">🏨</span><span class="name">Hotel</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏩" data-search="🏩 Love hotel accommodation  Buildings and urban destinations U+1F3E9 1F3E9" id="love-hotel" title="Love hotel · U+1F3E9" aria-label="Copy Love hotel"><span class="letter" aria-hidden="true">🏩</span><span class="name">Love hotel</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏪" data-search="🏪 Convenience store shop minimart Convenience Store Buildings and urban destinations U+1F3EA 1F3EA" id="convenience-store" title="Convenience store · U+1F3EA" aria-label="Copy Convenience store"><span class="letter" aria-hidden="true">🏪</span><span class="name">Convenience store</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏫" data-search="🏫 School education  Buildings and urban destinations U+1F3EB 1F3EB" id="school" title="School · U+1F3EB" aria-label="Copy School"><span class="letter" aria-hidden="true">🏫</span><span class="name">School</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏬" data-search="🏬 Department store shopping mall Department Store Buildings and urban destinations U+1F3EC 1F3EC" id="department-store" title="Department store · U+1F3EC" aria-label="Copy Department store"><span class="letter" aria-hidden="true">🏬</span><span class="name">Department store</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏭" data-search="🏭 Factory industry Factory Buildings and urban destinations U+1F3ED 1F3ED" id="factory" title="Factory · U+1F3ED" aria-label="Copy Factory"><span class="letter" aria-hidden="true">🏭</span><span class="name">Factory</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏗️" data-search="🏗️ Building construction crane building site Building Construction Buildings and urban destinations U+1F3D7 U+FE0F 1F3D7 FE0F" id="building-construction" title="Building construction · U+1F3D7 U+FE0F" aria-label="Copy Building construction"><span class="letter" aria-hidden="true">🏗️</span><span class="name">Building construction</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏛️" data-search="🏛️ Classical building museum courthouse architecture Classical Building Buildings and urban destinations U+1F3DB U+FE0F 1F3DB FE0F" id="classical-building" title="Classical building · U+1F3DB U+FE0F" aria-label="Copy Classical building"><span class="letter" aria-hidden="true">🏛️</span><span class="name">Classical building</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💒" data-search="💒 Wedding chapel wedding ceremony  Buildings and urban destinations U+1F492 1F492" id="wedding-chapel" title="Wedding chapel · U+1F492" aria-label="Copy Wedding chapel"><span class="letter" aria-hidden="true">💒</span><span class="name">Wedding chapel</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Landmarks and places of worship</h2>
+                        <div class="card-body travel-grid" id="heritage-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🗽" data-search="🗽 Statue of Liberty New York NYC Statue of Liberty Landmarks and places of worship U+1F5FD 1F5FD" id="statue-of-liberty" title="Statue of Liberty · U+1F5FD" aria-label="Copy Statue of Liberty"><span class="letter" aria-hidden="true">🗽</span><span class="name">Statue of Liberty</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🗼" data-search="🗼 Tokyo Tower Japan tower Tokyo Tower Landmarks and places of worship U+1F5FC 1F5FC" id="tokyo-tower" title="Tokyo Tower · U+1F5FC" aria-label="Copy Tokyo Tower"><span id="eiffel-tower" aria-hidden="true" style="position:absolute;top:0;left:0"></span><span class="letter" aria-hidden="true">🗼</span><span class="name">Tokyo Tower</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🗿" data-search="🗿 Moai statue Easter Island Rapa Nui Moai Statue Landmarks and places of worship U+1F5FF 1F5FF" id="moai-statue" title="Moai statue · U+1F5FF" aria-label="Copy Moai statue"><span class="letter" aria-hidden="true">🗿</span><span class="name">Moai statue</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏯" data-search="🏯 Japanese castle fortress Japan Japanese Castle Landmarks and places of worship U+1F3EF 1F3EF" id="japanese-castle" title="Japanese castle · U+1F3EF" aria-label="Copy Japanese castle"><span class="letter" aria-hidden="true">🏯</span><span class="name">Japanese castle</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏰" data-search="🏰 Castle palace medieval fortress Castle Landmarks and places of worship U+1F3F0 1F3F0" id="castle" title="Castle · U+1F3F0" aria-label="Copy Castle"><span class="letter" aria-hidden="true">🏰</span><span class="name">Castle</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛪" data-search="⛪ Church Christian chapel Church Landmarks and places of worship U+26EA 26EA" id="church" title="Church · U+26EA" aria-label="Copy Church"><span class="letter" aria-hidden="true">⛪</span><span class="name">Church</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕌" data-search="🕌 Mosque Islam masjid Mosque Landmarks and places of worship U+1F54C 1F54C" id="mosque" title="Mosque · U+1F54C" aria-label="Copy Mosque"><span class="letter" aria-hidden="true">🕌</span><span class="name">Mosque</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛕" data-search="🛕 Hindu temple mandir Hindu Temple Landmarks and places of worship U+1F6D5 1F6D5" id="hindu-temple" title="Hindu temple · U+1F6D5" aria-label="Copy Hindu temple"><span class="letter" aria-hidden="true">🛕</span><span class="name">Hindu temple</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕍" data-search="🕍 Synagogue Jewish worship Synagogue Landmarks and places of worship U+1F54D 1F54D" id="synagogue" title="Synagogue · U+1F54D" aria-label="Copy Synagogue"><span class="letter" aria-hidden="true">🕍</span><span class="name">Synagogue</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛩️" data-search="⛩️ Shinto shrine torii Japan Shinto Shrine Landmarks and places of worship U+26E9 U+FE0F 26E9 FE0F" id="shinto-shrine" title="Shinto shrine · U+26E9 U+FE0F" aria-label="Copy Shinto shrine"><span id="pagoda" aria-hidden="true" style="position:absolute;top:0;left:0"></span><span class="letter" aria-hidden="true">⛩️</span><span class="name">Shinto shrine</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕋" data-search="🕋 Kaaba Mecca Makkah pilgrimage Kaaba Landmarks and places of worship U+1F54B 1F54B" id="kaaba" title="Kaaba · U+1F54B" aria-label="Copy Kaaba"><span class="letter" aria-hidden="true">🕋</span><span class="name">Kaaba</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Attractions and cityscapes</h2>
+                        <div class="card-body travel-grid" id="attraction-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🏟️" data-search="🏟️ Stadium arena sports Stadium Attractions and cityscapes U+1F3DF U+FE0F 1F3DF FE0F" id="stadium" title="Stadium · U+1F3DF U+FE0F" aria-label="Copy Stadium"><span class="letter" aria-hidden="true">🏟️</span><span class="name">Stadium</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛲" data-search="⛲ Fountain park Fountain Attractions and cityscapes U+26F2 26F2" id="fountain" title="Fountain · U+26F2" aria-label="Copy Fountain"><span class="letter" aria-hidden="true">⛲</span><span class="name">Fountain</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎠" data-search="🎠 Carousel horse merry go round Carousel Attractions and cityscapes U+1F3A0 1F3A0" id="carousel" title="Carousel horse · U+1F3A0" aria-label="Copy Carousel horse"><span class="letter" aria-hidden="true">🎠</span><span class="name">Carousel horse</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛝" data-search="🛝 Playground slide play park  Attractions and cityscapes U+1F6DD 1F6DD" id="playground-slide" title="Playground slide · U+1F6DD" aria-label="Copy Playground slide"><span class="letter" aria-hidden="true">🛝</span><span class="name">Playground slide</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎡" data-search="🎡 Ferris wheel observation wheel fairground Ferris Wheel Attractions and cityscapes U+1F3A1 1F3A1" id="ferris-wheel" title="Ferris wheel · U+1F3A1" aria-label="Copy Ferris wheel"><span class="letter" aria-hidden="true">🎡</span><span class="name">Ferris wheel</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎢" data-search="🎢 Roller coaster theme park amusement Roller Coaster Attractions and cityscapes U+1F3A2 1F3A2" id="roller-coaster" title="Roller coaster · U+1F3A2" aria-label="Copy Roller coaster"><span class="letter" aria-hidden="true">🎢</span><span class="name">Roller coaster</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎪" data-search="🎪 Circus tent fair  Attractions and cityscapes U+1F3AA 1F3AA" id="circus-tent" title="Circus tent · U+1F3AA" aria-label="Copy Circus tent"><span class="letter" aria-hidden="true">🎪</span><span class="name">Circus tent</span></button>
+                            <button type="button" class="alphabet-key" data-travel="💈" data-search="💈 Barber pole hairdresser  Attractions and cityscapes U+1F488 1F488" id="barber-pole" title="Barber pole · U+1F488" aria-label="Copy Barber pole"><span class="letter" aria-hidden="true">💈</span><span class="name">Barber pole</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌁" data-search="🌁 Foggy mist fog bridge Foggy Bridge Attractions and cityscapes U+1F301 1F301" id="foggy-bridge" title="Foggy · U+1F301" aria-label="Copy Foggy"><span class="letter" aria-hidden="true">🌁</span><span class="name">Foggy</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌃" data-search="🌃 Night with stars city night skyline  Attractions and cityscapes U+1F303 1F303" id="night-with-stars" title="Night with stars · U+1F303" aria-label="Copy Night with stars"><span class="letter" aria-hidden="true">🌃</span><span class="name">Night with stars</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏙️" data-search="🏙️ Cityscape skyline urban  Attractions and cityscapes U+1F3D9 U+FE0F 1F3D9 FE0F" id="cityscape" title="Cityscape · U+1F3D9 U+FE0F" aria-label="Copy Cityscape"><span class="letter" aria-hidden="true">🏙️</span><span class="name">Cityscape</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌄" data-search="🌄 Sunrise over mountains dawn  Attractions and cityscapes U+1F304 1F304" id="sunrise-over-mountains" title="Sunrise over mountains · U+1F304" aria-label="Copy Sunrise over mountains"><span class="letter" aria-hidden="true">🌄</span><span class="name">Sunrise over mountains</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌅" data-search="🌅 Sunrise dawn morning  Attractions and cityscapes U+1F305 1F305" id="sunrise" title="Sunrise · U+1F305" aria-label="Copy Sunrise"><span class="letter" aria-hidden="true">🌅</span><span class="name">Sunrise</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌆" data-search="🌆 Cityscape at dusk twilight evening  Attractions and cityscapes U+1F306 1F306" id="cityscape-at-dusk" title="Cityscape at dusk · U+1F306" aria-label="Copy Cityscape at dusk"><span class="letter" aria-hidden="true">🌆</span><span class="name">Cityscape at dusk</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌇" data-search="🌇 Sunset evening sundown  Attractions and cityscapes U+1F307 1F307" id="sunset" title="Sunset · U+1F307" aria-label="Copy Sunset"><span class="letter" aria-hidden="true">🌇</span><span class="name">Sunset</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌉" data-search="🌉 Bridge at night bridge city Bridge at Night Attractions and cityscapes U+1F309 1F309" id="bridge-at-night" title="Bridge at night · U+1F309" aria-label="Copy Bridge at night"><span id="golden-gate-bridge" aria-hidden="true" style="position:absolute;top:0;left:0"></span><span class="letter" aria-hidden="true">🌉</span><span class="name">Bridge at night</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Travel essentials and accommodation</h2>
+                        <div class="card-body travel-grid" id="travel-essentials-container">
+                            <button type="button" class="alphabet-key" data-travel="🧳" data-search="🧳 Luggage suitcase baggage travel  Travel essentials and accommodation U+1F9F3 1F9F3" id="luggage" title="Luggage · U+1F9F3" aria-label="Copy Luggage"><span class="letter" aria-hidden="true">🧳</span><span class="name">Luggage</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛎️" data-search="🛎️ Reception bell bellhop hotel service  Travel essentials and accommodation U+1F6CE U+FE0F 1F6CE FE0F" id="reception-bell" title="Reception bell · U+1F6CE U+FE0F" aria-label="Copy Reception bell"><span class="letter" aria-hidden="true">🛎️</span><span class="name">Reception bell</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛏️" data-search="🛏️ Bed hotel bedroom  Travel essentials and accommodation U+1F6CF U+FE0F 1F6CF FE0F" id="bed" title="Bed · U+1F6CF U+FE0F" aria-label="Copy Bed"><span class="letter" aria-hidden="true">🛏️</span><span class="name">Bed</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🛌" data-search="🛌 Person in bed sleep accommodation  Travel essentials and accommodation U+1F6CC 1F6CC" id="person-in-bed" title="Person in bed · U+1F6CC" aria-label="Copy Person in bed"><span class="letter" aria-hidden="true">🛌</span><span class="name">Person in bed</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎒" data-search="🎒 Backpack rucksack bag  Travel essentials and accommodation U+1F392 1F392" id="backpack" title="Backpack · U+1F392" aria-label="Copy Backpack"><span class="letter" aria-hidden="true">🎒</span><span class="name">Backpack</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎫" data-search="🎫 Ticket travel admission  Travel essentials and accommodation U+1F3AB 1F3AB" id="ticket" title="Ticket · U+1F3AB" aria-label="Copy Ticket"><span class="letter" aria-hidden="true">🎫</span><span class="name">Ticket</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🎟️" data-search="🎟️ Admission tickets event entry  Travel essentials and accommodation U+1F39F U+FE0F 1F39F FE0F" id="admission-tickets" title="Admission tickets · U+1F39F U+FE0F" aria-label="Copy Admission tickets"><span class="letter" aria-hidden="true">🎟️</span><span class="name">Admission tickets</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪪" data-search="🪪 Identification card ID identity document  Travel essentials and accommodation U+1FAAA 1FAAA" id="identification-card" title="Identification card · U+1FAAA" aria-label="Copy Identification card"><span class="letter" aria-hidden="true">🪪</span><span class="name">Identification card</span></button>
+                            <button type="button" class="alphabet-key" data-travel="📷" data-search="📷 Camera photography sightseeing  Travel essentials and accommodation U+1F4F7 1F4F7" id="camera" title="Camera · U+1F4F7" aria-label="Copy Camera"><span class="letter" aria-hidden="true">📷</span><span class="name">Camera</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🔌" data-search="🔌 Electric plug adapter adaptor power  Travel essentials and accommodation U+1F50C 1F50C" id="electric-plug" title="Electric plug · U+1F50C" aria-label="Copy Electric plug"><span class="letter" aria-hidden="true">🔌</span><span class="name">Electric plug</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕶️" data-search="🕶️ Sunglasses holiday sun  Travel essentials and accommodation U+1F576 U+FE0F 1F576 FE0F" id="sunglasses" title="Sunglasses · U+1F576 U+FE0F" aria-label="Copy Sunglasses"><span class="letter" aria-hidden="true">🕶️</span><span class="name">Sunglasses</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🩴" data-search="🩴 Flip-flop jandal sandal thong beach  Travel essentials and accommodation U+1FA74 1FA74" id="flip-flop" title="Flip-flop · U+1FA74" aria-label="Copy Flip-flop"><span class="letter" aria-hidden="true">🩴</span><span class="name">Flip-flop</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🏷️" data-search="🏷️ Label luggage tag  Travel essentials and accommodation U+1F3F7 U+FE0F 1F3F7 FE0F" id="label" title="Label · U+1F3F7 U+FE0F" aria-label="Copy Label"><span class="letter" aria-hidden="true">🏷️</span><span class="name">Label</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Weather and outdoor conditions</h2>
+                        <div class="card-body travel-grid" id="in-nature-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌡️" data-search="🌡️ Thermometer temperature  Weather and outdoor conditions U+1F321 U+FE0F 1F321 FE0F" id="thermometer" title="Thermometer · U+1F321 U+FE0F" aria-label="Copy Thermometer"><span class="letter" aria-hidden="true">🌡️</span><span class="name">Thermometer</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☀️" data-search="☀️ Sun sunny clear weather  Weather and outdoor conditions U+2600 U+FE0F 2600 FE0F" id="sun" title="Sun · U+2600 U+FE0F" aria-label="Copy Sun"><span class="letter" aria-hidden="true">☀️</span><span class="name">Sun</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌞" data-search="🌞 Sun with face sunshine  Weather and outdoor conditions U+1F31E 1F31E" id="sun-with-face" title="Sun with face · U+1F31E" aria-label="Copy Sun with face"><span class="letter" aria-hidden="true">🌞</span><span class="name">Sun with face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☁️" data-search="☁️ Cloud cloudy overcast  Weather and outdoor conditions U+2601 U+FE0F 2601 FE0F" id="cloud" title="Cloud · U+2601 U+FE0F" aria-label="Copy Cloud"><span class="letter" aria-hidden="true">☁️</span><span class="name">Cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛅" data-search="⛅ Sun behind cloud partly cloudy  Weather and outdoor conditions U+26C5 26C5" id="sun-behind-cloud" title="Sun behind cloud · U+26C5" aria-label="Copy Sun behind cloud"><span class="letter" aria-hidden="true">⛅</span><span class="name">Sun behind cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛈️" data-search="⛈️ Thunderstorm cloud with lightning and rain  Weather and outdoor conditions U+26C8 U+FE0F 26C8 FE0F" id="thunderstorm" title="Thunderstorm · U+26C8 U+FE0F" aria-label="Copy Thunderstorm"><span class="letter" aria-hidden="true">⛈️</span><span class="name">Thunderstorm</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌤️" data-search="🌤️ Sun behind small cloud mostly sunny  Weather and outdoor conditions U+1F324 U+FE0F 1F324 FE0F" id="sun-behind-small-cloud" title="Sun behind small cloud · U+1F324 U+FE0F" aria-label="Copy Sun behind small cloud"><span class="letter" aria-hidden="true">🌤️</span><span class="name">Sun behind small cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌥️" data-search="🌥️ Sun behind large cloud mostly cloudy  Weather and outdoor conditions U+1F325 U+FE0F 1F325 FE0F" id="sun-behind-large-cloud" title="Sun behind large cloud · U+1F325 U+FE0F" aria-label="Copy Sun behind large cloud"><span class="letter" aria-hidden="true">🌥️</span><span class="name">Sun behind large cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌦️" data-search="🌦️ Sun behind rain cloud sun shower  Weather and outdoor conditions U+1F326 U+FE0F 1F326 FE0F" id="sun-behind-rain-cloud" title="Sun behind rain cloud · U+1F326 U+FE0F" aria-label="Copy Sun behind rain cloud"><span class="letter" aria-hidden="true">🌦️</span><span class="name">Sun behind rain cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌧️" data-search="🌧️ Rain cloud rainy showers  Weather and outdoor conditions U+1F327 U+FE0F 1F327 FE0F" id="rain-cloud" title="Rain cloud · U+1F327 U+FE0F" aria-label="Copy Rain cloud"><span class="letter" aria-hidden="true">🌧️</span><span class="name">Rain cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌨️" data-search="🌨️ Snow cloud snowing snowfall  Weather and outdoor conditions U+1F328 U+FE0F 1F328 FE0F" id="snow-cloud" title="Snow cloud · U+1F328 U+FE0F" aria-label="Copy Snow cloud"><span class="letter" aria-hidden="true">🌨️</span><span class="name">Snow cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌩️" data-search="🌩️ Lightning cloud thunder  Weather and outdoor conditions U+1F329 U+FE0F 1F329 FE0F" id="lightning-cloud" title="Lightning cloud · U+1F329 U+FE0F" aria-label="Copy Lightning cloud"><span class="letter" aria-hidden="true">🌩️</span><span class="name">Lightning cloud</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌪️" data-search="🌪️ Tornado twister Tornado Weather and outdoor conditions U+1F32A U+FE0F 1F32A FE0F" id="tornado" title="Tornado · U+1F32A U+FE0F" aria-label="Copy Tornado"><span class="letter" aria-hidden="true">🌪️</span><span class="name">Tornado</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌫️" data-search="🌫️ Fog mist  Weather and outdoor conditions U+1F32B U+FE0F 1F32B FE0F" id="fog" title="Fog · U+1F32B U+FE0F" aria-label="Copy Fog"><span class="letter" aria-hidden="true">🌫️</span><span class="name">Fog</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌬️" data-search="🌬️ Wind face windy gust  Weather and outdoor conditions U+1F32C U+FE0F 1F32C FE0F" id="wind-face" title="Wind face · U+1F32C U+FE0F" aria-label="Copy Wind face"><span class="letter" aria-hidden="true">🌬️</span><span class="name">Wind face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌀" data-search="🌀 Cyclone hurricane typhoon spiral Cyclone Weather and outdoor conditions U+1F300 1F300" id="cyclone" title="Cyclone · U+1F300" aria-label="Copy Cyclone"><span class="letter" aria-hidden="true">🌀</span><span class="name">Cyclone</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌈" data-search="🌈 Rainbow colour color Rainbow Weather and outdoor conditions U+1F308 1F308" id="rainbow" title="Rainbow · U+1F308" aria-label="Copy Rainbow"><span class="letter" aria-hidden="true">🌈</span><span class="name">Rainbow</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌂" data-search="🌂 Closed umbrella rain  Weather and outdoor conditions U+1F302 1F302" id="closed-umbrella" title="Closed umbrella · U+1F302" aria-label="Copy Closed umbrella"><span class="letter" aria-hidden="true">🌂</span><span class="name">Closed umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☂️" data-search="☂️ Umbrella rain parasol  Weather and outdoor conditions U+2602 U+FE0F 2602 FE0F" id="umbrella" title="Umbrella · U+2602 U+FE0F" aria-label="Copy Umbrella"><span class="letter" aria-hidden="true">☂️</span><span class="name">Umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☔" data-search="☔ Umbrella with rain drops rainy  Weather and outdoor conditions U+2614 2614" id="umbrella-with-rain-drops" title="Umbrella with rain drops · U+2614" aria-label="Copy Umbrella with rain drops"><span class="letter" aria-hidden="true">☔</span><span class="name">Umbrella with rain drops</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⚡" data-search="⚡ High voltage lightning thunderbolt  Weather and outdoor conditions U+26A1 26A1" id="high-voltage" title="High voltage · U+26A1" aria-label="Copy High voltage"><span class="letter" aria-hidden="true">⚡</span><span class="name">High voltage</span></button>
+                            <button type="button" class="alphabet-key" data-travel="❄️" data-search="❄️ Snowflake winter snow cold Snowflake Weather and outdoor conditions U+2744 U+FE0F 2744 FE0F" id="snowflake" title="Snowflake · U+2744 U+FE0F" aria-label="Copy Snowflake"><span class="letter" aria-hidden="true">❄️</span><span class="name">Snowflake</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☃️" data-search="☃️ Snowman snow falling  Weather and outdoor conditions U+2603 U+FE0F 2603 FE0F" id="snowman-2" title="Snowman · U+2603 U+FE0F" aria-label="Copy Snowman"><span class="letter" aria-hidden="true">☃️</span><span class="name">Snowman</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⛄" data-search="⛄ Snowman without snow winter snowman Snowman Weather and outdoor conditions U+26C4 26C4" id="snowman" title="Snowman without snow · U+26C4" aria-label="Copy Snowman without snow"><span class="letter" aria-hidden="true">⛄</span><span class="name">Snowman without snow</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🔥" data-search="🔥 Fire flame heat Fire Weather and outdoor conditions U+1F525 1F525" id="fire" title="Fire · U+1F525" aria-label="Copy Fire"><span class="letter" aria-hidden="true">🔥</span><span class="name">Fire</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Moon, stars and space</h2>
+                        <div class="card-body travel-grid" id="sky-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="🌑" data-search="🌑 New moon lunar phase New Moon Moon, stars and space U+1F311 1F311" id="new-moon" title="New moon · U+1F311" aria-label="Copy New moon"><span class="letter" aria-hidden="true">🌑</span><span class="name">New moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌒" data-search="🌒 Waxing crescent moon lunar phase  Moon, stars and space U+1F312 1F312" id="waxing-crescent-moon" title="Waxing crescent moon · U+1F312" aria-label="Copy Waxing crescent moon"><span class="letter" aria-hidden="true">🌒</span><span class="name">Waxing crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌓" data-search="🌓 First quarter moon lunar phase half moon  Moon, stars and space U+1F313 1F313" id="first-quarter-moon" title="First quarter moon · U+1F313" aria-label="Copy First quarter moon"><span class="letter" aria-hidden="true">🌓</span><span class="name">First quarter moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌔" data-search="🌔 Waxing gibbous moon lunar phase  Moon, stars and space U+1F314 1F314" id="waxing-gibbous-moon" title="Waxing gibbous moon · U+1F314" aria-label="Copy Waxing gibbous moon"><span class="letter" aria-hidden="true">🌔</span><span class="name">Waxing gibbous moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌕" data-search="🌕 Full moon lunar phase Full Moon Moon, stars and space U+1F315 1F315" id="full-moon" title="Full moon · U+1F315" aria-label="Copy Full moon"><span class="letter" aria-hidden="true">🌕</span><span class="name">Full moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌖" data-search="🌖 Waning gibbous moon lunar phase  Moon, stars and space U+1F316 1F316" id="waning-gibbous-moon" title="Waning gibbous moon · U+1F316" aria-label="Copy Waning gibbous moon"><span class="letter" aria-hidden="true">🌖</span><span class="name">Waning gibbous moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌗" data-search="🌗 Last quarter moon third quarter half moon  Moon, stars and space U+1F317 1F317" id="last-quarter-moon" title="Last quarter moon · U+1F317" aria-label="Copy Last quarter moon"><span class="letter" aria-hidden="true">🌗</span><span class="name">Last quarter moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌘" data-search="🌘 Waning crescent moon lunar phase  Moon, stars and space U+1F318 1F318" id="waning-crescent-moon" title="Waning crescent moon · U+1F318" aria-label="Copy Waning crescent moon"><span class="letter" aria-hidden="true">🌘</span><span class="name">Waning crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌙" data-search="🌙 Crescent moon night lunar Crescent Moon Moon, stars and space U+1F319 1F319" id="crescent-moon" title="Crescent moon · U+1F319" aria-label="Copy Crescent moon"><span class="letter" aria-hidden="true">🌙</span><span class="name">Crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌚" data-search="🌚 New moon face lunar  Moon, stars and space U+1F31A 1F31A" id="new-moon-face" title="New moon face · U+1F31A" aria-label="Copy New moon face"><span class="letter" aria-hidden="true">🌚</span><span class="name">New moon face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌛" data-search="🌛 First quarter moon face lunar  Moon, stars and space U+1F31B 1F31B" id="first-quarter-moon-face" title="First quarter moon face · U+1F31B" aria-label="Copy First quarter moon face"><span class="letter" aria-hidden="true">🌛</span><span class="name">First quarter moon face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌜" data-search="🌜 Last quarter moon face lunar  Moon, stars and space U+1F31C 1F31C" id="last-quarter-moon-face" title="Last quarter moon face · U+1F31C" aria-label="Copy Last quarter moon face"><span class="letter" aria-hidden="true">🌜</span><span class="name">Last quarter moon face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌝" data-search="🌝 Full moon face lunar  Moon, stars and space U+1F31D 1F31D" id="full-moon-face" title="Full moon face · U+1F31D" aria-label="Copy Full moon face"><span class="letter" aria-hidden="true">🌝</span><span class="name">Full moon face</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🪐" data-search="🪐 Ringed planet Saturn space  Moon, stars and space U+1FA90 1FA90" id="ringed-planet" title="Ringed planet · U+1FA90" aria-label="Copy Ringed planet"><span class="letter" aria-hidden="true">🪐</span><span class="name">Ringed planet</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⭐" data-search="⭐ Star astronomy  Moon, stars and space U+2B50 2B50" id="star" title="Star · U+2B50" aria-label="Copy Star"><span class="letter" aria-hidden="true">⭐</span><span class="name">Star</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌟" data-search="🌟 Glowing star astronomy  Moon, stars and space U+1F31F 1F31F" id="glowing-star" title="Glowing star · U+1F31F" aria-label="Copy Glowing star"><span class="letter" aria-hidden="true">🌟</span><span class="name">Glowing star</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌠" data-search="🌠 Shooting star meteor  Moon, stars and space U+1F320 1F320" id="shooting-star" title="Shooting star · U+1F320" aria-label="Copy Shooting star"><span class="letter" aria-hidden="true">🌠</span><span class="name">Shooting star</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🌌" data-search="🌌 Milky Way galaxy night sky  Moon, stars and space U+1F30C 1F30C" id="milky-way" title="Milky Way · U+1F30C" aria-label="Copy Milky Way"><span class="letter" aria-hidden="true">🌌</span><span class="name">Milky Way</span></button>
+                            <button type="button" class="alphabet-key" data-travel="☄️" data-search="☄️ Comet astronomy space  Moon, stars and space U+2604 U+FE0F 2604 FE0F" id="comet" title="Comet · U+2604 U+FE0F" aria-label="Copy Comet"><span class="letter" aria-hidden="true">☄️</span><span class="name">Comet</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-travel-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Clocks and travel time</h2>
+                        <div class="card-body travel-grid" id="time-emojis-container">
+                            <button type="button" class="alphabet-key" data-travel="⌛" data-search="⌛ Hourglass sand timer done  Clocks and travel time U+231B 231B" id="hourglass" title="Hourglass · U+231B" aria-label="Copy Hourglass"><span class="letter" aria-hidden="true">⌛</span><span class="name">Hourglass</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⏳" data-search="⏳ Hourglass flowing sand timer not done  Clocks and travel time U+23F3 23F3" id="hourglass-flowing" title="Hourglass flowing · U+23F3" aria-label="Copy Hourglass flowing"><span class="letter" aria-hidden="true">⏳</span><span class="name">Hourglass flowing</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⌚" data-search="⌚ Watch wristwatch  Clocks and travel time U+231A 231A" id="watch" title="Watch · U+231A" aria-label="Copy Watch"><span class="letter" aria-hidden="true">⌚</span><span class="name">Watch</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⏰" data-search="⏰ Alarm clock wake up  Clocks and travel time U+23F0 23F0" id="alarm-clock" title="Alarm clock · U+23F0" aria-label="Copy Alarm clock"><span class="letter" aria-hidden="true">⏰</span><span class="name">Alarm clock</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⏱️" data-search="⏱️ Stopwatch timer  Clocks and travel time U+23F1 U+FE0F 23F1 FE0F" id="stopwatch" title="Stopwatch · U+23F1 U+FE0F" aria-label="Copy Stopwatch"><span class="letter" aria-hidden="true">⏱️</span><span class="name">Stopwatch</span></button>
+                            <button type="button" class="alphabet-key" data-travel="⏲️" data-search="⏲️ Timer clock countdown  Clocks and travel time U+23F2 U+FE0F 23F2 FE0F" id="timer-clock" title="Timer clock · U+23F2 U+FE0F" aria-label="Copy Timer clock"><span class="letter" aria-hidden="true">⏲️</span><span class="name">Timer clock</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕰️" data-search="🕰️ Mantelpiece clock mantel clock  Clocks and travel time U+1F570 U+FE0F 1F570 FE0F" id="mantelpiece-clock" title="Mantelpiece clock · U+1F570 U+FE0F" aria-label="Copy Mantelpiece clock"><span class="letter" aria-hidden="true">🕰️</span><span class="name">Mantelpiece clock</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕐" data-search="🕐 1:00 clock time 1 oclock o’clock  Clocks and travel time U+1F550 1F550" id="1-00" title="1:00 · U+1F550" aria-label="Copy 1:00"><span class="letter" aria-hidden="true">🕐</span><span class="name">1:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕜" data-search="🕜 1:30 clock time 1 half past  Clocks and travel time U+1F55C 1F55C" id="1-30" title="1:30 · U+1F55C" aria-label="Copy 1:30"><span class="letter" aria-hidden="true">🕜</span><span class="name">1:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕑" data-search="🕑 2:00 clock time 2 oclock o’clock  Clocks and travel time U+1F551 1F551" id="2-00" title="2:00 · U+1F551" aria-label="Copy 2:00"><span class="letter" aria-hidden="true">🕑</span><span class="name">2:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕝" data-search="🕝 2:30 clock time 2 half past  Clocks and travel time U+1F55D 1F55D" id="2-30" title="2:30 · U+1F55D" aria-label="Copy 2:30"><span class="letter" aria-hidden="true">🕝</span><span class="name">2:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕒" data-search="🕒 3:00 clock time 3 oclock o’clock  Clocks and travel time U+1F552 1F552" id="3-00" title="3:00 · U+1F552" aria-label="Copy 3:00"><span class="letter" aria-hidden="true">🕒</span><span class="name">3:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕞" data-search="🕞 3:30 clock time 3 half past  Clocks and travel time U+1F55E 1F55E" id="3-30" title="3:30 · U+1F55E" aria-label="Copy 3:30"><span class="letter" aria-hidden="true">🕞</span><span class="name">3:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕓" data-search="🕓 4:00 clock time 4 oclock o’clock  Clocks and travel time U+1F553 1F553" id="4-00" title="4:00 · U+1F553" aria-label="Copy 4:00"><span class="letter" aria-hidden="true">🕓</span><span class="name">4:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕟" data-search="🕟 4:30 clock time 4 half past  Clocks and travel time U+1F55F 1F55F" id="4-30" title="4:30 · U+1F55F" aria-label="Copy 4:30"><span class="letter" aria-hidden="true">🕟</span><span class="name">4:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕔" data-search="🕔 5:00 clock time 5 oclock o’clock  Clocks and travel time U+1F554 1F554" id="5-00" title="5:00 · U+1F554" aria-label="Copy 5:00"><span class="letter" aria-hidden="true">🕔</span><span class="name">5:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕠" data-search="🕠 5:30 clock time 5 half past  Clocks and travel time U+1F560 1F560" id="5-30" title="5:30 · U+1F560" aria-label="Copy 5:30"><span class="letter" aria-hidden="true">🕠</span><span class="name">5:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕕" data-search="🕕 6:00 clock time 6 oclock o’clock  Clocks and travel time U+1F555 1F555" id="6-00" title="6:00 · U+1F555" aria-label="Copy 6:00"><span class="letter" aria-hidden="true">🕕</span><span class="name">6:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕡" data-search="🕡 6:30 clock time 6 half past  Clocks and travel time U+1F561 1F561" id="6-30" title="6:30 · U+1F561" aria-label="Copy 6:30"><span class="letter" aria-hidden="true">🕡</span><span class="name">6:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕖" data-search="🕖 7:00 clock time 7 oclock o’clock  Clocks and travel time U+1F556 1F556" id="7-00" title="7:00 · U+1F556" aria-label="Copy 7:00"><span class="letter" aria-hidden="true">🕖</span><span class="name">7:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕢" data-search="🕢 7:30 clock time 7 half past  Clocks and travel time U+1F562 1F562" id="7-30" title="7:30 · U+1F562" aria-label="Copy 7:30"><span class="letter" aria-hidden="true">🕢</span><span class="name">7:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕗" data-search="🕗 8:00 clock time 8 oclock o’clock  Clocks and travel time U+1F557 1F557" id="8-00" title="8:00 · U+1F557" aria-label="Copy 8:00"><span class="letter" aria-hidden="true">🕗</span><span class="name">8:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕣" data-search="🕣 8:30 clock time 8 half past  Clocks and travel time U+1F563 1F563" id="8-30" title="8:30 · U+1F563" aria-label="Copy 8:30"><span class="letter" aria-hidden="true">🕣</span><span class="name">8:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕘" data-search="🕘 9:00 clock time 9 oclock o’clock  Clocks and travel time U+1F558 1F558" id="9-00" title="9:00 · U+1F558" aria-label="Copy 9:00"><span class="letter" aria-hidden="true">🕘</span><span class="name">9:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕤" data-search="🕤 9:30 clock time 9 half past  Clocks and travel time U+1F564 1F564" id="9-30" title="9:30 · U+1F564" aria-label="Copy 9:30"><span class="letter" aria-hidden="true">🕤</span><span class="name">9:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕙" data-search="🕙 10:00 clock time 10 oclock o’clock  Clocks and travel time U+1F559 1F559" id="10-00" title="10:00 · U+1F559" aria-label="Copy 10:00"><span class="letter" aria-hidden="true">🕙</span><span class="name">10:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕥" data-search="🕥 10:30 clock time 10 half past  Clocks and travel time U+1F565 1F565" id="10-30" title="10:30 · U+1F565" aria-label="Copy 10:30"><span class="letter" aria-hidden="true">🕥</span><span class="name">10:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕚" data-search="🕚 11:00 clock time 11 oclock o’clock  Clocks and travel time U+1F55A 1F55A" id="11-00" title="11:00 · U+1F55A" aria-label="Copy 11:00"><span class="letter" aria-hidden="true">🕚</span><span class="name">11:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕦" data-search="🕦 11:30 clock time 11 half past  Clocks and travel time U+1F566 1F566" id="11-30" title="11:30 · U+1F566" aria-label="Copy 11:30"><span class="letter" aria-hidden="true">🕦</span><span class="name">11:30</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕛" data-search="🕛 12:00 clock time 12 oclock o’clock  Clocks and travel time U+1F55B 1F55B" id="12-00" title="12:00 · U+1F55B" aria-label="Copy 12:00"><span class="letter" aria-hidden="true">🕛</span><span class="name">12:00</span></button>
+                            <button type="button" class="alphabet-key" data-travel="🕧" data-search="🕧 12:30 clock time 12 half past  Clocks and travel time U+1F567 1F567" id="12-30" title="12:30 · U+1F567" aria-label="Copy 12:30"><span class="letter" aria-hidden="true">🕧</span><span class="name">12:30</span></button>
+                        </div>
+                    </section>
+                </div></div>
                 <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card instruction-card text-center p-4">
                             <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
+                                <h2 class="card-title h5">How to Use</h2>
                                 <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
                                     paste it into your social media posts, comments, or any other platform. It's that
                                     simple!</p>
-                                <small>Note: Some emojis may render differently depending on your device and platform. This
-                                    behavior is outside of this tool's control.</small>
+                                <p class="card-text">Search by name, common terms (such as aeroplane, subway, petrol or holiday), an emoji or its Unicode code point. Hover over a tile to see the Unicode sequence.</p>
+                                <p class="card-text">Explore related <a href="/symbols_pages/emoji_activities.html">activity emojis</a>, <a href="/symbols_pages/emoji_objects.html">object emojis</a> and <a href="/symbols_pages/emoji_foods.html">food emojis</a>.</p><p class="card-text">The tower emoji 🗼 represents Tokyo Tower, not the Eiffel Tower. Unicode does not assign a specific landmark to the bridge emoji 🌉.</p>
+                                <small>Emoji appearance varies by device and font. This collection uses established emojis from Emoji 15.1 and earlier.</small>
                             </div>
                         </div>
                     </div>
@@ -220,12 +513,12 @@
     </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_travel_and_places.js" defer></script>
+    <script src="/scripts/symbols/emoji_travel_and_places.js" defer></script>
 </body>
 </html>

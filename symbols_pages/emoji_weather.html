@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Weather">
-    <meta property="og:description" content="Find weather and atmospheric emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Weather and Sky Emojis | Pangram World">
+    <meta property="og:description" content="Copy 79 weather and sky emojis, including sunshine, rain, storms, snow, moon phases and stars. Search by name, emoji or Unicode code point.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_weather.html">
-    <title>Pangram World - Emoji Weather</title>
+    <title>Weather and Sky Emojis | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,16 +35,29 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_weather.html">
-    <meta name="description" content="Find weather and atmospheric emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 79 weather and sky emojis, including sunshine, rain, storms, snow, moon phases and stars. Search by name, emoji or Unicode code point.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Weather">
-    <meta name="twitter:description" content="Find weather and atmospheric emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Weather and Sky Emojis | Pangram World">
+    <meta name="twitter:description" content="Copy 79 weather and sky emojis, including sunshine, rain, storms, snow, moon phases and stars. Search by name, emoji or Unicode code point.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #weather-page .weather-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #weather-page .weather-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #weather-page .weather-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #weather-page .weather-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #weather-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #weather-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #weather-page .weather-grid .weather-copied { background:#d1e7dd; border-color:#146c43; }
+        #weather-page [hidden] { display:none !important; }
+        #weather-page #weather-status { overflow-wrap:anywhere; }
+        #weather-page .weather-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #weather-page .weather-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #weather-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
+    <main id="weather-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -53,39 +66,164 @@
                 <div class="row mb-5">
                     <div class="col-md-12">
                         <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Emoji Weather Copy Tool ☀️🌧️❄️</h1>
-                            <p class="lead text-light">Easily copy weather symbols for use on social media
-                                or
-                                other platforms.</p>
+                            <h1 class="display-4 text-white">Weather Emoji Copy Tool ☀️🌧️❄️</h1>
+                            <p class="lead text-light">Find and copy weather, atmospheric conditions, seasons, moon phases and night sky emojis.
+                            </p>
                         </div>
                     </div>
                 </div>
-                
-                    <!-- Emoji Weather Symbols Card -->
-                    <div class="row mb-4">
-                        <div class="col-md-12">
-                            <div class="card alphabet-card">
-                                <div class="card-header text-center">
-                                    Emoji Weather
-                                </div>
-                                <div class="card-body text-center" id="weather-emojis-container">
-                                    <!-- Keys will be injected here by JavaScript -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
     
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card weather-search-card p-3 p-md-4">
+                        <label class="form-label" for="weather-search">Find a weather or sky emoji</label>
+                        <div class="input-group"><input class="form-control" id="weather-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="weather-clear" aria-label="Clear search">Clear</button></div>
+                        <p class="small mt-3 mb-1" id="weather-count" aria-live="polite">79 emojis</p>
+                        <p class="small mb-1" id="weather-status" role="status">Select any emoji to copy it.</p>
+                        <div id="weather-manual" hidden class="mt-2"><label for="weather-manual-value" class="form-label">Manual copy</label><input id="weather-manual-value" class="form-control" readonly></div>
+                        <p id="weather-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another search term.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis below manually.</p></noscript>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Sunshine and cloud cover</h2>
+                        <div class="card-body weather-grid" id="weather-emojis-container">
+                            <button type="button" class="alphabet-key" data-weather="☀️" data-search="☀️ Sun sunny clear sky sunshine daylight fair weather Sun U+2600 U+FE0F 2600 FE0F" id="sun" title="Sun · U+2600 U+FE0F" aria-label="Copy Sun"><span class="letter" aria-hidden="true">☀️</span><span class="name">Sun</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌞" data-search="🌞 Sun with face smiling sun sunshine Smiling Sun with Face U+1F31E 1F31E" id="smiling-sun" title="Sun with face · U+1F31E" aria-label="Copy Sun with face"><span class="letter" aria-hidden="true">🌞</span><span class="name">Sun with face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌤️" data-search="🌤️ Sun behind small cloud mostly sunny partly cloudy Sun Behind Small Cloud U+1F324 U+FE0F 1F324 FE0F" id="sun-small-cloud" title="Sun behind small cloud · U+1F324 U+FE0F" aria-label="Copy Sun behind small cloud"><span class="letter" aria-hidden="true">🌤️</span><span class="name">Sun behind small cloud</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⛅" data-search="⛅ Sun behind cloud partly cloudy sunny intervals  U+26C5 26C5" id="sun-behind-cloud" title="Sun behind cloud · U+26C5" aria-label="Copy Sun behind cloud"><span class="letter" aria-hidden="true">⛅</span><span class="name">Sun behind cloud</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌥️" data-search="🌥️ Sun behind large cloud mostly cloudy broken clouds Sun Behind Large Cloud U+1F325 U+FE0F 1F325 FE0F" id="sun-large-cloud" title="Sun behind large cloud · U+1F325 U+FE0F" aria-label="Copy Sun behind large cloud"><span class="letter" aria-hidden="true">🌥️</span><span class="name">Sun behind large cloud</span></button>
+                            <button type="button" class="alphabet-key" data-weather="☁️" data-search="☁️ Cloud overcast cloudy sky Cloud U+2601 U+FE0F 2601 FE0F" id="cloud" title="Cloud · U+2601 U+FE0F" aria-label="Copy Cloud"><span class="letter" aria-hidden="true">☁️</span><span class="name">Cloud</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌅" data-search="🌅 Sunrise dawn morning daybreak  U+1F305 1F305" id="sunrise" title="Sunrise · U+1F305" aria-label="Copy Sunrise"><span class="letter" aria-hidden="true">🌅</span><span class="name">Sunrise</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌄" data-search="🌄 Sunrise over mountains dawn morning  U+1F304 1F304" id="sunrise-over-mountains" title="Sunrise over mountains · U+1F304" aria-label="Copy Sunrise over mountains"><span class="letter" aria-hidden="true">🌄</span><span class="name">Sunrise over mountains</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌇" data-search="🌇 Sunset dusk evening sundown  U+1F307 1F307" id="sunset" title="Sunset · U+1F307" aria-label="Copy Sunset"><span class="letter" aria-hidden="true">🌇</span><span class="name">Sunset</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌆" data-search="🌆 Cityscape at dusk twilight evening sunset  U+1F306 1F306" id="cityscape-at-dusk" title="Cityscape at dusk · U+1F306" aria-label="Copy Cityscape at dusk"><span class="letter" aria-hidden="true">🌆</span><span class="name">Cityscape at dusk</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Rain, storms and wind</h2>
+                        <div class="card-body weather-grid" id="weather-category-2">
+                            <button type="button" class="alphabet-key" data-weather="🌦️" data-search="🌦️ Sun behind rain cloud sun showers scattered rain showers Sun Behind Rain Cloud U+1F326 U+FE0F 1F326 FE0F" id="sun-rain-cloud" title="Sun behind rain cloud · U+1F326 U+FE0F" aria-label="Copy Sun behind rain cloud"><span class="letter" aria-hidden="true">🌦️</span><span class="name">Sun behind rain cloud</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌧️" data-search="🌧️ Cloud with rain rainfall drizzle precipitation wet weather Cloud with Rain U+1F327 U+FE0F 1F327 FE0F" id="cloud-rain" title="Cloud with rain · U+1F327 U+FE0F" aria-label="Copy Cloud with rain"><span class="letter" aria-hidden="true">🌧️</span><span class="name">Cloud with rain</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⛈️" data-search="⛈️ Cloud with lightning and rain thunderstorm storm thunder heavy rain Cloud with Lightning and Rain U+26C8 U+FE0F 26C8 FE0F" id="cloud-lightning-rain" title="Cloud with lightning and rain · U+26C8 U+FE0F" aria-label="Copy Cloud with lightning and rain"><span class="letter" aria-hidden="true">⛈️</span><span class="name">Cloud with lightning and rain</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌩️" data-search="🌩️ Cloud with lightning lightning thunder storm Cloud with Lightning U+1F329 U+FE0F 1F329 FE0F" id="cloud-lightning" title="Cloud with lightning · U+1F329 U+FE0F" aria-label="Copy Cloud with lightning"><span class="letter" aria-hidden="true">🌩️</span><span class="name">Cloud with lightning</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⚡" data-search="⚡ High voltage lightning bolt thunder electricity  U+26A1 26A1" id="high-voltage" title="High voltage · U+26A1" aria-label="Copy High voltage"><span class="letter" aria-hidden="true">⚡</span><span class="name">High voltage</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌪️" data-search="🌪️ Tornado twister funnel cloud severe storm Tornado U+1F32A U+FE0F 1F32A FE0F" id="tornado" title="Tornado · U+1F32A U+FE0F" aria-label="Copy Tornado"><span class="letter" aria-hidden="true">🌪️</span><span class="name">Tornado</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌀" data-search="🌀 Cyclone hurricane typhoon tropical storm spiral  U+1F300 1F300" id="cyclone" title="Cyclone · U+1F300" aria-label="Copy Cyclone"><span class="letter" aria-hidden="true">🌀</span><span class="name">Cyclone</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌬️" data-search="🌬️ Wind face wind gust blowing breeze Wind Face U+1F32C U+FE0F 1F32C FE0F" id="wind-face" title="Wind face · U+1F32C U+FE0F" aria-label="Copy Wind face"><span class="letter" aria-hidden="true">🌬️</span><span class="name">Wind face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="💨" data-search="💨 Dashing away windy gust breeze wind speed Windy U+1F4A8 1F4A8" id="windy" title="Dashing away · U+1F4A8" aria-label="Copy Dashing away"><span class="letter" aria-hidden="true">💨</span><span class="name">Dashing away</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌫️" data-search="🌫️ Fog mist haze low visibility Fog U+1F32B U+FE0F 1F32B FE0F" id="fog" title="Fog · U+1F32B U+FE0F" aria-label="Copy Fog"><span class="letter" aria-hidden="true">🌫️</span><span class="name">Fog</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌈" data-search="🌈 Rainbow spectrum optics rain sunshine Rainbow U+1F308 1F308" id="rainbow" title="Rainbow · U+1F308" aria-label="Copy Rainbow"><span class="letter" aria-hidden="true">🌈</span><span class="name">Rainbow</span></button>
+                            <button type="button" class="alphabet-key" data-weather="💧" data-search="💧 Droplet water raindrop rain humidity  U+1F4A7 1F4A7" id="droplet" title="Droplet · U+1F4A7" aria-label="Copy Droplet"><span class="letter" aria-hidden="true">💧</span><span class="name">Droplet</span></button>
+                            <button type="button" class="alphabet-key" data-weather="💦" data-search="💦 Sweat droplets splash water droplets  U+1F4A6 1F4A6" id="sweat-droplets" title="Sweat droplets · U+1F4A6" aria-label="Copy Sweat droplets"><span class="letter" aria-hidden="true">💦</span><span class="name">Sweat droplets</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌊" data-search="🌊 Water wave surf swell ocean sea coastal weather Water Wave U+1F30A 1F30A" id="water-wave" title="Water wave · U+1F30A" aria-label="Copy Water wave"><span class="letter" aria-hidden="true">🌊</span><span class="name">Water wave</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Snow, ice and temperature</h2>
+                        <div class="card-body weather-grid" id="weather-category-3">
+                            <button type="button" class="alphabet-key" data-weather="🌨️" data-search="🌨️ Cloud with snow snowfall snow showers blizzard precipitation Cloud with Snow U+1F328 U+FE0F 1F328 FE0F" id="cloud-snow" title="Cloud with snow · U+1F328 U+FE0F" aria-label="Copy Cloud with snow"><span class="letter" aria-hidden="true">🌨️</span><span class="name">Cloud with snow</span></button>
+                            <button type="button" class="alphabet-key" data-weather="❄️" data-search="❄️ Snowflake snow frost winter ice freezing Snowflake U+2744 U+FE0F 2744 FE0F" id="snowflake" title="Snowflake · U+2744 U+FE0F" aria-label="Copy Snowflake"><span class="letter" aria-hidden="true">❄️</span><span class="name">Snowflake</span></button>
+                            <button type="button" class="alphabet-key" data-weather="☃️" data-search="☃️ Snowman snow winter Snowman U+2603 U+FE0F 2603 FE0F" id="snowman" title="Snowman · U+2603 U+FE0F" aria-label="Copy Snowman"><span class="letter" aria-hidden="true">☃️</span><span class="name">Snowman</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⛄" data-search="⛄ Snowman without snow snow winter Snowman without Snow U+26C4 26C4" id="snowman-no-snow" title="Snowman without snow · U+26C4" aria-label="Copy Snowman without snow"><span class="letter" aria-hidden="true">⛄</span><span class="name">Snowman without snow</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🧊" data-search="🧊 Ice ice cube freeze freezing cold Ice Cube U+1F9CA 1F9CA" id="ice-cube" title="Ice · U+1F9CA" aria-label="Copy Ice"><span class="letter" aria-hidden="true">🧊</span><span class="name">Ice</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🥶" data-search="🥶 Cold face freezing cold chilly frost hypothermia  U+1F976 1F976" id="cold-face" title="Cold face · U+1F976" aria-label="Copy Cold face"><span class="letter" aria-hidden="true">🥶</span><span class="name">Cold face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🥵" data-search="🥵 Hot face heat heatwave hot overheating  U+1F975 1F975" id="hot-face" title="Hot face · U+1F975" aria-label="Copy Hot face"><span class="letter" aria-hidden="true">🥵</span><span class="name">Hot face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌡️" data-search="🌡️ Thermometer temperature degrees Celsius heat cold  U+1F321 U+FE0F 1F321 FE0F" id="thermometer" title="Thermometer · U+1F321 U+FE0F" aria-label="Copy Thermometer"><span class="letter" aria-hidden="true">🌡️</span><span class="name">Thermometer</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🔥" data-search="🔥 Fire flame heat wildfire hot  U+1F525 1F525" id="fire" title="Fire · U+1F525" aria-label="Copy Fire"><span class="letter" aria-hidden="true">🔥</span><span class="name">Fire</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🏔️" data-search="🏔️ Snow-capped mountain alpine snow ice winter  U+1F3D4 U+FE0F 1F3D4 FE0F" id="snow-capped-mountain" title="Snow-capped mountain · U+1F3D4 U+FE0F" aria-label="Copy Snow-capped mountain"><span class="letter" aria-hidden="true">🏔️</span><span class="name">Snow-capped mountain</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Umbrellas and weather protection</h2>
+                        <div class="card-body weather-grid" id="weather-category-4">
+                            <button type="button" class="alphabet-key" data-weather="🌂" data-search="🌂 Closed umbrella rain protection brolly  U+1F302 1F302" id="closed-umbrella" title="Closed umbrella · U+1F302" aria-label="Copy Closed umbrella"><span class="letter" aria-hidden="true">🌂</span><span class="name">Closed umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-weather="☂️" data-search="☂️ Umbrella brolly rain shelter Umbrella U+2602 U+FE0F 2602 FE0F" id="umbrella" title="Umbrella · U+2602 U+FE0F" aria-label="Copy Umbrella"><span class="letter" aria-hidden="true">☂️</span><span class="name">Umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-weather="☔" data-search="☔ Umbrella with rain drops rain rainy wet brolly Umbrella with Rain Drops U+2614 2614" id="umbrella-rain" title="Umbrella with rain drops · U+2614" aria-label="Copy Umbrella with rain drops"><span class="letter" aria-hidden="true">☔</span><span class="name">Umbrella with rain drops</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⛱️" data-search="⛱️ Umbrella on ground beach parasol sun shade  U+26F1 U+FE0F 26F1 FE0F" id="umbrella-on-ground" title="Umbrella on ground · U+26F1 U+FE0F" aria-label="Copy Umbrella on ground"><span class="letter" aria-hidden="true">⛱️</span><span class="name">Umbrella on ground</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🏖️" data-search="🏖️ Beach with umbrella sun holiday shade  U+1F3D6 U+FE0F 1F3D6 FE0F" id="beach-with-umbrella" title="Beach with umbrella · U+1F3D6 U+FE0F" aria-label="Copy Beach with umbrella"><span class="letter" aria-hidden="true">🏖️</span><span class="name">Beach with umbrella</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🕶️" data-search="🕶️ Sunglasses sun glare shades UV protection  U+1F576 U+FE0F 1F576 FE0F" id="sunglasses" title="Sunglasses · U+1F576 U+FE0F" aria-label="Copy Sunglasses"><span class="letter" aria-hidden="true">🕶️</span><span class="name">Sunglasses</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🧥" data-search="🧥 Coat winter jacket cold weather  U+1F9E5 1F9E5" id="coat" title="Coat · U+1F9E5" aria-label="Copy Coat"><span class="letter" aria-hidden="true">🧥</span><span class="name">Coat</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🧣" data-search="🧣 Scarf winter cold  U+1F9E3 1F9E3" id="scarf" title="Scarf · U+1F9E3" aria-label="Copy Scarf"><span class="letter" aria-hidden="true">🧣</span><span class="name">Scarf</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🧤" data-search="🧤 Gloves winter cold  U+1F9E4 1F9E4" id="gloves" title="Gloves · U+1F9E4" aria-label="Copy Gloves"><span class="letter" aria-hidden="true">🧤</span><span class="name">Gloves</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🧴" data-search="🧴 Lotion bottle sunscreen sunblock sun protection  U+1F9F4 1F9F4" id="lotion-bottle" title="Lotion bottle · U+1F9F4" aria-label="Copy Lotion bottle"><span class="letter" aria-hidden="true">🧴</span><span class="name">Lotion bottle</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Moon phases and moon faces</h2>
+                        <div class="card-body weather-grid" id="weather-category-5">
+                            <button type="button" class="alphabet-key" data-weather="🌑" data-search="🌑 New moon lunar phase dark moon  U+1F311 1F311" id="new-moon" title="New moon · U+1F311" aria-label="Copy New moon"><span class="letter" aria-hidden="true">🌑</span><span class="name">New moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌒" data-search="🌒 Waxing crescent moon lunar phase growing crescent  U+1F312 1F312" id="waxing-crescent-moon" title="Waxing crescent moon · U+1F312" aria-label="Copy Waxing crescent moon"><span class="letter" aria-hidden="true">🌒</span><span class="name">Waxing crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌓" data-search="🌓 First quarter moon lunar phase half moon waxing  U+1F313 1F313" id="first-quarter-moon" title="First quarter moon · U+1F313" aria-label="Copy First quarter moon"><span class="letter" aria-hidden="true">🌓</span><span class="name">First quarter moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌔" data-search="🌔 Waxing gibbous moon lunar phase growing moon  U+1F314 1F314" id="waxing-gibbous-moon" title="Waxing gibbous moon · U+1F314" aria-label="Copy Waxing gibbous moon"><span class="letter" aria-hidden="true">🌔</span><span class="name">Waxing gibbous moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌕" data-search="🌕 Full moon lunar phase full moon  U+1F315 1F315" id="full-moon" title="Full moon · U+1F315" aria-label="Copy Full moon"><span class="letter" aria-hidden="true">🌕</span><span class="name">Full moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌖" data-search="🌖 Waning gibbous moon lunar phase shrinking moon  U+1F316 1F316" id="waning-gibbous-moon" title="Waning gibbous moon · U+1F316" aria-label="Copy Waning gibbous moon"><span class="letter" aria-hidden="true">🌖</span><span class="name">Waning gibbous moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌗" data-search="🌗 Last quarter moon third quarter half moon waning lunar phase  U+1F317 1F317" id="last-quarter-moon" title="Last quarter moon · U+1F317" aria-label="Copy Last quarter moon"><span class="letter" aria-hidden="true">🌗</span><span class="name">Last quarter moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌘" data-search="🌘 Waning crescent moon lunar phase shrinking crescent  U+1F318 1F318" id="waning-crescent-moon" title="Waning crescent moon · U+1F318" aria-label="Copy Waning crescent moon"><span class="letter" aria-hidden="true">🌘</span><span class="name">Waning crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌙" data-search="🌙 Crescent moon night lunar crescent  U+1F319 1F319" id="crescent-moon" title="Crescent moon · U+1F319" aria-label="Copy Crescent moon"><span class="letter" aria-hidden="true">🌙</span><span class="name">Crescent moon</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌚" data-search="🌚 New moon face dark moon face  U+1F31A 1F31A" id="new-moon-face" title="New moon face · U+1F31A" aria-label="Copy New moon face"><span class="letter" aria-hidden="true">🌚</span><span class="name">New moon face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌛" data-search="🌛 First quarter moon face crescent moon face  U+1F31B 1F31B" id="first-quarter-moon-face" title="First quarter moon face · U+1F31B" aria-label="Copy First quarter moon face"><span class="letter" aria-hidden="true">🌛</span><span class="name">First quarter moon face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌜" data-search="🌜 Last quarter moon face crescent moon face  U+1F31C 1F31C" id="last-quarter-moon-face" title="Last quarter moon face · U+1F31C" aria-label="Copy Last quarter moon face"><span class="letter" aria-hidden="true">🌜</span><span class="name">Last quarter moon face</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌝" data-search="🌝 Full moon face bright moon face Full Moon with Face U+1F31D 1F31D" id="full-moon-face" title="Full moon face · U+1F31D" aria-label="Copy Full moon face"><span class="letter" aria-hidden="true">🌝</span><span class="name">Full moon face</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Night sky and astronomy</h2>
+                        <div class="card-body weather-grid" id="weather-category-6">
+                            <button type="button" class="alphabet-key" data-weather="⭐" data-search="⭐ Star night sky astronomy Star U+2B50 2B50" id="star" title="Star · U+2B50" aria-label="Copy Star"><span class="letter" aria-hidden="true">⭐</span><span class="name">Star</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌟" data-search="🌟 Glowing star bright star shining Glowing Star U+1F31F 1F31F" id="glowing-star" title="Glowing star · U+1F31F" aria-label="Copy Glowing star"><span class="letter" aria-hidden="true">🌟</span><span class="name">Glowing star</span></button>
+                            <button type="button" class="alphabet-key" data-weather="✨" data-search="✨ Sparkles twinkle stars glitter  U+2728 2728" id="sparkles" title="Sparkles · U+2728" aria-label="Copy Sparkles"><span class="letter" aria-hidden="true">✨</span><span class="name">Sparkles</span></button>
+                            <button type="button" class="alphabet-key" data-weather="💫" data-search="💫 Dizzy stars swirl dizzy symbol Dizzy U+1F4AB 1F4AB" id="dizzy" title="Dizzy · U+1F4AB" aria-label="Copy Dizzy"><span class="letter" aria-hidden="true">💫</span><span class="name">Dizzy</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌠" data-search="🌠 Shooting star meteor falling star  U+1F320 1F320" id="shooting-star" title="Shooting star · U+1F320" aria-label="Copy Shooting star"><span class="letter" aria-hidden="true">🌠</span><span class="name">Shooting star</span></button>
+                            <button type="button" class="alphabet-key" data-weather="☄️" data-search="☄️ Comet space tail astronomy  U+2604 U+FE0F 2604 FE0F" id="comet" title="Comet · U+2604 U+FE0F" aria-label="Copy Comet"><span class="letter" aria-hidden="true">☄️</span><span class="name">Comet</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌌" data-search="🌌 Milky Way galaxy night sky stars  U+1F30C 1F30C" id="milky-way" title="Milky Way · U+1F30C" aria-label="Copy Milky Way"><span class="letter" aria-hidden="true">🌌</span><span class="name">Milky Way</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌃" data-search="🌃 Night with stars night sky city  U+1F303 1F303" id="night-with-stars" title="Night with stars · U+1F303" aria-label="Copy Night with stars"><span class="letter" aria-hidden="true">🌃</span><span class="name">Night with stars</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🪐" data-search="🪐 Ringed planet Saturn space astronomy  U+1FA90 1FA90" id="ringed-planet" title="Ringed planet · U+1FA90" aria-label="Copy Ringed planet"><span class="letter" aria-hidden="true">🪐</span><span class="name">Ringed planet</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌍" data-search="🌍 Globe showing Europe and Africa Earth planet world climate  U+1F30D 1F30D" id="globe-showing-europe-and-africa" title="Globe showing Europe and Africa · U+1F30D" aria-label="Copy Globe showing Europe and Africa"><span class="letter" aria-hidden="true">🌍</span><span class="name">Globe showing Europe and Africa</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌎" data-search="🌎 Globe showing Americas Earth planet world climate  U+1F30E 1F30E" id="globe-showing-americas" title="Globe showing Americas · U+1F30E" aria-label="Copy Globe showing Americas"><span class="letter" aria-hidden="true">🌎</span><span class="name">Globe showing Americas</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌏" data-search="🌏 Globe showing Asia and Australia Earth planet world climate  U+1F30F 1F30F" id="globe-showing-asia-and-australia" title="Globe showing Asia and Australia · U+1F30F" aria-label="Copy Globe showing Asia and Australia"><span class="letter" aria-hidden="true">🌏</span><span class="name">Globe showing Asia and Australia</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🛰️" data-search="🛰️ Satellite weather satellite remote sensing forecast space  U+1F6F0 U+FE0F 1F6F0 FE0F" id="satellite" title="Satellite · U+1F6F0 U+FE0F" aria-label="Copy Satellite"><span class="letter" aria-hidden="true">🛰️</span><span class="name">Satellite</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-weather-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Seasons and natural conditions</h2>
+                        <div class="card-body weather-grid" id="weather-category-7">
+                            <button type="button" class="alphabet-key" data-weather="🌱" data-search="🌱 Seedling spring growth plant  U+1F331 1F331" id="seedling" title="Seedling · U+1F331" aria-label="Copy Seedling"><span class="letter" aria-hidden="true">🌱</span><span class="name">Seedling</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌸" data-search="🌸 Cherry blossom spring sakura  U+1F338 1F338" id="cherry-blossom" title="Cherry blossom · U+1F338" aria-label="Copy Cherry blossom"><span class="letter" aria-hidden="true">🌸</span><span class="name">Cherry blossom</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌻" data-search="🌻 Sunflower summer sunshine  U+1F33B 1F33B" id="sunflower" title="Sunflower · U+1F33B" aria-label="Copy Sunflower"><span class="letter" aria-hidden="true">🌻</span><span class="name">Sunflower</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🍂" data-search="🍂 Fallen leaf autumn fall season  U+1F342 1F342" id="fallen-leaf" title="Fallen leaf · U+1F342" aria-label="Copy Fallen leaf"><span class="letter" aria-hidden="true">🍂</span><span class="name">Fallen leaf</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🍁" data-search="🍁 Maple leaf autumn fall foliage  U+1F341 1F341" id="maple-leaf" title="Maple leaf · U+1F341" aria-label="Copy Maple leaf"><span class="letter" aria-hidden="true">🍁</span><span class="name">Maple leaf</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🍃" data-search="🍃 Leaf fluttering in wind wind breeze leaves  U+1F343 1F343" id="leaf-fluttering-in-wind" title="Leaf fluttering in wind · U+1F343" aria-label="Copy Leaf fluttering in wind"><span class="letter" aria-hidden="true">🍃</span><span class="name">Leaf fluttering in wind</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🏜️" data-search="🏜️ Desert dry arid drought heat  U+1F3DC U+FE0F 1F3DC FE0F" id="desert" title="Desert · U+1F3DC U+FE0F" aria-label="Copy Desert"><span class="letter" aria-hidden="true">🏜️</span><span class="name">Desert</span></button>
+                            <button type="button" class="alphabet-key" data-weather="🌋" data-search="🌋 Volcano eruption ash volcanic activity  U+1F30B 1F30B" id="volcano" title="Volcano · U+1F30B" aria-label="Copy Volcano"><span class="letter" aria-hidden="true">🌋</span><span class="name">Volcano</span></button>
+                            <button type="button" class="alphabet-key" data-weather="⚠️" data-search="⚠️ Warning weather alert severe weather advisory caution  U+26A0 U+FE0F 26A0 FE0F" id="warning" title="Warning · U+26A0 U+FE0F" aria-label="Copy Warning"><span class="letter" aria-hidden="true">⚠️</span><span class="name">Warning</span></button>
+                        </div>
+                    </section>
+                </div></div>
                 <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card instruction-card text-center p-4">
                             <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you
-                                    can paste it into your social media posts, comments, or any other platform. It's
-                                    that simple!</p>
-                                <small>Note: Some emojis may render differently depending on your device and platform.
-                                    This behavior is outside of this tool's control.</small>
+                                <h2 class="card-title h5">How to Use</h2>
+                                <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
+                                    paste it into your social media posts, comments, or any other platform. It's that
+                                    simple!</p>
+                                <p class="card-text">Search by name, familiar terms (such as thunderstorm, blizzard, hurricane or waxing crescent), an emoji or its Unicode code point. Hover over a tile to see the Unicode sequence.</p>
+                                <p class="card-text">Explore related <a href="/symbols_pages/emoji_travel_and_places.html">travel and place emojis</a>, <a href="/symbols_pages/emoji_faces.html">face emojis</a> and <a href="/symbols_pages/emoji_objects.html">object emojis</a>.</p>
+                                <small>Emoji appearance varies by device and font. This collection uses established emojis from Emoji 15.1 and earlier. These are illustrative symbols, not an official meteorological notation system.</small>
                             </div>
                         </div>
                     </div>
@@ -95,12 +233,12 @@
     </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_weather.js" defer></script>
+    <script src="/scripts/symbols/emoji_weather.js" defer></script>
 </body>
 </html>

@@ -6,164 +6,143 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const weatherEmojis = [
-    { letter: "☀️", unicode: "☀️", name: "Sun", id: "sun" },
-    {
-      letter: "🌤️",
-      unicode: "🌤️",
-      name: "Sun Behind Small Cloud",
-      id: "sun-small-cloud",
-    },
-    {
-      letter: "🌥️",
-      unicode: "🌥️",
-      name: "Sun Behind Large Cloud",
-      id: "sun-large-cloud",
-    },
-    {
-      letter: "🌦️",
-      unicode: "🌦️",
-      name: "Sun Behind Rain Cloud",
-      id: "sun-rain-cloud",
-    },
-    {
-      letter: "🌞",
-      unicode: "🌞",
-      name: "Smiling Sun with Face",
-      id: "smiling-sun",
-    },
-    {
-      letter: "🌝",
-      unicode: "🌝",
-      name: "Full Moon with Face",
-      id: "full-moon-face",
-    },
-    { letter: "☁️", unicode: "☁️", name: "Cloud", id: "cloud" },
-    { letter: "🌧️", unicode: "🌧️", name: "Cloud with Rain", id: "cloud-rain" },
-    {
-      letter: "⛈️",
-      unicode: "⛈️",
-      name: "Cloud with Lightning and Rain",
-      id: "cloud-lightning-rain",
-    },
-    {
-      letter: "🌩️",
-      unicode: "🌩️",
-      name: "Cloud with Lightning",
-      id: "cloud-lightning",
-    },
-    { letter: "🌫️", unicode: "🌫️", name: "Fog", id: "fog" },
-    { letter: "🌪️", unicode: "🌪️", name: "Tornado", id: "tornado" },
-    { letter: "❄️", unicode: "❄️", name: "Snowflake", id: "snowflake" },
-    { letter: "🌨️", unicode: "🌨️", name: "Cloud with Snow", id: "cloud-snow" },
-    {
-      letter: "⛄",
-      unicode: "⛄",
-      name: "Snowman without Snow",
-      id: "snowman-no-snow",
-    },
-    { letter: "☃️", unicode: "☃️", name: "Snowman", id: "snowman" },
-    { letter: "🧊", unicode: "🧊", name: "Ice Cube", id: "ice-cube" },
-    { letter: "🌈", unicode: "🌈", name: "Rainbow", id: "rainbow" },
-    { letter: "⭐", unicode: "⭐", name: "Star", id: "star" },
-    { letter: "🌟", unicode: "🌟", name: "Glowing Star", id: "glowing-star" },
-    { letter: "💫", unicode: "💫", name: "Dizzy", id: "dizzy" },
-    { letter: "🌬️", unicode: "🌬️", name: "Wind Face", id: "wind-face" },
-    {
-      letter: "☔",
-      unicode: "☔",
-      name: "Umbrella with Rain Drops",
-      id: "umbrella-rain",
-    },
-    { letter: "🌊", unicode: "🌊", name: "Water Wave", id: "water-wave" },
-    { letter: "💨", unicode: "💨", name: "Windy", id: "windy" },
-    { letter: "☂️", unicode: "☂️", name: "Umbrella", id: "umbrella" },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  const $ = (id) => document.getElementById(id);
+  const page = $("weather-page");
+  if (!page) return;
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  const search = $("weather-search");
+  const rows = [...page.querySelectorAll("[data-weather-row]")];
+
+  const fold = (text) =>
+    text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+  const entries = [...page.querySelectorAll("button[data-weather]")].map(
+    (button) => ({
+      button,
+      value: button.dataset.weather,
+      search: fold(button.dataset.search),
+      caption: button.querySelector(".name"),
+      name: button.querySelector(".name").textContent,
+    }),
+  );
+
+  // SEARCH AND FILTER
+
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+
+    for (const item of entries) {
+      const visible = terms.every((term) => item.search.includes(term));
+
+      item.button.hidden = !visible;
+
+      if (visible) count++;
+    }
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-weather]:not([hidden])");
+    }
+
+    $("weather-count").textContent = `${count} of ${entries.length} emojis`;
+
+    $("weather-no-results").hidden = count !== 0;
+  }
+
+  search.addEventListener("input", filter);
+
+  $("weather-clear").addEventListener("click", () => {
+    search.value = "";
+    filter();
+    search.focus();
+  });
+
+  // CLIPBOARD AND COPY FEEDBACK
+
+  let sequence = 0;
+  let last = null;
+  let timer;
+
+  function clearFeedback() {
+    if (!last) return;
+
+    last.caption.textContent = last.name;
+    last.button.classList.remove("weather-copied");
+    last = null;
+  }
+
+  async function copy(item) {
+    const request = ++sequence;
+
+    clearTimeout(timer);
+    clearFeedback();
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(item.value);
+
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+      field.readOnly = true;
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (request !== sequence) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("weather-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("weather-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("weather-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = item.value;
 
-      container.appendChild(key);
-    });
+      field.focus();
+      field.select();
+
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+    item.button.classList.add("weather-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  // INITIALISE
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
-
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
-
-  // Create keys function
-  createKeys("weather-emojis-container", weatherEmojis);
+  filter();
 });

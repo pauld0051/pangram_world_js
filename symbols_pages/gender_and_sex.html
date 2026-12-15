@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Gender and Sex">
-    <meta property="og:description" content="Copy symbols relating to gender and sex. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Gender and Sex Symbols | Pangram World">
+    <meta property="og:description" content="Copy 43 Unicode gender, sex, sexual orientation and relationship symbols, pride flags and public facility emojis. Search by name, symbol or Unicode code point.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/gender_and_sex.html">
-    <title>Pangram World - Gender and Sex</title>
+    <title>Gender and Sex Symbols | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,99 +35,162 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/gender_and_sex.html">
-    <meta name="description" content="Copy symbols relating to gender and sex. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 43 Unicode gender, sex, sexual orientation and relationship symbols, pride flags and public facility emojis. Search by name, symbol or Unicode code point.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Gender and Sex">
-    <meta name="twitter:description" content="Copy symbols relating to gender and sex. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Gender and Sex Symbols | Pangram World">
+    <meta name="twitter:description" content="Copy 43 Unicode gender, sex, sexual orientation and relationship symbols, pride flags and public facility emojis. Search by name, symbol or Unicode code point.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #gender-page .gender-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr)); gap:.55rem; }
+        #gender-page .gender-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #gender-page .gender-grid .letter { font-family:"Segoe UI Symbol","Noto Sans Symbols",Arial,sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #gender-page .gender-grid .emoji-glyph { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        #gender-page .gender-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #gender-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #gender-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #gender-page .gender-grid .gender-copied { background:#d1e7dd; border-color:#146c43; }
+        #gender-page [hidden] { display:none !important; }
+        #gender-page #gender-status { overflow-wrap:anywhere; }
+        #gender-page .gender-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #gender-page .gender-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr)); } #gender-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
+    <main id="gender-page">
         <div id="header-container"></div>
-        <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
             <div class="container my-5">
-                <!-- Main Heading Section -->
-                <div class="row mb-5">
-                    <div class="col-md-12">
-                        <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Gender Symbols Copy Tool ⚤</h1>
-                            <p class="lead text-light">Easily copy gender and sex-related symbols for use on social media or
-                                other platforms.</p>
-                        </div>
+                <div class="row mb-5"><div class="col-12">
+                    <div class="main-heading text-center p-4">
+                        <h1 class="display-4 text-white">Gender and Sex Symbols Copy Tool ♀ ♂ ⚧</h1>
+                        <p class="lead text-light">Find and copy Unicode sex and gender signs, sexual orientation symbols, pride flags and related emojis.</p>
                     </div>
-                </div>
-    
-                <!-- Gender Identity Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Gender Identity Symbols
-                            </div>
-                            <div class="card-body text-center" id="gender-identity-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                </div></div>
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card gender-search-card p-3 p-md-4">
+                        <label class="form-label" for="gender-search">Find a symbol or emoji</label>
+                        <div class="input-group"><input class="form-control" id="gender-search" type="search" placeholder="Name, symbol or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="gender-clear" aria-label="Clear search">Clear</button></div>
+                        <p class="small mt-3 mb-1" id="gender-count" aria-live="polite">43 symbols and emojis</p>
+                        <p class="small mb-1" id="gender-status" role="status">Select any tile to copy its symbol.</p>
+                        <div id="gender-manual" hidden class="mt-2"><label for="gender-manual-value" class="form-label">Manual copy</label><input id="gender-manual-value" class="form-control" readonly></div>
+                        <p id="gender-no-results" class="mb-0 mt-2" hidden>No matching symbols. Try another search term.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the symbols manually.</p></noscript>
+                    </section>
+                </div></div>
+                <p class="small">Sex characteristics, gender identity and sexual orientation are distinct. These symbols have overlapping historical and community uses; they do not establish anyone’s identity or orientation.</p>
+                <div class="row mb-4" data-gender-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Sex and gender symbols</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">The neuter sign is also used in some agender contexts. The combined male and female sign has intersex, androgynous and botanical uses.</p>
+                        <div class="card-body gender-grid" id="gender-identity-container">
+                            <button type="button" class="alphabet-key" data-gender="♀" data-search="♀ Female sign female woman women Venus sex gender FEMALE SIGN U+2640 2640" id="female-sign" title="Female sign · U+2640" aria-label="Copy Female sign"><span class="letter" aria-hidden="true">♀</span><span class="name">Female sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="♂" data-search="♂ Male sign male man men Mars sex gender MALE SIGN U+2642 2642" id="male-sign" title="Male sign · U+2642" aria-label="Copy Male sign"><span class="letter" aria-hidden="true">♂</span><span class="name">Male sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚧" data-search="⚧ Transgender symbol trans trans pride gender identity MALE WITH STROKE AND MALE AND FEMALE SIGN U+26A7 26A7" id="transgender" title="Transgender symbol · U+26A7" aria-label="Copy Transgender symbol"><span class="letter" aria-hidden="true">⚧</span><span class="name">Transgender symbol</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚦" data-search="⚦ Male sign with stroke transgender alternate trans symbol MALE WITH STROKE SIGN U+26A6 26A6" id="male-with-stroke" title="Male sign with stroke · U+26A6" aria-label="Copy Male sign with stroke"><span class="letter" aria-hidden="true">⚦</span><span class="name">Male sign with stroke</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚥" data-search="⚥ Combined male and female sign intersex androgyne androgynous botany MALE AND FEMALE SIGN U+26A5 26A5" id="intersex" title="Combined male and female sign · U+26A5" aria-label="Copy Combined male and female sign"><span class="letter" aria-hidden="true">⚥</span><span class="name">Combined male and female sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚲" data-search="⚲ Neuter sign agender genderless neutral sexless NEUTER U+26B2 26B2" id="agender" title="Neuter sign · U+26B2" aria-label="Copy Neuter sign"><span class="letter" aria-hidden="true">⚲</span><span class="name">Neuter sign</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Sexual Orientation Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Sexual Orientation Symbols
-                            </div>
-                            <div class="card-body text-center" id="sexual-orientation-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Sexual orientation symbols</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">The interlocked female and male sign is annotated as heterosexuality in Unicode and has also been used in some bigender contexts. The white circle is associated with asexuality or genderlessness. These uses are not exclusive.</p>
+                        <div class="card-body gender-grid" id="sexual-orientation-container">
+                            <button type="button" class="alphabet-key" data-gender="⚢" data-search="⚢ Doubled female sign lesbian gay women homosexuality DOUBLED FEMALE SIGN U+26A2 26A2" id="lesbian" title="Doubled female sign · U+26A2" aria-label="Copy Doubled female sign"><span class="letter" aria-hidden="true">⚢</span><span class="name">Doubled female sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚣" data-search="⚣ Doubled male sign gay men homosexuality DOUBLED MALE SIGN U+26A3 26A3" id="gay" title="Doubled male sign · U+26A3" aria-label="Copy Doubled male sign"><span class="letter" aria-hidden="true">⚣</span><span class="name">Doubled male sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚤" data-search="⚤ Interlocked female and male signs heterosexual straight bigender historical community search INTERLOCKED FEMALE AND MALE SIGN U+26A4 26A4" id="heterosexual" title="Interlocked female and male signs · U+26A4" aria-label="Copy Interlocked female and male signs"><span class="letter" aria-hidden="true">⚤</span><span class="name">Interlocked female and male signs</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚪" data-search="⚪ White circle asexuality asexual ace sexless genderless agender MEDIUM WHITE CIRCLE U+26AA 26AA" id="white-circle" title="White circle · U+26AA" aria-label="Copy White circle"><span class="letter emoji-glyph" aria-hidden="true">⚪</span><span class="name">White circle</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Restroom Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Restroom Symbols
-                            </div>
-                            <div class="card-body text-center" id="restroom-symbols-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Other gender-related signs</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">These signs have been used in some non-binary or androgynous contexts, but neither is a universal non-binary or androgyne symbol.</p>
+                        <div class="card-body gender-grid" id="gender-variant-container">
+                            <button type="button" class="alphabet-key" data-gender="⚨" data-search="⚨ Vertical male sign with stroke nonbinary non-binary enby variant VERTICAL MALE WITH STROKE SIGN U+26A8 26A8" id="non-binary" title="Vertical male sign with stroke · U+26A8" aria-label="Copy Vertical male sign with stroke"><span class="letter" aria-hidden="true">⚨</span><span class="name">Vertical male sign with stroke</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚩" data-search="⚩ Horizontal male sign with stroke androgynous androgyne nonbinary non-binary variant HORIZONTAL MALE WITH STROKE SIGN U+26A9 26A9" id="androgynous" title="Horizontal male sign with stroke · U+26A9" aria-label="Copy Horizontal male sign with stroke"><span class="letter" aria-hidden="true">⚩</span><span class="name">Horizontal male sign with stroke</span></button>
                         </div>
-                    </div>
-                </div>
-    
-                <!-- Instruction Card -->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card instruction-card text-center p-4">
-                            <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any symbol above to copy it to your clipboard. Then, you can
-                                    paste it into your social media posts, comments, or any other platform. It's that
-                                    simple!</p>
-                                <small>Note: Some symbols may render differently depending on your device and platform. This
-                                    behavior is outside of this tool's control.</small>
-                            </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Pride flags</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">These are the two standard pride flag emoji sequences in Emoji 15.1. Other community pride flags do not have their own standard emoji in this version. Device support varies.</p>
+                        <div class="card-body gender-grid" id="gender-pride-container">
+                            <button type="button" class="alphabet-key" data-gender="🏳️‍🌈" data-search="🏳️‍🌈 Rainbow flag LGBT LGBTQ LGBTQIA pride queer gay lesbian bisexual  U+1F3F3 U+FE0F U+200D U+1F308 1F3F3 FE0F 200D 1F308" id="rainbow-flag" title="Rainbow flag · U+1F3F3 U+FE0F U+200D U+1F308" aria-label="Copy Rainbow flag"><span class="letter emoji-glyph" aria-hidden="true">🏳️‍🌈</span><span class="name">Rainbow flag</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🏳️‍⚧️" data-search="🏳️‍⚧️ Transgender flag trans pride flag  U+1F3F3 U+FE0F U+200D U+26A7 U+FE0F 1F3F3 FE0F 200D 26A7 FE0F" id="transgender-flag" title="Transgender flag · U+1F3F3 U+FE0F U+200D U+26A7 U+FE0F" aria-label="Copy Transgender flag"><span class="letter emoji-glyph" aria-hidden="true">🏳️‍⚧️</span><span class="name">Transgender flag</span></button>
                         </div>
-                    </div>
-                </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Relationships and partnerships</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">Couple emojis describe the figures shown, not their actual sexual orientation. Skin-tone variants and more people emojis are available on the Emoji People page.</p>
+                        <div class="card-body gender-grid" id="gender-relationship-container">
+                            <button type="button" class="alphabet-key" data-gender="⚬" data-search="⚬ Engagement sign engaged betrothed genealogy MEDIUM SMALL WHITE CIRCLE U+26AC 26AC" id="engagement" title="Engagement sign · U+26AC" aria-label="Copy Engagement sign"><span class="letter" aria-hidden="true">⚬</span><span class="name">Engagement sign</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚭" data-search="⚭ Marriage symbol married wedding genealogy MARRIAGE SYMBOL U+26AD 26AD" id="marriage" title="Marriage symbol · U+26AD" aria-label="Copy Marriage symbol"><span class="letter" aria-hidden="true">⚭</span><span class="name">Marriage symbol</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚮" data-search="⚮ Divorce symbol divorced genealogy DIVORCE SYMBOL U+26AE 26AE" id="divorce" title="Divorce symbol · U+26AE" aria-label="Copy Divorce symbol"><span class="letter" aria-hidden="true">⚮</span><span class="name">Divorce symbol</span></button>
+                            <button type="button" class="alphabet-key" data-gender="⚯" data-search="⚯ Unmarried partnership symbol partner relationship genealogy UNMARRIED PARTNERSHIP SYMBOL U+26AF 26AF" id="unmarried-partnership" title="Unmarried partnership symbol · U+26AF" aria-label="Copy Unmarried partnership symbol"><span class="letter" aria-hidden="true">⚯</span><span class="name">Unmarried partnership symbol</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🧑‍🤝‍🧑" data-search="🧑‍🤝‍🧑 People holding hands couple gender neutral partnership  U+1F9D1 U+200D U+1F91D U+200D U+1F9D1 1F9D1 200D 1F91D 200D 1F9D1" id="people-holding-hands" title="People holding hands · U+1F9D1 U+200D U+1F91D U+200D U+1F9D1" aria-label="Copy People holding hands"><span class="letter emoji-glyph" aria-hidden="true">🧑‍🤝‍🧑</span><span class="name">People holding hands</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👭" data-search="👭 Women holding hands lesbian couple partners TWO WOMEN HOLDING HANDS U+1F46D 1F46D" id="women-holding-hands" title="Women holding hands · U+1F46D" aria-label="Copy Women holding hands"><span class="letter emoji-glyph" aria-hidden="true">👭</span><span class="name">Women holding hands</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👬" data-search="👬 Men holding hands gay couple partners TWO MEN HOLDING HANDS U+1F46C 1F46C" id="men-holding-hands" title="Men holding hands · U+1F46C" aria-label="Copy Men holding hands"><span class="letter emoji-glyph" aria-hidden="true">👬</span><span class="name">Men holding hands</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👫" data-search="👫 Woman and man holding hands couple partners MAN AND WOMAN HOLDING HANDS U+1F46B 1F46B" id="woman-and-man-holding-hands" title="Woman and man holding hands · U+1F46B" aria-label="Copy Woman and man holding hands"><span class="letter emoji-glyph" aria-hidden="true">👫</span><span class="name">Woman and man holding hands</span></button>
+                            <button type="button" class="alphabet-key" data-gender="💑" data-search="💑 Couple with heart love relationship gender neutral COUPLE WITH HEART U+1F491 1F491" id="couple-with-heart" title="Couple with heart · U+1F491" aria-label="Copy Couple with heart"><span class="letter emoji-glyph" aria-hidden="true">💑</span><span class="name">Couple with heart</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👩‍❤️‍👩" data-search="👩‍❤️‍👩 Couple with heart: woman, woman love lesbian relationship  U+1F469 U+200D U+2764 U+FE0F U+200D U+1F469 1F469 200D 2764 FE0F 200D 1F469" id="women-couple-heart" title="Couple with heart: woman, woman · U+1F469 U+200D U+2764 U+FE0F U+200D U+1F469" aria-label="Copy Couple with heart: woman, woman"><span class="letter emoji-glyph" aria-hidden="true">👩‍❤️‍👩</span><span class="name">Couple with heart: woman, woman</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👨‍❤️‍👨" data-search="👨‍❤️‍👨 Couple with heart: man, man love gay relationship  U+1F468 U+200D U+2764 U+FE0F U+200D U+1F468 1F468 200D 2764 FE0F 200D 1F468" id="men-couple-heart" title="Couple with heart: man, man · U+1F468 U+200D U+2764 U+FE0F U+200D U+1F468" aria-label="Copy Couple with heart: man, man"><span class="letter emoji-glyph" aria-hidden="true">👨‍❤️‍👨</span><span class="name">Couple with heart: man, man</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👩‍❤️‍👨" data-search="👩‍❤️‍👨 Couple with heart: woman, man love relationship  U+1F469 U+200D U+2764 U+FE0F U+200D U+1F468 1F469 200D 2764 FE0F 200D 1F468" id="woman-man-couple-heart" title="Couple with heart: woman, man · U+1F469 U+200D U+2764 U+FE0F U+200D U+1F468" aria-label="Copy Couple with heart: woman, man"><span class="letter emoji-glyph" aria-hidden="true">👩‍❤️‍👨</span><span class="name">Couple with heart: woman, man</span></button>
+                            <button type="button" class="alphabet-key" data-gender="💏" data-search="💏 Kiss couple love gender neutral KISS U+1F48F 1F48F" id="kiss" title="Kiss · U+1F48F" aria-label="Copy Kiss"><span class="letter emoji-glyph" aria-hidden="true">💏</span><span class="name">Kiss</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👩‍❤️‍💋‍👩" data-search="👩‍❤️‍💋‍👩 Kiss: woman, woman lesbian couple love  U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F469 1F469 200D 2764 FE0F 200D 1F48B 200D 1F469" id="women-kiss" title="Kiss: woman, woman · U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F469" aria-label="Copy Kiss: woman, woman"><span class="letter emoji-glyph" aria-hidden="true">👩‍❤️‍💋‍👩</span><span class="name">Kiss: woman, woman</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👨‍❤️‍💋‍👨" data-search="👨‍❤️‍💋‍👨 Kiss: man, man gay couple love  U+1F468 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468 1F468 200D 2764 FE0F 200D 1F48B 200D 1F468" id="men-kiss" title="Kiss: man, man · U+1F468 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468" aria-label="Copy Kiss: man, man"><span class="letter emoji-glyph" aria-hidden="true">👨‍❤️‍💋‍👨</span><span class="name">Kiss: man, man</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👩‍❤️‍💋‍👨" data-search="👩‍❤️‍💋‍👨 Kiss: woman, man couple love  U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468 1F469 200D 2764 FE0F 200D 1F48B 200D 1F468" id="woman-man-kiss" title="Kiss: woman, man · U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468" aria-label="Copy Kiss: woman, man"><span class="letter emoji-glyph" aria-hidden="true">👩‍❤️‍💋‍👨</span><span class="name">Kiss: woman, man</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">People and pregnancy</h2>
+                        <div class="card-body gender-grid" id="gender-people-container">
+                            <button type="button" class="alphabet-key" data-gender="🧑" data-search="🧑 Person gender neutral adult ADULT U+1F9D1 1F9D1" id="person" title="Person · U+1F9D1" aria-label="Copy Person"><span class="letter emoji-glyph" aria-hidden="true">🧑</span><span class="name">Person</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👩" data-search="👩 Woman female adult WOMAN U+1F469 1F469" id="woman" title="Woman · U+1F469" aria-label="Copy Woman"><span class="letter emoji-glyph" aria-hidden="true">👩</span><span class="name">Woman</span></button>
+                            <button type="button" class="alphabet-key" data-gender="👨" data-search="👨 Man male adult MAN U+1F468 1F468" id="man" title="Man · U+1F468" aria-label="Copy Man"><span class="letter emoji-glyph" aria-hidden="true">👨</span><span class="name">Man</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🤰" data-search="🤰 Pregnant woman pregnancy maternity expecting PREGNANT WOMAN U+1F930 1F930" id="pregnant-woman" title="Pregnant woman · U+1F930" aria-label="Copy Pregnant woman"><span class="letter emoji-glyph" aria-hidden="true">🤰</span><span class="name">Pregnant woman</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🫃" data-search="🫃 Pregnant man pregnancy expecting PREGNANT MAN U+1FAC3 1FAC3" id="pregnant-man" title="Pregnant man · U+1FAC3" aria-label="Copy Pregnant man"><span class="letter emoji-glyph" aria-hidden="true">🫃</span><span class="name">Pregnant man</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🫄" data-search="🫄 Pregnant person pregnancy expecting gender neutral PREGNANT PERSON U+1FAC4 1FAC4" id="pregnant-person" title="Pregnant person · U+1FAC4" aria-label="Copy Pregnant person"><span class="letter emoji-glyph" aria-hidden="true">🫄</span><span class="name">Pregnant person</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-gender-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Toilets and public facilities</h2>
+                        <p class="small text-center px-3 pt-3 mb-0">Facility signs indicate services and locations, not a person’s gender identity.</p>
+                        <div class="card-body gender-grid" id="restroom-symbols-container">
+                            <button type="button" class="alphabet-key" data-gender="🚻" data-search="🚻 Restroom toilet bathroom WC unisex gender neutral all gender RESTROOM U+1F6BB 1F6BB" id="restroom" title="Restroom · U+1F6BB" aria-label="Copy Restroom"><span class="letter emoji-glyph" aria-hidden="true">🚻</span><span class="name">Restroom</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🚹" data-search="🚹 Men’s room male restroom toilet bathroom MENS SYMBOL U+1F6B9 1F6B9" id="male-restroom" title="Men’s room · U+1F6B9" aria-label="Copy Men’s room"><span class="letter emoji-glyph" aria-hidden="true">🚹</span><span class="name">Men’s room</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🚺" data-search="🚺 Women’s room female restroom toilet bathroom WOMENS SYMBOL U+1F6BA 1F6BA" id="female-restroom" title="Women’s room · U+1F6BA" aria-label="Copy Women’s room"><span class="letter emoji-glyph" aria-hidden="true">🚺</span><span class="name">Women’s room</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🚼" data-search="🚼 Baby symbol baby changing facilities nappy diaper BABY SYMBOL U+1F6BC 1F6BC" id="baby-changing" title="Baby symbol · U+1F6BC" aria-label="Copy Baby symbol"><span class="letter emoji-glyph" aria-hidden="true">🚼</span><span class="name">Baby symbol</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🚾" data-search="🚾 Water closet WC toilet restroom WATER CLOSET U+1F6BE 1F6BE" id="water-closet" title="Water closet · U+1F6BE" aria-label="Copy Water closet"><span class="letter emoji-glyph" aria-hidden="true">🚾</span><span class="name">Water closet</span></button>
+                            <button type="button" class="alphabet-key" data-gender="🚽" data-search="🚽 Toilet bathroom restroom WC TOILET U+1F6BD 1F6BD" id="toilet" title="Toilet · U+1F6BD" aria-label="Copy Toilet"><span class="letter emoji-glyph" aria-hidden="true">🚽</span><span class="name">Toilet</span></button>
+                            <button type="button" class="alphabet-key" data-gender="♿" data-search="♿ Wheelchair symbol accessible toilet disability access WHEELCHAIR SYMBOL U+267F 267F" id="wheelchair-symbol" title="Wheelchair symbol · U+267F" aria-label="Copy Wheelchair symbol"><span class="letter emoji-glyph" aria-hidden="true">♿</span><span class="name">Wheelchair symbol</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row"><div class="col-12">
+                    <div class="card instruction-card text-center p-4"><div class="card-body">
+                        <h2 class="card-title h5">How to Use</h2>
+                        <p class="card-text">Select any symbol to copy it. Search by name, common terminology, character or Unicode code point. Hover over a tile to see its Unicode sequence.</p>
+                        <p class="card-text">Explore related <a href="/symbols_pages/emoji_people.html">people emojis</a>, <a href="/symbols_pages/emoji_hearts.html">heart emojis</a> and <a href="/symbols_pages/emoji_flags.html">flag emojis</a>.</p>
+                        <p class="card-text">Reference: <a href="https://www.unicode.org/charts/nameslist/n_2600.html" target="_blank" rel="noopener noreferrer">Unicode miscellaneous symbols</a> and <a href="https://www.unicode.org/emoji/charts-15.1/full-emoji-list.html" target="_blank" rel="noopener noreferrer">Emoji 15.1</a>. Text signs are copied as plain Unicode characters; emoji flags and couples use standard sequences. Appearance depends on device and font.</p>
+                    </div></div>
+                </div></div>
             </div>
         </div>
     </main>
-
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/gender_and_sex.js" defer></script>
+    <script src="/scripts/symbols/gender_and_sex.js" defer></script>
 </body>
 </html>
