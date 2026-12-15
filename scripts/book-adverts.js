@@ -254,8 +254,6 @@
 
     // ====================================
     // THE WHITE BEAST OF TRIE
-    //
-    // Original advert retained.
     // ====================================
 
     {
@@ -346,7 +344,7 @@
                         <span class="pw-book-ad-label">
                             From the creator of Pangram-World
                         </span>
-                    `
+                        `
                     }
 
                     <span class="pw-book-ad-title">
@@ -392,7 +390,7 @@
 
                         </span>
 
-                    `
+                        `
                         : ""
                     }
 
@@ -592,8 +590,12 @@
   // ========================================
 
   function placeCharacterAdvert() {
+    // The Fraction Generator uses text
+    // output boxes.
+
     if (page === "fraction_gen.html") {
       placeFontAdvert();
+
       return;
     }
 
@@ -616,6 +618,10 @@
     const lastRow = characterRows[characterRows.length - 1];
 
     let earlyAnchor = null;
+
+    // ====================================
+    // EXISTING CUSTOM ADVERT POSITIONS
+    // ====================================
 
     switch (page) {
       case "arrows_and_pointers.html":
@@ -675,7 +681,27 @@
       }
     }
 
-    // Select the first book using existing weights.
+    // ====================================
+    // REUSABLE EARLY ADVERT MARKER
+    //
+    // Chemistry, Borders and future expanded
+    // symbol pages can designate their own
+    // early advert position using:
+    //
+    // data-book-ad-early
+    //
+    // No additional filename is required.
+    // ====================================
+
+    if (!earlyAnchor) {
+      earlyAnchor =
+        characterRows.find((row) => row.hasAttribute("data-book-ad-early")) ||
+        null;
+    }
+
+    // ====================================
+    // SELECT BOOKS
+    // ====================================
 
     const firstBook = chooseBook();
 
@@ -845,7 +871,9 @@
       return;
     }
 
-    // Category landing pages.
+    // ====================================
+    // CATEGORY LANDING PAGES
+    // ====================================
 
     switch (page) {
       case "fonts_and_styles.html":

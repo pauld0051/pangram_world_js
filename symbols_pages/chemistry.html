@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Pangram World - Chemistry">
-    <meta property="og:description" content="Copy chemistry symbols and notation for scientific writing. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:description" content="Copy chemical formulas, ions, reaction symbols, constants and state symbols. Format custom chemical formulas with Unicode subscripts, superscript charges and LaTeX.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/chemistry.html">
     <title>Pangram World - Chemistry</title>
@@ -35,16 +35,37 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/chemistry.html">
-    <meta name="description" content="Copy chemistry symbols and notation for scientific writing. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy chemical formulas, ions, reaction symbols, constants and state symbols. Format custom chemical formulas with Unicode subscripts, superscript charges and LaTeX.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pangram World - Chemistry">
-    <meta name="twitter:description" content="Copy chemistry symbols and notation for scientific writing. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:description" content="Copy chemical formulas, ions, reaction symbols, constants and state symbols. Format custom chemical formulas with Unicode subscripts, superscript charges and LaTeX.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+    <style>
+      #chem-page [hidden] {display:none!important;}
+      #chem-page .chem-search {background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;}
+      #chem-page #chem-search {min-width:0;flex:1 1 12rem;}
+      #chem-page .chem-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,125px),1fr));gap:.6rem;align-items:stretch;}
+      #chem-page .chem-grid.chem-constants {grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));}
+      #chem-page .chem-grid .alphabet-key {display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:auto;min-width:0;min-height:110px;margin:0;padding:.65rem .45rem;gap:.45rem;color:#212529;}
+      #chem-page .chem-grid .letter, #chem-page .chem-preview {font-family:Roboto,'Noto Sans Math','Noto Sans Symbols 2','Segoe UI Symbol','DejaVu Sans',Arial,sans-serif;font-weight:400;font-size:26px;line-height:1.35;max-width:100%;height:auto;min-height:1.35em;flex-shrink:0;margin:0;white-space:normal;overflow-wrap:anywhere;}
+      #chem-page .chem-constants .letter {font-size:18px;}
+      #chem-page .alphabet-key .name {display:block;width:100%;height:auto;max-height:none;min-height:0;flex:0 0 auto;overflow:visible;white-space:normal;text-align:center;font-size:.84rem;line-height:1.35;color:#495057;overflow-wrap:anywhere;}
+      #chem-page .chem-code {font-size:.76rem;color:#495057;}
+      #chem-page .alphabet-key:focus-visible {outline:2px solid #245a99;outline-offset:2px;}
+      #chem-page .chem-copied {background:#e2e6ea;}
+      #chem-page .chem-preview,#chem-page .chem-latex {background:#f7f8fa;border:1px solid #ddd;border-radius:.5rem;padding:.75rem;min-height:2.5rem;overflow-wrap:anywhere;}
+      #chem-page .chem-latex {display:block;white-space:pre-wrap;}
+      #chem-page .card-body {min-width:0;}
+      #chem-page .chem-builder-grid {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:.75rem;}
+      @media(max-width:767px){#chem-page .chem-builder-grid {grid-template-columns:1fr;}}
+      @media(max-width:575px){#chem-page .outer-container{max-width:94%;padding:12px;}#chem-page .main-heading h1{font-size:1.65rem;overflow-wrap:anywhere;}#chem-page .main-heading p{font-size:1rem;}}
+    </style>
 </head>
 <body>
-    <main>
+    <main id="chem-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -63,59 +84,1461 @@
                     </div>
                 </div>
 
-                <!-- Two-column layout for cards -->
-                <div class="row">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Common Gases
-                            </div>
-                            <div class="card-body text-center" id="common-gases-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Common Anions
-                            </div>
-                            <div class="card-body text-center" id="common-anions-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-
+                <div class="chem-search mb-4">
+                    <label class="form-label" for="chem-search">Find a chemical formula, ion or symbol</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input type="search" class="form-control w-auto" id="chem-search" placeholder="e.g. sulfate, SO4^2-, ammonia, U+21CC" autocomplete="off">
+                        <button type="button" class="btn btn-outline-secondary" id="chem-clear">Clear</button>
                     </div>
-                    <div class="col-lg-6 col-md-12">
+                    <p class="small mt-2 mb-1" id="chem-count" aria-live="polite"></p>
+                    <p class="small mb-0" id="chem-font-note" hidden></p>
+                    <p id="chem-status" role="status" class="small mb-0">Select a formula or symbol to copy it.</p>
+                    <div id="chem-manual" hidden class="mt-2"><label class="form-label" for="chem-manual-value">Copy manually</label><textarea class="form-control" id="chem-manual-value" rows="2" readonly></textarea></div>
+                </div>
+                <p id="chem-no-results" class="alert alert-secondary" hidden>No matching entries. Try a chemical name or formula.</p>
+                <noscript><p class="alert alert-warning">JavaScript is required to use this symbol tool.</p></noscript>
+                <div class="row mb-3" data-chem-row data-book-ad-early>
+                    <div class="col-lg-6 col-12" data-chem-panel>
                         <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Common Cations
-                            </div>
-                            <div class="card-body text-center" id="common-cations-container">
-                                <!-- Keys will be injected here by JavaScript -->
+                            <h2 class="card-header text-center fs-6 mb-0">Reaction Symbols</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Copy arrows, reaction conditions and other notation. ⇌ and ⇋ are opposing harpoon pairs; ↔ denotes resonance, not chemical equilibrium.</p>
+                                <div class="chem-grid" id="reaction-symbols-container"></div>
                             </div>
                         </div>
-
+                    </div>
+                    <div class="col-lg-6 col-12" data-chem-panel>
                         <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Common Constants
-                            </div>
-                            <div class="card-body text-center" id="common-constants-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-
-                        <div class="card alphabet-card mb-3">
-                            <div class="card-header text-center">
-                                Reaction Symbols
-                            </div>
-                            <div class="card-body text-center" id="reaction-symbols-container">
-                                <!-- Keys will be injected here by JavaScript -->
+                            <h2 class="card-header text-center fs-6 mb-0">States, Bonds and Other Notation</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">State symbols refer to the conditions of a reaction. Bond symbols are plain-text approximations, not structural drawings.</p>
+                                <div class="chem-grid" id="chemical-notation-container"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-
+                <div class="row mb-4" id="chem-builder-row">
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center fs-6 mb-0">Custom Chemical Formula Formatter</h2>
+                            <div class="card-body">
+                                <p>Type an ordinary chemical formula to add subscripts, ionic charges and state symbols automatically. Use correct element capitalisation, e.g. <code>Ca(OH)2</code>, <code>SO4</code> or <code>CuSO4.5H2O</code>. Enter the charge separately.</p>
+                                <div class="chem-builder-grid mb-3">
+                                    <div><label class="form-label" for="chem-formula">Formula</label><input id="chem-formula" class="form-control" type="text" maxlength="120" value="Ca(OH)2" spellcheck="false" autocomplete="off"></div>
+                                    <div><label class="form-label" for="chem-charge">Ionic charge</label><select class="form-select" id="chem-charge"><option value="0">Neutral</option><option value="+1">+</option><option value="+2">2+</option><option value="+3">3+</option><option value="+4">4+</option><option value="+5">5+</option><option value="+6">6+</option><option value="+7">7+</option><option value="+8">8+</option><option value="-1">−</option><option value="-2">2−</option><option value="-3">3−</option><option value="-4">4−</option><option value="-5">5−</option><option value="-6">6−</option><option value="-7">7−</option><option value="-8">8−</option></select></div>
+                                    <div><label class="form-label" for="chem-state">Physical state</label><select class="form-select" id="chem-state"><option value="">Not specified</option><option value="s">Solid (s)</option><option value="l">Liquid (l)</option><option value="g">Gas (g)</option><option value="aq">Aqueous (aq)</option></select></div>
+                                </div>
+                                <label class="form-label" for="chem-preview">Copyable Unicode formula</label>
+                                <output class="chem-preview d-block mb-2" id="chem-preview" aria-live="polite"></output>
+                                <div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-outline-dark" type="button" id="chem-copy-formula">Copy Unicode</button><button class="btn btn-outline-dark" type="button" id="chem-copy-latex">Copy LaTeX</button></div>
+                                <label class="form-label" for="chem-latex">Raw LaTeX (standard math mode)</label><code class="chem-latex" id="chem-latex"></code>
+                                <p class="small text-danger mt-2 mb-1" id="chem-builder-error" role="status"></p>
+                                <p class="small text-muted mb-0">This formatter checks notation, not valency, stability, charge balance or reaction stoichiometry. Use whole-number atom counts and a dot for hydrates. For complete reactions, use the <a href="/symbols_pages/chemical_equation.html">Chemical Equation Balancer</a>.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Common Gases</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Gases and commonly encountered vapours or gas-phase species. State depends on temperature and pressure.</p>
+                                <div class="chem-grid" id="common-gases-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Common Cations</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Positive ions; superscript numbers show the magnitude of the ionic charge.</p>
+                                <div class="chem-grid" id="common-cations-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Common Anions</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Negative ions, including polyatomic ions and selected complex ions.</p>
+                                <div class="chem-grid" id="common-anions-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Other Elements and Inorganic Compounds</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Additional molecular species, elemental substances and oxides.</p>
+                                <div class="chem-grid" id="common-compounds-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Acids and Bases</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Hydrogen halides are named as acids in aqueous solution. Formulas do not imply concentration.</p>
+                                <div class="chem-grid" id="acids-bases-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Common Salts and Hydrates</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">The centred dot separates a hydrate’s water of crystallisation.</p>
+                                <div class="chem-grid" id="salts-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Organic Compounds</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Selected familiar molecular and condensed structural formulas. A molecular formula alone may represent several isomers.</p>
+                                <div class="chem-grid" id="organic-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Chemical Quantities and Units</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Copy commonly used chemistry notation and units. Underscores identify subscripts without a standard Unicode equivalent.</p>
+                                <div class="chem-grid" id="chemical-quantities-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" data-chem-row>
+                    <div class="col-12" data-chem-panel>
+                        <div class="card alphabet-card mb-3">
+                            <h2 class="card-header text-center fs-6 mb-0">Common Constants</h2>
+                            <div class="card-body">
+                                <p class="small text-muted">Rounded classroom values. N_A, k_B and K_w use underscores because there are no matching standard Unicode subscript letters. Water properties depend on conditions.</p>
+                                <div class="chem-grid chem-constants" id="common-constants-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chem-search mb-3">
+                    <h2 class="h5">Related chemistry tools and references</h2>
+                    <p><a href="/symbols_pages/periodic_table.html">Periodic Table</a> · <a href="/symbols_pages/chemical_equation.html">Chemical Equation Balancer</a> · <a href="/tools_pages/latex_generator.html">LaTeX Generator</a> · <a href="/tools_pages/radioactive_decay.html">Radioactive Decay Equation Builder</a></p>
+                    <p class="small mb-0">References: <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST/CODATA physical constants</a> · <a href="https://goldbook.iupac.org/terms/view/S05910" target="_blank" rel="noopener noreferrer">IUPAC standard conditions for gases</a> · <a href="https://goldbook.iupac.org/terms/view/A00532" target="_blank" rel="noopener noreferrer">IUPAC water ion product</a> · <a href="https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature" target="_blank" rel="noopener noreferrer">OpenStax chemical nomenclature</a>.</p>
+                </div>
+                <script type="application/json" id="chem-data">
+{
+  "reaction-symbols-container": [
+    [
+      "→",
+      "Reaction Arrow"
+    ],
+    [
+      "⇌",
+      "Equilibrium"
+    ],
+    [
+      "Δ",
+      "Heating (above arrow)"
+    ],
+    [
+      "⇋",
+      "Equilibrium (reversed harpoons)"
+    ],
+    [
+      "↑",
+      "Gas evolution"
+    ],
+    [
+      "↓",
+      "Precipitate"
+    ],
+    [
+      "←",
+      "Leftward reaction arrow"
+    ],
+    [
+      "↔",
+      "Resonance arrow"
+    ],
+    [
+      "⟶",
+      "Long reaction arrow"
+    ],
+    [
+      "⟷",
+      "Long resonance arrow"
+    ],
+    [
+      "⇄",
+      "Opposing reaction arrows"
+    ],
+    [
+      "+",
+      "Reactants or products separator"
+    ],
+    [
+      "·",
+      "Hydrate separator"
+    ],
+    [
+      "hν",
+      "Light (photochemical notation)"
+    ],
+    [
+      "−",
+      "Minus sign"
+    ]
+  ],
+  "chemical-notation-container": [
+    [
+      "(s)",
+      "Solid"
+    ],
+    [
+      "(l)",
+      "Liquid"
+    ],
+    [
+      "(g)",
+      "Gas"
+    ],
+    [
+      "(aq)",
+      "Aqueous solution"
+    ],
+    [
+      "−",
+      "Single bond (text approximation)"
+    ],
+    [
+      "=",
+      "Double bond"
+    ],
+    [
+      "≡",
+      "Triple bond"
+    ],
+    [
+      "•",
+      "Unpaired electron (radical dot)"
+    ],
+    [
+      "e⁻",
+      "Electron"
+    ],
+    [
+      "δ⁺",
+      "Partial positive charge"
+    ],
+    [
+      "δ⁻",
+      "Partial negative charge"
+    ],
+    [
+      "°",
+      "Standard-state marker"
+    ],
+    [
+      "α",
+      "Alpha"
+    ],
+    [
+      "β",
+      "Beta"
+    ],
+    [
+      "γ",
+      "Gamma"
+    ]
+  ],
+  "common-gases-container": [
+    [
+      "CO₂",
+      "Carbon Dioxide"
+    ],
+    [
+      "O₂",
+      "Oxygen"
+    ],
+    [
+      "H₂O",
+      "Water vapour"
+    ],
+    [
+      "N₂",
+      "Nitrogen"
+    ],
+    [
+      "H₂",
+      "Hydrogen"
+    ],
+    [
+      "CH₄",
+      "Methane"
+    ],
+    [
+      "SO₂",
+      "Sulfur dioxide"
+    ],
+    [
+      "NH₃",
+      "Ammonia"
+    ],
+    [
+      "F₂",
+      "Fluorine"
+    ],
+    [
+      "Cl₂",
+      "Chlorine"
+    ],
+    [
+      "NO",
+      "Nitric Oxide"
+    ],
+    [
+      "NO₂",
+      "Nitrogen Dioxide"
+    ],
+    [
+      "N₂O",
+      "Nitrous oxide (dinitrogen monoxide)"
+    ],
+    [
+      "N₂O₄",
+      "Dinitrogen tetroxide"
+    ],
+    [
+      "O₃",
+      "Ozone"
+    ],
+    [
+      "CHF₃",
+      "Trifluoromethane"
+    ],
+    [
+      "C₂F₆",
+      "Hexafluoroethane"
+    ],
+    [
+      "SF₆",
+      "Sulfur hexafluoride"
+    ],
+    [
+      "He",
+      "Helium"
+    ],
+    [
+      "Ne",
+      "Neon"
+    ],
+    [
+      "Ar",
+      "Argon"
+    ],
+    [
+      "Kr",
+      "Krypton"
+    ],
+    [
+      "Xe",
+      "Xenon"
+    ],
+    [
+      "Rn",
+      "Radon"
+    ],
+    [
+      "CO",
+      "Carbon monoxide"
+    ],
+    [
+      "H₂S",
+      "Hydrogen sulfide"
+    ],
+    [
+      "HCl",
+      "Hydrogen chloride"
+    ],
+    [
+      "HF",
+      "Hydrogen fluoride"
+    ],
+    [
+      "C₂H₆",
+      "Ethane"
+    ],
+    [
+      "C₂H₄",
+      "Ethene (ethylene)"
+    ],
+    [
+      "C₂H₂",
+      "Ethyne (acetylene)"
+    ],
+    [
+      "C₃H₈",
+      "Propane"
+    ],
+    [
+      "C₄H₁₀",
+      "Butane"
+    ],
+    [
+      "SiH₄",
+      "Silane"
+    ],
+    [
+      "PH₃",
+      "Phosphine"
+    ],
+    [
+      "CF₄",
+      "Tetrafluoromethane"
+    ],
+    [
+      "CH₃Cl",
+      "Chloromethane"
+    ],
+    [
+      "CCl₂F₂",
+      "Dichlorodifluoromethane"
+    ]
+  ],
+  "common-cations-container": [
+    [
+      "Al³⁺",
+      "Aluminium"
+    ],
+    [
+      "NH₄⁺",
+      "Ammonium"
+    ],
+    [
+      "Ba²⁺",
+      "Barium"
+    ],
+    [
+      "Ca²⁺",
+      "Calcium"
+    ],
+    [
+      "Cr²⁺",
+      "Chromium(II)"
+    ],
+    [
+      "Cr³⁺",
+      "Chromium(III)"
+    ],
+    [
+      "Cu⁺",
+      "Copper(I)"
+    ],
+    [
+      "Cu²⁺",
+      "Copper(II)"
+    ],
+    [
+      "Fe²⁺",
+      "Iron(II)"
+    ],
+    [
+      "Fe³⁺",
+      "Iron(III)"
+    ],
+    [
+      "H⁺",
+      "Hydrogen ion (proton)"
+    ],
+    [
+      "H₃O⁺",
+      "Hydronium (oxonium)"
+    ],
+    [
+      "Pb²⁺",
+      "Lead(II)"
+    ],
+    [
+      "Li⁺",
+      "Lithium"
+    ],
+    [
+      "Mg²⁺",
+      "Magnesium"
+    ],
+    [
+      "Mn²⁺",
+      "Manganese(II)"
+    ],
+    [
+      "Mn³⁺",
+      "Manganese(III)"
+    ],
+    [
+      "Hg₂²⁺",
+      "Mercury(I), dimeric ion"
+    ],
+    [
+      "Hg²⁺",
+      "Mercury(II)"
+    ],
+    [
+      "NO₂⁺",
+      "Nitronium"
+    ],
+    [
+      "K⁺",
+      "Potassium"
+    ],
+    [
+      "Ag⁺",
+      "Silver"
+    ],
+    [
+      "Na⁺",
+      "Sodium"
+    ],
+    [
+      "Sr²⁺",
+      "Strontium"
+    ],
+    [
+      "Sn²⁺",
+      "Tin(II)"
+    ],
+    [
+      "Sn⁴⁺",
+      "Tin(IV)"
+    ],
+    [
+      "Zn²⁺",
+      "Zinc"
+    ],
+    [
+      "Be²⁺",
+      "Beryllium"
+    ],
+    [
+      "Rb⁺",
+      "Rubidium"
+    ],
+    [
+      "Cs⁺",
+      "Caesium"
+    ],
+    [
+      "Co²⁺",
+      "Cobalt(II)"
+    ],
+    [
+      "Co³⁺",
+      "Cobalt(III)"
+    ],
+    [
+      "Ni²⁺",
+      "Nickel(II)"
+    ],
+    [
+      "Ti³⁺",
+      "Titanium(III)"
+    ],
+    [
+      "V²⁺",
+      "Vanadium(II)"
+    ],
+    [
+      "V³⁺",
+      "Vanadium(III)"
+    ],
+    [
+      "Cd²⁺",
+      "Cadmium"
+    ],
+    [
+      "Bi³⁺",
+      "Bismuth(III)"
+    ],
+    [
+      "Au⁺",
+      "Gold(I)"
+    ],
+    [
+      "Au³⁺",
+      "Gold(III)"
+    ],
+    [
+      "UO₂²⁺",
+      "Uranyl"
+    ],
+    [
+      "VO²⁺",
+      "Vanadyl (vanadium IV)"
+    ],
+    [
+      "NO⁺",
+      "Nitrosonium"
+    ],
+    [
+      "CH₃NH₃⁺",
+      "Methylammonium"
+    ],
+    [
+      "[Ag(NH₃)₂]⁺",
+      "Diamminesilver(I)"
+    ],
+    [
+      "[Cu(NH₃)₄]²⁺",
+      "Tetraamminecopper(II)"
+    ],
+    [
+      "[Co(NH₃)₆]³⁺",
+      "Hexaamminecobalt(III)"
+    ]
+  ],
+  "common-anions-container": [
+    [
+      "H⁻",
+      "Hydride"
+    ],
+    [
+      "O²⁻",
+      "Oxide"
+    ],
+    [
+      "F⁻",
+      "Fluoride"
+    ],
+    [
+      "S²⁻",
+      "Sulfide"
+    ],
+    [
+      "Cl⁻",
+      "Chloride"
+    ],
+    [
+      "N³⁻",
+      "Nitride"
+    ],
+    [
+      "Br⁻",
+      "Bromide"
+    ],
+    [
+      "I⁻",
+      "Iodide"
+    ],
+    [
+      "AsO₄³⁻",
+      "Arsenate"
+    ],
+    [
+      "PO₄³⁻",
+      "Phosphate"
+    ],
+    [
+      "AsO₃³⁻",
+      "Arsenite (formal orthospecies)"
+    ],
+    [
+      "HPO₄²⁻",
+      "Hydrogen Phosphate"
+    ],
+    [
+      "H₂PO₄⁻",
+      "Dihydrogen Phosphate"
+    ],
+    [
+      "SO₄²⁻",
+      "Sulfate"
+    ],
+    [
+      "NO₃⁻",
+      "Nitrate"
+    ],
+    [
+      "HSO₄⁻",
+      "Hydrogen Sulfate"
+    ],
+    [
+      "NO₂⁻",
+      "Nitrite"
+    ],
+    [
+      "S₂O₃²⁻",
+      "Thiosulfate"
+    ],
+    [
+      "SO₃²⁻",
+      "Sulfite"
+    ],
+    [
+      "ClO₄⁻",
+      "Perchlorate"
+    ],
+    [
+      "IO₃⁻",
+      "Iodate"
+    ],
+    [
+      "ClO₃⁻",
+      "Chlorate"
+    ],
+    [
+      "BrO₃⁻",
+      "Bromate"
+    ],
+    [
+      "ClO₂⁻",
+      "Chlorite"
+    ],
+    [
+      "OCl⁻",
+      "Hypochlorite"
+    ],
+    [
+      "OBr⁻",
+      "Hypobromite"
+    ],
+    [
+      "CO₃²⁻",
+      "Carbonate"
+    ],
+    [
+      "CrO₄²⁻",
+      "Chromate"
+    ],
+    [
+      "HCO₃⁻",
+      "Hydrogen carbonate (bicarbonate)"
+    ],
+    [
+      "Cr₂O₇²⁻",
+      "Dichromate"
+    ],
+    [
+      "CH₃COO⁻",
+      "Acetate (ethanoate)",
+      "acetate-key"
+    ],
+    [
+      "HCOO⁻",
+      "Formate (methanoate)"
+    ],
+    [
+      "CN⁻",
+      "Cyanide"
+    ],
+    [
+      "NH₂⁻",
+      "Amide (azanide)"
+    ],
+    [
+      "OCN⁻",
+      "Cyanate"
+    ],
+    [
+      "O₂²⁻",
+      "Peroxide"
+    ],
+    [
+      "SCN⁻",
+      "Thiocyanate"
+    ],
+    [
+      "C₂O₄²⁻",
+      "Oxalate"
+    ],
+    [
+      "OH⁻",
+      "Hydroxide"
+    ],
+    [
+      "MnO₄⁻",
+      "Permanganate"
+    ],
+    [
+      "O₂⁻",
+      "Superoxide"
+    ],
+    [
+      "HS⁻",
+      "Hydrogen sulfide ion (hydrosulfide)"
+    ],
+    [
+      "HSO₃⁻",
+      "Hydrogen sulfite (bisulfite)"
+    ],
+    [
+      "S₂O₈²⁻",
+      "Peroxodisulfate (persulfate)"
+    ],
+    [
+      "IO⁻",
+      "Hypoiodite"
+    ],
+    [
+      "IO₄⁻",
+      "Periodate (metaperiodate)"
+    ],
+    [
+      "BrO₄⁻",
+      "Perbromate"
+    ],
+    [
+      "MnO₄²⁻",
+      "Manganate(VI)"
+    ],
+    [
+      "C₂²⁻",
+      "Acetylide (ethynediide)"
+    ],
+    [
+      "N₃⁻",
+      "Azide"
+    ],
+    [
+      "BF₄⁻",
+      "Tetrafluoroborate"
+    ],
+    [
+      "PF₆⁻",
+      "Hexafluorophosphate"
+    ],
+    [
+      "Al(OH)₄⁻",
+      "Tetrahydroxoaluminate"
+    ],
+    [
+      "[Fe(CN)₆]⁴⁻",
+      "Hexacyanidoferrate(II)"
+    ],
+    [
+      "[Fe(CN)₆]³⁻",
+      "Hexacyanidoferrate(III)"
+    ],
+    [
+      "C₆H₅COO⁻",
+      "Benzoate"
+    ],
+    [
+      "C₆H₅O⁻",
+      "Phenoxide"
+    ],
+    [
+      "C₃H₅O₃⁻",
+      "Lactate"
+    ],
+    [
+      "C₆H₅O₇³⁻",
+      "Citrate"
+    ],
+    [
+      "B(OH)₄⁻",
+      "Tetrahydroxyborate"
+    ]
+  ],
+  "common-compounds-container": [
+    [
+      "Br₂",
+      "Bromine"
+    ],
+    [
+      "I₂",
+      "Iodine"
+    ],
+    [
+      "N₂O₃",
+      "Dinitrogen trioxide"
+    ],
+    [
+      "N₂O₅",
+      "Dinitrogen pentoxide"
+    ],
+    [
+      "H₂O₂",
+      "Hydrogen peroxide"
+    ],
+    [
+      "SiO₂",
+      "Silicon dioxide"
+    ],
+    [
+      "Al₂O₃",
+      "Aluminium oxide"
+    ],
+    [
+      "MgO",
+      "Magnesium oxide"
+    ],
+    [
+      "CaO",
+      "Calcium oxide"
+    ],
+    [
+      "Fe₂O₃",
+      "Iron(III) oxide"
+    ],
+    [
+      "Fe₃O₄",
+      "Iron(II,III) oxide"
+    ],
+    [
+      "CuO",
+      "Copper(II) oxide"
+    ],
+    [
+      "Cu₂O",
+      "Copper(I) oxide"
+    ],
+    [
+      "ZnO",
+      "Zinc oxide"
+    ],
+    [
+      "MnO₂",
+      "Manganese(IV) oxide"
+    ],
+    [
+      "TiO₂",
+      "Titanium dioxide"
+    ],
+    [
+      "P₄O₁₀",
+      "Phosphorus(V) oxide"
+    ],
+    [
+      "P₄O₆",
+      "Phosphorus(III) oxide"
+    ],
+    [
+      "SO₃",
+      "Sulfur trioxide"
+    ],
+    [
+      "PCl₃",
+      "Phosphorus trichloride"
+    ],
+    [
+      "PCl₅",
+      "Phosphorus pentachloride"
+    ],
+    [
+      "CCl₄",
+      "Tetrachloromethane"
+    ],
+    [
+      "CS₂",
+      "Carbon disulfide"
+    ],
+    [
+      "S₈",
+      "Octasulfur"
+    ],
+    [
+      "P₄",
+      "White phosphorus"
+    ]
+  ],
+  "acids-bases-container": [
+    [
+      "HCl(aq)",
+      "Hydrochloric acid"
+    ],
+    [
+      "HBr(aq)",
+      "Hydrobromic acid"
+    ],
+    [
+      "HI(aq)",
+      "Hydroiodic acid"
+    ],
+    [
+      "HF(aq)",
+      "Hydrofluoric acid"
+    ],
+    [
+      "H₂SO₄",
+      "Sulfuric acid"
+    ],
+    [
+      "H₂SO₃",
+      "Sulfurous acid (formal formula)"
+    ],
+    [
+      "HNO₃",
+      "Nitric acid"
+    ],
+    [
+      "HNO₂",
+      "Nitrous acid"
+    ],
+    [
+      "H₃PO₄",
+      "Phosphoric acid"
+    ],
+    [
+      "H₂CO₃",
+      "Carbonic acid"
+    ],
+    [
+      "HClO₄",
+      "Perchloric acid"
+    ],
+    [
+      "HClO",
+      "Hypochlorous acid"
+    ],
+    [
+      "CH₃COOH",
+      "Ethanoic acid (acetic acid)"
+    ],
+    [
+      "HCOOH",
+      "Methanoic acid (formic acid)"
+    ],
+    [
+      "H₂C₂O₄",
+      "Oxalic acid"
+    ],
+    [
+      "C₆H₈O₇",
+      "Citric acid"
+    ],
+    [
+      "NaOH",
+      "Sodium hydroxide"
+    ],
+    [
+      "KOH",
+      "Potassium hydroxide"
+    ],
+    [
+      "Ca(OH)₂",
+      "Calcium hydroxide"
+    ],
+    [
+      "Mg(OH)₂",
+      "Magnesium hydroxide"
+    ],
+    [
+      "Ba(OH)₂",
+      "Barium hydroxide"
+    ],
+    [
+      "Al(OH)₃",
+      "Aluminium hydroxide"
+    ]
+  ],
+  "salts-container": [
+    [
+      "NaCl",
+      "Sodium chloride"
+    ],
+    [
+      "KCl",
+      "Potassium chloride"
+    ],
+    [
+      "CaCl₂",
+      "Calcium chloride"
+    ],
+    [
+      "MgCl₂",
+      "Magnesium chloride"
+    ],
+    [
+      "NH₄Cl",
+      "Ammonium chloride"
+    ],
+    [
+      "AgCl",
+      "Silver chloride"
+    ],
+    [
+      "Na₂CO₃",
+      "Sodium carbonate"
+    ],
+    [
+      "NaHCO₃",
+      "Sodium hydrogen carbonate"
+    ],
+    [
+      "CaCO₃",
+      "Calcium carbonate"
+    ],
+    [
+      "Na₂SO₄",
+      "Sodium sulfate"
+    ],
+    [
+      "CuSO₄",
+      "Copper(II) sulfate"
+    ],
+    [
+      "CuSO₄·5H₂O",
+      "Copper(II) sulfate pentahydrate"
+    ],
+    [
+      "MgSO₄·7H₂O",
+      "Magnesium sulfate heptahydrate"
+    ],
+    [
+      "BaSO₄",
+      "Barium sulfate"
+    ],
+    [
+      "FeSO₄",
+      "Iron(II) sulfate"
+    ],
+    [
+      "Fe₂(SO₄)₃",
+      "Iron(III) sulfate"
+    ],
+    [
+      "KNO₃",
+      "Potassium nitrate"
+    ],
+    [
+      "AgNO₃",
+      "Silver nitrate"
+    ],
+    [
+      "NaNO₃",
+      "Sodium nitrate"
+    ],
+    [
+      "NH₄NO₃",
+      "Ammonium nitrate"
+    ],
+    [
+      "(NH₄)₂SO₄",
+      "Ammonium sulfate"
+    ],
+    [
+      "Ca₃(PO₄)₂",
+      "Calcium phosphate"
+    ],
+    [
+      "KMnO₄",
+      "Potassium permanganate"
+    ],
+    [
+      "K₂Cr₂O₇",
+      "Potassium dichromate"
+    ],
+    [
+      "Na₂S₂O₃",
+      "Sodium thiosulfate"
+    ],
+    [
+      "NaClO",
+      "Sodium hypochlorite"
+    ],
+    [
+      "NaF",
+      "Sodium fluoride"
+    ],
+    [
+      "KI",
+      "Potassium iodide"
+    ],
+    [
+      "KBr",
+      "Potassium bromide"
+    ]
+  ],
+  "organic-container": [
+    [
+      "CH₃OH",
+      "Methanol"
+    ],
+    [
+      "C₂H₅OH",
+      "Ethanol"
+    ],
+    [
+      "CH₃CH₂CH₂OH",
+      "Propan-1-ol"
+    ],
+    [
+      "(CH₃)₂CHOH",
+      "Propan-2-ol"
+    ],
+    [
+      "CH₃CHO",
+      "Ethanal"
+    ],
+    [
+      "HCHO",
+      "Methanal (formaldehyde)"
+    ],
+    [
+      "CH₃COCH₃",
+      "Propanone (acetone)"
+    ],
+    [
+      "CH₃COOCH₂CH₃",
+      "Ethyl ethanoate"
+    ],
+    [
+      "C₆H₆",
+      "Benzene"
+    ],
+    [
+      "C₆H₅CH₃",
+      "Methylbenzene (toluene)"
+    ],
+    [
+      "C₆H₅OH",
+      "Phenol"
+    ],
+    [
+      "C₆H₁₂O₆",
+      "Glucose (molecular formula)"
+    ],
+    [
+      "C₁₂H₂₂O₁₁",
+      "Sucrose (molecular formula)"
+    ],
+    [
+      "C₃H₈O₃",
+      "Glycerol (molecular formula)"
+    ],
+    [
+      "CO(NH₂)₂",
+      "Urea"
+    ],
+    [
+      "CH₃NH₂",
+      "Methylamine"
+    ],
+    [
+      "CH₃CN",
+      "Ethanenitrile (acetonitrile)"
+    ],
+    [
+      "NH₂CH₂COOH",
+      "Glycine"
+    ],
+    [
+      "C₈H₁₀N₄O₂",
+      "Caffeine"
+    ],
+    [
+      "C₉H₈O₄",
+      "Aspirin (acetylsalicylic acid)"
+    ]
+  ],
+  "common-constants-container": [
+    [
+      "R = 8.314 J·mol⁻¹·K⁻¹",
+      "Molar gas constant"
+    ],
+    [
+      "c = 3.00 × 10⁸ m·s⁻¹",
+      "Speed of light (rounded)"
+    ],
+    [
+      "N_A = 6.022 × 10²³ mol⁻¹",
+      "Avogadro constant (rounded)"
+    ],
+    [
+      "h = 6.626 × 10⁻³⁴ J·s",
+      "Planck constant (rounded)"
+    ],
+    [
+      "G = 6.674 × 10⁻¹¹ m³·kg⁻¹·s⁻²",
+      "Gravitational constant"
+    ],
+    [
+      "e = 1.602177 × 10⁻¹⁹ C",
+      "Elementary charge"
+    ],
+    [
+      "mₑ = 9.109384 × 10⁻³¹ kg",
+      "Electron rest mass"
+    ],
+    [
+      "mₚ = 1.672622 × 10⁻²⁷ kg",
+      "Proton rest mass"
+    ],
+    [
+      "mₙ = 1.674928 × 10⁻²⁷ kg",
+      "Neutron rest mass"
+    ],
+    [
+      "Vₘ = 2.27 × 10⁻² m³·mol⁻¹",
+      "Ideal gas molar volume (273.15 K, 100 kPa)"
+    ],
+    [
+      "c ≈ 4.18 kJ·kg⁻¹·K⁻¹",
+      "Liquid water specific heat capacity (approx. 298 K)"
+    ],
+    [
+      "K_w ≈ 1.0 × 10⁻¹⁴",
+      "Water ion product (activities, 298.15 K)"
+    ],
+    [
+      "[H₃O⁺][OH⁻] ≈ 1.0 × 10⁻¹⁴ mol²·dm⁻⁶",
+      "Water ion product (dilute-solution approximation, 298.15 K)"
+    ],
+    [
+      "F = 9.65 × 10⁴ C·mol⁻¹",
+      "Faraday constant"
+    ],
+    [
+      "k_B = 1.381 × 10⁻²³ J·K⁻¹",
+      "Boltzmann constant"
+    ],
+    [
+      "mᵤ = 1.661 × 10⁻²⁷ kg",
+      "Atomic mass constant (1 u)"
+    ],
+    [
+      "p° = 100 kPa",
+      "Standard pressure"
+    ],
+    [
+      "Vₘ = 2.241 × 10⁻² m³·mol⁻¹",
+      "Ideal gas molar volume (273.15 K, 101.325 kPa)"
+    ],
+    [
+      "1 eV = 1.602 × 10⁻¹⁹ J",
+      "Electronvolt (rounded)"
+    ]
+  ],
+  "chemical-quantities-container": [
+    [
+      "pH",
+      "Acidity (pH)"
+    ],
+    [
+      "pOH",
+      "pOH"
+    ],
+    [
+      "K_a",
+      "Acid dissociation constant"
+    ],
+    [
+      "K_b",
+      "Base dissociation constant"
+    ],
+    [
+      "K_c",
+      "Concentration-based equilibrium constant"
+    ],
+    [
+      "K_p",
+      "Pressure-based equilibrium constant"
+    ],
+    [
+      "K_sp",
+      "Solubility product"
+    ],
+    [
+      "pK_a",
+      "Negative log of acid dissociation constant"
+    ],
+    [
+      "pK_b",
+      "Negative log of base dissociation constant"
+    ],
+    [
+      "Q",
+      "Reaction quotient"
+    ],
+    [
+      "ΔH",
+      "Enthalpy change"
+    ],
+    [
+      "ΔG",
+      "Gibbs energy change"
+    ],
+    [
+      "ΔS",
+      "Entropy change"
+    ],
+    [
+      "E°",
+      "Standard electrode potential"
+    ],
+    [
+      "Aᵣ",
+      "Relative atomic mass"
+    ],
+    [
+      "Mᵣ",
+      "Relative molecular mass"
+    ],
+    [
+      "M",
+      "Molar mass (quantity symbol)"
+    ],
+    [
+      "n",
+      "Amount of substance"
+    ],
+    [
+      "c",
+      "Amount concentration"
+    ],
+    [
+      "mol",
+      "Mole"
+    ],
+    [
+      "mol·dm⁻³",
+      "Amount concentration unit"
+    ],
+    [
+      "mol·m⁻³",
+      "SI amount concentration unit"
+    ],
+    [
+      "g·mol⁻¹",
+      "Molar mass unit"
+    ],
+    [
+      "kg·mol⁻¹",
+      "SI molar mass unit"
+    ],
+    [
+      "kJ·mol⁻¹",
+      "Molar energy unit"
+    ],
+    [
+      "J·mol⁻¹·K⁻¹",
+      "Molar entropy unit"
+    ],
+    [
+      "dm³",
+      "Cubic decimetre"
+    ],
+    [
+      "cm³",
+      "Cubic centimetre"
+    ],
+    [
+      "kPa",
+      "Kilopascal"
+    ]
+  ]
+}
+                </script>
                 <!-- Instruction Card -->
                 <div class="row mt-5">
                     <div class="col-md-12">
@@ -124,7 +1547,7 @@
                                 <h5 class="card-title">How to Use</h5>
                                 <p class="card-text">Click on any chemistry symbol above to copy it to your clipboard.
                                     Then, you can paste it into your social media posts, comments, or any other
-                                    platform. It's that simple!</p>
+                                    platform. It's that simple!</p><p class="small mb-0">Unicode subscripts and superscripts depend on the receiving font. For formal typesetting, use the LaTeX option or your word processor’s formatting tools.</p>
                             </div>
                         </div>
                     </div>
@@ -134,7 +1557,7 @@
     </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">arrow_upward</span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>

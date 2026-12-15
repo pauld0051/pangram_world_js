@@ -6,369 +6,618 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Common Gases (with subscripts)
-  const commonGases = [
-    { letter: "CO₂", unicode: "CO\u2082", name: "Carbon Dioxide" },
-    { letter: "O₂", unicode: "O\u2082", name: "Oxygen" },
-    { letter: "H₂O", unicode: "H\u2082O", name: "Water Vapor" },
-    { letter: "N₂", unicode: "N\u2082", name: "Nitrogen" },
-    { letter: "H₂", unicode: "H\u2082", name: "Hydrogen" },
-    { letter: "CH₄", unicode: "CH\u2084", name: "Methane" },
-    { letter: "SO₂", unicode: "SO\u2082", name: "Sulfur Dioxide" },
-    { letter: "NH₃", unicode: "NH\u2083", name: "Ammonia" },
-    { letter: "F₂", unicode: "F\u2082", name: "Fluorine" },
-    { letter: "Cl₂", unicode: "Cl\u2082", name: "Chlorine" },
-    { letter: "Br₂", unicode: "Br\u2082", name: "Bromine" },
-    { letter: "I₂", unicode: "I\u2082", name: "Iodine" },
-    { letter: "CH₄", unicode: "CH\u2084", name: "Methane" },
-    { letter: "NO", unicode: "NO", name: "Nitric Oxide" },
-    { letter: "NO₂", unicode: "NO\u2082", name: "Nitrogen Dioxide" },
-    {
-      letter: "N₂O",
-      unicode: "N\u2082O",
-      name: "Dinitrogen Monoxide (Nitrous Oxide)",
-    },
-    { letter: "N₂O₃", unicode: "N\u2082O\u2083", name: "Dinitrogen Trioxide" },
-    {
-      letter: "N₂O₄",
-      unicode: "N\u2082O\u2084",
-      name: "Dinitrogen Tetraoxide",
-    },
-    { letter: "N₂O₅", unicode: "N\u2082O\u2085", name: "Dinitrogen Pentoxide" },
-    { letter: "O₃", unicode: "O\u2083", name: "Ozone" },
-    { letter: "CHF₃", unicode: "CHF\u2083", name: "Trifluoromethane (HFC)" },
-    {
-      letter: "C₂F₆",
-      unicode: "C\u2082F\u2086",
-      name: "Hexafluoroethane (PFC)",
-    },
-    { letter: "SF₆", unicode: "SF\u2086", name: "Sulfur Hexafluoride" },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  // Common Cations (with superscripts for charge)
-  const commonCations = [
-    { letter: "Al³⁺", unicode: "Al\u00B3\u207A", name: "Aluminum" },
-    { letter: "NH₄⁺", unicode: "NH\u2084\u207A", name: "Ammonium" },
-    { letter: "Ba²⁺", unicode: "Ba\u00B2\u207A", name: "Barium" },
-    { letter: "Ca²⁺", unicode: "Ca\u00B2\u207A", name: "Calcium" },
-    { letter: "Cr²⁺", unicode: "Cr\u00B2\u207A", name: "Chromium(II)" },
-    { letter: "Cr³⁺", unicode: "Cr\u00B3\u207A", name: "Chromium(III)" },
-    { letter: "Cu⁺", unicode: "Cu\u207A", name: "Copper(I)" },
-    { letter: "Cu²⁺", unicode: "Cu\u00B2\u207A", name: "Copper(II)" },
-    { letter: "Fe²⁺", unicode: "Fe\u00B2\u207A", name: "Iron(II)" },
-    { letter: "Fe³⁺", unicode: "Fe\u00B3\u207A", name: "Iron(III)" },
-    { letter: "H⁺", unicode: "H\u207A", name: "Hydrogen" },
-    { letter: "H₃O⁺", unicode: "H\u2083O\u207A", name: "Hydronium" },
-    { letter: "Pb²⁺", unicode: "Pb\u00B2\u207A", name: "Lead(II)" },
-    { letter: "Li⁺", unicode: "Li\u207A", name: "Lithium" },
-    { letter: "Mg²⁺", unicode: "Mg\u00B2\u207A", name: "Magnesium" },
-    { letter: "Mn²⁺", unicode: "Mn\u00B2\u207A", name: "Manganese(II)" },
-    { letter: "Mn³⁺", unicode: "Mn\u00B3\u207A", name: "Manganese(III)" },
-    { letter: "Hg₂²⁺", unicode: "Hg\u2082\u00B2\u207A", name: "Mercury(I)" },
-    { letter: "Hg²⁺", unicode: "Hg\u00B2\u207A", name: "Mercury(II)" },
-    { letter: "NO₂⁺", unicode: "NO\u2082\u207A", name: "Nitronium" },
-    { letter: "K⁺", unicode: "K\u207A", name: "Potassium" },
-    { letter: "Ag⁺", unicode: "Ag\u207A", name: "Silver" },
-    { letter: "Na⁺", unicode: "Na\u207A", name: "Sodium" },
-    { letter: "Sr²⁺", unicode: "Sr\u00B2\u207A", name: "Strontium" },
-    { letter: "Sn²⁺", unicode: "Sn\u00B2\u207A", name: "Tin(II)" },
-    { letter: "Sn⁴⁺", unicode: "Sn\u2074\u207A", name: "Tin(IV)" },
-    { letter: "Zn²⁺", unicode: "Zn\u00B2\u207A", name: "Zinc" },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const groups = JSON.parse($("chem-data").textContent);
+  const panels = [];
+  const timers = new WeakMap();
 
-  // Common Anions (with superscripts for charge)
-  const commonAnions = [
-    { letter: "H⁻", unicode: "H\u207B", name: "Hydride" },
-    { letter: "O²⁻", unicode: "O\u00B2\u207B", name: "Oxide" },
-    { letter: "F⁻", unicode: "F\u207B", name: "Fluoride" },
-    { letter: "S²⁻", unicode: "S\u00B2\u207B", name: "Sulfide" },
-    { letter: "Cl⁻", unicode: "Cl\u207B", name: "Chloride" },
-    { letter: "N³⁻", unicode: "N\u00B3\u207B", name: "Nitride" },
-    { letter: "Br⁻", unicode: "Br\u207B", name: "Bromide" },
-    { letter: "I⁻", unicode: "I\u207B", name: "Iodide" },
-    { letter: "AsO₄³⁻", unicode: "AsO\u2084\u00B3\u207B", name: "Arsenate" },
-    { letter: "PO₄³⁻", unicode: "PO\u2084\u00B3\u207B", name: "Phosphate" },
-    { letter: "AsO₃³⁻", unicode: "AsO\u2083\u00B3\u207B", name: "Arsenite" },
-    {
-      letter: "HPO₄²⁻",
-      unicode: "HPO\u2084\u00B2\u207B",
-      name: "Hydrogen Phosphate",
-    },
-    {
-      letter: "H₂PO₄⁻",
-      unicode: "H\u2082PO\u2084\u207B",
-      name: "Dihydrogen Phosphate",
-    },
-    { letter: "SO₄²⁻", unicode: "SO\u2084\u00B2\u207B", name: "Sulfate" },
-    { letter: "NO₃⁻", unicode: "NO\u2083\u207B", name: "Nitrate" },
-    { letter: "HSO₄⁻", unicode: "HSO\u2084\u207B", name: "Hydrogen Sulfate" },
-    { letter: "NO₂⁻", unicode: "NO\u2082\u207B", name: "Nitrite" },
-    {
-      letter: "S₂O₃²⁻",
-      unicode: "S\u2082O\u2083\u00B2\u207B",
-      name: "Thiosulfate",
-    },
-    { letter: "SO₃²⁻", unicode: "SO\u2083\u00B2\u207B", name: "Sulfite" },
-    { letter: "ClO₄⁻", unicode: "ClO\u2084\u207B", name: "Perchlorate" },
-    { letter: "IO₃⁻", unicode: "IO\u2083\u207B", name: "Iodate" },
-    { letter: "ClO₃⁻", unicode: "ClO\u2083\u207B", name: "Chlorate" },
-    { letter: "BrO₃⁻", unicode: "BrO\u2083\u207B", name: "Bromate" },
-    { letter: "ClO₂⁻", unicode: "ClO\u2082\u207B", name: "Chlorite" },
-    { letter: "OCl⁻", unicode: "OCl\u207B", name: "Hypochlorite" },
-    { letter: "OBr⁻", unicode: "OBr\u207B", name: "Hypobromite" },
-    { letter: "CO₃²⁻", unicode: "CO\u2083\u00B2\u207B", name: "Carbonate" },
-    { letter: "CrO₄²⁻", unicode: "CrO\u2084\u00B2\u207B", name: "Chromate" },
-    { letter: "HCO₃⁻", unicode: "HCO\u2083\u207B", name: "Hydrogen Carbonate" },
-    {
-      letter: "Cr₂O₇²⁻",
-      unicode: "Cr\u2082O\u2087\u00B2\u207B",
-      name: "Dichromate",
-    },
-    {
-      letter: "CH₃COO⁻",
-      unicode: "CH\u2083COO\u207B",
-      name: "Acetate",
-      id: "acetate-key",
-    },
-    { letter: "HCOO⁻", unicode: "HCOO\u207B", name: "Formate" },
-    { letter: "CN⁻", unicode: "CN\u207B", name: "Cyanide" },
-    { letter: "NH₂⁻", unicode: "NH\u2082\u207B", name: "Amide" },
-    { letter: "OCN⁻", unicode: "OCN\u207B", name: "Cyanate" },
-    { letter: "O₂²⁻", unicode: "O\u2082\u00B2\u207B", name: "Peroxide" },
-    { letter: "SCN⁻", unicode: "SCN\u207B", name: "Thiocyanate" },
-    {
-      letter: "C₂O₄²⁻",
-      unicode: "C\u2082O\u2084\u00B2\u207B",
-      name: "Oxalate",
-    },
-    { letter: "OH⁻", unicode: "OH\u207B", name: "Hydroxide" },
-    { letter: "MnO₄⁻", unicode: "MnO\u2084\u207B", name: "Permanganate" },
-  ];
+  const sub = "₀₁₂₃₄₅₆₇₈₉";
+  const sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
-  // Reaction Symbols
-  const reactionSymbols = [
-    { letter: "→", unicode: "→", name: "Reaction Arrow" },
-    { letter: "⇌", unicode: "⇌", name: "Equilibrium" },
-    { letter: "Δ", unicode: "Δ", name: "Heat" },
-    { letter: "⇋", unicode: "⇋", name: "Reverse Reaction" },
-    { letter: "↑", unicode: "↑", name: "Gas Evolution" },
-    { letter: "↓", unicode: "↓", name: "Precipitate" },
-  ];
+  const lower = (s) => s.replace(/\d/g, (d) => sub[Number(d)]);
 
-  const commonConstants = [
-    {
-      letter: "R = 8.314 J·mol⁻¹·K⁻¹",
-      unicode: "R = 8.314 J·mol\u207B\u00B9·K\u207B\u00B9",
-      name: "Universal Gas Constant",
-    },
-    {
-      letter: "c = 3.00×10⁸ m·s⁻¹",
-      unicode: "c = 3.00\u00D710\u2078 m·s\u207B\u00B9",
-      name: "Speed of Light",
-    },
-    {
-      letter: "Nₐ = 6.022×10²³ mol⁻¹",
-      unicode: "Nₐ = 6.022\u00D710\u00B2\u00B3 mol\u207B\u00B9",
-      name: "Avogadro’s Number",
-    },
-    {
-      letter: "h = 6.626×10⁻³⁴ J·s",
-      unicode: "h = 6.626\u00D710\u207B\u00B3\u2074 J·s",
-      name: "Planck’s Constant",
-    },
-    {
-      letter: "G = 6.674×10⁻¹¹ m³·kg⁻¹·s⁻²",
-      unicode:
-        "G = 6.674\u00D710\u207B\u00B9\u00B9 m\u00B3·kg\u207B\u00B9·s\u207B\u00B2",
-      name: "Gravitational Constant",
-    },
-    {
-      letter: "e = 1.602177 × 10⁻¹⁹ C",
-      unicode: "e = 1.602177 \u00D7 10\u207B\u00B9\u2079 C",
-      name: "Elementary Charge",
-    },
-    {
-      letter: "mₑ = 9.109384 × 10⁻³¹ kg",
-      unicode: "mₑ = 9.109384 \u00D7 10\u207B\u00B3\u00B9 kg",
-      name: "Electron Rest Mass",
-    },
-    {
-      letter: "mₚ = 1.672622 × 10⁻²⁷ kg",
-      unicode: "mₚ = 1.672622 \u00D7 10\u207B\u00B2\u2077 kg",
-      name: "Proton Rest Mass",
-    },
-    {
-      letter: "mₙ = 1.674927 × 10⁻²⁷ kg",
-      unicode: "mₙ = 1.674927 \u00D7 10\u207B\u00B2\u2077 kg",
-      name: "Neutron Rest Mass",
-    },
-    {
-      letter: "Vₘ = 2.27 × 10⁻² m³·mol⁻¹",
-      unicode: "Vₘ = 2.27 \u00D7 10\u207B\u00B2 m\u00B3·mol\u207B\u00B9",
-      name: "Molar Volume of an Ideal Gas at STP",
-    },
-    {
-      letter: "cₙ = 4.18 kJ·kg⁻¹·K⁻¹",
-      unicode: "cₙ = 4.18 kJ·kg\u207B\u00B9·K\u207B\u00B9",
-      name: "Specific Heat Capacity of Water",
-    },
-    {
-      letter: "Kₓ = 1.00 × 10⁻¹⁴ mol²·dm⁻⁶",
-      unicode: "Kₓ = 1.00 \u00D7 10\u207B\u00B9\u2074 mol\u00B2·dm\u207B\u2076",
-      name: "Ionic Product Constant for Water at 298.15 K",
-    },
-    {
-      letter: "F = 9.65 × 10⁴ C·mol⁻¹",
-      unicode: "F = 9.65 \u00D7 10\u2074 C·mol\u207B\u00B9",
-      name: "Faraday Constant",
-    },
-  ];
+  const upper = (s) => s.replace(/\d/g, (d) => sup[Number(d)]);
 
-  // Clear and create the constants container
-  const constantsContainer = document.getElementById(
-    "common-constants-container"
+  const codes = (s) =>
+    Array.from(
+      s,
+      (c) =>
+        "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"),
+    ).join(" ");
+
+  let copyRequest = 0;
+  let generated = null;
+  let supportsGlyphs = () => true;
+
+  // ========================================
+  // CLIPBOARD
+  // ========================================
+
+  async function copy(value, name, button, label = button) {
+    const request = ++copyRequest;
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(value);
+
+      ok = true;
+    } catch {
+      if (request !== copyRequest) return;
+
+      const previous = document.activeElement;
+      const field = document.createElement("textarea");
+
+      field.value = value;
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
+      }
+    }
+
+    if (request !== copyRequest) return;
+
+    $("chem-manual").hidden = ok;
+
+    $("chem-status").textContent = ok
+      ? `Copied: ${name}`
+      : "Clipboard unavailable. Copy the selected text manually.";
+
+    if (!ok) {
+      const field = $("chem-manual-value");
+
+      field.value = value;
+      field.focus();
+      field.select();
+
+      return;
+    }
+
+    clearTimeout(timers.get(button));
+
+    label.textContent = "Copied!";
+
+    button.classList.add("chem-copied");
+
+    timers.set(
+      button,
+      setTimeout(() => {
+        label.textContent = button.dataset.label;
+
+        button.classList.remove("chem-copied");
+      }, 1400),
+    );
+  }
+
+  // ========================================
+  // SEARCH NORMALISATION
+  // ========================================
+
+  function fold(s) {
+    return s
+      .normalize("NFKC")
+      .toLowerCase()
+
+      .replace(/−/g, "-")
+
+      .replace(/sulph/g, "sulf")
+
+      .replace(/aluminum/g, "aluminium")
+
+      .replace(/cesium/g, "caesium")
+
+      .replace(/vapor/g, "vapour");
+  }
+
+  // SO₄²⁻ is also searchable as SO4^2-
+  // or SO42-.
+
+  function asciiFormula(s) {
+    return s
+      .replace(
+        /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g,
+
+        (part) => "^" + part.normalize("NFKC").replace(/−/g, "-"),
+      )
+      .normalize("NFKC");
+  }
+
+  // ========================================
+  // SYMBOL COLLECTIONS
+  // ========================================
+
+  for (const [id, records] of Object.entries(groups)) {
+    const container = $(id);
+
+    const panel = container.closest("[data-chem-panel]");
+
+    const category = panel.querySelector(".card-header").textContent;
+
+    const items = [];
+
+    for (const [value, name, legacyId] of records) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className = "alphabet-key";
+
+      if (legacyId) button.id = legacyId;
+
+      button.dataset.unicode = value;
+
+      button.dataset.label = name;
+
+      const code = codes(value);
+
+      button.title = `${name} (${value})`;
+
+      button.setAttribute("aria-label", `Copy ${name}: ${value}`);
+
+      const letter = document.createElement("span");
+
+      letter.className = "letter";
+
+      letter.textContent = value;
+
+      letter.setAttribute("aria-hidden", "true");
+
+      const caption = document.createElement("span");
+
+      caption.className = "name";
+
+      caption.textContent = name;
+
+      button.append(letter, caption);
+
+      if (Array.from(value).length === 1) {
+        const codeLabel = document.createElement("span");
+
+        codeLabel.className = "chem-code";
+
+        codeLabel.textContent = code;
+
+        button.append(codeLabel);
+      }
+
+      button.addEventListener("click", () =>
+        copy(value, name, button, caption),
+      );
+
+      container.append(button);
+
+      items.push({
+        button,
+
+        letter,
+
+        value,
+
+        supported: true,
+
+        search: fold(
+          `${name} ${category} ${value} ${asciiFormula(value)} ${code}`,
+        ),
+      });
+    }
+
+    panels.push({ panel, items });
+  }
+
+  // ========================================
+  // SEARCH AND COUNTS
+  // ========================================
+
+  function filter() {
+    const terms = fold($("chem-search").value)
+      .trim()
+
+      .split(/\s+/)
+
+      .filter(Boolean);
+
+    const shown = new Set();
+
+    const total = new Set();
+
+    for (const { panel, items } of panels) {
+      let matches = 0;
+
+      for (const item of items) {
+        if (item.supported) total.add(item.value);
+
+        const visible =
+          item.supported && terms.every((t) => item.search.includes(t));
+
+        item.button.hidden = !visible;
+
+        if (visible) {
+          shown.add(item.value);
+
+          matches++;
+        }
+      }
+
+      panel.hidden = matches === 0;
+    }
+
+    for (const row of document.querySelectorAll("#chem-page [data-chem-row]")) {
+      row.hidden = !Array.from(row.querySelectorAll("[data-chem-panel]")).some(
+        (panel) => !panel.hidden,
+      );
+    }
+
+    $("chem-builder-row").hidden = terms.length > 0;
+
+    $("chem-count").textContent =
+      `${shown.size} of ${total.size} unique formulas and symbols`;
+
+    $("chem-no-results").hidden = shown.size !== 0;
+  }
+
+  $("chem-search").addEventListener("input", filter);
+
+  $("chem-clear").addEventListener("click", () => {
+    $("chem-search").value = "";
+
+    filter();
+
+    $("chem-search").focus();
+  });
+
+  // ========================================
+  // CUSTOM CHEMICAL FORMULA FORMATTER
+  // ========================================
+
+  const elements = new Set(
+    (
+      "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn " +
+      "Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La " +
+      "Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn " +
+      "Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og"
+    ).split(" "),
   );
-  constantsContainer.innerHTML = ""; // Ensure no old keys are present
 
-  // Add new constant keys with unique styling
-  commonConstants.forEach((constant) => {
-    const keyDiv = document.createElement("div");
-    keyDiv.classList.add("constant-key", "special-constant-key"); // Add any specific classes to style differently
-    keyDiv.innerHTML = `
-            <div>${constant.unicode}</div>
-            <div>${constant.name}</div>
-        `;
-    keyDiv.dataset.unicode = constant.unicode;
+  // Recognise element symbols, integer atom counts,
+  // nested parentheses, square brackets and hydrates.
+  //
+  // This checks notation only, not whether a
+  // compound actually exists.
 
-    keyDiv.onclick = function (event) {
-      copyToClipboard(constant.unicode); // Copy to clipboard
-      showTooltip("Copied", event); // Show tooltip
-    };
+  function formatFormula(text) {
+    const input = text
+      .trim()
 
-    constantsContainer.appendChild(keyDiv);
-  });
+      .replace(/\s+/g, "")
 
-  // Clear the container before adding new keys
-  const container = document.getElementById("common-constants-container");
-  container.innerHTML = ""; // Clear old keys
+      .replace(/[·⋅]/g, ".");
 
-  // Add new keys
-  commonConstants.forEach((constant) => {
-    const keyDiv = document.createElement("div");
-    keyDiv.classList.add("constant-key");
-    keyDiv.innerHTML = `
-        <div>${constant.unicode}</div>
-        <div>${constant.name}</div>
-    `;
-    keyDiv.dataset.unicode = constant.unicode;
+    if (!input || input.length > 120) {
+      throw Error("Enter a formula of 1–120 characters.");
+    }
 
-    keyDiv.onclick = function (event) {
-      copyToClipboard(constant.unicode); // Copy to clipboard
-      showTooltip("Copied", event); // Show tooltip
-    };
+    const parts = input.split(".");
 
-    container.appendChild(keyDiv);
-  });
+    if (parts.some((p) => !p)) {
+      throw Error("Enter a formula on both sides of each hydrate dot.");
+    }
 
-  // Function to create keys for chemistry symbols
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+    return parts
+      .map((part, index) => {
+        let pos = 0;
+        let unicode = "";
+        let latex = "";
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+        function readCount() {
+          const digits = part.slice(pos).match(/^\d+/)?.[0] || "";
+
+          if (digits && !/^[1-9]\d{0,5}$/.test(digits)) {
+            throw Error(
+              "Use positive atom counts and hydrate coefficients up to six digits.",
+            );
+          }
+
+          pos += digits.length;
+
+          return digits;
+        }
+
+        // Hydrate coefficients remain on the baseline.
+
+        if (index > 0) {
+          const coefficient = readCount();
+
+          unicode += coefficient;
+
+          latex += coefficient;
+        }
+
+        function group(end = "", depth = 0) {
+          if (depth > 20) {
+            throw Error("Too many nested groups.");
+          }
+
+          let units = 0;
+
+          while (pos < part.length && part[pos] !== end) {
+            const c = part[pos];
+
+            if (c === "(" || c === "[") {
+              pos++;
+
+              unicode += c;
+
+              latex += c;
+
+              group(c === "(" ? ")" : "]", depth + 1);
+            } else {
+              const symbol = part.slice(pos).match(/^[A-Z][a-z]?/)?.[0];
+
+              if (!symbol || !elements.has(symbol)) {
+                throw Error(
+                  "Use recognised element symbols with correct capitalisation and matching brackets.",
+                );
+              }
+
+              pos += symbol.length;
+
+              unicode += symbol;
+
+              latex += symbol;
+            }
+
+            const count = readCount();
+
+            if (count) {
+              unicode += lower(count);
+
+              latex += `_{${count}}`;
+            }
+
+            units++;
+          }
+
+          if (!units) {
+            throw Error(
+              "Each formula or bracketed group must contain at least one element.",
+            );
+          }
+
+          if (end) {
+            if (part[pos] !== end) {
+              throw Error("Check that all brackets are closed correctly.");
+            }
+
+            pos++;
+
+            unicode += end;
+
+            latex += end;
+          }
+        }
+
+        group();
+
+        return { unicode, latex };
+      })
+      .reduce((a, b) => ({
+        unicode: a.unicode + "·" + b.unicode,
+
+        latex: a.latex + "\\cdot " + b.latex,
+      }));
+  }
+
+  // ========================================
+  // UPDATE CUSTOM FORMULA
+  // ========================================
+
+  function updateBuilder() {
+    generated = null;
+
+    let error = "";
+
+    try {
+      const formula = formatFormula($("chem-formula").value);
+
+      const charge = $("chem-charge").value;
+
+      const state = $("chem-state").value;
+
+      let text = formula.unicode;
+
+      let latex = `\\mathrm{${formula.latex}}`;
+
+      if (charge !== "0") {
+        const magnitude = charge.slice(1);
+
+        const sign = charge[0];
+
+        const number = magnitude === "1" ? "" : magnitude;
+
+        text += upper(number) + (sign === "+" ? "⁺" : "⁻");
+
+        latex += `^{${number}${sign}}`;
       }
 
-      // Create span for the letter (symbol)
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+      if (state) {
+        text += `(${state})`;
 
-      // Create span for the name (descriptor)
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+        latex += `\\mathrm{(${state})}`;
+      }
 
-      // Add both elements to the key
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+      if (!supportsGlyphs(text, $("chem-preview"))) {
+        error =
+          "A Unicode glyph could not be detected. Use the LaTeX output instead.";
 
-      // Set the data-unicode attribute for copying
-      key.dataset.unicode = item.unicode;
+        text = "";
+      }
 
-      // Add click event to copy to clipboard and show tooltip
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event); // Show tooltip at click position
-      };
+      generated = { text, latex };
+    } catch (e) {
+      error = e.message;
+    }
 
-      // Append the key to the container
-      container.appendChild(key);
+    $("chem-preview").textContent = generated?.text || "";
+
+    $("chem-latex").textContent = generated?.latex || "";
+
+    $("chem-builder-error").textContent = error;
+
+    $("chem-copy-formula").disabled = !generated?.text;
+
+    $("chem-copy-latex").disabled = !generated;
+  }
+
+  $("chem-formula").addEventListener("input", updateBuilder);
+
+  $("chem-charge").addEventListener("change", updateBuilder);
+
+  $("chem-state").addEventListener("change", updateBuilder);
+
+  for (const [id, key] of [
+    ["chem-copy-formula", "text"],
+
+    ["chem-copy-latex", "latex"],
+  ]) {
+    const button = $(id);
+
+    button.dataset.label = button.textContent;
+
+    button.addEventListener("click", () => {
+      if (generated) {
+        copy(generated[key], button.dataset.label, button);
+      }
     });
   }
 
-  function copyToClipboard(text) {
-    // Create a temporary textarea element
-    const tempTextarea = document.createElement("textarea");
-    tempTextarea.value = text; // Set the text content (Unicode symbol)
-    document.body.appendChild(tempTextarea); // Append to the document
-    tempTextarea.select(); // Select the text
-    tempTextarea.setSelectionRange(0, 99999); // For mobile devices
-    document.execCommand("copy"); // Execute copy command
-    document.body.removeChild(tempTextarea); // Remove the temporary element
-  }
+  // ========================================
+  // BEST-EFFORT MISSING GLYPH CHECK
+  // ========================================
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    // Remove existing tooltips first
-    removeExistingTooltips();
+  function checkGlyphs() {
+    const canvas = document.createElement("canvas");
 
-    // Create a new tooltip element
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none"; // Tooltip shouldn't block interaction
+    canvas.width = 120;
 
-    document.body.appendChild(tooltip);
+    canvas.height = 100;
 
-    // Position the tooltip at the click location
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    // Automatically remove the tooltip after a delay
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500); // Show tooltip for 1.5 seconds
-  }
-
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true,
     });
+
+    if (!ctx) return;
+
+    const fonts = new Map();
+
+    function pixels(c) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillText(c, 24, 50);
+
+      return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    try {
+      function supports(value, el) {
+        const family = getComputedStyle(el).fontFamily;
+
+        ctx.font = `400 32px ${family}`;
+
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#000";
+
+        if (!fonts.has(family)) {
+          fonts.set(family, {
+            missing: ["\u0378", "\u0380", "\u{10FFFF}", "\uFFFD"].map(pixels),
+
+            cache: new Map(),
+          });
+        }
+
+        const { missing, cache } = fonts.get(family);
+
+        return Array.from(value).every((c) => {
+          if (/\s/u.test(c)) return true;
+
+          if (!cache.has(c)) {
+            const data = pixels(c);
+
+            const blank = !data.some((v, i) => i % 4 === 3 && v !== 0);
+
+            const tofu = missing.some((sample) =>
+              data.every((v, i) => v === sample[i]),
+            );
+
+            cache.set(c, !blank && !tofu);
+          }
+
+          return cache.get(c);
+        });
+      }
+
+      const hidden = new Set();
+
+      for (const { items } of panels) {
+        for (const item of items) {
+          item.supported = supports(item.value, item.letter);
+
+          if (!item.supported) {
+            hidden.add(item.value);
+          }
+        }
+      }
+
+      supportsGlyphs = supports;
+
+      $("chem-font-note").hidden = !hidden.size;
+
+      $("chem-font-note").textContent =
+        `${hidden.size} entries hidden because a usable glyph could not be detected.`;
+
+      filter();
+
+      updateBuilder();
+    } catch {
+      // Canvas access may be restricted by
+      // browser privacy settings.
+      // Retain the normal font fallbacks.
+    }
   }
 
-  // Create keys for chemistry symbols container
-  createKeys("common-gases-container", commonGases);
-  createKeys("common-cations-container", commonCations);
-  createKeys("common-anions-container", commonAnions);
-  createKeys("reaction-symbols-container", reactionSymbols);
+  // ========================================
+  // INITIALISE
+  // ========================================
+
+  filter();
+
+  updateBuilder();
+
+  requestAnimationFrame(() => {
+    if (document.fonts) {
+      document.fonts.ready
+
+        .then(checkGlyphs)
+
+        .catch(() => {});
+    } else {
+      checkGlyphs();
+    }
+  });
 });
