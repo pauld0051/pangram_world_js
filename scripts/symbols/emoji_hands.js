@@ -6,230 +6,155 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const handEmojis = [
-    { letter: "👋", unicode: "👋", name: "Waving Hand", id: "waving-hand" },
-    {
-      letter: "🤚",
-      unicode: "🤚",
-      name: "Raised Back of Hand",
-      id: "raised-back-of-hand",
-    },
-    {
-      letter: "🖐️",
-      unicode: "🖐️",
-      name: "Fingers Splayed",
-      id: "hand-with-fingers-splayed",
-    },
-    { letter: "🖖", unicode: "🖖", name: "Vulcan Salute", id: "vulcan-salute" },
-    { letter: "🤏", unicode: "🤏", name: "Pinching Hand", id: "pinching-hand" },
-    { letter: "✌️", unicode: "✌️", name: "Victory Hand", id: "victory-hand" },
-    {
-      letter: "🤞",
-      unicode: "🤞",
-      name: "Crossed Fingers",
-      id: "crossed-fingers",
-    },
-    {
-      letter: "🤟",
-      unicode: "🤟",
-      name: "Love-You Gesture",
-      id: "love-you-gesture",
-    },
-    {
-      letter: "👈",
-      unicode: "👈",
-      name: "Backhand Index Pointing Left",
-      id: "backhand-index-pointing-left",
-    },
-    {
-      letter: "👉",
-      unicode: "👉",
-      name: "Backhand Index Pointing Right",
-      id: "backhand-index-pointing-right",
-    },
-    {
-      letter: "👆",
-      unicode: "👆",
-      name: "Backhand Index Pointing Up",
-      id: "backhand-index-pointing-up",
-    },
-    { letter: "🖕", unicode: "🖕", name: "Middle Finger", id: "middle-finger" },
-    {
-      letter: "👇",
-      unicode: "👇",
-      name: "Backhand Index Pointing Down",
-      id: "backhand-index-pointing-down",
-    },
-    {
-      letter: "☝️",
-      unicode: "☝️",
-      name: "Index Pointing Up",
-      id: "index-pointing-up",
-    },
-    { letter: "👍", unicode: "👍", name: "Thumbs Up", id: "thumbs-up" },
-    { letter: "👎", unicode: "👎", name: "Thumbs Down", id: "thumbs-down" },
-    { letter: "✊", unicode: "✊", name: "Raised Fist", id: "raised-fist" },
-    { letter: "👊", unicode: "👊", name: "Oncoming Fist", id: "oncoming-fist" },
-    {
-      letter: "🤛",
-      unicode: "🤛",
-      name: "Left-Facing Fist",
-      id: "left-facing-fist",
-    },
-    {
-      letter: "🤜",
-      unicode: "🤜",
-      name: "Right-Facing Fist",
-      id: "right-facing-fist",
-    },
-    {
-      letter: "👏",
-      unicode: "👏",
-      name: "Clapping Hands",
-      id: "clapping-hands",
-    },
-    { letter: "🫶", unicode: "🫶", name: "Heart Hands", id: "heart-hands" },
-    { letter: "🙌", unicode: "🙌", name: "Raised Hands", id: "raised-hands" },
-    { letter: "👐", unicode: "👐", name: "Open Hands", id: "open-hands" },
-    {
-      letter: "🤲",
-      unicode: "🤲",
-      name: "Palms Together",
-      id: "palms-together",
-    },
-    { letter: "🤝", unicode: "🤝", name: "Handshake", id: "handshake" },
-    { letter: "🙏", unicode: "🙏", name: "Praying Hands", id: "praying-hands" },
-    { letter: "✍️", unicode: "✍️", name: "Writing Hand", id: "writing-hand" },
-    { letter: "💅", unicode: "💅", name: "Nail Polish", id: "nail-polish" },
-    { letter: "🤳", unicode: "🤳", name: "Selfie", id: "selfie" },
-    { letter: "💪", unicode: "💪", name: "Flexed Biceps", id: "flexed-biceps" },
-    {
-      letter: "🦾",
-      unicode: "🦾",
-      name: "Mechanical Arm",
-      id: "mechanical-arm",
-    },
-    { letter: "🦵", unicode: "🦵", name: "Leg", id: "leg" },
-    { letter: "🦶", unicode: "🦶", name: "Foot", id: "foot" },
-    { letter: "🖕", unicode: "🖕", name: "Middle Finger", id: "middle-finger" },
-    { letter: "✋", unicode: "✋", name: "Raised Hand", id: "raised-hand" },
-    {
-      letter: "🤚",
-      unicode: "🤚",
-      name: "Raised Back of Hand",
-      id: "raised-back-of-hand",
-    },
-    { letter: "👋", unicode: "👋", name: "Waving Hand", id: "waving-hand" },
-    { letter: "👌", unicode: "👌", name: "OK Hand", id: "ok-hand" },
-    { letter: "🤙", unicode: "🤙", name: "Call Me Hand", id: "call-me-hand" },
-    { letter: "✌️", unicode: "✌️", name: "Victory Hand", id: "victory-hand" },
-    {
-      letter: "🤞",
-      unicode: "🤞",
-      name: "Crossed Fingers",
-      id: "crossed-fingers",
-    },
-    {
-      letter: "🤘",
-      unicode: "🤘",
-      name: "Sign of the Horns",
-      id: "sign-of-the-horns",
-    },
-    { letter: "✊", unicode: "✊", name: "Raised Fist", id: "raised-fist" },
-    { letter: "👊", unicode: "👊", name: "Oncoming Fist", id: "oncoming-fist" },
-    { letter: "🫰", unicode: "🫰", name: "Hand Heart", id: "hand-heart" },
-    {
-      letter: "🤌",
-      unicode: "🤌",
-      name: "Pinched Fingers",
-      id: "pinched-fingers",
-    },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  const $ = (id) => document.getElementById(id);
+  const page = $("hand-page");
+  if (!page) return;
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  const search = $("hand-search");
+  const tone = $("hand-tone");
+  const rows = [...page.querySelectorAll("[data-hand-row]")];
+
+  const fold = (text) =>
+    text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+  const entries = [...page.querySelectorAll("button[data-hand]")].map(
+    (button) => ({
+      button,
+      value: button.dataset.hand,
+      tone: button.dataset.tone,
+      mod: button.dataset.mod === "1",
+      search: fold(button.dataset.search),
+      caption: button.querySelector(".name"),
+      name: button.querySelector(".name").textContent,
+    }),
+  );
+
+  // SEARCH AND SKIN-TONE FILTER
+
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+    const selected = tone.value;
+
+    let count = 0;
+    let available = 0;
+
+    for (const item of entries) {
+      const eligible =
+        selected === "all" ||
+        (item.mod ? item.tone === selected : item.tone === "0");
+
+      const visible = eligible && terms.every((t) => item.search.includes(t));
+
+      item.button.hidden = !visible;
+
+      if (eligible) available++;
+      if (visible) count++;
+    }
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-hand]:not([hidden])");
+    }
+
+    $("hand-count").textContent =
+      `${count} of ${available} emojis (${entries.length} total including variants)`;
+
+    $("hand-no-results").hidden = count !== 0;
+  }
+
+  search.addEventListener("input", filter);
+
+  tone.addEventListener("change", filter);
+
+  $("hand-clear").addEventListener("click", () => {
+    search.value = "";
+    filter();
+    search.focus();
+  });
+
+  // CLIPBOARD AND COPY FEEDBACK
+
+  let sequence = 0;
+  let last = null;
+  let timer;
+
+  function clearFeedback() {
+    if (!last) return;
+
+    last.caption.textContent = last.name;
+    last.button.classList.remove("hand-copied");
+    last = null;
+  }
+
+  async function copy(item) {
+    const request = ++sequence;
+
+    clearTimeout(timer);
+    clearFeedback();
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(item.value);
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+      field.readOnly = true;
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (request !== sequence) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("hand-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("hand-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("hand-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = item.value;
+      field.focus();
+      field.select();
 
-      container.appendChild(key);
-    });
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+    item.button.classList.add("hand-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  // INITIALISE
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
-
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
-
-  // Create keys for all categories
- createKeys("hand-emojis-container", handEmojis);
+  filter();
 });

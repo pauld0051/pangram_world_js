@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Hearts">
-    <meta property="og:description" content="Find heart emojis in different styles and colours. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Heart Emojis and Love Symbols | Pangram World">
+    <meta property="og:description" content="Copy coloured hearts, decorative hearts, love emojis and heart hand gestures. Search by name, emoji or Unicode code point and choose skin tones.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_hearts.html">
-    <title>Pangram World - Emoji Hearts</title>
+    <title>Heart Emojis and Love Symbols | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,52 +35,159 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_hearts.html">
-    <meta name="description" content="Find heart emojis in different styles and colours. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy coloured hearts, decorative hearts, love emojis and heart hand gestures. Search by name, emoji or Unicode code point and choose skin tones.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Hearts">
-    <meta name="twitter:description" content="Find heart emojis in different styles and colours. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Heart Emojis and Love Symbols | Pangram World">
+    <meta name="twitter:description" content="Copy coloured hearts, decorative hearts, love emojis and heart hand gestures. Search by name, emoji or Unicode code point and choose skin tones.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #heart-page .heart-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #heart-page .heart-grid .alphabet-key { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #heart-page .heart-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #heart-page .heart-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #heart-page .heart-tone-name { font-size:.7rem; line-height:1.2; color:#495057; overflow-wrap:anywhere; }
+        #heart-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #heart-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #heart-page .heart-grid .heart-copied { background:#d1e7dd; border-color:#146c43; }
+        #heart-page [hidden] { display:none !important; }
+        #heart-page #heart-status { overflow-wrap:anywhere; }
+        #heart-page .heart-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #heart-page .heart-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #heart-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
+    <main id="heart-page">
         <div id="header-container"></div>
+        <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
             <div class="container my-5">
+                <!-- Main Heading Section -->
                 <div class="row mb-5">
                     <div class="col-md-12">
                         <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Emoji Hearts Copy Tool ❤️🩷💔</h1>
-                            <p class="lead text-light">Easily copy heart emojis for use on social media or other
-                                platforms.</p>
+                            <h1 class="display-4 text-white">Heart Emoji Copy Tool ❤️🩷💔</h1>
+                            <p class="lead text-light">Find and copy coloured hearts, romantic symbols and heart hand gestures for messages, documents and social media.
+                            </p>
                         </div>
                     </div>
                 </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Emoji Hearts
-                            </div>
-                            <div class="card-body text-center" id="hearts-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+    
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card heart-search-card p-3 p-md-4">
+                        <label class="form-label" for="heart-search">Find a heart or love emoji</label>
+                        <div class="input-group"><input class="form-control" id="heart-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="heart-clear">Clear</button></div>
+                        <div class="mt-3"><label class="form-label" for="heart-tone">Skin tone for heart gestures</label>
+                            <select class="form-select" id="heart-tone">
+                                <option value="0">Default appearance</option>
+                                <option value="1">🏻 Light</option>
+                                <option value="2">🏼 Medium-light</option>
+                                <option value="3">🏽 Medium</option>
+                                <option value="4">🏾 Medium-dark</option>
+                                <option value="5">🏿 Dark</option>
+                                <option value="all">Show all variants</option>
+                            </select>
                         </div>
-                    </div>
-                </div>
-
+                        <p class="small mt-3 mb-1" id="heart-count" aria-live="polite">35 emojis (45 including skin-tone variants)</p>
+                        <p class="small mb-1" id="heart-status" role="status">Select any emoji to copy it.</p>
+                        <div id="heart-manual" hidden class="mt-2"><label for="heart-manual-value" class="form-label">Manual copy</label><input id="heart-manual-value" class="form-control" readonly></div>
+                        <p id="heart-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another search term or select Show all variants.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis below manually.</p></noscript>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-heart-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Coloured hearts</h2>
+                        <div class="card-body heart-grid" id="hearts-emojis-container">
+                            <button type="button" class="alphabet-key" data-heart="❤️" data-search="❤️ Red Heart love red classic Coloured hearts U+2764 U+FE0F 2764 FE0F " data-tone="0" data-mod="0" id="red-heart" title="Red Heart · U+2764 U+FE0F" aria-label="Copy Red Heart"><span class="letter" aria-hidden="true">❤️</span><span class="name">Red Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🩷" data-search="🩷 Pink Heart pink pastel Coloured hearts U+1FA77 1FA77 " data-tone="0" data-mod="0" id="pink-heart" title="Pink Heart · U+1FA77" aria-label="Copy Pink Heart"><span class="letter" aria-hidden="true">🩷</span><span class="name">Pink Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🧡" data-search="🧡 Orange Heart orange Coloured hearts U+1F9E1 1F9E1 " data-tone="0" data-mod="0" id="orange-heart" title="Orange Heart · U+1F9E1" aria-label="Copy Orange Heart"><span class="letter" aria-hidden="true">🧡</span><span class="name">Orange Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💛" data-search="💛 Yellow Heart yellow gold golden Coloured hearts U+1F49B 1F49B " data-tone="0" data-mod="0" id="yellow-heart" title="Yellow Heart · U+1F49B" aria-label="Copy Yellow Heart"><span class="letter" aria-hidden="true">💛</span><span class="name">Yellow Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💚" data-search="💚 Green Heart green Coloured hearts U+1F49A 1F49A " data-tone="0" data-mod="0" id="green-heart" title="Green Heart · U+1F49A" aria-label="Copy Green Heart"><span class="letter" aria-hidden="true">💚</span><span class="name">Green Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💙" data-search="💙 Blue Heart blue Coloured hearts U+1F499 1F499 " data-tone="0" data-mod="0" id="blue-heart" title="Blue Heart · U+1F499" aria-label="Copy Blue Heart"><span class="letter" aria-hidden="true">💙</span><span class="name">Blue Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🩵" data-search="🩵 Light Blue Heart light blue sky cyan pale blue Coloured hearts U+1FA75 1FA75 " data-tone="0" data-mod="0" id="light-blue-heart" title="Light Blue Heart · U+1FA75" aria-label="Copy Light Blue Heart"><span class="letter" aria-hidden="true">🩵</span><span class="name">Light Blue Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💜" data-search="💜 Purple Heart purple violet Coloured hearts U+1F49C 1F49C " data-tone="0" data-mod="0" id="purple-heart" title="Purple Heart · U+1F49C" aria-label="Copy Purple Heart"><span class="letter" aria-hidden="true">💜</span><span class="name">Purple Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🤎" data-search="🤎 Brown Heart brown Coloured hearts U+1F90E 1F90E " data-tone="0" data-mod="0" id="brown-heart" title="Brown Heart · U+1F90E" aria-label="Copy Brown Heart"><span class="letter" aria-hidden="true">🤎</span><span class="name">Brown Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🖤" data-search="🖤 Black Heart black dark Coloured hearts U+1F5A4 1F5A4 " data-tone="0" data-mod="0" id="black-heart" title="Black Heart · U+1F5A4" aria-label="Copy Black Heart"><span class="letter" aria-hidden="true">🖤</span><span class="name">Black Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🩶" data-search="🩶 Grey Heart grey gray silver Coloured hearts U+1FA76 1FA76 " data-tone="0" data-mod="0" id="grey-heart" title="Grey Heart · U+1FA76" aria-label="Copy Grey Heart"><span class="letter" aria-hidden="true">🩶</span><span class="name">Grey Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🤍" data-search="🤍 White Heart white Coloured hearts U+1F90D 1F90D " data-tone="0" data-mod="0" id="white-heart" title="White Heart · U+1F90D" aria-label="Copy White Heart"><span class="letter" aria-hidden="true">🤍</span><span class="name">White Heart</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-heart-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Decorative hearts</h2>
+                        <div class="card-body heart-grid" id="decorative-hearts-container">
+                            <button type="button" class="alphabet-key" data-heart="♥️" data-search="♥️ Heart Suit playing card suit red Decorative hearts U+2665 U+FE0F 2665 FE0F " data-tone="0" data-mod="0" id="heart-suit" title="Heart Suit · U+2665 U+FE0F" aria-label="Copy Heart Suit"><span class="letter" aria-hidden="true">♥️</span><span class="name">Heart Suit</span></button>
+                            <button type="button" class="alphabet-key" data-heart="❣️" data-search="❣️ Heart Exclamation exclamation mark punctuation Decorative hearts U+2763 U+FE0F 2763 FE0F " data-tone="0" data-mod="0" id="heart-exclamation" title="Heart Exclamation · U+2763 U+FE0F" aria-label="Copy Heart Exclamation"><span class="letter" aria-hidden="true">❣️</span><span class="name">Heart Exclamation</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💕" data-search="💕 Two Hearts double hearts pair love Decorative hearts U+1F495 1F495 " data-tone="0" data-mod="0" id="two-hearts" title="Two Hearts · U+1F495" aria-label="Copy Two Hearts"><span class="letter" aria-hidden="true">💕</span><span class="name">Two Hearts</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💞" data-search="💞 Revolving Hearts spinning rotating revolving Decorative hearts U+1F49E 1F49E " data-tone="0" data-mod="0" id="revolving-hearts" title="Revolving Hearts · U+1F49E" aria-label="Copy Revolving Hearts"><span class="letter" aria-hidden="true">💞</span><span class="name">Revolving Hearts</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💓" data-search="💓 Beating Heart heartbeat pulse beating Decorative hearts U+1F493 1F493 " data-tone="0" data-mod="0" id="beating-heart" title="Beating Heart · U+1F493" aria-label="Copy Beating Heart"><span class="letter" aria-hidden="true">💓</span><span class="name">Beating Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💗" data-search="💗 Growing Heart growing expanding Decorative hearts U+1F497 1F497 " data-tone="0" data-mod="0" id="growing-heart" title="Growing Heart · U+1F497" aria-label="Copy Growing Heart"><span class="letter" aria-hidden="true">💗</span><span class="name">Growing Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💖" data-search="💖 Sparkling Heart sparkly glitter sparkling Decorative hearts U+1F496 1F496 " data-tone="0" data-mod="0" id="sparkling-heart" title="Sparkling Heart · U+1F496" aria-label="Copy Sparkling Heart"><span class="letter" aria-hidden="true">💖</span><span class="name">Sparkling Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💘" data-search="💘 Heart with Arrow cupid arrow valentine Decorative hearts U+1F498 1F498 " data-tone="0" data-mod="0" id="heart-with-arrow" title="Heart with Arrow · U+1F498" aria-label="Copy Heart with Arrow"><span class="letter" aria-hidden="true">💘</span><span class="name">Heart with Arrow</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💝" data-search="💝 Heart with Ribbon gift ribbon bow valentine Decorative hearts U+1F49D 1F49D " data-tone="0" data-mod="0" id="heart-with-ribbon" title="Heart with Ribbon · U+1F49D" aria-label="Copy Heart with Ribbon"><span class="letter" aria-hidden="true">💝</span><span class="name">Heart with Ribbon</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💟" data-search="💟 Heart Decoration decoration square Decorative hearts U+1F49F 1F49F " data-tone="0" data-mod="0" id="heart-decoration" title="Heart Decoration · U+1F49F" aria-label="Copy Heart Decoration"><span class="letter" aria-hidden="true">💟</span><span class="name">Heart Decoration</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-heart-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Heart feelings and anatomy</h2>
+                        <div class="card-body heart-grid" id="heart-feelings-container">
+                            <button type="button" class="alphabet-key" data-heart="💔" data-search="💔 Broken Heart broken heartbreak breakup sad grief Heart feelings and anatomy U+1F494 1F494 " data-tone="0" data-mod="0" id="broken-heart" title="Broken Heart · U+1F494" aria-label="Copy Broken Heart"><span class="letter" aria-hidden="true">💔</span><span class="name">Broken Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="❤️‍🔥" data-search="❤️‍🔥 Heart on Fire fire flaming burning passion Heart feelings and anatomy U+2764 U+FE0F U+200D U+1F525 2764 FE0F 200D 1F525 " data-tone="0" data-mod="0" id="heart-on-fire" title="Heart on Fire · U+2764 U+FE0F U+200D U+1F525" aria-label="Copy Heart on Fire"><span class="letter" aria-hidden="true">❤️‍🔥</span><span class="name">Heart on Fire</span></button>
+                            <button type="button" class="alphabet-key" data-heart="❤️‍🩹" data-search="❤️‍🩹 Mending Heart healing mending recovery bandage Heart feelings and anatomy U+2764 U+FE0F U+200D U+1FA79 2764 FE0F 200D 1FA79 " data-tone="0" data-mod="0" id="mending-heart" title="Mending Heart · U+2764 U+FE0F U+200D U+1FA79" aria-label="Copy Mending Heart"><span class="letter" aria-hidden="true">❤️‍🩹</span><span class="name">Mending Heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫀" data-search="🫀 Anatomical Heart anatomical organ anatomy medical heartbeat Heart feelings and anatomy U+1FAC0 1FAC0 " data-tone="0" data-mod="0" id="anatomical-heart" title="Anatomical Heart · U+1FAC0" aria-label="Copy Anatomical Heart"><span class="letter" aria-hidden="true">🫀</span><span class="name">Anatomical Heart</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-heart-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Love and affection</h2>
+                        <div class="card-body heart-grid" id="heart-affection-container">
+                            <button type="button" class="alphabet-key" data-heart="💌" data-search="💌 Love letter love letter envelope mail valentine Love and affection U+1F48C 1F48C " data-tone="0" data-mod="0" id="love-letter" title="Love letter · U+1F48C" aria-label="Copy Love letter"><span class="letter" aria-hidden="true">💌</span><span class="name">Love letter</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🥰" data-search="🥰 Smiling face with hearts smiling hearts affectionate adore Love and affection U+1F970 1F970 " data-tone="0" data-mod="0" id="smiling-face-with-hearts" title="Smiling face with hearts · U+1F970" aria-label="Copy Smiling face with hearts"><span class="letter" aria-hidden="true">🥰</span><span class="name">Smiling face with hearts</span></button>
+                            <button type="button" class="alphabet-key" data-heart="😍" data-search="😍 Smiling face with heart-eyes heart eyes crush love Love and affection U+1F60D 1F60D " data-tone="0" data-mod="0" id="smiling-face-with-heart-eyes" title="Smiling face with heart-eyes · U+1F60D" aria-label="Copy Smiling face with heart-eyes"><span class="letter" aria-hidden="true">😍</span><span class="name">Smiling face with heart-eyes</span></button>
+                            <button type="button" class="alphabet-key" data-heart="😘" data-search="😘 Face blowing a kiss blowing kiss flirt xoxo Love and affection U+1F618 1F618 " data-tone="0" data-mod="0" id="face-blowing-a-kiss" title="Face blowing a kiss · U+1F618" aria-label="Copy Face blowing a kiss"><span class="letter" aria-hidden="true">😘</span><span class="name">Face blowing a kiss</span></button>
+                            <button type="button" class="alphabet-key" data-heart="😻" data-search="😻 Smiling cat with heart-eyes cat heart eyes love Love and affection U+1F63B 1F63B " data-tone="0" data-mod="0" id="smiling-cat-with-heart-eyes" title="Smiling cat with heart-eyes · U+1F63B" aria-label="Copy Smiling cat with heart-eyes"><span class="letter" aria-hidden="true">😻</span><span class="name">Smiling cat with heart-eyes</span></button>
+                            <button type="button" class="alphabet-key" data-heart="😽" data-search="😽 Kissing cat cat kiss affection Love and affection U+1F63D 1F63D " data-tone="0" data-mod="0" id="kissing-cat" title="Kissing cat · U+1F63D" aria-label="Copy Kissing cat"><span class="letter" aria-hidden="true">😽</span><span class="name">Kissing cat</span></button>
+                            <button type="button" class="alphabet-key" data-heart="💋" data-search="💋 Kiss mark lipstick lips kiss xoxo Love and affection U+1F48B 1F48B " data-tone="0" data-mod="0" id="kiss-mark" title="Kiss mark · U+1F48B" aria-label="Copy Kiss mark"><span class="letter" aria-hidden="true">💋</span><span class="name">Kiss mark</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-heart-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Heart hand gestures</h2>
+                        <div class="card-body heart-grid" id="heart-gestures-container">
+                            <button type="button" class="alphabet-key" data-heart="🫶" data-search="🫶 Heart hands heart hands love support Heart hand gestures U+1FAF6 1FAF6 " data-tone="0" data-mod="1" id="heart-hands" title="Heart hands · U+1FAF6" aria-label="Copy Heart hands"><span class="letter" aria-hidden="true">🫶</span><span class="name">Heart hands</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫶🏻" data-search="🫶🏻 Heart hands heart hands love support Heart hand gestures U+1FAF6 U+1F3FB 1FAF6 1F3FB Light" data-tone="1" data-mod="1" id="heart-hands-tone-1" title="Heart hands (Light skin tone) · U+1FAF6 U+1F3FB" aria-label="Copy Heart hands (Light skin tone)" hidden><span class="letter" aria-hidden="true">🫶🏻</span><span class="name">Heart hands</span><span class="heart-tone-name">Light</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫶🏼" data-search="🫶🏼 Heart hands heart hands love support Heart hand gestures U+1FAF6 U+1F3FC 1FAF6 1F3FC Medium-light" data-tone="2" data-mod="1" id="heart-hands-tone-2" title="Heart hands (Medium-light skin tone) · U+1FAF6 U+1F3FC" aria-label="Copy Heart hands (Medium-light skin tone)" hidden><span class="letter" aria-hidden="true">🫶🏼</span><span class="name">Heart hands</span><span class="heart-tone-name">Medium-light</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫶🏽" data-search="🫶🏽 Heart hands heart hands love support Heart hand gestures U+1FAF6 U+1F3FD 1FAF6 1F3FD Medium" data-tone="3" data-mod="1" id="heart-hands-tone-3" title="Heart hands (Medium skin tone) · U+1FAF6 U+1F3FD" aria-label="Copy Heart hands (Medium skin tone)" hidden><span class="letter" aria-hidden="true">🫶🏽</span><span class="name">Heart hands</span><span class="heart-tone-name">Medium</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫶🏾" data-search="🫶🏾 Heart hands heart hands love support Heart hand gestures U+1FAF6 U+1F3FE 1FAF6 1F3FE Medium-dark" data-tone="4" data-mod="1" id="heart-hands-tone-4" title="Heart hands (Medium-dark skin tone) · U+1FAF6 U+1F3FE" aria-label="Copy Heart hands (Medium-dark skin tone)" hidden><span class="letter" aria-hidden="true">🫶🏾</span><span class="name">Heart hands</span><span class="heart-tone-name">Medium-dark</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫶🏿" data-search="🫶🏿 Heart hands heart hands love support Heart hand gestures U+1FAF6 U+1F3FF 1FAF6 1F3FF Dark" data-tone="5" data-mod="1" id="heart-hands-tone-5" title="Heart hands (Dark skin tone) · U+1FAF6 U+1F3FF" aria-label="Copy Heart hands (Dark skin tone)" hidden><span class="letter" aria-hidden="true">🫶🏿</span><span class="name">Heart hands</span><span class="heart-tone-name">Dark</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰" data-search="🫰 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 1FAF0 " data-tone="0" data-mod="1" id="finger-heart" title="Finger heart · U+1FAF0" aria-label="Copy Finger heart"><span class="letter" aria-hidden="true">🫰</span><span class="name">Finger heart</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰🏻" data-search="🫰🏻 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 U+1F3FB 1FAF0 1F3FB Light" data-tone="1" data-mod="1" id="finger-heart-tone-1" title="Finger heart (Light skin tone) · U+1FAF0 U+1F3FB" aria-label="Copy Finger heart (Light skin tone)" hidden><span class="letter" aria-hidden="true">🫰🏻</span><span class="name">Finger heart</span><span class="heart-tone-name">Light</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰🏼" data-search="🫰🏼 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 U+1F3FC 1FAF0 1F3FC Medium-light" data-tone="2" data-mod="1" id="finger-heart-tone-2" title="Finger heart (Medium-light skin tone) · U+1FAF0 U+1F3FC" aria-label="Copy Finger heart (Medium-light skin tone)" hidden><span class="letter" aria-hidden="true">🫰🏼</span><span class="name">Finger heart</span><span class="heart-tone-name">Medium-light</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰🏽" data-search="🫰🏽 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 U+1F3FD 1FAF0 1F3FD Medium" data-tone="3" data-mod="1" id="finger-heart-tone-3" title="Finger heart (Medium skin tone) · U+1FAF0 U+1F3FD" aria-label="Copy Finger heart (Medium skin tone)" hidden><span class="letter" aria-hidden="true">🫰🏽</span><span class="name">Finger heart</span><span class="heart-tone-name">Medium</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰🏾" data-search="🫰🏾 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 U+1F3FE 1FAF0 1F3FE Medium-dark" data-tone="4" data-mod="1" id="finger-heart-tone-4" title="Finger heart (Medium-dark skin tone) · U+1FAF0 U+1F3FE" aria-label="Copy Finger heart (Medium-dark skin tone)" hidden><span class="letter" aria-hidden="true">🫰🏾</span><span class="name">Finger heart</span><span class="heart-tone-name">Medium-dark</span></button>
+                            <button type="button" class="alphabet-key" data-heart="🫰🏿" data-search="🫰🏿 Finger heart finger heart korean kpop k-pop snap index finger thumb crossed Heart hand gestures U+1FAF0 U+1F3FF 1FAF0 1F3FF Dark" data-tone="5" data-mod="1" id="finger-heart-tone-5" title="Finger heart (Dark skin tone) · U+1FAF0 U+1F3FF" aria-label="Copy Finger heart (Dark skin tone)" hidden><span class="letter" aria-hidden="true">🫰🏿</span><span class="name">Finger heart</span><span class="heart-tone-name">Dark</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card instruction-card text-center p-4">
                             <div class="card-body">
                                 <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any heart emoji above to copy it to your clipboard. Then,
-                                    you can paste it into your social media posts, comments, or any other platform. It's
-                                    that simple!</p>
-                                <small>Note: Some emojis may render differently depending on your device and platform.
-                                    This behavior is outside of this tool's control.</small>
+                                <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
+                                    paste it into your social media posts, comments, or any other platform. It's that
+                                    simple!</p>
+                                <p class="card-text">Search by name, common terms (such as cupid, grey, heartbreak or finger heart), an emoji or its Unicode code point. Hover over a tile to see the Unicode sequence. Choose a skin tone for the two heart hand gestures; all other emojis remain visible.</p>
+                                <p class="card-text">Explore related <a href="/symbols_pages/emoji_faces.html">face emojis</a>, <a href="/symbols_pages/emoji_hands.html">hand emojis</a> and <a href="/symbols_pages/emoji_body_parts.html">body part emojis</a>.</p>
+                                <small>Emoji appearance varies by device and font. This collection uses established emoji sequences from Emoji 15.1 and earlier. Combined hearts may appear as separate symbols on older devices.</small>
                             </div>
                         </div>
                     </div>
@@ -89,12 +196,13 @@
         </div>
     </main>
 
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <!-- .. Scroll Button ... -->
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
-
+    <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_hearts.js" defer></script>
+    <script src="/scripts/symbols/emoji_hearts.js" defer></script>
 </body>
 </html>

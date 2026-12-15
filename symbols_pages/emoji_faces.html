@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Faces">
-    <meta property="og:description" content="Find facial expressions and smileys for your messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Emoji Faces and Smileys | Pangram World">
+    <meta property="og:description" content="Copy 129 emoji faces, smileys, reactions, cats and monkeys. Search by name, emoji or Unicode code point and copy with one click.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_faces.html">
-    <title>Pangram World - Emoji Faces</title>
+    <title>Emoji Faces and Smileys | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -35,16 +35,29 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_faces.html">
-    <meta name="description" content="Find facial expressions and smileys for your messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 129 emoji faces, smileys, reactions, cats and monkeys. Search by name, emoji or Unicode code point and copy with one click.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Faces">
-    <meta name="twitter:description" content="Find facial expressions and smileys for your messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Emoji Faces and Smileys | Pangram World">
+    <meta name="twitter:description" content="Copy 129 emoji faces, smileys, reactions, cats and monkeys. Search by name, emoji or Unicode code point and copy with one click.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #face-page .face-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #face-page .face-grid .alphabet-key { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #face-page .face-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #face-page .face-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #face-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #face-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #face-page .face-grid .face-copied { background:#d1e7dd; border-color:#146c43; }
+        #face-page [hidden] { display:none !important; }
+        #face-page #face-status { overflow-wrap:anywhere; }
+        #face-page .face-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #face-page .face-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #face-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-    <main>
+    <main id="face-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -53,38 +66,249 @@
                 <div class="row mb-5">
                     <div class="col-md-12">
                         <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Emoji Faces Copy Tool 😊😂😎</h1>
-                            <p class="lead text-light">Easily copy emoji faces for use on social media or other platforms.
+                            <h1 class="display-4 text-white">Emoji Faces Copy Tool 😊😂😍</h1>
+                            <p class="lead text-light">Find and copy smileys, facial expressions and reactions for messages, documents and social media.
                             </p>
                         </div>
                     </div>
                 </div>
     
-                <!-- Emoji Faces Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Emoji Faces
-                            </div>
-                            <div class="card-body text-center" id="faces-emojis-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card face-search-card p-3 p-md-4">
+                        <label class="form-label" for="face-search">Find a face emoji</label>
+                        <div class="input-group"><input class="form-control" id="face-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="face-clear">Clear</button></div>
+                        <p class="small mt-3 mb-1" id="face-count" aria-live="polite">129 emojis</p>
+                        <p class="small mb-1" id="face-status" role="status">Select any emoji to copy it.</p>
+                        <div id="face-manual" hidden class="mt-2"><label for="face-manual-value" class="form-label">Manual copy</label><input id="face-manual-value" class="form-control" readonly></div>
+                        <p id="face-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another search term.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis below manually.</p></noscript>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Smiles and laughter</h2>
+                        <div class="card-body face-grid" id="faces-emojis-container">
+                            <button type="button" class="alphabet-key" data-face="😀" data-search="😀 Grinning face happy smile cheerful Grinning U+1F600" id="grinning-face" title="Grinning face · U+1F600" aria-label="Copy Grinning face"><span class="letter" aria-hidden="true">😀</span><span class="name">Grinning face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😃" data-search="😃 Grinning face with big eyes happy excited Big Grin U+1F603" id="big-grin" title="Grinning face with big eyes · U+1F603" aria-label="Copy Grinning face with big eyes"><span class="letter" aria-hidden="true">😃</span><span class="name">Grinning face with big eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😄" data-search="😄 Grinning face with smiling eyes happy laugh Grin Eyes U+1F604" id="grin-eyes" title="Grinning face with smiling eyes · U+1F604" aria-label="Copy Grinning face with smiling eyes"><span class="letter" aria-hidden="true">😄</span><span class="name">Grinning face with smiling eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😁" data-search="😁 Beaming face grin teeth Beaming U+1F601" id="beaming-face" title="Beaming face · U+1F601" aria-label="Copy Beaming face"><span class="letter" aria-hidden="true">😁</span><span class="name">Beaming face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😆" data-search="😆 Squinting grin laugh haha Squint Grin U+1F606" id="squint-grin" title="Squinting grin · U+1F606" aria-label="Copy Squinting grin"><span class="letter" aria-hidden="true">😆</span><span class="name">Squinting grin</span></button>
+                            <button type="button" class="alphabet-key" data-face="😅" data-search="😅 Grinning face with sweat nervous awkward relief Sweat Grin U+1F605" id="sweat-grin" title="Grinning face with sweat · U+1F605" aria-label="Copy Grinning face with sweat"><span class="letter" aria-hidden="true">😅</span><span class="name">Grinning face with sweat</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤣" data-search="🤣 Rolling on the floor laughing rofl lol lmao hilarious  U+1F923" id="rolling-on-the-floor-laughing" title="Rolling on the floor laughing · U+1F923" aria-label="Copy Rolling on the floor laughing"><span class="letter" aria-hidden="true">🤣</span><span class="name">Rolling on the floor laughing</span></button>
+                            <button type="button" class="alphabet-key" data-face="😂" data-search="😂 Tears of joy laughing lol crying laughter Tears of Joy U+1F602" id="tears-of-joy" title="Tears of joy · U+1F602" aria-label="Copy Tears of joy"><span class="letter" aria-hidden="true">😂</span><span class="name">Tears of joy</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙂" data-search="🙂 Slight smile happy Slight Smile U+1F642" id="slight-smile" title="Slight smile · U+1F642" aria-label="Copy Slight smile"><span class="letter" aria-hidden="true">🙂</span><span class="name">Slight smile</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙃" data-search="🙃 Upside-down face sarcasm irony Upside-Down U+1F643" id="upside-down" title="Upside-down face · U+1F643" aria-label="Copy Upside-down face"><span class="letter" aria-hidden="true">🙃</span><span class="name">Upside-down face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫠" data-search="🫠 Melting face embarrassed sarcasm heat  U+1FAE0" id="melting-face" title="Melting face · U+1FAE0" aria-label="Copy Melting face"><span class="letter" aria-hidden="true">🫠</span><span class="name">Melting face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😉" data-search="😉 Winking face wink flirt Wink U+1F609" id="wink" title="Winking face · U+1F609" aria-label="Copy Winking face"><span class="letter" aria-hidden="true">😉</span><span class="name">Winking face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😊" data-search="😊 Smiling face with smiling eyes blush happy Smile Eyes U+1F60A" id="smile-eyes" title="Smiling face with smiling eyes · U+1F60A" aria-label="Copy Smiling face with smiling eyes"><span class="letter" aria-hidden="true">😊</span><span class="name">Smiling face with smiling eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😇" data-search="😇 Smiling face with halo angel innocent blessed  U+1F607" id="smiling-face-with-halo" title="Smiling face with halo · U+1F607" aria-label="Copy Smiling face with halo"><span class="letter" aria-hidden="true">😇</span><span class="name">Smiling face with halo</span></button>
                         </div>
-                    </div>
-                </div>
-    
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Love and affection</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="🥰" data-search="🥰 Smiling face with hearts love adore crush Hearts Smile U+1F970" id="hearts-smile" title="Smiling face with hearts · U+1F970" aria-label="Copy Smiling face with hearts"><span class="letter" aria-hidden="true">🥰</span><span class="name">Smiling face with hearts</span></button>
+                            <button type="button" class="alphabet-key" data-face="😍" data-search="😍 Heart eyes love crush heart-eyes Heart Eyes U+1F60D" id="heart-eyes" title="Heart eyes · U+1F60D" aria-label="Copy Heart eyes"><span class="letter" aria-hidden="true">😍</span><span class="name">Heart eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤩" data-search="🤩 Star-struck star eyes wow excited Star-Struck U+1F929" id="star-struck" title="Star-struck · U+1F929" aria-label="Copy Star-struck"><span class="letter" aria-hidden="true">🤩</span><span class="name">Star-struck</span></button>
+                            <button type="button" class="alphabet-key" data-face="😘" data-search="😘 Blowing a kiss love flirt Blow Kiss U+1F618" id="blow-kiss" title="Blowing a kiss · U+1F618" aria-label="Copy Blowing a kiss"><span class="letter" aria-hidden="true">😘</span><span class="name">Blowing a kiss</span></button>
+                            <button type="button" class="alphabet-key" data-face="😗" data-search="😗 Kissing face kiss whistle Kiss U+1F617" id="kiss" title="Kissing face · U+1F617" aria-label="Copy Kissing face"><span class="letter" aria-hidden="true">😗</span><span class="name">Kissing face</span></button>
+                            <button type="button" class="alphabet-key" data-face="☺️" data-search="☺️ Smiling face relaxed happy  U+263A U+FE0F" id="smiling-face" title="Smiling face · U+263A U+FE0F" aria-label="Copy Smiling face"><span class="letter" aria-hidden="true">☺️</span><span class="name">Smiling face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😚" data-search="😚 Kiss with closed eyes love blush Kiss Eyes U+1F61A" id="kiss-eyes" title="Kiss with closed eyes · U+1F61A" aria-label="Copy Kiss with closed eyes"><span class="letter" aria-hidden="true">😚</span><span class="name">Kiss with closed eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😙" data-search="😙 Kiss with smiling eyes love whistle Kiss Smile U+1F619" id="kiss-smile" title="Kiss with smiling eyes · U+1F619" aria-label="Copy Kiss with smiling eyes"><span class="letter" aria-hidden="true">😙</span><span class="name">Kiss with smiling eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥲" data-search="🥲 Smiling face with tear grateful bittersweet touched  U+1F972" id="smiling-face-with-tear" title="Smiling face with tear · U+1F972" aria-label="Copy Smiling face with tear"><span class="letter" aria-hidden="true">🥲</span><span class="name">Smiling face with tear</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Playful faces</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😋" data-search="😋 Savouring food savoring tasty yum delicious Savouring U+1F60B" id="savouring" title="Savouring food · U+1F60B" aria-label="Copy Savouring food"><span class="letter" aria-hidden="true">😋</span><span class="name">Savouring food</span></button>
+                            <button type="button" class="alphabet-key" data-face="😛" data-search="😛 Face with tongue silly cheeky Tongue Out U+1F61B" id="tongue-out" title="Face with tongue · U+1F61B" aria-label="Copy Face with tongue"><span class="letter" aria-hidden="true">😛</span><span class="name">Face with tongue</span></button>
+                            <button type="button" class="alphabet-key" data-face="😜" data-search="😜 Winking face with tongue silly joke Wink Tongue U+1F61C" id="wink-tongue" title="Winking face with tongue · U+1F61C" aria-label="Copy Winking face with tongue"><span class="letter" aria-hidden="true">😜</span><span class="name">Winking face with tongue</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤪" data-search="🤪 Zany face crazy goofy silly Crazy Face U+1F92A" id="crazy-face" title="Zany face · U+1F92A" aria-label="Copy Zany face"><span class="letter" aria-hidden="true">🤪</span><span class="name">Zany face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😝" data-search="😝 Squinting face with tongue silly joke Squint Tongue U+1F61D" id="squint-tongue" title="Squinting face with tongue · U+1F61D" aria-label="Copy Squinting face with tongue"><span class="letter" aria-hidden="true">😝</span><span class="name">Squinting face with tongue</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤑" data-search="🤑 Money-mouth face rich cash dollar Money Mouth U+1F911" id="money-mouth" title="Money-mouth face · U+1F911" aria-label="Copy Money-mouth face"><span class="letter" aria-hidden="true">🤑</span><span class="name">Money-mouth face</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Thinking and reactions</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="🤗" data-search="🤗 Hugging face open hands hug Hug U+1F917" id="hug" title="Hugging face · U+1F917" aria-label="Copy Hugging face"><span class="letter" aria-hidden="true">🤗</span><span class="name">Hugging face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤭" data-search="🤭 Hand over mouth giggle oops secret Hand Over Mouth U+1F92D" id="hand-over-mouth" title="Hand over mouth · U+1F92D" aria-label="Copy Hand over mouth"><span class="letter" aria-hidden="true">🤭</span><span class="name">Hand over mouth</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫢" data-search="🫢 Gasping face open eyes hand over mouth shock surprise  U+1FAE2" id="gasping-face" title="Gasping face · U+1FAE2" aria-label="Copy Gasping face"><span class="letter" aria-hidden="true">🫢</span><span class="name">Gasping face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫣" data-search="🫣 Peeking face peeking eye shy scared  U+1FAE3" id="peeking-face" title="Peeking face · U+1FAE3" aria-label="Copy Peeking face"><span class="letter" aria-hidden="true">🫣</span><span class="name">Peeking face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤫" data-search="🤫 Shushing face quiet secret shh Shush U+1F92B" id="shush" title="Shushing face · U+1F92B" aria-label="Copy Shushing face"><span class="letter" aria-hidden="true">🤫</span><span class="name">Shushing face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤔" data-search="🤔 Thinking face hmm pondering Thinking U+1F914" id="thinking" title="Thinking face · U+1F914" aria-label="Copy Thinking face"><span class="letter" aria-hidden="true">🤔</span><span class="name">Thinking face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫡" data-search="🫡 Saluting face salute respect  U+1FAE1" id="saluting-face" title="Saluting face · U+1FAE1" aria-label="Copy Saluting face"><span class="letter" aria-hidden="true">🫡</span><span class="name">Saluting face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤐" data-search="🤐 Zipper-mouth face secret silent Zipper Mouth U+1F910" id="zipper-mouth" title="Zipper-mouth face · U+1F910" aria-label="Copy Zipper-mouth face"><span class="letter" aria-hidden="true">🤐</span><span class="name">Zipper-mouth face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤨" data-search="🤨 Raised eyebrow sceptical skeptical disbelief Raised Brow U+1F928" id="raised-brow" title="Raised eyebrow · U+1F928" aria-label="Copy Raised eyebrow"><span class="letter" aria-hidden="true">🤨</span><span class="name">Raised eyebrow</span></button>
+                            <button type="button" class="alphabet-key" data-face="😐" data-search="😐 Neutral face blank meh Neutral U+1F610" id="neutral" title="Neutral face · U+1F610" aria-label="Copy Neutral face"><span class="letter" aria-hidden="true">😐</span><span class="name">Neutral face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😑" data-search="😑 Expressionless face deadpan unimpressed Expressionless U+1F611" id="expressionless" title="Expressionless face · U+1F611" aria-label="Copy Expressionless face"><span class="letter" aria-hidden="true">😑</span><span class="name">Expressionless face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😶" data-search="😶 Face without mouth silent speechless No Mouth U+1F636" id="no-mouth" title="Face without mouth · U+1F636" aria-label="Copy Face without mouth"><span class="letter" aria-hidden="true">😶</span><span class="name">Face without mouth</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫥" data-search="🫥 Dotted line face invisible disappear  U+1FAE5" id="dotted-line-face" title="Dotted line face · U+1FAE5" aria-label="Copy Dotted line face"><span class="letter" aria-hidden="true">🫥</span><span class="name">Dotted line face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😶‍🌫️" data-search="😶‍🌫️ Face in clouds fog absent minded  U+1F636 U+200D U+1F32B U+FE0F" id="face-in-clouds" title="Face in clouds · U+1F636 U+200D U+1F32B U+FE0F" aria-label="Copy Face in clouds"><span class="letter" aria-hidden="true">😶‍🌫️</span><span class="name">Face in clouds</span></button>
+                            <button type="button" class="alphabet-key" data-face="😏" data-search="😏 Smirking face smug sly flirt Smirk U+1F60F" id="smirk" title="Smirking face · U+1F60F" aria-label="Copy Smirking face"><span class="letter" aria-hidden="true">😏</span><span class="name">Smirking face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😒" data-search="😒 Unamused face bored annoyed Unamused U+1F612" id="unamused" title="Unamused face · U+1F612" aria-label="Copy Unamused face"><span class="letter" aria-hidden="true">😒</span><span class="name">Unamused face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙄" data-search="🙄 Rolling eyes eyeroll eye roll Eye Roll U+1F644" id="eye-roll" title="Rolling eyes · U+1F644" aria-label="Copy Rolling eyes"><span class="letter" aria-hidden="true">🙄</span><span class="name">Rolling eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😬" data-search="😬 Grimacing face awkward cringe Grimacing U+1F62C" id="grimacing" title="Grimacing face · U+1F62C" aria-label="Copy Grimacing face"><span class="letter" aria-hidden="true">😬</span><span class="name">Grimacing face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😮‍💨" data-search="😮‍💨 Exhaling face sigh relief exhausted  U+1F62E U+200D U+1F4A8" id="exhaling-face" title="Exhaling face · U+1F62E U+200D U+1F4A8" aria-label="Copy Exhaling face"><span class="letter" aria-hidden="true">😮‍💨</span><span class="name">Exhaling face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤥" data-search="🤥 Lying face liar pinocchio Lying U+1F925" id="lying" title="Lying face · U+1F925" aria-label="Copy Lying face"><span class="letter" aria-hidden="true">🤥</span><span class="name">Lying face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫨" data-search="🫨 Shaking face shock vibrating  U+1FAE8" id="shaking-face" title="Shaking face · U+1FAE8" aria-label="Copy Shaking face"><span class="letter" aria-hidden="true">🫨</span><span class="name">Shaking face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙂‍↔️" data-search="🙂‍↔️ Head shaking horizontally no shake head disagreement  U+1F642 U+200D U+2194 U+FE0F" id="head-shaking-horizontally" title="Head shaking horizontally · U+1F642 U+200D U+2194 U+FE0F" aria-label="Copy Head shaking horizontally"><span class="letter" aria-hidden="true">🙂‍↔️</span><span class="name">Head shaking horizontally</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙂‍↕️" data-search="🙂‍↕️ Head shaking vertically yes nod agreement  U+1F642 U+200D U+2195 U+FE0F" id="head-shaking-vertically" title="Head shaking vertically · U+1F642 U+200D U+2195 U+FE0F" aria-label="Copy Head shaking vertically"><span class="letter" aria-hidden="true">🙂‍↕️</span><span class="name">Head shaking vertically</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Sleep and tiredness</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😌" data-search="😌 Relieved face calm relaxed Relieved U+1F60C" id="relieved" title="Relieved face · U+1F60C" aria-label="Copy Relieved face"><span class="letter" aria-hidden="true">😌</span><span class="name">Relieved face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😔" data-search="😔 Pensive face sad thoughtful Pensive U+1F614" id="pensive" title="Pensive face · U+1F614" aria-label="Copy Pensive face"><span class="letter" aria-hidden="true">😔</span><span class="name">Pensive face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😪" data-search="😪 Sleepy face tired sleep Sleepy U+1F62A" id="sleepy" title="Sleepy face · U+1F62A" aria-label="Copy Sleepy face"><span class="letter" aria-hidden="true">😪</span><span class="name">Sleepy face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤤" data-search="🤤 Drooling face drool hungry Drooling U+1F924" id="drooling" title="Drooling face · U+1F924" aria-label="Copy Drooling face"><span class="letter" aria-hidden="true">🤤</span><span class="name">Drooling face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😴" data-search="😴 Sleeping face sleep zzz nap Sleeping U+1F634" id="sleeping" title="Sleeping face · U+1F634" aria-label="Copy Sleeping face"><span class="letter" aria-hidden="true">😴</span><span class="name">Sleeping face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥱" data-search="🥱 Yawning face yawn bored tired Yawning U+1F971" id="yawning" title="Yawning face · U+1F971" aria-label="Copy Yawning face"><span class="letter" aria-hidden="true">🥱</span><span class="name">Yawning face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😩" data-search="😩 Weary face exhausted tired Weary U+1F629" id="weary" title="Weary face · U+1F629" aria-label="Copy Weary face"><span class="letter" aria-hidden="true">😩</span><span class="name">Weary face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😫" data-search="😫 Tired face exhausted weary Tired U+1F62B" id="tired" title="Tired face · U+1F62B" aria-label="Copy Tired face"><span class="letter" aria-hidden="true">😫</span><span class="name">Tired face</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Illness and discomfort</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😷" data-search="😷 Face with medical mask sick doctor germs Mask U+1F637" id="mask" title="Face with medical mask · U+1F637" aria-label="Copy Face with medical mask"><span class="letter" aria-hidden="true">😷</span><span class="name">Face with medical mask</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤒" data-search="🤒 Face with thermometer fever ill sick Thermometer U+1F912" id="thermometer" title="Face with thermometer · U+1F912" aria-label="Copy Face with thermometer"><span class="letter" aria-hidden="true">🤒</span><span class="name">Face with thermometer</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤕" data-search="🤕 Face with head bandage injury hurt Bandage U+1F915" id="bandage" title="Face with head bandage · U+1F915" aria-label="Copy Face with head bandage"><span class="letter" aria-hidden="true">🤕</span><span class="name">Face with head bandage</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤢" data-search="🤢 Nauseated face sick nausea Nauseated U+1F922" id="nauseated" title="Nauseated face · U+1F922" aria-label="Copy Nauseated face"><span class="letter" aria-hidden="true">🤢</span><span class="name">Nauseated face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤮" data-search="🤮 Vomiting face puke sick throw up Vomiting U+1F92E" id="vomiting" title="Vomiting face · U+1F92E" aria-label="Copy Vomiting face"><span class="letter" aria-hidden="true">🤮</span><span class="name">Vomiting face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤧" data-search="🤧 Sneezing face cold flu sneeze Sneezing U+1F927" id="sneezing" title="Sneezing face · U+1F927" aria-label="Copy Sneezing face"><span class="letter" aria-hidden="true">🤧</span><span class="name">Sneezing face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥵" data-search="🥵 Hot face heat sweating Hot U+1F975" id="hot" title="Hot face · U+1F975" aria-label="Copy Hot face"><span class="letter" aria-hidden="true">🥵</span><span class="name">Hot face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥶" data-search="🥶 Cold face freezing ice Cold U+1F976" id="cold" title="Cold face · U+1F976" aria-label="Copy Cold face"><span class="letter" aria-hidden="true">🥶</span><span class="name">Cold face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥴" data-search="🥴 Woozy face dizzy drunk tipsy Woozy U+1F974" id="woozy" title="Woozy face · U+1F974" aria-label="Copy Woozy face"><span class="letter" aria-hidden="true">🥴</span><span class="name">Woozy face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😵" data-search="😵 Face with crossed-out eyes dizzy knocked out Dizzy U+1F635" id="dizzy" title="Face with crossed-out eyes · U+1F635" aria-label="Copy Face with crossed-out eyes"><span class="letter" aria-hidden="true">😵</span><span class="name">Face with crossed-out eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😵‍💫" data-search="😵‍💫 Face with spiral eyes dizzy hypnotised hypnotized Spiral Eyes U+1F635 U+200D U+1F4AB" id="spiral-eyes" title="Face with spiral eyes · U+1F635 U+200D U+1F4AB" aria-label="Copy Face with spiral eyes"><span class="letter" aria-hidden="true">😵‍💫</span><span class="name">Face with spiral eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤯" data-search="🤯 Exploding head mind blown mindblown shock Exploding U+1F92F" id="exploding" title="Exploding head · U+1F92F" aria-label="Copy Exploding head"><span class="letter" aria-hidden="true">🤯</span><span class="name">Exploding head</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Hats, glasses and celebrations</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="🤠" data-search="🤠 Cowboy hat face cowgirl western Cowboy U+1F920" id="cowboy" title="Cowboy hat face · U+1F920" aria-label="Copy Cowboy hat face"><span class="letter" aria-hidden="true">🤠</span><span class="name">Cowboy hat face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥳" data-search="🥳 Partying face birthday celebration party Party U+1F973" id="party" title="Partying face · U+1F973" aria-label="Copy Partying face"><span class="letter" aria-hidden="true">🥳</span><span class="name">Partying face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥸" data-search="🥸 Disguised face spy incognito moustache mustache Disguise U+1F978" id="disguise" title="Disguised face · U+1F978" aria-label="Copy Disguised face"><span class="letter" aria-hidden="true">🥸</span><span class="name">Disguised face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😎" data-search="😎 Sunglasses face cool shades Sunglasses U+1F60E" id="sunglasses" title="Sunglasses face · U+1F60E" aria-label="Copy Sunglasses face"><span class="letter" aria-hidden="true">😎</span><span class="name">Sunglasses face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤓" data-search="🤓 Nerd face geek glasses smart Nerd U+1F913" id="nerd" title="Nerd face · U+1F913" aria-label="Copy Nerd face"><span class="letter" aria-hidden="true">🤓</span><span class="name">Nerd face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🧐" data-search="🧐 Face with monocle inspect curious fancy Monocle U+1F9D0" id="monocle" title="Face with monocle · U+1F9D0" aria-label="Copy Face with monocle"><span class="letter" aria-hidden="true">🧐</span><span class="name">Face with monocle</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Sadness, worry and surprise</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😕" data-search="😕 Confused face unsure puzzled Confused U+1F615" id="confused" title="Confused face · U+1F615" aria-label="Copy Confused face"><span class="letter" aria-hidden="true">😕</span><span class="name">Confused face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🫤" data-search="🫤 Face with diagonal mouth doubt meh unsure  U+1FAE4" id="face-with-diagonal-mouth" title="Face with diagonal mouth · U+1FAE4" aria-label="Copy Face with diagonal mouth"><span class="letter" aria-hidden="true">🫤</span><span class="name">Face with diagonal mouth</span></button>
+                            <button type="button" class="alphabet-key" data-face="😟" data-search="😟 Worried face anxious nervous Worried U+1F61F" id="worried" title="Worried face · U+1F61F" aria-label="Copy Worried face"><span class="letter" aria-hidden="true">😟</span><span class="name">Worried face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙁" data-search="🙁 Slightly frowning face sad Slight Frown U+1F641" id="slight-frown" title="Slightly frowning face · U+1F641" aria-label="Copy Slightly frowning face"><span class="letter" aria-hidden="true">🙁</span><span class="name">Slightly frowning face</span></button>
+                            <button type="button" class="alphabet-key" data-face="☹️" data-search="☹️ Frowning face sad unhappy Frown U+2639 U+FE0F" id="frown" title="Frowning face · U+2639 U+FE0F" aria-label="Copy Frowning face"><span class="letter" aria-hidden="true">☹️</span><span class="name">Frowning face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😮" data-search="😮 Face with open mouth surprised wow Open Mouth U+1F62E" id="open-mouth" title="Face with open mouth · U+1F62E" aria-label="Copy Face with open mouth"><span class="letter" aria-hidden="true">😮</span><span class="name">Face with open mouth</span></button>
+                            <button type="button" class="alphabet-key" data-face="😯" data-search="😯 Hushed face surprised stunned Hushed U+1F62F" id="hushed" title="Hushed face · U+1F62F" aria-label="Copy Hushed face"><span class="letter" aria-hidden="true">😯</span><span class="name">Hushed face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😲" data-search="😲 Astonished face shock surprised Astonished U+1F632" id="astonished" title="Astonished face · U+1F632" aria-label="Copy Astonished face"><span class="letter" aria-hidden="true">😲</span><span class="name">Astonished face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😳" data-search="😳 Flushed face embarrassed blush Flushed U+1F633" id="flushed" title="Flushed face · U+1F633" aria-label="Copy Flushed face"><span class="letter" aria-hidden="true">😳</span><span class="name">Flushed face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥺" data-search="🥺 Pleading face please puppy eyes begging Pleading U+1F97A" id="pleading" title="Pleading face · U+1F97A" aria-label="Copy Pleading face"><span class="letter" aria-hidden="true">🥺</span><span class="name">Pleading face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🥹" data-search="🥹 Holding back tears grateful proud emotional cry  U+1F979" id="holding-back-tears" title="Holding back tears · U+1F979" aria-label="Copy Holding back tears"><span class="letter" aria-hidden="true">🥹</span><span class="name">Holding back tears</span></button>
+                            <button type="button" class="alphabet-key" data-face="😦" data-search="😦 Frowning face with open mouth scared surprise Frown Mouth U+1F626" id="frown-mouth" title="Frowning face with open mouth · U+1F626" aria-label="Copy Frowning face with open mouth"><span class="letter" aria-hidden="true">😦</span><span class="name">Frowning face with open mouth</span></button>
+                            <button type="button" class="alphabet-key" data-face="😧" data-search="😧 Anguished face distressed scared Anguished U+1F627" id="anguished" title="Anguished face · U+1F627" aria-label="Copy Anguished face"><span class="letter" aria-hidden="true">😧</span><span class="name">Anguished face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😨" data-search="😨 Fearful face afraid scared Fearful U+1F628" id="fearful" title="Fearful face · U+1F628" aria-label="Copy Fearful face"><span class="letter" aria-hidden="true">😨</span><span class="name">Fearful face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😰" data-search="😰 Anxious face with sweat nervous scared Anxious Sweat U+1F630" id="anxious-sweat" title="Anxious face with sweat · U+1F630" aria-label="Copy Anxious face with sweat"><span class="letter" aria-hidden="true">😰</span><span class="name">Anxious face with sweat</span></button>
+                            <button type="button" class="alphabet-key" data-face="😥" data-search="😥 Sad but relieved face sad sweat Sad Relieved U+1F625" id="sad-relieved" title="Sad but relieved face · U+1F625" aria-label="Copy Sad but relieved face"><span class="letter" aria-hidden="true">😥</span><span class="name">Sad but relieved face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😢" data-search="😢 Crying face sad tear Crying U+1F622" id="crying" title="Crying face · U+1F622" aria-label="Copy Crying face"><span class="letter" aria-hidden="true">😢</span><span class="name">Crying face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😭" data-search="😭 Loudly crying face sob bawling tears sad Loud Crying U+1F62D" id="loud-crying" title="Loudly crying face · U+1F62D" aria-label="Copy Loudly crying face"><span class="letter" aria-hidden="true">😭</span><span class="name">Loudly crying face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😱" data-search="😱 Screaming in fear scared horror shock Scream Fear U+1F631" id="scream-fear" title="Screaming in fear · U+1F631" aria-label="Copy Screaming in fear"><span class="letter" aria-hidden="true">😱</span><span class="name">Screaming in fear</span></button>
+                            <button type="button" class="alphabet-key" data-face="😖" data-search="😖 Confounded face frustrated upset Confounded U+1F616" id="confounded" title="Confounded face · U+1F616" aria-label="Copy Confounded face"><span class="letter" aria-hidden="true">😖</span><span class="name">Confounded face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😣" data-search="😣 Persevering face struggling Persevering U+1F623" id="persevering" title="Persevering face · U+1F623" aria-label="Copy Persevering face"><span class="letter" aria-hidden="true">😣</span><span class="name">Persevering face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😞" data-search="😞 Disappointed face sad dejected Disappointed U+1F61E" id="disappointed" title="Disappointed face · U+1F61E" aria-label="Copy Disappointed face"><span class="letter" aria-hidden="true">😞</span><span class="name">Disappointed face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😓" data-search="😓 Downcast face with sweat sad nervous Sweat U+1F613" id="sweat" title="Downcast face with sweat · U+1F613" aria-label="Copy Downcast face with sweat"><span class="letter" aria-hidden="true">😓</span><span class="name">Downcast face with sweat</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Anger and frustration</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😤" data-search="😤 Face with steam from nose angry fuming triumph Steam Nose U+1F624" id="steam-nose" title="Face with steam from nose · U+1F624" aria-label="Copy Face with steam from nose"><span class="letter" aria-hidden="true">😤</span><span class="name">Face with steam from nose</span></button>
+                            <button type="button" class="alphabet-key" data-face="😡" data-search="😡 Enraged face rage pouting furious Pouting U+1F621" id="pouting" title="Enraged face · U+1F621" aria-label="Copy Enraged face"><span class="letter" aria-hidden="true">😡</span><span class="name">Enraged face</span></button>
+                            <button type="button" class="alphabet-key" data-face="😠" data-search="😠 Angry face mad upset Angry U+1F620" id="angry" title="Angry face · U+1F620" aria-label="Copy Angry face"><span class="letter" aria-hidden="true">😠</span><span class="name">Angry face</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤬" data-search="🤬 Swearing face cursing symbols on mouth Cursing U+1F92C" id="cursing" title="Swearing face · U+1F92C" aria-label="Copy Swearing face"><span class="letter" aria-hidden="true">🤬</span><span class="name">Swearing face</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Fantasy and unusual faces</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😈" data-search="😈 Smiling face with horns devil demon mischievous  U+1F608" id="smiling-face-with-horns" title="Smiling face with horns · U+1F608" aria-label="Copy Smiling face with horns"><span class="letter" aria-hidden="true">😈</span><span class="name">Smiling face with horns</span></button>
+                            <button type="button" class="alphabet-key" data-face="👿" data-search="👿 Angry face with horns devil imp demon  U+1F47F" id="angry-face-with-horns" title="Angry face with horns · U+1F47F" aria-label="Copy Angry face with horns"><span class="letter" aria-hidden="true">👿</span><span class="name">Angry face with horns</span></button>
+                            <button type="button" class="alphabet-key" data-face="💀" data-search="💀 Skull death dead lmao  U+1F480" id="skull" title="Skull · U+1F480" aria-label="Copy Skull"><span class="letter" aria-hidden="true">💀</span><span class="name">Skull</span></button>
+                            <button type="button" class="alphabet-key" data-face="☠️" data-search="☠️ Skull and crossbones pirate danger death  U+2620 U+FE0F" id="skull-and-crossbones" title="Skull and crossbones · U+2620 U+FE0F" aria-label="Copy Skull and crossbones"><span class="letter" aria-hidden="true">☠️</span><span class="name">Skull and crossbones</span></button>
+                            <button type="button" class="alphabet-key" data-face="💩" data-search="💩 Pile of poo poop dung funny  U+1F4A9" id="pile-of-poo" title="Pile of poo · U+1F4A9" aria-label="Copy Pile of poo"><span class="letter" aria-hidden="true">💩</span><span class="name">Pile of poo</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤡" data-search="🤡 Clown face circus joker Clown U+1F921" id="clown" title="Clown face · U+1F921" aria-label="Copy Clown face"><span class="letter" aria-hidden="true">🤡</span><span class="name">Clown face</span></button>
+                            <button type="button" class="alphabet-key" data-face="👹" data-search="👹 Ogre monster demon  U+1F479" id="ogre" title="Ogre · U+1F479" aria-label="Copy Ogre"><span class="letter" aria-hidden="true">👹</span><span class="name">Ogre</span></button>
+                            <button type="button" class="alphabet-key" data-face="👺" data-search="👺 Goblin tengu mask monster  U+1F47A" id="goblin" title="Goblin · U+1F47A" aria-label="Copy Goblin"><span class="letter" aria-hidden="true">👺</span><span class="name">Goblin</span></button>
+                            <button type="button" class="alphabet-key" data-face="👻" data-search="👻 Ghost boo halloween spooky  U+1F47B" id="ghost" title="Ghost · U+1F47B" aria-label="Copy Ghost"><span class="letter" aria-hidden="true">👻</span><span class="name">Ghost</span></button>
+                            <button type="button" class="alphabet-key" data-face="👽" data-search="👽 Alien extraterrestrial space ufo  U+1F47D" id="alien" title="Alien · U+1F47D" aria-label="Copy Alien"><span class="letter" aria-hidden="true">👽</span><span class="name">Alien</span></button>
+                            <button type="button" class="alphabet-key" data-face="👾" data-search="👾 Alien monster space invader game  U+1F47E" id="alien-monster" title="Alien monster · U+1F47E" aria-label="Copy Alien monster"><span class="letter" aria-hidden="true">👾</span><span class="name">Alien monster</span></button>
+                            <button type="button" class="alphabet-key" data-face="🤖" data-search="🤖 Robot machine android  U+1F916" id="robot" title="Robot · U+1F916" aria-label="Copy Robot"><span class="letter" aria-hidden="true">🤖</span><span class="name">Robot</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Cat faces</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="😺" data-search="😺 Grinning cat happy cat  U+1F63A" id="grinning-cat" title="Grinning cat · U+1F63A" aria-label="Copy Grinning cat"><span class="letter" aria-hidden="true">😺</span><span class="name">Grinning cat</span></button>
+                            <button type="button" class="alphabet-key" data-face="😸" data-search="😸 Grinning cat with smiling eyes happy cat  U+1F638" id="grinning-cat-with-smiling-eyes" title="Grinning cat with smiling eyes · U+1F638" aria-label="Copy Grinning cat with smiling eyes"><span class="letter" aria-hidden="true">😸</span><span class="name">Grinning cat with smiling eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😹" data-search="😹 Cat with tears of joy laughing cat lol  U+1F639" id="cat-with-tears-of-joy" title="Cat with tears of joy · U+1F639" aria-label="Copy Cat with tears of joy"><span class="letter" aria-hidden="true">😹</span><span class="name">Cat with tears of joy</span></button>
+                            <button type="button" class="alphabet-key" data-face="😻" data-search="😻 Cat with heart eyes love cat  U+1F63B" id="cat-with-heart-eyes" title="Cat with heart eyes · U+1F63B" aria-label="Copy Cat with heart eyes"><span class="letter" aria-hidden="true">😻</span><span class="name">Cat with heart eyes</span></button>
+                            <button type="button" class="alphabet-key" data-face="😼" data-search="😼 Cat with wry smile smirk cat  U+1F63C" id="cat-with-wry-smile" title="Cat with wry smile · U+1F63C" aria-label="Copy Cat with wry smile"><span class="letter" aria-hidden="true">😼</span><span class="name">Cat with wry smile</span></button>
+                            <button type="button" class="alphabet-key" data-face="😽" data-search="😽 Kissing cat kiss cat  U+1F63D" id="kissing-cat" title="Kissing cat · U+1F63D" aria-label="Copy Kissing cat"><span class="letter" aria-hidden="true">😽</span><span class="name">Kissing cat</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙀" data-search="🙀 Weary cat screaming scared cat  U+1F640" id="weary-cat" title="Weary cat · U+1F640" aria-label="Copy Weary cat"><span class="letter" aria-hidden="true">🙀</span><span class="name">Weary cat</span></button>
+                            <button type="button" class="alphabet-key" data-face="😿" data-search="😿 Crying cat sad cat  U+1F63F" id="crying-cat" title="Crying cat · U+1F63F" aria-label="Copy Crying cat"><span class="letter" aria-hidden="true">😿</span><span class="name">Crying cat</span></button>
+                            <button type="button" class="alphabet-key" data-face="😾" data-search="😾 Pouting cat angry cat  U+1F63E" id="pouting-cat" title="Pouting cat · U+1F63E" aria-label="Copy Pouting cat"><span class="letter" aria-hidden="true">😾</span><span class="name">Pouting cat</span></button>
+                        </div>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-face-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Monkey expressions</h2>
+                        <div class="card-body face-grid">
+                            <button type="button" class="alphabet-key" data-face="🙈" data-search="🙈 See-no-evil monkey cover eyes embarrassed  U+1F648" id="see-no-evil-monkey" title="See-no-evil monkey · U+1F648" aria-label="Copy See-no-evil monkey"><span class="letter" aria-hidden="true">🙈</span><span class="name">See-no-evil monkey</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙉" data-search="🙉 Hear-no-evil monkey cover ears  U+1F649" id="hear-no-evil-monkey" title="Hear-no-evil monkey · U+1F649" aria-label="Copy Hear-no-evil monkey"><span class="letter" aria-hidden="true">🙉</span><span class="name">Hear-no-evil monkey</span></button>
+                            <button type="button" class="alphabet-key" data-face="🙊" data-search="🙊 Speak-no-evil monkey cover mouth secret  U+1F64A" id="speak-no-evil-monkey" title="Speak-no-evil monkey · U+1F64A" aria-label="Copy Speak-no-evil monkey"><span class="letter" aria-hidden="true">🙊</span><span class="name">Speak-no-evil monkey</span></button>
+                        </div>
+                    </section>
+                </div></div>
                 <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card instruction-card text-center p-4">
                             <div class="card-body">
                                 <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any emoji face above to copy it to your clipboard. Then, you
-                                    can paste it into your social media posts, comments, or any other platform. It's that
+                                <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
+                                    paste it into your social media posts, comments, or any other platform. It's that
                                     simple!</p>
-                                <small>Note: Some emojis may render differently depending on your device and platform.
-                                    This behavior is outside of this tool's control.</small>
+                                <p class="card-text">Search by name, a familiar description (such as LOL or angel), an emoji, or its Unicode code point. Hover over or focus on a tile to see the full Unicode sequence.</p>
+                                <p class="card-text">Looking for other expressions? Explore <a href="/symbols_pages/emoji_hearts.html">heart emojis</a>, <a href="/symbols_pages/emoji_hands.html">hand emojis</a> or <a href="/symbols_pages/emoji_animals.html">animal emojis</a>.</p>
+                                <small>Emoji appearance varies by device and font. This collection includes face and expression emojis through Emoji 15.1; the newest additions are omitted to reduce missing-glyph boxes. Older devices may still display some combined sequences differently.</small>
                             </div>
                         </div>
                     </div>
@@ -94,7 +318,7 @@
     </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>

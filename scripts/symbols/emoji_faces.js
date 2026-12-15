@@ -6,183 +6,162 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const facesEmojis = [
-  { letter: "😀", unicode: "😀", name: "Grinning", id: "grinning-face" },
-  { letter: "😁", unicode: "😁", name: "Beaming", id: "beaming-face" },
-  { letter: "😂", unicode: "😂", name: "Tears of Joy", id: "tears-of-joy" },
-  { letter: "😃", unicode: "😃", name: "Big Grin", id: "big-grin" },
-  { letter: "😄", unicode: "😄", name: "Grin Eyes", id: "grin-eyes" },
-  { letter: "😅", unicode: "😅", name: "Sweat Grin", id: "sweat-grin" },
-  { letter: "😆", unicode: "😆", name: "Squint Grin", id: "squint-grin" },
-  { letter: "😉", unicode: "😉", name: "Wink", id: "wink" },
-  { letter: "😊", unicode: "😊", name: "Smile Eyes", id: "smile-eyes" },
-  { letter: "😋", unicode: "😋", name: "Savouring", id: "savouring" },
-  { letter: "😎", unicode: "😎", name: "Sunglasses", id: "sunglasses" },
-  { letter: "😍", unicode: "😍", name: "Heart Eyes", id: "heart-eyes" },
-  { letter: "😘", unicode: "😘", name: "Blow Kiss", id: "blow-kiss" },
-  { letter: "😗", unicode: "😗", name: "Kiss", id: "kiss" },
-  { letter: "😙", unicode: "😙", name: "Kiss Smile", id: "kiss-smile" },
-  { letter: "😚", unicode: "😚", name: "Kiss Eyes", id: "kiss-eyes" },
-  { letter: "🙂", unicode: "🙂", name: "Slight Smile", id: "slight-smile" },
-  { letter: "🤗", unicode: "🤗", name: "Hug", id: "hug" },
-  { letter: "🤔", unicode: "🤔", name: "Thinking", id: "thinking" },
-  { letter: "😐", unicode: "😐", name: "Neutral", id: "neutral" },
-  { letter: "😑", unicode: "😑", name: "Expressionless", id: "expressionless" },
-  { letter: "😶", unicode: "😶", name: "No Mouth", id: "no-mouth" },
-  { letter: "🙄", unicode: "🙄", name: "Eye Roll", id: "eye-roll" },
-  { letter: "😏", unicode: "😏", name: "Smirk", id: "smirk" },
-  { letter: "😣", unicode: "😣", name: "Persevering", id: "persevering" },
-  { letter: "😥", unicode: "😥", name: "Sad Relieved", id: "sad-relieved" },
-  { letter: "😮", unicode: "😮", name: "Open Mouth", id: "open-mouth" },
-  { letter: "🤐", unicode: "🤐", name: "Zipper Mouth", id: "zipper-mouth" },
-  { letter: "😯", unicode: "😯", name: "Hushed", id: "hushed" },
-  { letter: "😪", unicode: "😪", name: "Sleepy", id: "sleepy" },
-  { letter: "😫", unicode: "😫", name: "Tired", id: "tired" },
-  { letter: "😴", unicode: "😴", name: "Sleeping", id: "sleeping" },
-  { letter: "😌", unicode: "😌", name: "Relieved", id: "relieved" },
-  { letter: "😛", unicode: "😛", name: "Tongue Out", id: "tongue-out" },
-  { letter: "😜", unicode: "😜", name: "Wink Tongue", id: "wink-tongue" },
-  { letter: "😝", unicode: "😝", name: "Squint Tongue", id: "squint-tongue" },
-  { letter: "🤤", unicode: "🤤", name: "Drooling", id: "drooling" },
-  { letter: "😒", unicode: "😒", name: "Unamused", id: "unamused" },
-  { letter: "😓", unicode: "😓", name: "Sweat", id: "sweat" },
-  { letter: "😔", unicode: "😔", name: "Pensive", id: "pensive" },
-  { letter: "😕", unicode: "😕", name: "Confused", id: "confused" },
-  { letter: "🙃", unicode: "🙃", name: "Upside-Down", id: "upside-down" },
-  { letter: "🤑", unicode: "🤑", name: "Money Mouth", id: "money-mouth" },
-  { letter: "😲", unicode: "😲", name: "Astonished", id: "astonished" },
-  { letter: "☹️", unicode: "☹️", name: "Frown", id: "frown" },
-  { letter: "🙁", unicode: "🙁", name: "Slight Frown", id: "slight-frown" },
-  { letter: "😖", unicode: "😖", name: "Confounded", id: "confounded" },
-  { letter: "😞", unicode: "😞", name: "Disappointed", id: "disappointed" },
-  { letter: "😟", unicode: "😟", name: "Worried", id: "worried" },
-  { letter: "😤", unicode: "😤", name: "Steam Nose", id: "steam-nose" },
-  { letter: "😢", unicode: "😢", name: "Crying", id: "crying" },
-  { letter: "😭", unicode: "😭", name: "Loud Crying", id: "loud-crying" },
-  { letter: "😦", unicode: "😦", name: "Frown Mouth", id: "frown-mouth" },
-  { letter: "😧", unicode: "😧", name: "Anguished", id: "anguished" },
-  { letter: "😨", unicode: "😨", name: "Fearful", id: "fearful" },
-  { letter: "😩", unicode: "😩", name: "Weary", id: "weary" },
-  { letter: "😬", unicode: "😬", name: "Grimacing", id: "grimacing" },
-  { letter: "😰", unicode: "😰", name: "Anxious Sweat", id: "anxious-sweat" },
-  { letter: "😱", unicode: "😱", name: "Scream Fear", id: "scream-fear" },
-  { letter: "😳", unicode: "😳", name: "Flushed", id: "flushed" },
-  { letter: "😵", unicode: "😵", name: "Dizzy", id: "dizzy" },
-  { letter: "😡", unicode: "😡", name: "Pouting", id: "pouting" },
-  { letter: "😠", unicode: "😠", name: "Angry", id: "angry" },
-  { letter: "🤬", unicode: "🤬", name: "Cursing", id: "cursing" },
-  { letter: "🤯", unicode: "🤯", name: "Exploding", id: "exploding" },
-  { letter: "😷", unicode: "😷", name: "Mask", id: "mask" },
-  { letter: "🤒", unicode: "🤒", name: "Thermometer", id: "thermometer" },
-  { letter: "🤕", unicode: "🤕", name: "Bandage", id: "bandage" },
-  { letter: "🤢", unicode: "🤢", name: "Nauseated", id: "nauseated" },
-  { letter: "🤮", unicode: "🤮", name: "Vomiting", id: "vomiting" },
-  { letter: "🤧", unicode: "🤧", name: "Sneezing", id: "sneezing" },
-  { letter: "🥵", unicode: "🥵", name: "Hot", id: "hot" },
-  { letter: "🥶", unicode: "🥶", name: "Cold", id: "cold" },
-  { letter: "🥴", unicode: "🥴", name: "Woozy", id: "woozy" },
-  { letter: "😵‍💫", unicode: "😵‍💫", name: "Spiral Eyes", id: "spiral-eyes" },
-  { letter: "🤠", unicode: "🤠", name: "Cowboy", id: "cowboy" },
-  { letter: "🥳", unicode: "🥳", name: "Party", id: "party" },
-  { letter: "🥸", unicode: "🥸", name: "Disguise", id: "disguise" },
-  { letter: "🤓", unicode: "🤓", name: "Nerd", id: "nerd" },
-  { letter: "🧐", unicode: "🧐", name: "Monocle", id: "monocle" },
-  { letter: "🤭", unicode: "🤭", name: "Hand Over Mouth", id: "hand-over-mouth" },
-  { letter: "🤫", unicode: "🤫", name: "Shush", id: "shush" },
-  { letter: "🤥", unicode: "🤥", name: "Lying", id: "lying" },
-  { letter: "🤨", unicode: "🤨", name: "Raised Brow", id: "raised-brow" },
-  { letter: "🥱", unicode: "🥱", name: "Yawning", id: "yawning" },
-  { letter: "🥺", unicode: "🥺", name: "Pleading", id: "pleading" },
-  { letter: "🤪", unicode: "🤪", name: "Crazy Face", id: "crazy-face" },
-  { letter: "🤩", unicode: "🤩", name: "Star-Struck", id: "star-struck" },
-  { letter: "🥰", unicode: "🥰", name: "Hearts Smile", id: "hearts-smile" },
-  { letter: "🤡", unicode: "🤡", name: "Clown", id: "clown" }
-];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  const $ = (id) => document.getElementById(id);
+  const page = $("face-page");
+  if (!page) return;
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  const search = $("face-search");
+  const rows = [...page.querySelectorAll("[data-face-row]")];
+
+  const fold = (text) =>
+    text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+  const entries = [...page.querySelectorAll("button[data-face]")].map(
+    (button) => ({
+      button,
+      value: button.dataset.face,
+      search: fold(button.dataset.search),
+      caption: button.querySelector(".name"),
+      name: button.querySelector(".name").textContent,
+    }),
+  );
+
+  // ========================================
+  // SEARCH AND FILTER
+  // ========================================
+
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+
+    let count = 0;
+
+    for (const item of entries) {
+      const visible = terms.every((term) => item.search.includes(term));
+
+      item.button.hidden = !visible;
+
+      if (visible) count++;
+    }
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-face]:not([hidden])");
+    }
+
+    $("face-count").textContent = `${count} of ${entries.length} emojis`;
+
+    $("face-no-results").hidden = count !== 0;
+  }
+
+  search.addEventListener("input", filter);
+
+  $("face-clear").addEventListener("click", () => {
+    search.value = "";
+
+    filter();
+
+    search.focus();
+  });
+
+  // ========================================
+  // CLIPBOARD AND COPY FEEDBACK
+  // ========================================
+
+  let sequence = 0;
+  let last = null;
+  let timer;
+
+  function clearFeedback() {
+    if (!last) return;
+
+    last.caption.textContent = last.name;
+
+    last.button.classList.remove("face-copied");
+
+    last = null;
+  }
+
+  async function copy(item) {
+    const request = ++sequence;
+
+    clearTimeout(timer);
+
+    clearFeedback();
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(item.value);
+
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (request !== sequence) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("face-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("face-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("face-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = item.value;
 
-      container.appendChild(key);
-    });
+      field.focus();
+
+      field.select();
+
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+
+    item.button.classList.add("face-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  // ========================================
+  // INITIALISE
+  // ========================================
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
-
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
-
-  // Create keys for all categories
-  createKeys("faces-emojis-container", facesEmojis);
+  filter();
 });

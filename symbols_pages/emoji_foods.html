@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Foods">
-    <meta property="og:description" content="Find food and drink emojis for posts and messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Food and Drink Emojis | Pangram World">
+    <meta property="og:description" content="Copy 143 food, drink and kitchen emojis. Search fruit, vegetables, meals, desserts and drinks by name, emoji or Unicode code point.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_foods.html">
-    <title>Pangram World - Emoji Foods</title>
+    <title>Food and Drink Emojis | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -25,7 +25,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
@@ -35,225 +35,323 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_foods.html">
-    <meta name="description" content="Find food and drink emojis for posts and messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 143 food, drink and kitchen emojis. Search fruit, vegetables, meals, desserts and drinks by name, emoji or Unicode code point.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Foods">
-    <meta name="twitter:description" content="Find food and drink emojis for posts and messages. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Food and Drink Emojis | Pangram World">
+    <meta name="twitter:description" content="Copy 143 food, drink and kitchen emojis. Search fruit, vegetables, meals, desserts and drinks by name, emoji or Unicode code point.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #food-page .food-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #food-page .food-grid .alphabet-key { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #food-page .food-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #food-page .food-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #food-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #food-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #food-page .food-grid .food-copied { background:#d1e7dd; border-color:#146c43; }
+        #food-page [hidden] { display:none !important; }
+        #food-page #food-status { overflow-wrap:anywhere; }
+        #food-page .food-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #food-page .food-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #food-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
 </head>
 <body>
-<main>
-    <div id="header-container"></div>
-    <!-- New outer container for newspaper-like look -->
-    <div class="outer-container mx-auto my-5">
-        <div class="container my-5">
-            <!-- Main Heading Section -->
-            <div class="row mb-5">
-                <div class="col-md-12">
-                    <div class="main-heading text-center p-4">
-                        <h1 class="display-4 text-white">Food and Drink Emoji Copy Tool 🍸🍔🍣</h1>
-                        <p class="lead text-light">Easily copy various emoji categories for use on social media or other
-                            platforms.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Body Parts Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Body Part Emojis
-                        </div>
-                        <div class="card-body text-center" id="body-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+    <main id="food-page">
+        <div id="header-container"></div>
+        <!-- New outer container for newspaper-like look -->
+        <div class="outer-container mx-auto my-5">
+            <div class="container my-5">
+                <!-- Main Heading Section -->
+                <div class="row mb-5">
+                    <div class="col-md-12">
+                        <div class="main-heading text-center p-4">
+                            <h1 class="display-4 text-white">Food and Drink Emoji Copy Tool 🍎🍕☕</h1>
+                            <p class="lead text-light">Find and copy food, drink and kitchen emojis for recipes, menus, messages and social media.
+                            </p>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Emoji Fruits Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Fruit Emojis
+    
+                <div class="row mb-4"><div class="col-12">
+                    <section class="card food-search-card p-3 p-md-4">
+                        <label class="form-label" for="food-search">Find a food or drink emoji</label>
+                        <div class="input-group"><input class="form-control" id="food-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="food-clear">Clear</button></div>
+                        <p class="small mt-3 mb-1" id="food-count" aria-live="polite">143 emojis</p>
+                        <p class="small mb-1" id="food-status" role="status">Select any emoji to copy it.</p>
+                        <div id="food-manual" hidden class="mt-2"><label for="food-manual-value" class="form-label">Manual copy</label><input id="food-manual-value" class="form-control" readonly></div>
+                        <p id="food-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another search term.</p>
+                        <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis below manually.</p></noscript>
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row data-book-ad-early><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Fruit</h2>
+                        <div class="card-body food-grid" id="fruit-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍏" data-search="🍏 Green Apple  Fruit Green Apple U+1F34F" id="green-apple" title="Green Apple · U+1F34F" aria-label="Copy Green Apple"><span class="letter" aria-hidden="true">🍏</span><span class="name">Green Apple</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍎" data-search="🍎 Red Apple  Fruit Red Apple U+1F34E" id="red-apple" title="Red Apple · U+1F34E" aria-label="Copy Red Apple"><span class="letter" aria-hidden="true">🍎</span><span class="name">Red Apple</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍐" data-search="🍐 Pear  Fruit Pear U+1F350" id="pear" title="Pear · U+1F350" aria-label="Copy Pear"><span class="letter" aria-hidden="true">🍐</span><span class="name">Pear</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍊" data-search="🍊 Tangerine  Fruit Tangerine U+1F34A" id="tangerine" title="Tangerine · U+1F34A" aria-label="Copy Tangerine"><span class="letter" aria-hidden="true">🍊</span><span class="name">Tangerine</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍋" data-search="🍋 Lemon  Fruit Lemon Lemon U+1F34B" id="lemon" title="Lemon · U+1F34B" aria-label="Copy Lemon"><span class="letter" aria-hidden="true">🍋</span><span class="name">Lemon</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍋‍🟩" data-search="🍋‍🟩 Lime citrus green lime Fruit U+1F34B U+200D U+1F7E9" id="lime" title="Lime · U+1F34B U+200D U+1F7E9" aria-label="Copy Lime"><span class="letter" aria-hidden="true">🍋‍🟩</span><span class="name">Lime</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍌" data-search="🍌 Banana  Fruit Banana U+1F34C" id="banana" title="Banana · U+1F34C" aria-label="Copy Banana"><span class="letter" aria-hidden="true">🍌</span><span class="name">Banana</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍉" data-search="🍉 Watermelon  Fruit Watermelon U+1F349" id="watermelon" title="Watermelon · U+1F349" aria-label="Copy Watermelon"><span class="letter" aria-hidden="true">🍉</span><span class="name">Watermelon</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍇" data-search="🍇 Grapes  Fruit Grapes U+1F347" id="grapes" title="Grapes · U+1F347" aria-label="Copy Grapes"><span class="letter" aria-hidden="true">🍇</span><span class="name">Grapes</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍓" data-search="🍓 Strawberry  Fruit Strawberry U+1F353" id="strawberry" title="Strawberry · U+1F353" aria-label="Copy Strawberry"><span class="letter" aria-hidden="true">🍓</span><span class="name">Strawberry</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫐" data-search="🫐 Blueberries  Fruit Blueberry U+1FAD0" id="blueberry" title="Blueberries · U+1FAD0" aria-label="Copy Blueberries"><span class="letter" aria-hidden="true">🫐</span><span class="name">Blueberries</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍒" data-search="🍒 Cherries  Fruit Cherries U+1F352" id="cherries" title="Cherries · U+1F352" aria-label="Copy Cherries"><span class="letter" aria-hidden="true">🍒</span><span class="name">Cherries</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥝" data-search="🥝 Kiwi Fruit  Fruit Kiwi Fruit U+1F95D" id="kiwi-fruit" title="Kiwi Fruit · U+1F95D" aria-label="Copy Kiwi Fruit"><span class="letter" aria-hidden="true">🥝</span><span class="name">Kiwi Fruit</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍍" data-search="🍍 Pineapple  Fruit Pineapple U+1F34D" id="pineapple" title="Pineapple · U+1F34D" aria-label="Copy Pineapple"><span class="letter" aria-hidden="true">🍍</span><span class="name">Pineapple</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥥" data-search="🥥 Coconut  Fruit Coconut U+1F965" id="coconut" title="Coconut · U+1F965" aria-label="Copy Coconut"><span class="letter" aria-hidden="true">🥥</span><span class="name">Coconut</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥭" data-search="🥭 Mango  Fruit Mango U+1F96D" id="mango" title="Mango · U+1F96D" aria-label="Copy Mango"><span class="letter" aria-hidden="true">🥭</span><span class="name">Mango</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍑" data-search="🍑 Peach  Fruit Peach U+1F351" id="peach" title="Peach · U+1F351" aria-label="Copy Peach"><span class="letter" aria-hidden="true">🍑</span><span class="name">Peach</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍈" data-search="🍈 Melon  Fruit Melon U+1F348" id="melon" title="Melon · U+1F348" aria-label="Copy Melon"><span class="letter" aria-hidden="true">🍈</span><span class="name">Melon</span></button>
                         </div>
-                        <div class="card-body text-center" id="fruit-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Vegetables and mushrooms</h2>
+                        <div class="card-body food-grid" id="vegetable-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍅" data-search="🍅 Tomato  Vegetables and mushrooms Tomato U+1F345" id="tomato" title="Tomato · U+1F345" aria-label="Copy Tomato"><span class="letter" aria-hidden="true">🍅</span><span class="name">Tomato</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥑" data-search="🥑 Avocado  Vegetables and mushrooms Avocado U+1F951" id="avocado" title="Avocado · U+1F951" aria-label="Copy Avocado"><span class="letter" aria-hidden="true">🥑</span><span class="name">Avocado</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍆" data-search="🍆 Aubergine (eggplant) eggplant brinjal Vegetables and mushrooms Eggplant U+1F346" id="eggplant" title="Aubergine (eggplant) · U+1F346" aria-label="Copy Aubergine (eggplant)"><span class="letter" aria-hidden="true">🍆</span><span class="name">Aubergine (eggplant)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥒" data-search="🥒 Cucumber  Vegetables and mushrooms Cucumber U+1F952" id="cucumber" title="Cucumber · U+1F952" aria-label="Copy Cucumber"><span class="letter" aria-hidden="true">🥒</span><span class="name">Cucumber</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥕" data-search="🥕 Carrot  Vegetables and mushrooms Carrot U+1F955" id="carrot" title="Carrot · U+1F955" aria-label="Copy Carrot"><span class="letter" aria-hidden="true">🥕</span><span class="name">Carrot</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌽" data-search="🌽 Corn on the cob  Vegetables and mushrooms Corn U+1F33D" id="corn" title="Corn on the cob · U+1F33D" aria-label="Copy Corn on the cob"><span class="letter" aria-hidden="true">🌽</span><span class="name">Corn on the cob</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌶️" data-search="🌶️ Chilli pepper chili chilli hot pepper spice spicy Vegetables and mushrooms Hot Pepper Hot Pepper U+1F336 U+FE0F" id="hot-pepper" title="Chilli pepper · U+1F336 U+FE0F" aria-label="Copy Chilli pepper"><span class="letter" aria-hidden="true">🌶️</span><span class="name">Chilli pepper</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫑" data-search="🫑 Bell pepper capsicum sweet pepper Vegetables and mushrooms Bell Pepper U+1FAD1" id="bell-pepper" title="Bell pepper · U+1FAD1" aria-label="Copy Bell pepper"><span class="letter" aria-hidden="true">🫑</span><span class="name">Bell pepper</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥦" data-search="🥦 Broccoli  Vegetables and mushrooms Broccoli U+1F966" id="broccoli" title="Broccoli · U+1F966" aria-label="Copy Broccoli"><span class="letter" aria-hidden="true">🥦</span><span class="name">Broccoli</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥬" data-search="🥬 Leafy Green  Vegetables and mushrooms Leafy Green U+1F96C" id="leafy-green" title="Leafy Green · U+1F96C" aria-label="Copy Leafy Green"><span class="letter" aria-hidden="true">🥬</span><span class="name">Leafy Green</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥔" data-search="🥔 Potato  Vegetables and mushrooms Potato U+1F954" id="potato" title="Potato · U+1F954" aria-label="Copy Potato"><span class="letter" aria-hidden="true">🥔</span><span class="name">Potato</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍠" data-search="🍠 Roasted Sweet Potato kumara kūmara yam sweet potato Vegetables and mushrooms Roasted Sweet Potato Roasted Sweet Potato U+1F360" id="sweet-potato" title="Roasted Sweet Potato · U+1F360" aria-label="Copy Roasted Sweet Potato"><span id="roasted-sweet-potato" aria-hidden="true"></span><span class="letter" aria-hidden="true">🍠</span><span class="name">Roasted Sweet Potato</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧄" data-search="🧄 Garlic  Vegetables and mushrooms Garlic Garlic U+1F9C4" id="garlic" title="Garlic · U+1F9C4" aria-label="Copy Garlic"><span class="letter" aria-hidden="true">🧄</span><span class="name">Garlic</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧅" data-search="🧅 Onion  Vegetables and mushrooms Onion Onion U+1F9C5" id="onion" title="Onion · U+1F9C5" aria-label="Copy Onion"><span class="letter" aria-hidden="true">🧅</span><span class="name">Onion</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫚" data-search="🫚 Ginger root ginger spice Vegetables and mushrooms U+1FADA" id="ginger-root" title="Ginger root · U+1FADA" aria-label="Copy Ginger root"><span class="letter" aria-hidden="true">🫚</span><span class="name">Ginger root</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫛" data-search="🫛 Pea pod peas edamame Vegetables and mushrooms U+1FADB" id="pea-pod" title="Pea pod · U+1FADB" aria-label="Copy Pea pod"><span class="letter" aria-hidden="true">🫛</span><span class="name">Pea pod</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍄" data-search="🍄 Mushroom (toadstool)  Vegetables and mushrooms Mushroom U+1F344" id="mushroom" title="Mushroom (toadstool) · U+1F344" aria-label="Copy Mushroom (toadstool)"><span class="letter" aria-hidden="true">🍄</span><span class="name">Mushroom (toadstool)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍄‍🟫" data-search="🍄‍🟫 Brown mushroom edible mushroom fungus Vegetables and mushrooms U+1F344 U+200D U+1F7EB" id="brown-mushroom" title="Brown mushroom · U+1F344 U+200D U+1F7EB" aria-label="Copy Brown mushroom"><span class="letter" aria-hidden="true">🍄‍🟫</span><span class="name">Brown mushroom</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫒" data-search="🫒 Olive  Vegetables and mushrooms Olive U+1FAD2" id="olive" title="Olive · U+1FAD2" aria-label="Copy Olive"><span class="letter" aria-hidden="true">🫒</span><span class="name">Olive</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Vegetables Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Vegetable Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Nuts, legumes, grains and herbs</h2>
+                        <div class="card-body food-grid" id="nut-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🌰" data-search="🌰 Chestnut  Nuts, legumes, grains and herbs Chestnut U+1F330" id="chestnut" title="Chestnut · U+1F330" aria-label="Copy Chestnut"><span class="letter" aria-hidden="true">🌰</span><span class="name">Chestnut</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥜" data-search="🥜 Peanuts groundnut peanut Nuts, legumes, grains and herbs Peanuts Peanuts U+1F95C" id="peanuts" title="Peanuts · U+1F95C" aria-label="Copy Peanuts"><span class="letter" aria-hidden="true">🥜</span><span class="name">Peanuts</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫘" data-search="🫘 Beans  Nuts, legumes, grains and herbs Beans U+1FAD8" id="beans" title="Beans · U+1FAD8" aria-label="Copy Beans"><span class="letter" aria-hidden="true">🫘</span><span class="name">Beans</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌾" data-search="🌾 Sheaf of rice rice grain cereal Nuts, legumes, grains and herbs U+1F33E" id="sheaf-of-rice" title="Sheaf of rice · U+1F33E" aria-label="Copy Sheaf of rice"><span class="letter" aria-hidden="true">🌾</span><span class="name">Sheaf of rice</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌿" data-search="🌿 Herb herbs seasoning Nuts, legumes, grains and herbs U+1F33F" id="herb" title="Herb · U+1F33F" aria-label="Copy Herb"><span class="letter" aria-hidden="true">🌿</span><span class="name">Herb</span></button>
                         </div>
-                        <div class="card-body text-center" id="vegetable-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Bread, baking and breakfast</h2>
+                        <div class="card-body food-grid" id="baked-goods-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍞" data-search="🍞 Bread toast loaf Bread, baking and breakfast Bread U+1F35E" id="bread" title="Bread · U+1F35E" aria-label="Copy Bread"><span class="letter" aria-hidden="true">🍞</span><span class="name">Bread</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥖" data-search="🥖 Baguette  Bread, baking and breakfast Baguette Baguette U+1F956" id="baguette" title="Baguette · U+1F956" aria-label="Copy Baguette"><span class="letter" aria-hidden="true">🥖</span><span class="name">Baguette</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥐" data-search="🥐 Croissant  Bread, baking and breakfast Croissant U+1F950" id="croissant" title="Croissant · U+1F950" aria-label="Copy Croissant"><span class="letter" aria-hidden="true">🥐</span><span class="name">Croissant</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫓" data-search="🫓 Flatbread  Bread, baking and breakfast U+1FAD3" id="flatbread" title="Flatbread · U+1FAD3" aria-label="Copy Flatbread"><span class="letter" aria-hidden="true">🫓</span><span class="name">Flatbread</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥯" data-search="🥯 Bagel  Bread, baking and breakfast Bagel U+1F96F" id="bagel" title="Bagel · U+1F96F" aria-label="Copy Bagel"><span class="letter" aria-hidden="true">🥯</span><span class="name">Bagel</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥨" data-search="🥨 Pretzel  Bread, baking and breakfast Pretzel U+1F968" id="pretzel" title="Pretzel · U+1F968" aria-label="Copy Pretzel"><span class="letter" aria-hidden="true">🥨</span><span class="name">Pretzel</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥞" data-search="🥞 Pancakes  Bread, baking and breakfast Pancakes U+1F95E" id="pancakes" title="Pancakes · U+1F95E" aria-label="Copy Pancakes"><span class="letter" aria-hidden="true">🥞</span><span class="name">Pancakes</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧇" data-search="🧇 Waffle  Bread, baking and breakfast Waffle U+1F9C7" id="waffle" title="Waffle · U+1F9C7" aria-label="Copy Waffle"><span class="letter" aria-hidden="true">🧇</span><span class="name">Waffle</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥣" data-search="🥣 Bowl with Spoon  Bread, baking and breakfast Bowl with Spoon U+1F963" id="bowl-with-spoon" title="Bowl with Spoon · U+1F963" aria-label="Copy Bowl with Spoon"><span class="letter" aria-hidden="true">🥣</span><span class="name">Bowl with Spoon</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍳" data-search="🍳 Cooking (fried egg)  Bread, baking and breakfast Cooking U+1F373" id="cooking" title="Cooking (fried egg) · U+1F373" aria-label="Copy Cooking (fried egg)"><span class="letter" aria-hidden="true">🍳</span><span class="name">Cooking (fried egg)</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Nuts Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Nut Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Meat, eggs and dairy</h2>
+                        <div class="card-body food-grid" id="protein-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍖" data-search="🍖 Meat on bone  Meat, eggs and dairy U+1F356" id="meat-on-bone" title="Meat on bone · U+1F356" aria-label="Copy Meat on bone"><span class="letter" aria-hidden="true">🍖</span><span class="name">Meat on bone</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍗" data-search="🍗 Poultry leg chicken turkey drumstick Meat, eggs and dairy U+1F357" id="poultry-leg" title="Poultry leg · U+1F357" aria-label="Copy Poultry leg"><span class="letter" aria-hidden="true">🍗</span><span class="name">Poultry leg</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥩" data-search="🥩 Cut of meat (steak) beef steak meat Meat, eggs and dairy U+1F969" id="cut-of-meat" title="Cut of meat (steak) · U+1F969" aria-label="Copy Cut of meat (steak)"><span class="letter" aria-hidden="true">🥩</span><span class="name">Cut of meat (steak)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥓" data-search="🥓 Bacon  Meat, eggs and dairy U+1F953" id="bacon" title="Bacon · U+1F953" aria-label="Copy Bacon"><span class="letter" aria-hidden="true">🥓</span><span class="name">Bacon</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥚" data-search="🥚 Egg egg breakfast Meat, eggs and dairy U+1F95A" id="egg" title="Egg · U+1F95A" aria-label="Copy Egg"><span class="letter" aria-hidden="true">🥚</span><span class="name">Egg</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧀" data-search="🧀 Cheese wedge cheese dairy Meat, eggs and dairy U+1F9C0" id="cheese-wedge" title="Cheese wedge · U+1F9C0" aria-label="Copy Cheese wedge"><span class="letter" aria-hidden="true">🧀</span><span class="name">Cheese wedge</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧈" data-search="🧈 Butter butter dairy Meat, eggs and dairy Butter U+1F9C8" id="butter" title="Butter · U+1F9C8" aria-label="Copy Butter"><span class="letter" aria-hidden="true">🧈</span><span class="name">Butter</span></button>
                         </div>
-                        <div class="card-body text-center" id="nut-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Fast food and snacks</h2>
+                        <div class="card-body food-grid" id="fast-food-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍕" data-search="🍕 Pizza  Fast food and snacks Pizza U+1F355" id="pizza" title="Pizza · U+1F355" aria-label="Copy Pizza"><span class="letter" aria-hidden="true">🍕</span><span class="name">Pizza</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍔" data-search="🍔 Hamburger burger cheeseburger Fast food and snacks Hamburger U+1F354" id="hamburger" title="Hamburger · U+1F354" aria-label="Copy Hamburger"><span class="letter" aria-hidden="true">🍔</span><span class="name">Hamburger</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍟" data-search="🍟 French fries chips fries fast food Fast food and snacks French Fries U+1F35F" id="french-fries" title="French fries · U+1F35F" aria-label="Copy French fries"><span class="letter" aria-hidden="true">🍟</span><span class="name">French fries</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌭" data-search="🌭 Hot dog  Fast food and snacks Hotdog U+1F32D" id="hotdog" title="Hot dog · U+1F32D" aria-label="Copy Hot dog"><span class="letter" aria-hidden="true">🌭</span><span class="name">Hot dog</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥪" data-search="🥪 Sandwich  Fast food and snacks Sandwich U+1F96A" id="sandwich" title="Sandwich · U+1F96A" aria-label="Copy Sandwich"><span class="letter" aria-hidden="true">🥪</span><span class="name">Sandwich</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌮" data-search="🌮 Taco  Fast food and snacks Taco U+1F32E" id="taco" title="Taco · U+1F32E" aria-label="Copy Taco"><span class="letter" aria-hidden="true">🌮</span><span class="name">Taco</span></button>
+                            <button type="button" class="alphabet-key" data-food="🌯" data-search="🌯 Burrito wrap burrito Fast food and snacks Burrito U+1F32F" id="burrito" title="Burrito · U+1F32F" aria-label="Copy Burrito"><span class="letter" aria-hidden="true">🌯</span><span class="name">Burrito</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥙" data-search="🥙 Stuffed flatbread kebab pita gyro Fast food and snacks Stuffed Flatbread U+1F959" id="stuffed-flatbread" title="Stuffed flatbread · U+1F959" aria-label="Copy Stuffed flatbread"><span class="letter" aria-hidden="true">🥙</span><span class="name">Stuffed flatbread</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫔" data-search="🫔 Tamale  Fast food and snacks Tamale U+1FAD4" id="tamale" title="Tamale · U+1FAD4" aria-label="Copy Tamale"><span class="letter" aria-hidden="true">🫔</span><span class="name">Tamale</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧆" data-search="🧆 Falafel  Fast food and snacks Falafel U+1F9C6" id="falafel" title="Falafel · U+1F9C6" aria-label="Copy Falafel"><span class="letter" aria-hidden="true">🧆</span><span class="name">Falafel</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍿" data-search="🍿 Popcorn  Fast food and snacks Popcorn U+1F37F" id="popcorn" title="Popcorn · U+1F37F" aria-label="Copy Popcorn"><span class="letter" aria-hidden="true">🍿</span><span class="name">Popcorn</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Baked Goods Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Baked Goods Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Meals, rice and noodles</h2>
+                        <div class="card-body food-grid" id="meal-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🥘" data-search="🥘 Shallow Pan of Food paella skillet Meals, rice and noodles Shallow Pan of Food Shallow Pan of Food U+1F958" id="shallow-pan-of-food" title="Shallow Pan of Food · U+1F958" aria-label="Copy Shallow Pan of Food"><span class="letter" aria-hidden="true">🥘</span><span class="name">Shallow Pan of Food</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍲" data-search="🍲 Pot of Food soup stew hot pot Meals, rice and noodles Pot of Food Pot of Food Hot Pot U+1F372" id="pot-of-food" title="Pot of Food · U+1F372" aria-label="Copy Pot of Food"><span id="hot-pot" aria-hidden="true"></span><span class="letter" aria-hidden="true">🍲</span><span class="name">Pot of Food</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫕" data-search="🫕 Fondue cheese fondue Meals, rice and noodles U+1FAD5" id="fondue" title="Fondue · U+1FAD5" aria-label="Copy Fondue"><span class="letter" aria-hidden="true">🫕</span><span class="name">Fondue</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍝" data-search="🍝 Spaghetti pasta spaghetti Meals, rice and noodles Spaghetti Spaghetti Spaghetti U+1F35D" id="spaghetti" title="Spaghetti · U+1F35D" aria-label="Copy Spaghetti"><span class="letter" aria-hidden="true">🍝</span><span class="name">Spaghetti</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍜" data-search="🍜 Steaming bowl (ramen) noodles ramen soup Meals, rice and noodles Ramen Steaming Bowl U+1F35C" id="ramen" title="Steaming bowl (ramen) · U+1F35C" aria-label="Copy Steaming bowl (ramen)"><span id="steaming-bowl" aria-hidden="true"></span><span class="letter" aria-hidden="true">🍜</span><span class="name">Steaming bowl (ramen)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍛" data-search="🍛 Curry Rice curry and rice Meals, rice and noodles Curry Rice Curry Rice Curry and Rice U+1F35B" id="curry-rice" title="Curry Rice · U+1F35B" aria-label="Copy Curry Rice"><span id="curry-and-rice" aria-hidden="true"></span><span class="letter" aria-hidden="true">🍛</span><span class="name">Curry Rice</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍚" data-search="🍚 Cooked Rice rice bowl Meals, rice and noodles Cooked Rice Cooked Rice U+1F35A" id="cooked-rice" title="Cooked Rice · U+1F35A" aria-label="Copy Cooked Rice"><span class="letter" aria-hidden="true">🍚</span><span class="name">Cooked Rice</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍙" data-search="🍙 Rice Ball onigiri Meals, rice and noodles Rice Ball Rice Ball U+1F359" id="rice-ball" title="Rice Ball · U+1F359" aria-label="Copy Rice Ball"><span class="letter" aria-hidden="true">🍙</span><span class="name">Rice Ball</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍘" data-search="🍘 Rice Cracker  Meals, rice and noodles Rice Cracker Rice Cracker U+1F358" id="rice-cracker" title="Rice Cracker · U+1F358" aria-label="Copy Rice Cracker"><span class="letter" aria-hidden="true">🍘</span><span class="name">Rice Cracker</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥗" data-search="🥗 Green Salad salad vegetarian Meals, rice and noodles Green Salad U+1F957" id="green-salad" title="Green Salad · U+1F957" aria-label="Copy Green Salad"><span class="letter" aria-hidden="true">🥗</span><span class="name">Green Salad</span></button>
                         </div>
-                        <div class="card-body text-center" id="baked-goods-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Prepared dishes and takeaway</h2>
+                        <div class="card-body food-grid" id="prepared-food-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🥟" data-search="🥟 Dumpling  Prepared dishes and takeaway Dumpling U+1F95F" id="dumpling" title="Dumpling · U+1F95F" aria-label="Copy Dumpling"><span class="letter" aria-hidden="true">🥟</span><span class="name">Dumpling</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥡" data-search="🥡 Takeaway box takeout takeaway delivery Prepared dishes and takeaway Takeout Box U+1F961" id="takeout-box" title="Takeaway box · U+1F961" aria-label="Copy Takeaway box"><span class="letter" aria-hidden="true">🥡</span><span class="name">Takeaway box</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍱" data-search="🍱 Bento Box  Prepared dishes and takeaway Bento Box Bento Box U+1F371" id="bento-box" title="Bento Box · U+1F371" aria-label="Copy Bento Box"><span class="letter" aria-hidden="true">🍱</span><span class="name">Bento Box</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍢" data-search="🍢 Oden  Prepared dishes and takeaway Oden U+1F362" id="oden" title="Oden · U+1F362" aria-label="Copy Oden"><span class="letter" aria-hidden="true">🍢</span><span class="name">Oden</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍣" data-search="🍣 Sushi sushi japanese Prepared dishes and takeaway Sushi Sushi U+1F363" id="sushi" title="Sushi · U+1F363" aria-label="Copy Sushi"><span class="letter" aria-hidden="true">🍣</span><span class="name">Sushi</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍤" data-search="🍤 Fried shrimp tempura prawn shrimp Prepared dishes and takeaway Fried Shrimp Fried Shrimp U+1F364" id="fried-shrimp" title="Fried shrimp · U+1F364" aria-label="Copy Fried shrimp"><span class="letter" aria-hidden="true">🍤</span><span class="name">Fried shrimp</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍥" data-search="🍥 Fish Cake with Swirl narutomaki Prepared dishes and takeaway Fish Cake with Swirl U+1F365" id="fish-cake-with-swirl" title="Fish Cake with Swirl · U+1F365" aria-label="Copy Fish Cake with Swirl"><span class="letter" aria-hidden="true">🍥</span><span class="name">Fish Cake with Swirl</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Sweets Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Sweets Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Seafood and aquatic symbols</h2>
+                        <div class="card-body food-grid" id="seafood-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🦪" data-search="🦪 Oyster  Seafood and aquatic symbols Oyster U+1F9AA" id="oyster" title="Oyster · U+1F9AA" aria-label="Copy Oyster"><span class="letter" aria-hidden="true">🦪</span><span class="name">Oyster</span></button>
+                            <button type="button" class="alphabet-key" data-food="🦀" data-search="🦀 Crab  Seafood and aquatic symbols Crab U+1F980" id="crab" title="Crab · U+1F980" aria-label="Copy Crab"><span class="letter" aria-hidden="true">🦀</span><span class="name">Crab</span></button>
+                            <button type="button" class="alphabet-key" data-food="🦞" data-search="🦞 Lobster  Seafood and aquatic symbols Lobster U+1F99E" id="lobster" title="Lobster · U+1F99E" aria-label="Copy Lobster"><span class="letter" aria-hidden="true">🦞</span><span class="name">Lobster</span></button>
+                            <button type="button" class="alphabet-key" data-food="🦐" data-search="🦐 Shrimp (prawn) prawn shrimp Seafood and aquatic symbols Shrimp U+1F990" id="shrimp" title="Shrimp (prawn) · U+1F990" aria-label="Copy Shrimp (prawn)"><span class="letter" aria-hidden="true">🦐</span><span class="name">Shrimp (prawn)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🦑" data-search="🦑 Squid  Seafood and aquatic symbols Squid U+1F991" id="squid" title="Squid · U+1F991" aria-label="Copy Squid"><span class="letter" aria-hidden="true">🦑</span><span class="name">Squid</span></button>
+                            <button type="button" class="alphabet-key" data-food="🐟" data-search="🐟 Fish  Seafood and aquatic symbols Fish U+1F41F" id="fish" title="Fish · U+1F41F" aria-label="Copy Fish"><span class="letter" aria-hidden="true">🐟</span><span class="name">Fish</span></button>
+                            <button type="button" class="alphabet-key" data-food="🐠" data-search="🐠 Tropical Fish  Seafood and aquatic symbols Tropical Fish U+1F420" id="tropical-fish" title="Tropical Fish · U+1F420" aria-label="Copy Tropical Fish"><span class="letter" aria-hidden="true">🐠</span><span class="name">Tropical Fish</span></button>
+                            <button type="button" class="alphabet-key" data-food="🐡" data-search="🐡 Blowfish  Seafood and aquatic symbols Blowfish U+1F421" id="blowfish" title="Blowfish · U+1F421" aria-label="Copy Blowfish"><span class="letter" aria-hidden="true">🐡</span><span class="name">Blowfish</span></button>
+                            <button type="button" class="alphabet-key" data-food="🐙" data-search="🐙 Octopus  Seafood and aquatic symbols Octopus U+1F419" id="octopus" title="Octopus · U+1F419" aria-label="Copy Octopus"><span class="letter" aria-hidden="true">🐙</span><span class="name">Octopus</span></button>
+                            <button type="button" class="alphabet-key" data-food="🐚" data-search="🐚 Spiral Shell  Seafood and aquatic symbols Spiral Shell U+1F41A" id="spiral-shell" title="Spiral Shell · U+1F41A" aria-label="Copy Spiral Shell"><span class="letter" aria-hidden="true">🐚</span><span class="name">Spiral Shell</span></button>
                         </div>
-                        <div class="card-body text-center" id="sweets-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Desserts and sweets</h2>
+                        <div class="card-body food-grid" id="sweets-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍩" data-search="🍩 Doughnut donut doughnut Desserts and sweets Doughnut U+1F369" id="doughnut" title="Doughnut · U+1F369" aria-label="Copy Doughnut"><span class="letter" aria-hidden="true">🍩</span><span class="name">Doughnut</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍪" data-search="🍪 Cookie biscuit cookie Desserts and sweets Cookie U+1F36A" id="cookie" title="Cookie · U+1F36A" aria-label="Copy Cookie"><span class="letter" aria-hidden="true">🍪</span><span class="name">Cookie</span></button>
+                            <button type="button" class="alphabet-key" data-food="🎂" data-search="🎂 Birthday Cake  Desserts and sweets Birthday Cake U+1F382" id="birthday-cake" title="Birthday Cake · U+1F382" aria-label="Copy Birthday Cake"><span class="letter" aria-hidden="true">🎂</span><span class="name">Birthday Cake</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍰" data-search="🍰 Shortcake  Desserts and sweets Shortcake U+1F370" id="shortcake" title="Shortcake · U+1F370" aria-label="Copy Shortcake"><span class="letter" aria-hidden="true">🍰</span><span class="name">Shortcake</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧁" data-search="🧁 Cupcake  Desserts and sweets Cupcake U+1F9C1" id="cupcake" title="Cupcake · U+1F9C1" aria-label="Copy Cupcake"><span class="letter" aria-hidden="true">🧁</span><span class="name">Cupcake</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥧" data-search="🥧 Pie  Desserts and sweets Pie U+1F967" id="pie" title="Pie · U+1F967" aria-label="Copy Pie"><span class="letter" aria-hidden="true">🥧</span><span class="name">Pie</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥮" data-search="🥮 Moon cake  Desserts and sweets U+1F96E" id="moon-cake" title="Moon cake · U+1F96E" aria-label="Copy Moon cake"><span class="letter" aria-hidden="true">🥮</span><span class="name">Moon cake</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍡" data-search="🍡 Dango mochi skewer japanese Desserts and sweets U+1F361" id="dango" title="Dango · U+1F361" aria-label="Copy Dango"><span class="letter" aria-hidden="true">🍡</span><span class="name">Dango</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥠" data-search="🥠 Fortune Cookie  Desserts and sweets Fortune Cookie U+1F960" id="fortune-cookie" title="Fortune Cookie · U+1F960" aria-label="Copy Fortune Cookie"><span class="letter" aria-hidden="true">🥠</span><span class="name">Fortune Cookie</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍫" data-search="🍫 Chocolate Bar chocolate Desserts and sweets Chocolate Bar U+1F36B" id="chocolate-bar" title="Chocolate Bar · U+1F36B" aria-label="Copy Chocolate Bar"><span class="letter" aria-hidden="true">🍫</span><span class="name">Chocolate Bar</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍬" data-search="🍬 Sweet (candy) sweets candy lollies Desserts and sweets Candy U+1F36C" id="candy" title="Sweet (candy) · U+1F36C" aria-label="Copy Sweet (candy)"><span class="letter" aria-hidden="true">🍬</span><span class="name">Sweet (candy)</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍭" data-search="🍭 Lollipop  Desserts and sweets Lollipop U+1F36D" id="lollipop" title="Lollipop · U+1F36D" aria-label="Copy Lollipop"><span class="letter" aria-hidden="true">🍭</span><span class="name">Lollipop</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍦" data-search="🍦 Soft Ice Cream  Desserts and sweets Soft Ice Cream U+1F366" id="soft-ice-cream" title="Soft Ice Cream · U+1F366" aria-label="Copy Soft Ice Cream"><span class="letter" aria-hidden="true">🍦</span><span class="name">Soft Ice Cream</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍨" data-search="🍨 Ice Cream  Desserts and sweets Ice Cream U+1F368" id="ice-cream" title="Ice Cream · U+1F368" aria-label="Copy Ice Cream"><span class="letter" aria-hidden="true">🍨</span><span class="name">Ice Cream</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍧" data-search="🍧 Shaved Ice  Desserts and sweets Shaved Ice U+1F367" id="shaved-ice" title="Shaved Ice · U+1F367" aria-label="Copy Shaved Ice"><span class="letter" aria-hidden="true">🍧</span><span class="name">Shaved Ice</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍮" data-search="🍮 Custard flan pudding caramel custard Desserts and sweets Custard U+1F36E" id="custard" title="Custard · U+1F36E" aria-label="Copy Custard"><span class="letter" aria-hidden="true">🍮</span><span class="name">Custard</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Fast Food Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Fast Food Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Ingredients and pantry</h2>
+                        <div class="card-body food-grid" id="condiments-ingredients-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🧂" data-search="🧂 Salt seasoning salt Ingredients and pantry Salt U+1F9C2" id="salt" title="Salt · U+1F9C2" aria-label="Copy Salt"><span class="letter" aria-hidden="true">🧂</span><span class="name">Salt</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍯" data-search="🍯 Honey Pot honey Ingredients and pantry Honey Pot Honey Pot U+1F36F" id="honey-pot" title="Honey Pot · U+1F36F" aria-label="Copy Honey Pot"><span class="letter" aria-hidden="true">🍯</span><span class="name">Honey Pot</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥫" data-search="🥫 Canned Food  Ingredients and pantry Canned Food Canned Food U+1F96B" id="canned-food" title="Canned Food · U+1F96B" aria-label="Copy Canned Food"><span class="letter" aria-hidden="true">🥫</span><span class="name">Canned Food</span></button>
                         </div>
-                        <div class="card-body text-center" id="fast-food-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Drinks and hot beverages</h2>
+                        <div class="card-body food-grid" id="drink-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🥛" data-search="🥛 Glass of Milk  Drinks and hot beverages Glass of Milk U+1F95B" id="glass-of-milk" title="Glass of Milk · U+1F95B" aria-label="Copy Glass of Milk"><span class="letter" aria-hidden="true">🥛</span><span class="name">Glass of Milk</span></button>
+                            <button type="button" class="alphabet-key" data-food="☕" data-search="☕ Hot beverage coffee tea hot chocolate Drinks and hot beverages Hot Beverage U+2615" id="hot-beverage" title="Hot beverage · U+2615" aria-label="Copy Hot beverage"><span class="letter" aria-hidden="true">☕</span><span class="name">Hot beverage</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍵" data-search="🍵 Teacup without handle green tea matcha Drinks and hot beverages Teacup Without Handle U+1F375" id="teacup-without-handle" title="Teacup without handle · U+1F375" aria-label="Copy Teacup without handle"><span class="letter" aria-hidden="true">🍵</span><span class="name">Teacup without handle</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫖" data-search="🫖 Teapot  Drinks and hot beverages Teapot U+1FAD6" id="teapot" title="Teapot · U+1FAD6" aria-label="Copy Teapot"><span class="letter" aria-hidden="true">🫖</span><span class="name">Teapot</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧃" data-search="🧃 Beverage Box juice box Drinks and hot beverages Beverage Box U+1F9C3" id="beverage-box" title="Beverage Box · U+1F9C3" aria-label="Copy Beverage Box"><span class="letter" aria-hidden="true">🧃</span><span class="name">Beverage Box</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧋" data-search="🧋 Bubble Tea boba milk tea Drinks and hot beverages Bubble Tea U+1F9CB" id="bubble-tea" title="Bubble Tea · U+1F9CB" aria-label="Copy Bubble Tea"><span class="letter" aria-hidden="true">🧋</span><span class="name">Bubble Tea</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧉" data-search="🧉 Mate yerba mate Drinks and hot beverages Mate U+1F9C9" id="mate" title="Mate · U+1F9C9" aria-label="Copy Mate"><span class="letter" aria-hidden="true">🧉</span><span class="name">Mate</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥤" data-search="🥤 Cup with Straw soda soft drink water Drinks and hot beverages Cup with Straw U+1F964" id="cup-with-straw" title="Cup with Straw · U+1F964" aria-label="Copy Cup with Straw"><span class="letter" aria-hidden="true">🥤</span><span class="name">Cup with Straw</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍼" data-search="🍼 Baby Bottle  Drinks and hot beverages Baby Bottle U+1F37C" id="baby-bottle" title="Baby Bottle · U+1F37C" aria-label="Copy Baby Bottle"><span class="letter" aria-hidden="true">🍼</span><span class="name">Baby Bottle</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫗" data-search="🫗 Pouring Liquid water pour liquid Drinks and hot beverages Pouring Liquid U+1FAD7" id="pouring-liquid" title="Pouring Liquid · U+1FAD7" aria-label="Copy Pouring Liquid"><span class="letter" aria-hidden="true">🫗</span><span class="name">Pouring Liquid</span></button>
+                            <button type="button" class="alphabet-key" data-food="🧊" data-search="🧊 Ice cube  Drinks and hot beverages Ice Cube U+1F9CA" id="ice-cube" title="Ice cube · U+1F9CA" aria-label="Copy Ice cube"><span class="letter" aria-hidden="true">🧊</span><span class="name">Ice cube</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Meals Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Meal Emojis
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Celebration and bar drinks</h2>
+                        <div class="card-body food-grid" id="bar-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🍷" data-search="🍷 Wine Glass red wine Celebration and bar drinks Wine Glass U+1F377" id="wine-glass" title="Wine Glass · U+1F377" aria-label="Copy Wine Glass"><span class="letter" aria-hidden="true">🍷</span><span class="name">Wine Glass</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍸" data-search="🍸 Cocktail Glass  Celebration and bar drinks Cocktail Glass U+1F378" id="cocktail-glass" title="Cocktail Glass · U+1F378" aria-label="Copy Cocktail Glass"><span class="letter" aria-hidden="true">🍸</span><span class="name">Cocktail Glass</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍹" data-search="🍹 Tropical Drink mocktail cocktail tropical drink Celebration and bar drinks Tropical Drink U+1F379" id="tropical-drink" title="Tropical Drink · U+1F379" aria-label="Copy Tropical Drink"><span class="letter" aria-hidden="true">🍹</span><span class="name">Tropical Drink</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍺" data-search="🍺 Beer Mug beer ale lager Celebration and bar drinks Beer Mug U+1F37A" id="beer-mug" title="Beer Mug · U+1F37A" aria-label="Copy Beer Mug"><span class="letter" aria-hidden="true">🍺</span><span class="name">Beer Mug</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍻" data-search="🍻 Clinking Beer Mugs  Celebration and bar drinks Clinking Beer Mugs U+1F37B" id="clinking-beer-mugs" title="Clinking Beer Mugs · U+1F37B" aria-label="Copy Clinking Beer Mugs"><span class="letter" aria-hidden="true">🍻</span><span class="name">Clinking Beer Mugs</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥂" data-search="🥂 Clinking Glasses cheers toast champagne Celebration and bar drinks Clinking Glasses U+1F942" id="clinking-glasses" title="Clinking Glasses · U+1F942" aria-label="Copy Clinking Glasses"><span class="letter" aria-hidden="true">🥂</span><span class="name">Clinking Glasses</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍶" data-search="🍶 Sake  Celebration and bar drinks Sake U+1F376" id="sake" title="Sake · U+1F376" aria-label="Copy Sake"><span class="letter" aria-hidden="true">🍶</span><span class="name">Sake</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍾" data-search="🍾 Bottle with Popping Cork champagne prosecco celebration Celebration and bar drinks Bottle with Popping Cork U+1F37E" id="bottle-with-popping-cork" title="Bottle with Popping Cork · U+1F37E" aria-label="Copy Bottle with Popping Cork"><span class="letter" aria-hidden="true">🍾</span><span class="name">Bottle with Popping Cork</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥃" data-search="🥃 Tumbler Glass whisky whiskey spirits Celebration and bar drinks Tumbler Glass U+1F943" id="tumbler-glass" title="Tumbler Glass · U+1F943" aria-label="Copy Tumbler Glass"><span class="letter" aria-hidden="true">🥃</span><span class="name">Tumbler Glass</span></button>
                         </div>
-                        <div class="card-body text-center" id="meal-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
+                    </section>
+                </div></div>
+                <div class="row mb-4" data-food-row><div class="col-12">
+                    <section class="card alphabet-card">
+                        <h2 class="card-header text-center h6 mb-0">Tableware and kitchen utensils</h2>
+                        <div class="card-body food-grid" id="dishware-emojis-container">
+                            <button type="button" class="alphabet-key" data-food="🥢" data-search="🥢 Chopsticks  Tableware and kitchen utensils U+1F962" id="chopsticks" title="Chopsticks · U+1F962" aria-label="Copy Chopsticks"><span class="letter" aria-hidden="true">🥢</span><span class="name">Chopsticks</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍽️" data-search="🍽️ Fork and knife with plate dinner dining restaurant plate cutlery Tableware and kitchen utensils U+1F37D U+FE0F" id="fork-and-knife-with-plate" title="Fork and knife with plate · U+1F37D U+FE0F" aria-label="Copy Fork and knife with plate"><span class="letter" aria-hidden="true">🍽️</span><span class="name">Fork and knife with plate</span></button>
+                            <button type="button" class="alphabet-key" data-food="🍴" data-search="🍴 Fork and knife cutlery utensils dining Tableware and kitchen utensils U+1F374" id="fork-and-knife" title="Fork and knife · U+1F374" aria-label="Copy Fork and knife"><span class="letter" aria-hidden="true">🍴</span><span class="name">Fork and knife</span></button>
+                            <button type="button" class="alphabet-key" data-food="🥄" data-search="🥄 Spoon  Tableware and kitchen utensils U+1F944" id="spoon" title="Spoon · U+1F944" aria-label="Copy Spoon"><span class="letter" aria-hidden="true">🥄</span><span class="name">Spoon</span></button>
+                            <button type="button" class="alphabet-key" data-food="🔪" data-search="🔪 Kitchen knife cooking chef knife Tableware and kitchen utensils U+1F52A" id="kitchen-knife" title="Kitchen knife · U+1F52A" aria-label="Copy Kitchen knife"><span class="letter" aria-hidden="true">🔪</span><span class="name">Kitchen knife</span></button>
+                            <button type="button" class="alphabet-key" data-food="🫙" data-search="🫙 Jar preserve jam jar Tableware and kitchen utensils U+1FAD9" id="jar" title="Jar · U+1FAD9" aria-label="Copy Jar"><span class="letter" aria-hidden="true">🫙</span><span class="name">Jar</span></button>
+                            <button type="button" class="alphabet-key" data-food="🏺" data-search="🏺 Amphora  Tableware and kitchen utensils Amphora U+1F3FA" id="amphora" title="Amphora · U+1F3FA" aria-label="Copy Amphora"><span class="letter" aria-hidden="true">🏺</span><span class="name">Amphora</span></button>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Drinks Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Drink Emojis
-                        </div>
-                        <div class="card-body text-center" id="drink-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Seafood Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Seafood Emojis
-                        </div>
-                        <div class="card-body text-center" id="seafood-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Prepared Food Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Prepared Food Emojis
-                        </div>
-                        <div class="card-body text-center" id="prepared-food-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emoji Condiments & Ingredients Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Condiments & Ingredients Emojis
-                        </div>
-                        <div class="card-body text-center" id="condiments-ingredients-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Instruction Card -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card instruction-card text-center p-4">
-                        <div class="card-body">
-                            <h5 class="card-title">How to Use</h5>
-                            <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
-                                paste it into your social media posts, comments, or any other platform. It's that
-                                simple!</p>
-                            <small>Note: Some emojis may render differently depending on your device and platform. This
-                                behavior is outside of this tool's control.</small>
+                    </section>
+                </div></div>
+                <!-- Instruction Card -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card instruction-card text-center p-4">
+                            <div class="card-body">
+                                <h5 class="card-title">How to Use</h5>
+                                <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
+                                    paste it into your social media posts, comments, or any other platform. It's that
+                                    simple!</p>
+                                <p class="card-text">Search by name, common terms (such as chips, coffee or aubergine), an emoji or its Unicode code point. Hover over a tile to see the Unicode sequence.</p>
+                                <p class="card-text">Explore related <a href="/symbols_pages/emoji_animals.html">animal emojis</a>, <a href="/symbols_pages/emoji_objects.html">object emojis</a> and <a href="/symbols_pages/emoji_tools.html">tool emojis</a>.</p>
+                                <small>Emoji appearance varies by device and font. The collection covers Emoji 15.1 food and drink, with related plant and aquatic symbols. Lime and brown mushroom may appear as separate symbols on older devices.</small>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</main>
+    </main>
 
     <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span
             class="material-symbols-outlined">
             arrow_upward
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_foods.js" defer></script>
+    <script src="/scripts/symbols/emoji_foods.js" defer></script>
 </body>
 </html>
