@@ -44,6 +44,15 @@
     <meta name="twitter:description" content="Find symbols associated with astronomy and celestial objects. Copy and paste Unicode symbols or emojis into your own text.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
     <style>
+        /* Restricted fallback for the four Unicode 17 asteroid symbols. */
+        @font-face {
+            font-family: 'PW Unifont Upper';
+            src: url('/styles/fonts/unifont_upper-17.0.01.otf') format('opentype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            unicode-range: U+1F777-1F77A;
+        }
         #astronomy-content [hidden] { display: none !important; }
         #astronomy-content .astro-grid {
             display: grid;
@@ -58,7 +67,7 @@
             color: #212529;
         }
         #astronomy-content .astro-key .letter {
-            font-family: 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'Segoe UI Symbol',
+            font-family: 'PW Unifont Upper', 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'Segoe UI Symbol',
                 'Apple Symbols', 'DejaVu Sans', 'Segoe UI Emoji', 'Apple Color Emoji',
                 'Noto Color Emoji', Arial, sans-serif;
             font-size: 30px; font-weight: 400; line-height: 1.25;
