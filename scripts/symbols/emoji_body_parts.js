@@ -6,211 +6,190 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const bodyPartsEmojis = [
-    { letter: "👀", unicode: "👀", name: "Eyes", id: "eyes" },
-    { letter: "👁️", unicode: "👁️", name: "Eye", id: "eye" },
-    { letter: "👃", unicode: "👃", name: "Nose", id: "nose" },
-    { letter: "👄", unicode: "👄", name: "Mouth", id: "mouth" },
-    { letter: "👅", unicode: "👅", name: "Tongue", id: "tongue" },
-    { letter: "🦷", unicode: "🦷", name: "Tooth", id: "tooth" },
-    { letter: "👂", unicode: "👂", name: "Ear", id: "ear" },
-    { letter: "🦻", unicode: "🦻", name: "Hearing Aid", id: "hearing-aid" },
-    { letter: "🦶", unicode: "🦶", name: "Foot", id: "foot" },
-    { letter: "👣", unicode: "👣", name: "Footprints", id: "footprints" },
-    { letter: "🦵", unicode: "🦵", name: "Leg", id: "leg" },
-    {
-      letter: "🦿",
-      unicode: "🦿",
-      name: "Prosthetic Leg",
-      id: "prosthetic-leg",
-    },
-    { letter: "🤳", name: "Selfie", id: "selfie" },
-    { letter: "💪", unicode: "💪", name: "Flexed Biceps", id: "flexed-biceps" },
-    {
-      letter: "🦾",
-      unicode: "🦾",
-      name: "Mechanical Arm",
-      id: "mechanical-arm",
-    },
-    {
-      letter: "🫀",
-      unicode: "🫀",
-      name: "Anatomical Heart",
-      id: "anatomical-heart",
-    },
-    { letter: "🫁", unicode: "🫁", name: "Lungs", id: "lungs" },
-    { letter: "🧠", unicode: "🧠", name: "Brain", id: "brain" },
-    { letter: "🦴", unicode: "🦴", name: "Bone", id: "bone" },
-    { letter: "💅", unicode: "💅", name: "Nail Polish", id: "nail-polish" },
-    { letter: "🫳", unicode: "🫳", name: "Open Hand", id: "open-hand" },
-    {
-      letter: "🫴",
-      unicode: "🫴",
-      name: "Open Hand Facing Down",
-      id: "open-hand-facing-down",
-    },
-    {
-      letter: "🫲",
-      unicode: "🫲",
-      name: "Left-Facing Hand",
-      id: "left-facing-hand",
-    },
-    {
-      letter: "🫱",
-      unicode: "🫱",
-      name: "Right-Facing Hand",
-      id: "right-facing-hand",
-    },
-    {
-      letter: "👈",
-      unicode: "👈",
-      name: "Left-Facing Arrow",
-      id: "left-facing-arrow",
-    },
-    {
-      letter: "👉",
-      unicode: "👉",
-      name: "Right-Facing Arrow",
-      id: "right-facing-arrow",
-    },
-    {
-      letter: "👆",
-      unicode: "👆",
-      name: "Upward-Pointing Index Finger2",
-      id: "upward-pointing-index-finger2",
-    },
-    { letter: "🖕", unicode: "🖕", name: "Middle Finger", id: "middle-finger" },
-    {
-      letter: "👇",
-      unicode: "👇",
-      name: "Downward-Pointing Index Finger",
-      id: "downward-pointing-index-finger",
-    },
-    {
-      letter: "☝️",
-      unicode: "☝️",
-      name: "Upward-Pointing Index Finger",
-      id: "upward-pointing-index-finger",
-    },
-    { letter: "👍", unicode: "👍", name: "Thumbs Up", id: "thumbs-up" },
-    { letter: "👎", unicode: "👎", name: "Thumbs Down", id: "thumbs-down" },
-    { letter: "✊", unicode: "✊", name: "Fist", id: "fist" },
-    { letter: "👊", unicode: "👊", name: "Punch", id: "punch" },
-    {
-      letter: "🤛",
-      unicode: "🤛",
-      name: "Left-Facing Fist",
-      id: "left-facing-fist",
-    },
-    {
-      letter: "🤜",
-      unicode: "🤜",
-      name: "Right-Facing Fist",
-      id: "right-facing-fist",
-    },
-    {
-      letter: "👏",
-      unicode: "👏",
-      name: "Clapping Hands",
-      id: "clapping-hands",
-    },
-    { letter: "🫶", unicode: "🫶", name: "Heart Hands", id: "heart-hands" },
-    { letter: "🙌", unicode: "🙌", name: "Raised Hands", id: "raised-hands" },
-    { letter: "👐", unicode: "👐", name: "Open Hands", id: "open-hands" },
-    {
-      letter: "🤲",
-      unicode: "🤲",
-      name: "Palms Together",
-      id: "palms-together",
-    },
-    { letter: "🤝", unicode: "🤝", name: "Handshake", id: "handshake" },
-    { letter: "🙏", unicode: "🙏", name: "Praying Hands", id: "praying-hands" },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  const $ = (id) => document.getElementById(id);
+  const page = $("body-page");
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  if (!page) return;
+
+  const search = $("body-search");
+  const tone = $("body-tone");
+  const rows = [...page.querySelectorAll("[data-body-row]")];
+
+  const fold = (text) =>
+    text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+  const entries = [...page.querySelectorAll("button[data-body]")].map(
+    (button) => ({
+      button,
+
+      value: button.dataset.body,
+
+      tone: button.dataset.tone,
+
+      mod: button.dataset.mod === "1",
+
+      search: fold(button.dataset.search),
+
+      name: button.querySelector(".name").textContent,
+
+      caption: button.querySelector(".name"),
+    }),
+  );
+
+  // ========================================
+  // SEARCH AND SKIN-TONE FILTER
+  // ========================================
+
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+
+    const selected = tone.value;
+
+    let count = 0;
+    let available = 0;
+
+    for (const item of entries) {
+      // Emojis without a supported skin-tone
+      // option remain visible in every mode.
+      //
+      // Mixed-tone handshakes appear in
+      // Show all variants.
+
+      const eligible =
+        selected === "all" ||
+        (item.mod ? item.tone === selected : item.tone === "0");
+
+      const visible = eligible && terms.every((t) => item.search.includes(t));
+
+      item.button.hidden = !visible;
+
+      if (eligible) available++;
+
+      if (visible) count++;
+    }
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-body]:not([hidden])");
+    }
+
+    $("body-count").textContent =
+      `${count} of ${available} emojis (${entries.length} total including variants)`;
+
+    $("body-no-results").hidden = count !== 0;
+  }
+
+  search.addEventListener("input", filter);
+
+  tone.addEventListener("change", filter);
+
+  $("body-clear").addEventListener("click", () => {
+    search.value = "";
+
+    filter();
+
+    search.focus();
+  });
+
+  // ========================================
+  // CLIPBOARD AND COPY FEEDBACK
+  // ========================================
+
+  let sequence = 0;
+  let last = null;
+  let timer;
+
+  function clearFeedback() {
+    if (last) {
+      last.caption.textContent = last.name;
+
+      last.button.classList.remove("body-copied");
+
+      last = null;
+    }
+  }
+
+  async function copy(item) {
+    const request = ++sequence;
+
+    clearTimeout(timer);
+
+    clearFeedback();
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(item.value);
+
+      ok = true;
+    } catch {
+      if (request !== sequence) return;
+
+      const previous = document.activeElement;
+
+      const field = document.createElement("textarea");
+
+      field.value = item.value;
+
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (request !== sequence) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("body-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("body-status").textContent = ok
+      ? `Copied: ${item.value} (${item.name})`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("body-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = item.value;
 
-      container.appendChild(key);
-    });
+      field.focus();
+
+      field.select();
+
+      return;
+    }
+
+    last = item;
+
+    item.caption.textContent = "Copied!";
+
+    item.button.classList.add("body-copied");
+
+    timer = setTimeout(clearFeedback, 1400);
   }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  for (const item of entries) {
+    item.button.addEventListener("click", () => copy(item));
   }
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  // ========================================
+  // INITIALISE
+  // ========================================
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
-
-    document.body.appendChild(tooltip);
-
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
-
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
-
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
-
-  // Create keys for all categories
-  createKeys("body-emojis-container", bodyPartsEmojis);
+  filter();
 });

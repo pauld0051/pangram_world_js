@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Animals">
-    <meta property="og:description" content="Find animal and nature-related animal emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Animal Emojis Copy and Paste | Pangram World">
+    <meta property="og:description" content="Copy animal emojis including mammals, birds, reptiles, sea creatures, insects and mythical creatures. Search by name, emoji or Unicode code point.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_animals.html">
-    <title>Pangram World - Emoji Animals</title>
+    <title>Animal Emojis Copy and Paste | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
@@ -35,127 +35,273 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_animals.html">
-    <meta name="description" content="Find animal and nature-related animal emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy animal emojis including mammals, birds, reptiles, sea creatures, insects and mythical creatures. Search by name, emoji or Unicode code point.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Animals">
-    <meta name="twitter:description" content="Find animal and nature-related animal emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Animal Emojis Copy and Paste | Pangram World">
+    <meta name="twitter:description" content="Copy animal emojis including mammals, birds, reptiles, sea creatures, insects and mythical creatures. Search by name, emoji or Unicode code point.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <style>
+        #animal-page .animal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:.55rem; }
+        #animal-page .animal-grid .alphabet-key { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #animal-page .animal-grid .letter { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #animal-page .animal-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #animal-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #animal-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #animal-page .animal-grid .animal-copied { background:#d1e7dd; border-color:#146c43; }
+        #animal-page [hidden] { display:none !important; }
+        #animal-page #animal-status { overflow-wrap:anywhere; }
+        #animal-page .animal-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #animal-page .animal-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,86px),1fr)); } #animal-page .outer-container { max-width:96%; padding:8px; } }
+        #animal-page .animal-new { font-size:.7rem; font-weight:600; color:#343a40; }
+        #animal-page .animal-grid .letter { margin:0; }
+    </style>
 </head>
+
 <body>
-<main>
+<main id="animal-page">
     <div id="header-container"></div>
-    <!-- New outer container for newspaper-like look -->
     <div class="outer-container mx-auto my-5">
         <div class="container my-5">
-            <!-- Main Heading Section -->
             <div class="row mb-5">
-                <div class="col-md-12">
+                <div class="col-12">
                     <div class="main-heading text-center p-4">
                         <h1 class="display-4 text-white">Animal Emoji Copy Tool 🦁🦉🐟🐍🐉</h1>
-                        <p class="lead text-light">Easily copy various animal emoji categories for use on social media
-                            or other platforms.</p>
+                        <p class="lead text-light">Explore and copy animal, wildlife and mythical creature emojis for messages, documents and social media.</p>
                     </div>
                 </div>
             </div>
-
-            <!-- Mammals Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Mammals
-                        </div>
-                        <div class="card-body text-center" id="mammal-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
+            <div class="row mb-4"><div class="col-12">
+                <section class="card animal-search-card p-3 p-md-4">
+                    <label class="form-label" for="animal-search">Find an animal emoji</label>
+                    <div class="input-group">
+                        <input class="form-control" id="animal-search" type="search" placeholder="Name, emoji or Unicode code point" autocomplete="off">
+                        <button type="button" class="btn btn-outline-secondary" id="animal-clear">Clear</button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Birds Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Birds
-                        </div>
-                        <div class="card-body text-center" id="bird-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
+                    <p class="small mt-3 mb-1" id="animal-count" aria-live="polite"></p>
+                    <p class="small mb-1" id="animal-status" role="status">Select any emoji to copy it.</p>
+                    <div id="animal-manual" hidden class="mt-2"><label for="animal-manual-value" class="form-label">Manual copy</label><input id="animal-manual-value" class="form-control" readonly></div>
+                    <p id="animal-no-results" class="mb-0 mt-2" hidden>No matching emojis. Try another name, emoji or Unicode code point.</p>
+                    <noscript><p class="mb-0">JavaScript is required for automatic copying and filtering. You can still select and copy the emojis manually.</p></noscript>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row data-book-ad-early><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Domestic and farm mammals</h2>
+                    <div class="card-body animal-grid" id="mammal-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🐶" data-search="🐶 Dog face puppy Dog Face Domestic and farm mammals U+1F436 1F436" id="dog-face" title="Dog face · U+1F436" aria-label="Copy Dog face"><span class="letter" aria-hidden="true">🐶</span><span class="name">Dog face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐕" data-search="🐕 Dog Dog Domestic and farm mammals U+1F415 1F415" id="dog" title="Dog · U+1F415" aria-label="Copy Dog"><span class="letter" aria-hidden="true">🐕</span><span class="name">Dog</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦮" data-search="🦮 Guide dog assistance dog  Domestic and farm mammals U+1F9AE 1F9AE" id="guide-dog" title="Guide dog · U+1F9AE" aria-label="Copy Guide dog"><span class="letter" aria-hidden="true">🦮</span><span class="name">Guide dog</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐕‍🦺" data-search="🐕‍🦺 Service dog assistance dog  Domestic and farm mammals U+1F415 U+200D U+1F9BA 1F415 200D 1F9BA" id="service-dog" title="Service dog · U+1F415 U+200D U+1F9BA" aria-label="Copy Service dog"><span class="letter" aria-hidden="true">🐕‍🦺</span><span class="name">Service dog</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐩" data-search="🐩 Poodle Poodle Domestic and farm mammals U+1F429 1F429" id="poodle" title="Poodle · U+1F429" aria-label="Copy Poodle"><span class="letter" aria-hidden="true">🐩</span><span class="name">Poodle</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐱" data-search="🐱 Cat face kitten Cat Face Domestic and farm mammals U+1F431 1F431" id="cat-face" title="Cat face · U+1F431" aria-label="Copy Cat face"><span class="letter" aria-hidden="true">🐱</span><span class="name">Cat face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐈" data-search="🐈 Cat Cat Domestic and farm mammals U+1F408 1F408" id="cat" title="Cat · U+1F408" aria-label="Copy Cat"><span class="letter" aria-hidden="true">🐈</span><span class="name">Cat</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐈‍⬛" data-search="🐈‍⬛ Black cat  Domestic and farm mammals U+1F408 U+200D U+2B1B 1F408 200D 2B1B" id="black-cat" title="Black cat · U+1F408 U+200D U+2B1B" aria-label="Copy Black cat"><span class="letter" aria-hidden="true">🐈‍⬛</span><span class="name">Black cat</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐴" data-search="🐴 Horse face Horse Domestic and farm mammals U+1F434 1F434" id="horse" title="Horse face · U+1F434" aria-label="Copy Horse face"><span class="letter" aria-hidden="true">🐴</span><span class="name">Horse face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐎" data-search="🐎 Horse horse running Horse Running Domestic and farm mammals U+1F40E 1F40E" id="horse-running" title="Horse · U+1F40E" aria-label="Copy Horse"><span class="letter" aria-hidden="true">🐎</span><span class="name">Horse</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🫏" data-search="🫏 Donkey ass  Domestic and farm mammals U+1FACF 1FACF" id="donkey" title="Donkey · U+1FACF" aria-label="Copy Donkey"><span class="letter" aria-hidden="true">🫏</span><span class="name">Donkey</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐮" data-search="🐮 Cow face Cow Face Domestic and farm mammals U+1F42E 1F42E" id="cow-face" title="Cow face · U+1F42E" aria-label="Copy Cow face"><span class="letter" aria-hidden="true">🐮</span><span class="name">Cow face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐄" data-search="🐄 Cow Cow Domestic and farm mammals U+1F404 1F404" id="cow" title="Cow · U+1F404" aria-label="Copy Cow"><span class="letter" aria-hidden="true">🐄</span><span class="name">Cow</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐂" data-search="🐂 Ox Ox Domestic and farm mammals U+1F402 1F402" id="ox" title="Ox · U+1F402" aria-label="Copy Ox"><span class="letter" aria-hidden="true">🐂</span><span class="name">Ox</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐃" data-search="🐃 Water buffalo Water Buffalo Domestic and farm mammals U+1F403 1F403" id="water-buffalo" title="Water buffalo · U+1F403" aria-label="Copy Water buffalo"><span class="letter" aria-hidden="true">🐃</span><span class="name">Water buffalo</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐷" data-search="🐷 Pig face Pig Face Domestic and farm mammals U+1F437 1F437" id="pig-face" title="Pig face · U+1F437" aria-label="Copy Pig face"><span class="letter" aria-hidden="true">🐷</span><span class="name">Pig face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐖" data-search="🐖 Pig Pig Domestic and farm mammals U+1F416 1F416" id="pig" title="Pig · U+1F416" aria-label="Copy Pig"><span class="letter" aria-hidden="true">🐖</span><span class="name">Pig</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐽" data-search="🐽 Pig nose  Domestic and farm mammals U+1F43D 1F43D" id="pig-nose" title="Pig nose · U+1F43D" aria-label="Copy Pig nose"><span class="letter" aria-hidden="true">🐽</span><span class="name">Pig nose</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐏" data-search="🐏 Ram sheep  Domestic and farm mammals U+1F40F 1F40F" id="ram" title="Ram · U+1F40F" aria-label="Copy Ram"><span class="letter" aria-hidden="true">🐏</span><span class="name">Ram</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐑" data-search="🐑 Ewe sheep  Domestic and farm mammals U+1F411 1F411" id="ewe" title="Ewe · U+1F411" aria-label="Copy Ewe"><span class="letter" aria-hidden="true">🐑</span><span class="name">Ewe</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐐" data-search="🐐 Goat  Domestic and farm mammals U+1F410 1F410" id="goat" title="Goat · U+1F410" aria-label="Copy Goat"><span class="letter" aria-hidden="true">🐐</span><span class="name">Goat</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐪" data-search="🐪 Dromedary camel one hump Dromedary Camel Domestic and farm mammals U+1F42A 1F42A" id="dromedary-camel" title="Dromedary camel · U+1F42A" aria-label="Copy Dromedary camel"><span class="letter" aria-hidden="true">🐪</span><span class="name">Dromedary camel</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐫" data-search="🐫 Two-hump camel bactrian camel Camel Domestic and farm mammals U+1F42B 1F42B" id="camel" title="Two-hump camel · U+1F42B" aria-label="Copy Two-hump camel"><span class="letter" aria-hidden="true">🐫</span><span class="name">Two-hump camel</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦙" data-search="🦙 Llama  Domestic and farm mammals U+1F999 1F999" id="llama" title="Llama · U+1F999" aria-label="Copy Llama"><span class="letter" aria-hidden="true">🦙</span><span class="name">Llama</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐹" data-search="🐹 Hamster Hamster Domestic and farm mammals U+1F439 1F439" id="hamster" title="Hamster · U+1F439" aria-label="Copy Hamster"><span class="letter" aria-hidden="true">🐹</span><span class="name">Hamster</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐰" data-search="🐰 Rabbit face bunny Rabbit Face Domestic and farm mammals U+1F430 1F430" id="rabbit-face" title="Rabbit face · U+1F430" aria-label="Copy Rabbit face"><span class="letter" aria-hidden="true">🐰</span><span class="name">Rabbit face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐇" data-search="🐇 Rabbit bunny Rabbit Domestic and farm mammals U+1F407 1F407" id="rabbit" title="Rabbit · U+1F407" aria-label="Copy Rabbit"><span class="letter" aria-hidden="true">🐇</span><span class="name">Rabbit</span></button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Fish Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Fish
-                        </div>
-                        <div class="card-body text-center" id="fish-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Wild mammals</h2>
+                    <div class="card-body animal-grid" id="wild-mammal-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🐵" data-search="🐵 Monkey face Monkey Face Wild mammals U+1F435 1F435" id="monkey-face" title="Monkey face · U+1F435" aria-label="Copy Monkey face"><span class="letter" aria-hidden="true">🐵</span><span class="name">Monkey face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐒" data-search="🐒 Monkey Monkey Wild mammals U+1F412 1F412" id="monkey" title="Monkey · U+1F412" aria-label="Copy Monkey"><span class="letter" aria-hidden="true">🐒</span><span class="name">Monkey</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦍" data-search="🦍 Gorilla Gorilla Wild mammals U+1F98D 1F98D" id="gorilla" title="Gorilla · U+1F98D" aria-label="Copy Gorilla"><span class="letter" aria-hidden="true">🦍</span><span class="name">Gorilla</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦧" data-search="🦧 Orangutan Orangutan Wild mammals U+1F9A7 1F9A7" id="orangutan" title="Orangutan · U+1F9A7" aria-label="Copy Orangutan"><span class="letter" aria-hidden="true">🦧</span><span class="name">Orangutan</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐺" data-search="🐺 Wolf Wolf Wild mammals U+1F43A 1F43A" id="wolf" title="Wolf · U+1F43A" aria-label="Copy Wolf"><span class="letter" aria-hidden="true">🐺</span><span class="name">Wolf</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦊" data-search="🦊 Fox Fox Wild mammals U+1F98A 1F98A" id="fox" title="Fox · U+1F98A" aria-label="Copy Fox"><span class="letter" aria-hidden="true">🦊</span><span class="name">Fox</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦝" data-search="🦝 Raccoon Raccoon Wild mammals U+1F99D 1F99D" id="raccoon" title="Raccoon · U+1F99D" aria-label="Copy Raccoon"><span class="letter" aria-hidden="true">🦝</span><span class="name">Raccoon</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦁" data-search="🦁 Lion Lion Wild mammals U+1F981 1F981" id="lion" title="Lion · U+1F981" aria-label="Copy Lion"><span class="letter" aria-hidden="true">🦁</span><span class="name">Lion</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐯" data-search="🐯 Tiger face Tiger Face Wild mammals U+1F42F 1F42F" id="tiger-face" title="Tiger face · U+1F42F" aria-label="Copy Tiger face"><span class="letter" aria-hidden="true">🐯</span><span class="name">Tiger face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐅" data-search="🐅 Tiger Tiger Wild mammals U+1F405 1F405" id="tiger" title="Tiger · U+1F405" aria-label="Copy Tiger"><span class="letter" aria-hidden="true">🐅</span><span class="name">Tiger</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐆" data-search="🐆 Leopard Leopard Wild mammals U+1F406 1F406" id="leopard" title="Leopard · U+1F406" aria-label="Copy Leopard"><span class="letter" aria-hidden="true">🐆</span><span class="name">Leopard</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🫎" data-search="🫎 Moose elk  Wild mammals U+1FACE 1FACE" id="moose" title="Moose · U+1FACE" aria-label="Copy Moose"><span class="letter" aria-hidden="true">🫎</span><span class="name">Moose</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦓" data-search="🦓 Zebra Zebra Wild mammals U+1F993 1F993" id="zebra" title="Zebra · U+1F993" aria-label="Copy Zebra"><span class="letter" aria-hidden="true">🦓</span><span class="name">Zebra</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦌" data-search="🦌 Deer Deer Wild mammals U+1F98C 1F98C" id="deer" title="Deer · U+1F98C" aria-label="Copy Deer"><span class="letter" aria-hidden="true">🦌</span><span class="name">Deer</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦬" data-search="🦬 Bison  Wild mammals U+1F9AC 1F9AC" id="bison" title="Bison · U+1F9AC" aria-label="Copy Bison"><span class="letter" aria-hidden="true">🦬</span><span class="name">Bison</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐗" data-search="🐗 Boar wild pig Boar Wild mammals U+1F417 1F417" id="boar" title="Boar · U+1F417" aria-label="Copy Boar"><span class="letter" aria-hidden="true">🐗</span><span class="name">Boar</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦒" data-search="🦒 Giraffe Giraffe Wild mammals U+1F992 1F992" id="giraffe" title="Giraffe · U+1F992" aria-label="Copy Giraffe"><span class="letter" aria-hidden="true">🦒</span><span class="name">Giraffe</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐘" data-search="🐘 Elephant Elephant Wild mammals U+1F418 1F418" id="elephant" title="Elephant · U+1F418" aria-label="Copy Elephant"><span class="letter" aria-hidden="true">🐘</span><span class="name">Elephant</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦣" data-search="🦣 Mammoth  Wild mammals U+1F9A3 1F9A3" id="mammoth" title="Mammoth · U+1F9A3" aria-label="Copy Mammoth"><span class="letter" aria-hidden="true">🦣</span><span class="name">Mammoth</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦏" data-search="🦏 Rhinoceros rhino Rhinoceros Wild mammals U+1F98F 1F98F" id="rhinoceros" title="Rhinoceros · U+1F98F" aria-label="Copy Rhinoceros"><span class="letter" aria-hidden="true">🦏</span><span class="name">Rhinoceros</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦛" data-search="🦛 Hippopotamus hippo Hippopotamus Wild mammals U+1F99B 1F99B" id="hippopotamus" title="Hippopotamus · U+1F99B" aria-label="Copy Hippopotamus"><span class="letter" aria-hidden="true">🦛</span><span class="name">Hippopotamus</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐭" data-search="🐭 Mouse face Mouse Face Wild mammals U+1F42D 1F42D" id="mouse-face" title="Mouse face · U+1F42D" aria-label="Copy Mouse face"><span class="letter" aria-hidden="true">🐭</span><span class="name">Mouse face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐁" data-search="🐁 Mouse Mouse Wild mammals U+1F401 1F401" id="mouse" title="Mouse · U+1F401" aria-label="Copy Mouse"><span class="letter" aria-hidden="true">🐁</span><span class="name">Mouse</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐀" data-search="🐀 Rat Rat Wild mammals U+1F400 1F400" id="rat" title="Rat · U+1F400" aria-label="Copy Rat"><span class="letter" aria-hidden="true">🐀</span><span class="name">Rat</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐿️" data-search="🐿️ Chipmunk squirrel Chipmunk Wild mammals U+1F43F U+FE0F 1F43F FE0F" id="chipmunk" title="Chipmunk · U+1F43F U+FE0F" aria-label="Copy Chipmunk"><span class="letter" aria-hidden="true">🐿️</span><span class="name">Chipmunk</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦫" data-search="🦫 Beaver  Wild mammals U+1F9AB 1F9AB" id="beaver" title="Beaver · U+1F9AB" aria-label="Copy Beaver"><span class="letter" aria-hidden="true">🦫</span><span class="name">Beaver</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦔" data-search="🦔 Hedgehog Hedgehog Wild mammals U+1F994 1F994" id="hedgehog" title="Hedgehog · U+1F994" aria-label="Copy Hedgehog"><span class="letter" aria-hidden="true">🦔</span><span class="name">Hedgehog</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦇" data-search="🦇 Bat Bat Wild mammals U+1F987 1F987" id="bat" title="Bat · U+1F987" aria-label="Copy Bat"><span class="letter" aria-hidden="true">🦇</span><span class="name">Bat</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐻" data-search="🐻 Bear Bear Wild mammals U+1F43B 1F43B" id="bear" title="Bear · U+1F43B" aria-label="Copy Bear"><span class="letter" aria-hidden="true">🐻</span><span class="name">Bear</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐻‍❄️" data-search="🐻‍❄️ Polar bear  Wild mammals U+1F43B U+200D U+2744 U+FE0F 1F43B 200D 2744 FE0F" id="polar-bear" title="Polar bear · U+1F43B U+200D U+2744 U+FE0F" aria-label="Copy Polar bear"><span class="letter" aria-hidden="true">🐻‍❄️</span><span class="name">Polar bear</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐨" data-search="🐨 Koala Koala Wild mammals U+1F428 1F428" id="koala" title="Koala · U+1F428" aria-label="Copy Koala"><span class="letter" aria-hidden="true">🐨</span><span class="name">Koala</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐼" data-search="🐼 Panda Panda Wild mammals U+1F43C 1F43C" id="panda" title="Panda · U+1F43C" aria-label="Copy Panda"><span class="letter" aria-hidden="true">🐼</span><span class="name">Panda</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦥" data-search="🦥 Sloth Sloth Wild mammals U+1F9A5 1F9A5" id="sloth" title="Sloth · U+1F9A5" aria-label="Copy Sloth"><span class="letter" aria-hidden="true">🦥</span><span class="name">Sloth</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦦" data-search="🦦 Otter Otter Wild mammals U+1F9A6 1F9A6" id="otter" title="Otter · U+1F9A6" aria-label="Copy Otter"><span class="letter" aria-hidden="true">🦦</span><span class="name">Otter</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦨" data-search="🦨 Skunk  Wild mammals U+1F9A8 1F9A8" id="skunk" title="Skunk · U+1F9A8" aria-label="Copy Skunk"><span class="letter" aria-hidden="true">🦨</span><span class="name">Skunk</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦘" data-search="🦘 Kangaroo  Wild mammals U+1F998 1F998" id="kangaroo" title="Kangaroo · U+1F998" aria-label="Copy Kangaroo"><span class="letter" aria-hidden="true">🦘</span><span class="name">Kangaroo</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦡" data-search="🦡 Badger  Wild mammals U+1F9A1 1F9A1" id="badger" title="Badger · U+1F9A1" aria-label="Copy Badger"><span class="letter" aria-hidden="true">🦡</span><span class="name">Badger</span></button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Reptiles Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Reptiles
-                        </div>
-                        <div class="card-body text-center" id="reptile-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Birds</h2>
+                    <div class="card-body animal-grid" id="bird-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🦃" data-search="🦃 Turkey Turkey Birds U+1F983 1F983" id="turkey" title="Turkey · U+1F983" aria-label="Copy Turkey"><span class="letter" aria-hidden="true">🦃</span><span class="name">Turkey</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐔" data-search="🐔 Chicken Chicken Birds U+1F414 1F414" id="chicken" title="Chicken · U+1F414" aria-label="Copy Chicken"><span class="letter" aria-hidden="true">🐔</span><span class="name">Chicken</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐓" data-search="🐓 Rooster cockerel  Birds U+1F413 1F413" id="rooster" title="Rooster · U+1F413" aria-label="Copy Rooster"><span class="letter" aria-hidden="true">🐓</span><span class="name">Rooster</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐣" data-search="🐣 Hatching chick Baby Chick Birds U+1F423 1F423" id="baby-chick" title="Hatching chick · U+1F423" aria-label="Copy Hatching chick"><span class="letter" aria-hidden="true">🐣</span><span class="name">Hatching chick</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐤" data-search="🐤 Baby chick  Birds U+1F424 1F424" id="baby-chick-emoji" title="Baby chick · U+1F424" aria-label="Copy Baby chick"><span class="letter" aria-hidden="true">🐤</span><span class="name">Baby chick</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐥" data-search="🐥 Front-facing baby chick Chick Birds U+1F425 1F425" id="chick" title="Front-facing baby chick · U+1F425" aria-label="Copy Front-facing baby chick"><span class="letter" aria-hidden="true">🐥</span><span class="name">Front-facing baby chick</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐦" data-search="🐦 Bird Bird Birds U+1F426 1F426" id="bird" title="Bird · U+1F426" aria-label="Copy Bird"><span class="letter" aria-hidden="true">🐦</span><span class="name">Bird</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐧" data-search="🐧 Penguin Penguin Birds U+1F427 1F427" id="penguin" title="Penguin · U+1F427" aria-label="Copy Penguin"><span class="letter" aria-hidden="true">🐧</span><span class="name">Penguin</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🕊️" data-search="🕊️ Dove dove of peace Dove of Peace Birds U+1F54A U+FE0F 1F54A FE0F" id="dove-of-peace" title="Dove · U+1F54A U+FE0F" aria-label="Copy Dove"><span class="letter" aria-hidden="true">🕊️</span><span class="name">Dove</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦅" data-search="🦅 Eagle Eagle Birds U+1F985 1F985" id="eagle" title="Eagle · U+1F985" aria-label="Copy Eagle"><span class="letter" aria-hidden="true">🦅</span><span class="name">Eagle</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦆" data-search="🦆 Duck Duck Birds U+1F986 1F986" id="duck" title="Duck · U+1F986" aria-label="Copy Duck"><span class="letter" aria-hidden="true">🦆</span><span class="name">Duck</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦢" data-search="🦢 Swan Swan Birds U+1F9A2 1F9A2" id="swan" title="Swan · U+1F9A2" aria-label="Copy Swan"><span class="letter" aria-hidden="true">🦢</span><span class="name">Swan</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦉" data-search="🦉 Owl Owl Birds U+1F989 1F989" id="owl" title="Owl · U+1F989" aria-label="Copy Owl"><span class="letter" aria-hidden="true">🦉</span><span class="name">Owl</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦤" data-search="🦤 Dodo  Birds U+1F9A4 1F9A4" id="dodo" title="Dodo · U+1F9A4" aria-label="Copy Dodo"><span class="letter" aria-hidden="true">🦤</span><span class="name">Dodo</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦩" data-search="🦩 Flamingo Flamingo Birds U+1F9A9 1F9A9" id="flamingo" title="Flamingo · U+1F9A9" aria-label="Copy Flamingo"><span class="letter" aria-hidden="true">🦩</span><span class="name">Flamingo</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦚" data-search="🦚 Peacock Peacock Birds U+1F99A 1F99A" id="peacock" title="Peacock · U+1F99A" aria-label="Copy Peacock"><span class="letter" aria-hidden="true">🦚</span><span class="name">Peacock</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦜" data-search="🦜 Parrot Parrot Birds U+1F99C 1F99C" id="parrot" title="Parrot · U+1F99C" aria-label="Copy Parrot"><span class="letter" aria-hidden="true">🦜</span><span class="name">Parrot</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐦‍⬛" data-search="🐦‍⬛ Black bird crow blackbird  Birds U+1F426 U+200D U+2B1B 1F426 200D 2B1B" id="black-bird" title="Black bird · U+1F426 U+200D U+2B1B" aria-label="Copy Black bird"><span class="letter" aria-hidden="true">🐦‍⬛</span><span class="name">Black bird</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪿" data-search="🪿 Goose  Birds U+1FABF 1FABF" id="goose" title="Goose · U+1FABF" aria-label="Copy Goose"><span class="letter" aria-hidden="true">🪿</span><span class="name">Goose</span></button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Mythical Creatures Symbols Card -->
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="card alphabet-card">
-                        <div class="card-header text-center">
-                            Mythical Creatures
-                        </div>
-                        <div class="card-body text-center" id="mythical-emojis-container">
-                            <!-- Keys will be injected here by JavaScript -->
-                        </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Reptiles, amphibians and dinosaurs</h2>
+                    <div class="card-body animal-grid" id="reptile-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🐸" data-search="🐸 Frog  Reptiles, amphibians and dinosaurs U+1F438 1F438" id="frog" title="Frog · U+1F438" aria-label="Copy Frog"><span class="letter" aria-hidden="true">🐸</span><span class="name">Frog</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐊" data-search="🐊 Crocodile alligator Crocodile Reptiles, amphibians and dinosaurs U+1F40A 1F40A" id="crocodile" title="Crocodile · U+1F40A" aria-label="Copy Crocodile"><span class="letter" aria-hidden="true">🐊</span><span class="name">Crocodile</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐢" data-search="🐢 Turtle tortoise Turtle Reptiles, amphibians and dinosaurs U+1F422 1F422" id="turtle" title="Turtle · U+1F422" aria-label="Copy Turtle"><span class="letter" aria-hidden="true">🐢</span><span class="name">Turtle</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦎" data-search="🦎 Lizard Lizard Reptiles, amphibians and dinosaurs U+1F98E 1F98E" id="lizard" title="Lizard · U+1F98E" aria-label="Copy Lizard"><span class="letter" aria-hidden="true">🦎</span><span class="name">Lizard</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐍" data-search="🐍 Snake Snake Reptiles, amphibians and dinosaurs U+1F40D 1F40D" id="snake" title="Snake · U+1F40D" aria-label="Copy Snake"><span class="letter" aria-hidden="true">🐍</span><span class="name">Snake</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦕" data-search="🦕 Sauropod dinosaur Sauropod Reptiles, amphibians and dinosaurs U+1F995 1F995" id="sauropod" title="Sauropod · U+1F995" aria-label="Copy Sauropod"><span class="letter" aria-hidden="true">🦕</span><span class="name">Sauropod</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦖" data-search="🦖 T-Rex tyrannosaurus rex dinosaur Tyrannosaurus Rex Reptiles, amphibians and dinosaurs U+1F996 1F996" id="tyrannosaurus-rex" title="T-Rex · U+1F996" aria-label="Copy T-Rex"><span class="letter" aria-hidden="true">🦖</span><span class="name">T-Rex</span></button>
                     </div>
-                </div>
-            </div>
-
-            <!-- Instruction Card -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card instruction-card text-center p-4">
-                        <div class="card-body">
-                            <h5 class="card-title">How to Use</h5>
-                            <p class="card-text">Click on any emoji above to copy it to your clipboard. Then, you can
-                                paste it into your social media posts, comments, or any other platform. It's that
-                                simple!</p>
-                            <small>Note: Some emojis may render differently depending on your device and platform. This
-                                behavior is outside of this tool's control.</small>
-                        </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Marine and aquatic life</h2>
+                    <div class="card-body animal-grid" id="fish-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🐳" data-search="🐳 Spouting whale Whale Marine and aquatic life U+1F433 1F433" id="whale" title="Spouting whale · U+1F433" aria-label="Copy Spouting whale"><span class="letter" aria-hidden="true">🐳</span><span class="name">Spouting whale</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐋" data-search="🐋 Whale  Marine and aquatic life U+1F40B 1F40B" id="whale-emoji" title="Whale · U+1F40B" aria-label="Copy Whale"><span class="letter" aria-hidden="true">🐋</span><span class="name">Whale</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐬" data-search="🐬 Dolphin Dolphin Marine and aquatic life U+1F42C 1F42C" id="dolphin" title="Dolphin · U+1F42C" aria-label="Copy Dolphin"><span class="letter" aria-hidden="true">🐬</span><span class="name">Dolphin</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🫍" data-search="🫍 Orca killer whale  Marine and aquatic life U+1FACD 1FACD" id="orca" title="Orca · U+1FACD" aria-label="Copy Orca"><span class="letter" aria-hidden="true">🫍</span><span class="name">Orca</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦭" data-search="🦭 Seal  Marine and aquatic life U+1F9AD 1F9AD" id="seal" title="Seal · U+1F9AD" aria-label="Copy Seal"><span class="letter" aria-hidden="true">🦭</span><span class="name">Seal</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐟" data-search="🐟 Fish Fish Marine and aquatic life U+1F41F 1F41F" id="fish" title="Fish · U+1F41F" aria-label="Copy Fish"><span class="letter" aria-hidden="true">🐟</span><span class="name">Fish</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐠" data-search="🐠 Tropical fish Tropical Fish Marine and aquatic life U+1F420 1F420" id="tropical-fish" title="Tropical fish · U+1F420" aria-label="Copy Tropical fish"><span class="letter" aria-hidden="true">🐠</span><span class="name">Tropical fish</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐡" data-search="🐡 Blowfish pufferfish Blowfish Marine and aquatic life U+1F421 1F421" id="blowfish" title="Blowfish · U+1F421" aria-label="Copy Blowfish"><span class="letter" aria-hidden="true">🐡</span><span class="name">Blowfish</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦈" data-search="🦈 Shark Shark Marine and aquatic life U+1F988 1F988" id="shark" title="Shark · U+1F988" aria-label="Copy Shark"><span class="letter" aria-hidden="true">🦈</span><span class="name">Shark</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐙" data-search="🐙 Octopus Octopus Marine and aquatic life U+1F419 1F419" id="octopus" title="Octopus · U+1F419" aria-label="Copy Octopus"><span class="letter" aria-hidden="true">🐙</span><span class="name">Octopus</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪸" data-search="🪸 Coral  Marine and aquatic life U+1FAB8 1FAB8" id="coral" title="Coral · U+1FAB8" aria-label="Copy Coral"><span class="letter" aria-hidden="true">🪸</span><span class="name">Coral</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪼" data-search="🪼 Jellyfish  Marine and aquatic life U+1FABC 1FABC" id="jellyfish" title="Jellyfish · U+1FABC" aria-label="Copy Jellyfish"><span class="letter" aria-hidden="true">🪼</span><span class="name">Jellyfish</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦀" data-search="🦀 Crab Crab Marine and aquatic life U+1F980 1F980" id="crab" title="Crab · U+1F980" aria-label="Copy Crab"><span class="letter" aria-hidden="true">🦀</span><span class="name">Crab</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦞" data-search="🦞 Lobster Lobster Marine and aquatic life U+1F99E 1F99E" id="lobster" title="Lobster · U+1F99E" aria-label="Copy Lobster"><span class="letter" aria-hidden="true">🦞</span><span class="name">Lobster</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦐" data-search="🦐 Shrimp prawn Shrimp Marine and aquatic life U+1F990 1F990" id="shrimp" title="Shrimp · U+1F990" aria-label="Copy Shrimp"><span class="letter" aria-hidden="true">🦐</span><span class="name">Shrimp</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦑" data-search="🦑 Squid Squid Marine and aquatic life U+1F991 1F991" id="squid" title="Squid · U+1F991" aria-label="Copy Squid"><span class="letter" aria-hidden="true">🦑</span><span class="name">Squid</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦪" data-search="🦪 Oyster  Marine and aquatic life U+1F9AA 1F9AA" id="oyster" title="Oyster · U+1F9AA" aria-label="Copy Oyster"><span class="letter" aria-hidden="true">🦪</span><span class="name">Oyster</span></button>
                     </div>
-                </div>
-            </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Insects and other invertebrates</h2>
+                    <div class="card-body animal-grid" id="bug-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🐌" data-search="🐌 Snail  Insects and other invertebrates U+1F40C 1F40C" id="snail" title="Snail · U+1F40C" aria-label="Copy Snail"><span class="letter" aria-hidden="true">🐌</span><span class="name">Snail</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦋" data-search="🦋 Butterfly  Insects and other invertebrates U+1F98B 1F98B" id="butterfly" title="Butterfly · U+1F98B" aria-label="Copy Butterfly"><span class="letter" aria-hidden="true">🦋</span><span class="name">Butterfly</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🫌" data-search="🫌 Monarch butterfly emoji 18.0 new  Insects and other invertebrates U+1FACC 1FACC" id="monarch-butterfly" title="Monarch butterfly · U+1FACC" aria-label="Copy Monarch butterfly"><span class="letter" aria-hidden="true">🫌</span><span class="name">Monarch butterfly</span> <span class="animal-new">Emoji 18.0</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐛" data-search="🐛 Bug caterpillar  Insects and other invertebrates U+1F41B 1F41B" id="bug" title="Bug · U+1F41B" aria-label="Copy Bug"><span class="letter" aria-hidden="true">🐛</span><span class="name">Bug</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐜" data-search="🐜 Ant  Insects and other invertebrates U+1F41C 1F41C" id="ant" title="Ant · U+1F41C" aria-label="Copy Ant"><span class="letter" aria-hidden="true">🐜</span><span class="name">Ant</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐝" data-search="🐝 Honeybee bee  Insects and other invertebrates U+1F41D 1F41D" id="honeybee" title="Honeybee · U+1F41D" aria-label="Copy Honeybee"><span class="letter" aria-hidden="true">🐝</span><span class="name">Honeybee</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪲" data-search="🪲 Beetle  Insects and other invertebrates U+1FAB2 1FAB2" id="beetle" title="Beetle · U+1FAB2" aria-label="Copy Beetle"><span class="letter" aria-hidden="true">🪲</span><span class="name">Beetle</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐞" data-search="🐞 Ladybird ladybug lady beetle  Insects and other invertebrates U+1F41E 1F41E" id="ladybird" title="Ladybird · U+1F41E" aria-label="Copy Ladybird"><span class="letter" aria-hidden="true">🐞</span><span class="name">Ladybird</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦗" data-search="🦗 Cricket grasshopper  Insects and other invertebrates U+1F997 1F997" id="cricket" title="Cricket · U+1F997" aria-label="Copy Cricket"><span class="letter" aria-hidden="true">🦗</span><span class="name">Cricket</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪳" data-search="🪳 Cockroach  Insects and other invertebrates U+1FAB3 1FAB3" id="cockroach" title="Cockroach · U+1FAB3" aria-label="Copy Cockroach"><span class="letter" aria-hidden="true">🪳</span><span class="name">Cockroach</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🕷️" data-search="🕷️ Spider  Insects and other invertebrates U+1F577 U+FE0F 1F577 FE0F" id="spider" title="Spider · U+1F577 U+FE0F" aria-label="Copy Spider"><span class="letter" aria-hidden="true">🕷️</span><span class="name">Spider</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦂" data-search="🦂 Scorpion  Insects and other invertebrates U+1F982 1F982" id="scorpion" title="Scorpion · U+1F982" aria-label="Copy Scorpion"><span class="letter" aria-hidden="true">🦂</span><span class="name">Scorpion</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦟" data-search="🦟 Mosquito  Insects and other invertebrates U+1F99F 1F99F" id="mosquito" title="Mosquito · U+1F99F" aria-label="Copy Mosquito"><span class="letter" aria-hidden="true">🦟</span><span class="name">Mosquito</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪰" data-search="🪰 Fly  Insects and other invertebrates U+1FAB0 1FAB0" id="fly" title="Fly · U+1FAB0" aria-label="Copy Fly"><span class="letter" aria-hidden="true">🪰</span><span class="name">Fly</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪱" data-search="🪱 Worm  Insects and other invertebrates U+1FAB1 1FAB1" id="worm" title="Worm · U+1FAB1" aria-label="Copy Worm"><span class="letter" aria-hidden="true">🪱</span><span class="name">Worm</span></button>
+                    </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Animal signs and other life</h2>
+                    <div class="card-body animal-grid" id="animal-signs-container">
+                        <button type="button" class="alphabet-key" data-animal="🐾" data-search="🐾 Paw prints tracks  Animal signs and other life U+1F43E 1F43E" id="paw-prints" title="Paw prints · U+1F43E" aria-label="Copy Paw prints"><span class="letter" aria-hidden="true">🐾</span><span class="name">Paw prints</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪶" data-search="🪶 Feather  Animal signs and other life U+1FAB6 1FAB6" id="feather" title="Feather · U+1FAB6" aria-label="Copy Feather"><span class="letter" aria-hidden="true">🪶</span><span class="name">Feather</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🪽" data-search="🪽 Wing  Animal signs and other life U+1FABD 1FABD" id="wing" title="Wing · U+1FABD" aria-label="Copy Wing"><span class="letter" aria-hidden="true">🪽</span><span class="name">Wing</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐚" data-search="🐚 Spiral shell seashell  Animal signs and other life U+1F41A 1F41A" id="spiral-shell" title="Spiral shell · U+1F41A" aria-label="Copy Spiral shell"><span class="letter" aria-hidden="true">🐚</span><span class="name">Spiral shell</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🕸️" data-search="🕸️ Spider web cobweb  Animal signs and other life U+1F578 U+FE0F 1F578 FE0F" id="spider-web" title="Spider web · U+1F578 U+FE0F" aria-label="Copy Spider web"><span class="letter" aria-hidden="true">🕸️</span><span class="name">Spider web</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🦠" data-search="🦠 Microbe bacteria germ virus  Animal signs and other life U+1F9A0 1F9A0" id="microbe" title="Microbe · U+1F9A0" aria-label="Copy Microbe"><span class="letter" aria-hidden="true">🦠</span><span class="name">Microbe</span></button>
+                    </div>
+                </section>
+            </div></div>
+            <div class="row mb-4" data-animal-row><div class="col-12">
+                <section class="card alphabet-card">
+                    <h2 class="card-header text-center h6 mb-0">Mythical and imaginary creatures</h2>
+                    <div class="card-body animal-grid" id="mythical-emojis-container">
+                        <button type="button" class="alphabet-key" data-animal="🦄" data-search="🦄 Unicorn Unicorn Mythical and imaginary creatures U+1F984 1F984" id="unicorn" title="Unicorn · U+1F984" aria-label="Copy Unicorn"><span class="letter" aria-hidden="true">🦄</span><span class="name">Unicorn</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐉" data-search="🐉 Dragon Dragon Mythical and imaginary creatures U+1F409 1F409" id="dragon" title="Dragon · U+1F409" aria-label="Copy Dragon"><span class="letter" aria-hidden="true">🐉</span><span class="name">Dragon</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐲" data-search="🐲 Dragon face chinese dragon Chinese Dragon Mythical and imaginary creatures U+1F432 1F432" id="chinese-dragon" title="Dragon face · U+1F432" aria-label="Copy Dragon face"><span class="letter" aria-hidden="true">🐲</span><span class="name">Dragon face</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🐦‍🔥" data-search="🐦‍🔥 Phoenix fire bird  Mythical and imaginary creatures U+1F426 U+200D U+1F525 1F426 200D 1F525" id="phoenix" title="Phoenix · U+1F426 U+200D U+1F525" aria-label="Copy Phoenix"><span class="letter" aria-hidden="true">🐦‍🔥</span><span class="name">Phoenix</span></button>
+                        <button type="button" class="alphabet-key" data-animal="👹" data-search="👹 Ogre Ogre Mythical and imaginary creatures U+1F479 1F479" id="ogre" title="Ogre · U+1F479" aria-label="Copy Ogre"><span class="letter" aria-hidden="true">👹</span><span class="name">Ogre</span></button>
+                        <button type="button" class="alphabet-key" data-animal="👺" data-search="👺 Goblin Goblin Mythical and imaginary creatures U+1F47A 1F47A" id="goblin" title="Goblin · U+1F47A" aria-label="Copy Goblin"><span class="letter" aria-hidden="true">👺</span><span class="name">Goblin</span></button>
+                        <button type="button" class="alphabet-key" data-animal="👻" data-search="👻 Ghost Ghost Mythical and imaginary creatures U+1F47B 1F47B" id="ghost" title="Ghost · U+1F47B" aria-label="Copy Ghost"><span class="letter" aria-hidden="true">👻</span><span class="name">Ghost</span></button>
+                        <button type="button" class="alphabet-key" data-animal="💀" data-search="💀 Skull Skull Mythical and imaginary creatures U+1F480 1F480" id="skull" title="Skull · U+1F480" aria-label="Copy Skull"><span class="letter" aria-hidden="true">💀</span><span class="name">Skull</span></button>
+                        <button type="button" class="alphabet-key" data-animal="👽" data-search="👽 Alien Alien Mythical and imaginary creatures U+1F47D 1F47D" id="alien" title="Alien · U+1F47D" aria-label="Copy Alien"><span class="letter" aria-hidden="true">👽</span><span class="name">Alien</span></button>
+                        <button type="button" class="alphabet-key" data-animal="👾" data-search="👾 Alien monster Alien Monster Mythical and imaginary creatures U+1F47E 1F47E" id="alien-monster" title="Alien monster · U+1F47E" aria-label="Copy Alien monster"><span class="letter" aria-hidden="true">👾</span><span class="name">Alien monster</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🤖" data-search="🤖 Robot Robot Mythical and imaginary creatures U+1F916 1F916" id="robot" title="Robot · U+1F916" aria-label="Copy Robot"><span class="letter" aria-hidden="true">🤖</span><span class="name">Robot</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧚" data-search="🧚 Fairy  Mythical and imaginary creatures U+1F9DA 1F9DA" id="fairy" title="Fairy · U+1F9DA" aria-label="Copy Fairy"><span class="letter" aria-hidden="true">🧚</span><span class="name">Fairy</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧚‍♀️" data-search="🧚‍♀️ Female fairy woman fairy Female Fairy Mythical and imaginary creatures U+1F9DA U+200D U+2640 U+FE0F 1F9DA 200D 2640 FE0F" id="female-fairy" title="Female fairy · U+1F9DA U+200D U+2640 U+FE0F" aria-label="Copy Female fairy"><span class="letter" aria-hidden="true">🧚‍♀️</span><span class="name">Female fairy</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧚‍♂️" data-search="🧚‍♂️ Male fairy man fairy Male Fairy Mythical and imaginary creatures U+1F9DA U+200D U+2642 U+FE0F 1F9DA 200D 2642 FE0F" id="male-fairy" title="Male fairy · U+1F9DA U+200D U+2642 U+FE0F" aria-label="Copy Male fairy"><span class="letter" aria-hidden="true">🧚‍♂️</span><span class="name">Male fairy</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧜" data-search="🧜 Merperson  Mythical and imaginary creatures U+1F9DC 1F9DC" id="merperson" title="Merperson · U+1F9DC" aria-label="Copy Merperson"><span class="letter" aria-hidden="true">🧜</span><span class="name">Merperson</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧜‍♀️" data-search="🧜‍♀️ Mermaid Mermaid Mythical and imaginary creatures U+1F9DC U+200D U+2640 U+FE0F 1F9DC 200D 2640 FE0F" id="mermaid" title="Mermaid · U+1F9DC U+200D U+2640 U+FE0F" aria-label="Copy Mermaid"><span class="letter" aria-hidden="true">🧜‍♀️</span><span class="name">Mermaid</span></button>
+                        <button type="button" class="alphabet-key" data-animal="🧜‍♂️" data-search="🧜‍♂️ Merman Merman Mythical and imaginary creatures U+1F9DC U+200D U+2642 U+FE0F 1F9DC 200D 2642 FE0F" id="merman" title="Merman · U+1F9DC U+200D U+2642 U+FE0F" aria-label="Copy Merman"><span class="letter" aria-hidden="true">🧜‍♂️</span><span class="name">Merman</span></button>
+                    </div>
+                </section>
+            </div></div>
+            <div class="row"><div class="col-12">
+                <section class="card instruction-card text-center p-4">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">How to Use</h2>
+                        <p class="card-text">Search by name, emoji or Unicode code point, such as U+1F981. Select an emoji to copy it, then paste it wherever you need it. Hover over a tile to see its Unicode code points.</p>
+                        <p class="small mb-2">Includes the animal-related groups from Emoji 18.0, plus selected imaginary creatures. New emojis and combined sequences may not display correctly on older devices. Copying still preserves their underlying Unicode sequence.</p>
+                        <p class="small mb-0">See also <a href="/symbols_pages/emoji_activities.html">activity emojis</a>, <a href="/symbols_pages/emoji_people.html">people emojis</a> and <a href="/symbols_pages/emoji_faces.html">face emojis</a>.</p>
+                    </div>
+                </section>
+            </div></div>
         </div>
     </div>
 </main>
-
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
-    <div id="footer-container"></div>
-    <script src="../scripts/symbols/emoji_animals.js" defer></script>
+<button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+<div id="footer-container"></div>
+<script src="/scripts/symbols/emoji_animals.js" defer></script>
 </body>
 </html>

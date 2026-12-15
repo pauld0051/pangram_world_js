@@ -6,153 +6,256 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const majorCurrencySymbols = [
-    { letter: "€", unicode: "\u20AC", name: "Euro" },
-    { letter: "$", unicode: "\u0024", name: "US Dollar" },
-    { letter: "£", unicode: "\u00A3", name: "British Pound" },
-    { letter: "¥", unicode: "\u00A5", name: "Japanese Yen" },
-    { letter: "₹", unicode: "\u20B9", name: "Indian Rupee" },
-    { letter: "₩", unicode: "\u20A9", name: "South Korean Won" },
-    { letter: "₽", unicode: "\u20BD", name: "Russian Ruble" },
-    { letter: "₺", unicode: "\u20BA", name: "Turkish Lira" },
-    { letter: "₣", unicode: "\u20A3", name: "French Franc" },
-    { letter: "₦", unicode: "\u20A6", name: "Nigerian Naira" },
-    { letter: "₫", unicode: "\u20AB", name: "Vietnamese Dong" },
-    { letter: "₪", unicode: "\u20AA", name: "Israeli Shekel" },
-    { letter: "₱", unicode: "\u20B1", name: "Philippine Peso" },
-    { letter: "₴", unicode: "\u20B4", name: "Ukrainian Hryvnia" },
-    { letter: "₭", unicode: "\u20AD", name: "Lao Kip" },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  const historicalCurrencySymbols = [
-    {
-      letter: "₠",
-      unicode: "\u20A0",
-      name: "European Currency Unit (ECU)",
-      id: "ecu",
-    },
-    { letter: "₧", unicode: "\u20A7", name: "Spanish Peseta" },
-    { letter: "₯", unicode: "\u20AF", name: "Greek Drachma" },
-    { letter: "₤", unicode: "\u20A4", name: "Italian Lira" },
-    { letter: "₨", unicode: "\u20A8", name: "Rupee (Generic)" },
-    { letter: "₩", unicode: "\u20A9", name: "Old Korean Won" },
-    {
-      letter: "₢",
-      unicode: "\u20A2",
-      name: "Brazilian Cruzeiro",
-      id: "brazilian-cruzeiro",
-    },
-    { letter: "ℳ", unicode: "\u2133", name: "German Mark", id: "german-mark" },
-    { letter: "₳", unicode: "\u20B3", name: "Argentinian Austral" },
-    { letter: "₯", unicode: "\u20AF", name: "Greek Drachma" },
-    { letter: "₭", unicode: "\u20AD", name: "Old Lao Kip" },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const page = $("currency-page");
 
+  const buttons = [...page.querySelectorAll("button[data-currency]")];
 
-  const cryptoCurrencySymbols = [
-    { letter: "₿", unicode: "\u20BF", name: "Bitcoin" },
-    { letter: "Ξ", unicode: "\u039E", name: "Ethereum" },
-    { letter: "Ł", unicode: "\u0141", name: "Litecoin" },
-    { letter: "Ð", unicode: "\u0110", name: "Dogecoin" },
-    { letter: "◈", unicode: "\u25C8", name: "Diamond" },
-    { letter: "⩫", unicode: "\u2A6B", name: "Double-Strike Dollar (Ripple)" },
-    { letter: "⧫", unicode: "\u29EB", name: "Black Diamond" },
-    {
-      letter: "ↄ",
-      unicode: "\u2184",
-      name: "Bitcoin Cash",
-      id: "bitcoin-cash",
-    },
-    { letter: "Ⓑ", unicode: "\u24B7", name: "Bytecoin", id: "bytecoin" },
-  ];
+  const rows = [...page.querySelectorAll("[data-currency-row]")];
 
+  const timers = new WeakMap();
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  let request = 0;
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  // ========================================
+  // SEARCH
+  // Currency, country, code, symbol or
+  // Unicode number.
+  // ========================================
+
+  const fold = (text) =>
+    text
+      .normalize("NFKD")
+
+      .replace(/\p{M}/gu, "")
+
+      .toLowerCase();
+
+  const entries = buttons.map((button) => ({
+    button,
+
+    search: fold(button.dataset.search),
+
+    name: button.querySelector(".name").textContent,
+  }));
+
+  function filter() {
+    const terms = fold($("currency-search").value)
+      .trim()
+
+      .split(/\s+/)
+
+      .filter(Boolean);
+
+    let count = 0;
+
+    for (const { button, search } of entries) {
+      const visible = terms.every((term) => search.includes(term));
+
+      button.hidden = !visible;
+
+      if (visible) count++;
+    }
+
+    for (const row of rows) {
+      row.hidden = !row.querySelector("button[data-currency]:not([hidden])");
+    }
+
+    $("currency-count").textContent =
+      `${count} of ${buttons.length} copyable entries`;
+
+    $("currency-no-results").hidden = count !== 0;
+  }
+
+  $("currency-search").addEventListener("input", filter);
+
+  $("currency-clear").addEventListener("click", () => {
+    $("currency-search").value = "";
+
+    filter();
+
+    $("currency-search").focus();
+  });
+
+  // ========================================
+  // CLIPBOARD
+  //
+  // Always copy the underlying text,
+  // even if its glyph is unavailable.
+  // ========================================
+
+  async function copy(button, name) {
+    const value = button.dataset.currency;
+
+    const current = ++request;
+
+    let ok = false;
+
+    try {
+      await navigator.clipboard.writeText(value);
+
+      ok = true;
+    } catch {
+      if (current !== request) return;
+
+      const previous = document.activeElement;
+
+      const field = document.createElement("textarea");
+
+      field.value = value;
+
+      field.readOnly = true;
+
+      field.style.cssText = "position:fixed;left:0;top:0;opacity:0";
+
+      document.body.append(field);
+
+      field.focus();
+
+      field.select();
+
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      } finally {
+        field.remove();
+
+        previous?.focus({ preventScroll: true });
       }
+    }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+    if (current !== request) return;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+    $("currency-manual").hidden = ok;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+    $("currency-status").textContent = ok
+      ? `Copied: ${name}`
+      : "Clipboard unavailable. Copy the selected text manually.";
 
-      key.dataset.unicode = item.unicode;
+    if (!ok) {
+      const field = $("currency-manual-value");
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+      field.value = value;
 
-      container.appendChild(key);
+      field.focus();
+
+      field.select();
+
+      return;
+    }
+
+    const caption = button.querySelector(".name");
+
+    clearTimeout(timers.get(button));
+
+    caption.textContent = "Copied!";
+
+    button.classList.add("currency-copied");
+
+    timers.set(
+      button,
+      setTimeout(() => {
+        caption.textContent = name;
+
+        button.classList.remove("currency-copied");
+      }, 1400),
+    );
+  }
+
+  for (const { button, name } of entries) {
+    button.addEventListener("click", () => copy(button, name));
+  }
+
+  // ========================================
+  // BEST-EFFORT MISSING GLYPH DETECTION
+  //
+  // Keep unavailable signs copyable
+  // rather than deleting them.
+  // ========================================
+
+  function checkGlyphs() {
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 120;
+
+    canvas.height = 100;
+
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true,
     });
-  }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
-  }
+    if (!ctx || !buttons.length) return;
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+    ctx.font = `400 32px ${
+      getComputedStyle(buttons[0].querySelector(".letter")).fontFamily
+    }`;
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
+    ctx.textBaseline = "middle";
 
-    document.body.appendChild(tooltip);
+    ctx.fillStyle = "#000";
 
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
+    function pixels(text) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
+      ctx.fillText(text, 24, 50);
+
+      return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    try {
+      const missing = ["\u0378", "\u0380", "\u{10FFFF}", "\uFFFD"].map(pixels);
+
+      let count = 0;
+
+      for (const { button } of entries) {
+        const value = button.dataset.currency;
+
+        if (Array.from(value).length !== 1) continue;
+
+        const data = pixels(value);
+
+        const blank = !data.some((v, i) => i % 4 === 3 && v !== 0);
+
+        const tofu = missing.some((sample) =>
+          data.every((v, i) => v === sample[i]),
+        );
+
+        if (blank || tofu) {
+          button.querySelector(".letter").textContent = "Font unavailable";
+
+          button.classList.add("currency-unavailable");
+
+          count++;
+        }
       }
-    }, 1500);
+
+      $("currency-font-note").hidden = count === 0;
+
+      $("currency-font-note").textContent =
+        `${count} signs may need a newer font. Their tiles still copy the original Unicode character.`;
+    } catch {
+      // Canvas may be restricted by
+      // browser privacy settings.
+    }
   }
 
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
-    });
-  }
+  // ========================================
+  // INITIALISE
+  // ========================================
 
-  // Create keys for both sets of Zodiac symbols
-  createKeys("major-currency-container", majorCurrencySymbols);
-  createKeys("historical-currency-container", historicalCurrencySymbols);
-  createKeys("crypto-currency-container", cryptoCurrencySymbols);
+  filter();
+
+  if (document.fonts) {
+    document.fonts.ready
+
+      .then(checkGlyphs)
+
+      .catch(() => {});
+  } else {
+    checkGlyphs();
+  }
 });

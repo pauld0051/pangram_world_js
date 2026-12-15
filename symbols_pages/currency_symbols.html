@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Pangram World - Currency Symbols">
-    <meta property="og:description" content="Find currency signs from around the world. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:description" content="Copy world currency symbols, historical money signs, local abbreviations, currency codes and cryptocurrency tickers. Search by name, country, code or Unicode.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/currency_symbols.html">
     <title>Pangram World - Currency Symbols</title>
@@ -35,16 +35,31 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/currency_symbols.html">
-    <meta name="description" content="Find currency signs from around the world. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy world currency symbols, historical money signs, local abbreviations, currency codes and cryptocurrency tickers. Search by name, country, code or Unicode.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pangram World - Currency Symbols">
-    <meta name="twitter:description" content="Find currency signs from around the world. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:description" content="Copy world currency symbols, historical money signs, local abbreviations, currency codes and cryptocurrency tickers. Search by name, country, code or Unicode.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+    <style>
+        #currency-page [hidden] {display:none!important;}
+        #currency-page .currency-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:.6rem;}
+        #currency-page .alphabet-key {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;width:100%;height:auto;min-height:110px;margin:0;padding:.65rem;min-width:0;color:#212529;}
+        #currency-page .alphabet-key .letter {font-family:'Noto Sans Symbols 2','Noto Sans Symbols','Segoe UI Symbol',Roboto,Arial,sans-serif;font-size:1.75rem;font-weight:400;line-height:1.4;height:auto;min-height:1.4em;max-width:100%;overflow-wrap:anywhere;flex-shrink:0;margin:0;}
+        #currency-page .alphabet-key .name {display:block;width:100%;height:auto;max-height:none;min-height:0;flex:0 0 auto;overflow:visible;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:.82rem;line-height:1.3;color:#495057;}
+        #currency-page .currency-code {font-size:.72rem;line-height:1.3;color:#495057;flex-shrink:0;}
+        #currency-page .alphabet-key:focus-visible {outline:2px solid #245a99;outline-offset:2px;}
+        #currency-page .currency-copied {background:#d1e7dd;border-color:#146c43;}
+        #currency-page .currency-unavailable .letter {font-family:Roboto,Arial,sans-serif;font-size:.85rem;line-height:1.4;}
+        #currency-page .currency-search {background:white;border:1px solid #ddd;border-radius:8px;padding:1rem;}
+        #currency-page #currency-search {min-width:0;flex:1 1 12rem;}
+        @media(max-width:575px){#currency-page .outer-container{max-width:94%;padding:12px;}#currency-page .main-heading h1{font-size:1.65rem;overflow-wrap:anywhere;}#currency-page .main-heading p{font-size:1rem;}}
+    </style>
 </head>
 <body>
-    <main>
+    <main id="currency-page">
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
@@ -60,56 +75,556 @@
                     </div>
                 </div>
     
-                <div class="row mb-4">
-                    <!-- Major Currency Symbols Card -->
-                    <div class="col-md-6">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Major Currency Symbols
-                            </div>
-                            <div class="card-body text-center" id="major-currency-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
+                <div class="currency-search mb-4">
+                    <label class="form-label" for="currency-search">Find a currency, country, code or symbol</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input type="search" class="form-control w-auto" id="currency-search" placeholder="e.g. Sweden, SEK, pound, U+20B9" autocomplete="off">
+                        <button type="button" class="btn btn-outline-secondary" id="currency-clear">Clear</button>
                     </div>
-                    <!-- Historical Currency Symbols Card -->
-                    <div class="col-md-6">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Historical Currency Symbols
-                            </div>
-                            <div class="card-body text-center" id="historical-currency-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
+                    <p class="small mt-2 mb-1" id="currency-count" aria-live="polite"></p>
+                    <p class="small mb-1" id="currency-font-note" hidden></p>
+                    <p class="small mb-0" id="currency-status" role="status">Select any tile to copy its text.</p>
+                    <div id="currency-manual" class="mt-2" hidden>
+                        <label for="currency-manual-value" class="form-label">Copy manually</label>
+                        <input id="currency-manual-value" class="form-control" readonly>
                     </div>
                 </div>
-    
-                <div class="row mb-4">
-                    <!-- Crypto Currency Symbols Card -->
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Crypto Currency Symbols
+                <noscript><p class="alert alert-secondary">Enable JavaScript for searching and one-click copying.</p></noscript>
+                <p id="currency-no-results" class="alert alert-secondary" hidden>No matching entries.</p>
+                <div class="row mb-4" data-currency-row data-book-ad-early>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Major Currency Symbols</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">Dedicated currency signs. Some are shared by several currencies.</p>
+                                <div class="currency-grid" id="major-currency-container">
+                            <button type="button" class="alphabet-key" data-currency="€" data-search="€ Euro EUR eurozone Europe U+20AC EURO SIGN Major Currency Symbols" title="Euro (U+20AC)" aria-label="Copy Euro">
+                                <span class="letter" aria-hidden="true">€</span><span class="name">Euro</span><span class="currency-code">U+20AC</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="$" data-search="$ Dollar / peso sign USD US dollar CAD AUD NZD MXN dollar peso U+0024 DOLLAR SIGN Major Currency Symbols" title="Dollar / peso sign (U+0024)" aria-label="Copy Dollar / peso sign">
+                                <span class="letter" aria-hidden="true">$</span><span class="name">Dollar / peso sign</span><span class="currency-code">U+0024</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="£" data-search="£ Pound sterling GBP UK British pound U+00A3 POUND SIGN Major Currency Symbols" title="Pound sterling (U+00A3)" aria-label="Copy Pound sterling">
+                                <span class="letter" aria-hidden="true">£</span><span class="name">Pound sterling</span><span class="currency-code">U+00A3</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="¥" data-search="¥ Yen / yuan JPY CNY Japan China renminbi U+00A5 YEN SIGN Major Currency Symbols" title="Yen / yuan (U+00A5)" aria-label="Copy Yen / yuan">
+                                <span class="letter" aria-hidden="true">¥</span><span class="name">Yen / yuan</span><span class="currency-code">U+00A5</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₹" data-search="₹ Indian rupee INR India U+20B9 INDIAN RUPEE SIGN Major Currency Symbols" title="Indian rupee (U+20B9)" aria-label="Copy Indian rupee">
+                                <span class="letter" aria-hidden="true">₹</span><span class="name">Indian rupee</span><span class="currency-code">U+20B9</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₩" data-search="₩ Korean won KRW KPW South Korea North Korea old Korean won U+20A9 WON SIGN Major Currency Symbols" title="Korean won (U+20A9)" aria-label="Copy Korean won">
+                                <span class="letter" aria-hidden="true">₩</span><span class="name">Korean won</span><span class="currency-code">U+20A9</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₽" data-search="₽ Russian rouble RUB Russia ruble U+20BD RUBLE SIGN Major Currency Symbols" title="Russian rouble (U+20BD)" aria-label="Copy Russian rouble">
+                                <span class="letter" aria-hidden="true">₽</span><span class="name">Russian rouble</span><span class="currency-code">U+20BD</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₺" data-search="₺ Turkish lira TRY Türkiye Turkey U+20BA TURKISH LIRA SIGN Major Currency Symbols" title="Turkish lira (U+20BA)" aria-label="Copy Turkish lira">
+                                <span class="letter" aria-hidden="true">₺</span><span class="name">Turkish lira</span><span class="currency-code">U+20BA</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="฿" data-search="฿ Thai baht THB Thailand U+0E3F THAI CURRENCY SYMBOL BAHT Major Currency Symbols" title="Thai baht (U+0E3F)" aria-label="Copy Thai baht">
+                                <span class="letter" aria-hidden="true">฿</span><span class="name">Thai baht</span><span class="currency-code">U+0E3F</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₦" data-search="₦ Nigerian naira NGN Nigeria U+20A6 NAIRA SIGN Major Currency Symbols" title="Nigerian naira (U+20A6)" aria-label="Copy Nigerian naira">
+                                <span class="letter" aria-hidden="true">₦</span><span class="name">Nigerian naira</span><span class="currency-code">U+20A6</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₫" data-search="₫ Vietnamese dong VND Vietnam đồng U+20AB DONG SIGN Major Currency Symbols" title="Vietnamese dong (U+20AB)" aria-label="Copy Vietnamese dong">
+                                <span class="letter" aria-hidden="true">₫</span><span class="name">Vietnamese dong</span><span class="currency-code">U+20AB</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₪" data-search="₪ Israeli new shekel ILS Israel sheqel U+20AA NEW SHEQEL SIGN Major Currency Symbols" title="Israeli new shekel (U+20AA)" aria-label="Copy Israeli new shekel">
+                                <span class="letter" aria-hidden="true">₪</span><span class="name">Israeli new shekel</span><span class="currency-code">U+20AA</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₱" data-search="₱ Philippine peso PHP Philippines U+20B1 PESO SIGN Major Currency Symbols" title="Philippine peso (U+20B1)" aria-label="Copy Philippine peso">
+                                <span class="letter" aria-hidden="true">₱</span><span class="name">Philippine peso</span><span class="currency-code">U+20B1</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₴" data-search="₴ Ukrainian hryvnia UAH Ukraine U+20B4 HRYVNIA SIGN Major Currency Symbols" title="Ukrainian hryvnia (U+20B4)" aria-label="Copy Ukrainian hryvnia">
+                                <span class="letter" aria-hidden="true">₴</span><span class="name">Ukrainian hryvnia</span><span class="currency-code">U+20B4</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₭" data-search="₭ Lao kip LAK Laos old Lao kip U+20AD KIP SIGN Major Currency Symbols" title="Lao kip (U+20AD)" aria-label="Copy Lao kip">
+                                <span class="letter" aria-hidden="true">₭</span><span class="name">Lao kip</span><span class="currency-code">U+20AD</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₮" data-search="₮ Mongolian tögrög MNT Mongolia tugrik tugrug U+20AE TUGRIK SIGN Major Currency Symbols" title="Mongolian tögrög (U+20AE)" aria-label="Copy Mongolian tögrög">
+                                <span class="letter" aria-hidden="true">₮</span><span class="name">Mongolian tögrög</span><span class="currency-code">U+20AE</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₲" data-search="₲ Paraguayan guaraní PYG Paraguay guarani U+20B2 GUARANI SIGN Major Currency Symbols" title="Paraguayan guaraní (U+20B2)" aria-label="Copy Paraguayan guaraní">
+                                <span class="letter" aria-hidden="true">₲</span><span class="name">Paraguayan guaraní</span><span class="currency-code">U+20B2</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₵" data-search="₵ Ghanaian cedi GHS Ghana U+20B5 CEDI SIGN Major Currency Symbols" title="Ghanaian cedi (U+20B5)" aria-label="Copy Ghanaian cedi">
+                                <span class="letter" aria-hidden="true">₵</span><span class="name">Ghanaian cedi</span><span class="currency-code">U+20B5</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₡" data-search="₡ Costa Rican colón CRC Costa Rica colon U+20A1 COLON SIGN Major Currency Symbols" title="Costa Rican colón (U+20A1)" aria-label="Copy Costa Rican colón">
+                                <span class="letter" aria-hidden="true">₡</span><span class="name">Costa Rican colón</span><span class="currency-code">U+20A1</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₸" data-search="₸ Kazakhstani tenge KZT Kazakhstan U+20B8 TENGE SIGN Major Currency Symbols" title="Kazakhstani tenge (U+20B8)" aria-label="Copy Kazakhstani tenge">
+                                <span class="letter" aria-hidden="true">₸</span><span class="name">Kazakhstani tenge</span><span class="currency-code">U+20B8</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₼" data-search="₼ Azerbaijani manat AZN Azerbaijan U+20BC MANAT SIGN Major Currency Symbols" title="Azerbaijani manat (U+20BC)" aria-label="Copy Azerbaijani manat">
+                                <span class="letter" aria-hidden="true">₼</span><span class="name">Azerbaijani manat</span><span class="currency-code">U+20BC</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₾" data-search="₾ Georgian lari GEL Georgia U+20BE LARI SIGN Major Currency Symbols" title="Georgian lari (U+20BE)" aria-label="Copy Georgian lari">
+                                <span class="letter" aria-hidden="true">₾</span><span class="name">Georgian lari</span><span class="currency-code">U+20BE</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="֏" data-search="֏ Armenian dram AMD Armenia U+058F ARMENIAN DRAM SIGN Major Currency Symbols" title="Armenian dram (U+058F)" aria-label="Copy Armenian dram">
+                                <span class="letter" aria-hidden="true">֏</span><span class="name">Armenian dram</span><span class="currency-code">U+058F</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="؋" data-search="؋ Afghan afghani AFN Afghanistan U+060B AFGHANI SIGN Major Currency Symbols" title="Afghan afghani (U+060B)" aria-label="Copy Afghan afghani">
+                                <span class="letter" aria-hidden="true">؋</span><span class="name">Afghan afghani</span><span class="currency-code">U+060B</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="৳" data-search="৳ Bangladeshi taka BDT Bangladesh Bengali rupee sign U+09F3 BENGALI RUPEE SIGN Major Currency Symbols" title="Bangladeshi taka (U+09F3)" aria-label="Copy Bangladeshi taka">
+                                <span class="letter" aria-hidden="true">৳</span><span class="name">Bangladeshi taka</span><span class="currency-code">U+09F3</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="៛" data-search="៛ Cambodian riel KHR Cambodia Khmer U+17DB KHMER CURRENCY SYMBOL RIEL Major Currency Symbols" title="Cambodian riel (U+17DB)" aria-label="Copy Cambodian riel">
+                                <span class="letter" aria-hidden="true">៛</span><span class="name">Cambodian riel</span><span class="currency-code">U+17DB</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₨" data-search="₨ Rupee sign PKR LKR NPR MUR SCR Pakistan Sri Lanka Nepal Mauritius Seychelles generic rupee U+20A8 RUPEE SIGN Major Currency Symbols" title="Rupee sign (U+20A8)" aria-label="Copy Rupee sign">
+                                <span class="letter" aria-hidden="true">₨</span><span class="name">Rupee sign</span><span class="currency-code">U+20A8</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="﷼" data-search="﷼ Rial sign IRR Iran Arabic rial riyal U+FDFC RIAL SIGN Major Currency Symbols" title="Rial sign (U+FDFC)" aria-label="Copy Rial sign">
+                                <span class="letter" aria-hidden="true">﷼</span><span class="name">Rial sign</span><span class="currency-code">U+FDFC</span>
+                            </button>
+                                </div>
                             </div>
-                            <div class="card-body text-center" id="crypto-currency-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
+                        </section>
                     </div>
                 </div>
-    
-                <!-- Instruction Card -->
-                <div class="row">
-                    <div class="col-md-12">
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">New and Recent Currency Signs</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">These newer currency signs may require updated fonts. Click a symbol to copy its Unicode character.</p>
+                                <div class="currency-grid" id="new-currency-container">
+                            <button type="button" class="alphabet-key" data-currency="⃀" data-search="⃀ Kyrgyz som KGS Kyrgyzstan Unicode 14 U+20C0 SOM SIGN New and Recent Currency Signs" title="Kyrgyz som (U+20C0)" aria-label="Copy Kyrgyz som">
+                                <span class="letter" aria-hidden="true">⃀</span><span class="name">Kyrgyz som</span><span class="currency-code">U+20C0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="⃁" data-search="⃁ Saudi riyal SAR Saudi Arabia Unicode 17 U+20C1  New and Recent Currency Signs" title="Saudi riyal (U+20C1)" aria-label="Copy Saudi riyal">
+                                <span class="letter" aria-hidden="true">⃁</span><span class="name">Saudi riyal</span><span class="currency-code">U+20C1</span>
+                            </button>
+
+                            <button type="button" class="alphabet-key" data-currency="⃃" data-search="⃃ UAE dirham AED United Arab Emirates Dubai Unicode 18 U+20C3  New and Recent Currency Signs" title="UAE dirham (U+20C3)" aria-label="Copy UAE dirham">
+                                <span class="letter" aria-hidden="true">⃃</span><span class="name">UAE dirham</span><span class="currency-code">U+20C3</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="⃄" data-search="⃄ Omani rial OMR Oman Unicode 18 U+20C4  New and Recent Currency Signs" title="Omani rial (U+20C4)" aria-label="Copy Omani rial">
+                                <span class="letter" aria-hidden="true">⃄</span><span class="name">Omani rial</span><span class="currency-code">U+20C4</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Currency Abbreviations and Local Notation</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">These are ordinary text abbreviations, disambiguated signs or selected ISO currency codes, not new Unicode characters. Local conventions vary.</p>
+                                <div class="currency-grid" id="abbreviation-container">
+                            <button type="button" class="alphabet-key" data-currency="US$" data-search="US$ US dollar USD United States U+0055 U+0053 U+0024  Currency Abbreviations and Local Notation" title="US dollar (U+0055 U+0053 U+0024)" aria-label="Copy US dollar">
+                                <span class="letter" aria-hidden="true">US$</span><span class="name">US dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="CA$" data-search="CA$ Canadian dollar CAD Canada C$ U+0043 U+0041 U+0024  Currency Abbreviations and Local Notation" title="Canadian dollar (U+0043 U+0041 U+0024)" aria-label="Copy Canadian dollar">
+                                <span class="letter" aria-hidden="true">CA$</span><span class="name">Canadian dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="A$" data-search="A$ Australian dollar AUD Australia AU$ U+0041 U+0024  Currency Abbreviations and Local Notation" title="Australian dollar (U+0041 U+0024)" aria-label="Copy Australian dollar">
+                                <span class="letter" aria-hidden="true">A$</span><span class="name">Australian dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="NZ$" data-search="NZ$ New Zealand dollar NZD New Zealand U+004E U+005A U+0024  Currency Abbreviations and Local Notation" title="New Zealand dollar (U+004E U+005A U+0024)" aria-label="Copy New Zealand dollar">
+                                <span class="letter" aria-hidden="true">NZ$</span><span class="name">New Zealand dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="HK$" data-search="HK$ Hong Kong dollar HKD Hong Kong U+0048 U+004B U+0024  Currency Abbreviations and Local Notation" title="Hong Kong dollar (U+0048 U+004B U+0024)" aria-label="Copy Hong Kong dollar">
+                                <span class="letter" aria-hidden="true">HK$</span><span class="name">Hong Kong dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="S$" data-search="S$ Singapore dollar SGD Singapore U+0053 U+0024  Currency Abbreviations and Local Notation" title="Singapore dollar (U+0053 U+0024)" aria-label="Copy Singapore dollar">
+                                <span class="letter" aria-hidden="true">S$</span><span class="name">Singapore dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="NT$" data-search="NT$ New Taiwan dollar TWD Taiwan U+004E U+0054 U+0024  Currency Abbreviations and Local Notation" title="New Taiwan dollar (U+004E U+0054 U+0024)" aria-label="Copy New Taiwan dollar">
+                                <span class="letter" aria-hidden="true">NT$</span><span class="name">New Taiwan dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="R$" data-search="R$ Brazilian real BRL Brazil U+0052 U+0024  Currency Abbreviations and Local Notation" title="Brazilian real (U+0052 U+0024)" aria-label="Copy Brazilian real">
+                                <span class="letter" aria-hidden="true">R$</span><span class="name">Brazilian real</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="MX$" data-search="MX$ Mexican peso MXN Mexico U+004D U+0058 U+0024  Currency Abbreviations and Local Notation" title="Mexican peso (U+004D U+0058 U+0024)" aria-label="Copy Mexican peso">
+                                <span class="letter" aria-hidden="true">MX$</span><span class="name">Mexican peso</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="AR$" data-search="AR$ Argentine peso ARS Argentina U+0041 U+0052 U+0024  Currency Abbreviations and Local Notation" title="Argentine peso (U+0041 U+0052 U+0024)" aria-label="Copy Argentine peso">
+                                <span class="letter" aria-hidden="true">AR$</span><span class="name">Argentine peso</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="CLP" data-search="CLP Chilean peso code Chile U+0043 U+004C U+0050  Currency Abbreviations and Local Notation" title="Chilean peso code (U+0043 U+004C U+0050)" aria-label="Copy Chilean peso code">
+                                <span class="letter" aria-hidden="true">CLP</span><span class="name">Chilean peso code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="COP" data-search="COP Colombian peso code Colombia U+0043 U+004F U+0050  Currency Abbreviations and Local Notation" title="Colombian peso code (U+0043 U+004F U+0050)" aria-label="Copy Colombian peso code">
+                                <span class="letter" aria-hidden="true">COP</span><span class="name">Colombian peso code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="S/" data-search="S/ Peruvian sol PEN Peru U+0053 U+002F  Currency Abbreviations and Local Notation" title="Peruvian sol (U+0053 U+002F)" aria-label="Copy Peruvian sol">
+                                <span class="letter" aria-hidden="true">S/</span><span class="name">Peruvian sol</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Bs." data-search="Bs. Bolivian boliviano BOB Bolivia U+0042 U+0073 U+002E  Currency Abbreviations and Local Notation" title="Bolivian boliviano (U+0042 U+0073 U+002E)" aria-label="Copy Bolivian boliviano">
+                                <span class="letter" aria-hidden="true">Bs.</span><span class="name">Bolivian boliviano</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="B/." data-search="B/. Panamanian balboa PAB Panama U+0042 U+002F U+002E  Currency Abbreviations and Local Notation" title="Panamanian balboa (U+0042 U+002F U+002E)" aria-label="Copy Panamanian balboa">
+                                <span class="letter" aria-hidden="true">B/.</span><span class="name">Panamanian balboa</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Q" data-search="Q Guatemalan quetzal GTQ Guatemala U+0051 LATIN CAPITAL LETTER Q Currency Abbreviations and Local Notation" title="Guatemalan quetzal (U+0051)" aria-label="Copy Guatemalan quetzal">
+                                <span class="letter" aria-hidden="true">Q</span><span class="name">Guatemalan quetzal</span><span class="currency-code">U+0051</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="L" data-search="L Honduran lempira HNL Honduras U+004C LATIN CAPITAL LETTER L Currency Abbreviations and Local Notation" title="Honduran lempira (U+004C)" aria-label="Copy Honduran lempira">
+                                <span class="letter" aria-hidden="true">L</span><span class="name">Honduran lempira</span><span class="currency-code">U+004C</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="C$" data-search="C$ Nicaraguan córdoba NIO Nicaragua cordoba U+0043 U+0024  Currency Abbreviations and Local Notation" title="Nicaraguan córdoba (U+0043 U+0024)" aria-label="Copy Nicaraguan córdoba">
+                                <span class="letter" aria-hidden="true">C$</span><span class="name">Nicaraguan córdoba</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="RD$" data-search="RD$ Dominican peso DOP Dominican Republic U+0052 U+0044 U+0024  Currency Abbreviations and Local Notation" title="Dominican peso (U+0052 U+0044 U+0024)" aria-label="Copy Dominican peso">
+                                <span class="letter" aria-hidden="true">RD$</span><span class="name">Dominican peso</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="J$" data-search="J$ Jamaican dollar JMD Jamaica U+004A U+0024  Currency Abbreviations and Local Notation" title="Jamaican dollar (U+004A U+0024)" aria-label="Copy Jamaican dollar">
+                                <span class="letter" aria-hidden="true">J$</span><span class="name">Jamaican dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="TT$" data-search="TT$ Trinidad and Tobago dollar TTD U+0054 U+0054 U+0024  Currency Abbreviations and Local Notation" title="Trinidad and Tobago dollar (U+0054 U+0054 U+0024)" aria-label="Copy Trinidad and Tobago dollar">
+                                <span class="letter" aria-hidden="true">TT$</span><span class="name">Trinidad and Tobago dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Bds$" data-search="Bds$ Barbadian dollar BBD Barbados U+0042 U+0064 U+0073 U+0024  Currency Abbreviations and Local Notation" title="Barbadian dollar (U+0042 U+0064 U+0073 U+0024)" aria-label="Copy Barbadian dollar">
+                                <span class="letter" aria-hidden="true">Bds$</span><span class="name">Barbadian dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="EC$" data-search="EC$ East Caribbean dollar XCD Eastern Caribbean U+0045 U+0043 U+0024  Currency Abbreviations and Local Notation" title="East Caribbean dollar (U+0045 U+0043 U+0024)" aria-label="Copy East Caribbean dollar">
+                                <span class="letter" aria-hidden="true">EC$</span><span class="name">East Caribbean dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="kr" data-search="kr Krona / krone SEK NOK DKK ISK Sweden Norway Denmark Iceland U+006B U+0072  Currency Abbreviations and Local Notation" title="Krona / krone (U+006B U+0072)" aria-label="Copy Krona / krone">
+                                <span class="letter" aria-hidden="true">kr</span><span class="name">Krona / krone</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="SEK" data-search="SEK Swedish krona code Sweden kr U+0053 U+0045 U+004B  Currency Abbreviations and Local Notation" title="Swedish krona code (U+0053 U+0045 U+004B)" aria-label="Copy Swedish krona code">
+                                <span class="letter" aria-hidden="true">SEK</span><span class="name">Swedish krona code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="NOK" data-search="NOK Norwegian krone code Norway kr U+004E U+004F U+004B  Currency Abbreviations and Local Notation" title="Norwegian krone code (U+004E U+004F U+004B)" aria-label="Copy Norwegian krone code">
+                                <span class="letter" aria-hidden="true">NOK</span><span class="name">Norwegian krone code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="DKK" data-search="DKK Danish krone code Denmark kr U+0044 U+004B U+004B  Currency Abbreviations and Local Notation" title="Danish krone code (U+0044 U+004B U+004B)" aria-label="Copy Danish krone code">
+                                <span class="letter" aria-hidden="true">DKK</span><span class="name">Danish krone code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ISK" data-search="ISK Icelandic króna code Iceland kr U+0049 U+0053 U+004B  Currency Abbreviations and Local Notation" title="Icelandic króna code (U+0049 U+0053 U+004B)" aria-label="Copy Icelandic króna code">
+                                <span class="letter" aria-hidden="true">ISK</span><span class="name">Icelandic króna code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="CHF" data-search="CHF Swiss franc code Switzerland Liechtenstein Fr. U+0043 U+0048 U+0046  Currency Abbreviations and Local Notation" title="Swiss franc code (U+0043 U+0048 U+0046)" aria-label="Copy Swiss franc code">
+                                <span class="letter" aria-hidden="true">CHF</span><span class="name">Swiss franc code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Kč" data-search="Kč Czech koruna CZK Czechia Czech Republic U+004B U+010D  Currency Abbreviations and Local Notation" title="Czech koruna (U+004B U+010D)" aria-label="Copy Czech koruna">
+                                <span class="letter" aria-hidden="true">Kč</span><span class="name">Czech koruna</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="zł" data-search="zł Polish złoty PLN Poland zloty U+007A U+0142  Currency Abbreviations and Local Notation" title="Polish złoty (U+007A U+0142)" aria-label="Copy Polish złoty">
+                                <span class="letter" aria-hidden="true">zł</span><span class="name">Polish złoty</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Ft" data-search="Ft Hungarian forint HUF Hungary U+0046 U+0074  Currency Abbreviations and Local Notation" title="Hungarian forint (U+0046 U+0074)" aria-label="Copy Hungarian forint">
+                                <span class="letter" aria-hidden="true">Ft</span><span class="name">Hungarian forint</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="lei" data-search="lei Romanian / Moldovan leu RON MDL Romania Moldova U+006C U+0065 U+0069  Currency Abbreviations and Local Notation" title="Romanian / Moldovan leu (U+006C U+0065 U+0069)" aria-label="Copy Romanian / Moldovan leu">
+                                <span class="letter" aria-hidden="true">lei</span><span class="name">Romanian / Moldovan leu</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="лв." data-search="лв. Bulgarian lev (historical) BGN Bulgaria former currency U+043B U+0432 U+002E  Currency Abbreviations and Local Notation" title="Bulgarian lev (historical) (U+043B U+0432 U+002E)" aria-label="Copy Bulgarian lev (historical)">
+                                <span class="letter" aria-hidden="true">лв.</span><span class="name">Bulgarian lev (historical)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="KM" data-search="KM Bosnia convertible mark BAM Bosnia and Herzegovina U+004B U+004D  Currency Abbreviations and Local Notation" title="Bosnia convertible mark (U+004B U+004D)" aria-label="Copy Bosnia convertible mark">
+                                <span class="letter" aria-hidden="true">KM</span><span class="name">Bosnia convertible mark</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ден" data-search="ден Macedonian denar MKD North Macedonia U+0434 U+0435 U+043D  Currency Abbreviations and Local Notation" title="Macedonian denar (U+0434 U+0435 U+043D)" aria-label="Copy Macedonian denar">
+                                <span class="letter" aria-hidden="true">ден</span><span class="name">Macedonian denar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="RSD" data-search="RSD Serbian dinar code Serbia dinar U+0052 U+0053 U+0044  Currency Abbreviations and Local Notation" title="Serbian dinar code (U+0052 U+0053 U+0044)" aria-label="Copy Serbian dinar code">
+                                <span class="letter" aria-hidden="true">RSD</span><span class="name">Serbian dinar code</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Rp" data-search="Rp Indonesian rupiah IDR Indonesia U+0052 U+0070  Currency Abbreviations and Local Notation" title="Indonesian rupiah (U+0052 U+0070)" aria-label="Copy Indonesian rupiah">
+                                <span class="letter" aria-hidden="true">Rp</span><span class="name">Indonesian rupiah</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="RM" data-search="RM Malaysian ringgit MYR Malaysia U+0052 U+004D  Currency Abbreviations and Local Notation" title="Malaysian ringgit (U+0052 U+004D)" aria-label="Copy Malaysian ringgit">
+                                <span class="letter" aria-hidden="true">RM</span><span class="name">Malaysian ringgit</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Rs" data-search="Rs Rupee abbreviation PKR LKR NPR MUR SCR Pakistan Nepal Sri Lanka Mauritius Seychelles U+0052 U+0073  Currency Abbreviations and Local Notation" title="Rupee abbreviation (U+0052 U+0073)" aria-label="Copy Rupee abbreviation">
+                                <span class="letter" aria-hidden="true">Rs</span><span class="name">Rupee abbreviation</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="KSh" data-search="KSh Kenyan shilling KES Kenya U+004B U+0053 U+0068  Currency Abbreviations and Local Notation" title="Kenyan shilling (U+004B U+0053 U+0068)" aria-label="Copy Kenyan shilling">
+                                <span class="letter" aria-hidden="true">KSh</span><span class="name">Kenyan shilling</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="TSh" data-search="TSh Tanzanian shilling TZS Tanzania U+0054 U+0053 U+0068  Currency Abbreviations and Local Notation" title="Tanzanian shilling (U+0054 U+0053 U+0068)" aria-label="Copy Tanzanian shilling">
+                                <span class="letter" aria-hidden="true">TSh</span><span class="name">Tanzanian shilling</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="USh" data-search="USh Ugandan shilling UGX Uganda U+0055 U+0053 U+0068  Currency Abbreviations and Local Notation" title="Ugandan shilling (U+0055 U+0053 U+0068)" aria-label="Copy Ugandan shilling">
+                                <span class="letter" aria-hidden="true">USh</span><span class="name">Ugandan shilling</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="R" data-search="R South African rand ZAR South Africa U+0052 LATIN CAPITAL LETTER R Currency Abbreviations and Local Notation" title="South African rand (U+0052)" aria-label="Copy South African rand">
+                                <span class="letter" aria-hidden="true">R</span><span class="name">South African rand</span><span class="currency-code">U+0052</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="P" data-search="P Botswana pula BWP Botswana U+0050 LATIN CAPITAL LETTER P Currency Abbreviations and Local Notation" title="Botswana pula (U+0050)" aria-label="Copy Botswana pula">
+                                <span class="letter" aria-hidden="true">P</span><span class="name">Botswana pula</span><span class="currency-code">U+0050</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="N$" data-search="N$ Namibian dollar NAD Namibia U+004E U+0024  Currency Abbreviations and Local Notation" title="Namibian dollar (U+004E U+0024)" aria-label="Copy Namibian dollar">
+                                <span class="letter" aria-hidden="true">N$</span><span class="name">Namibian dollar</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ZK" data-search="ZK Zambian kwacha ZMW Zambia U+005A U+004B  Currency Abbreviations and Local Notation" title="Zambian kwacha (U+005A U+004B)" aria-label="Copy Zambian kwacha">
+                                <span class="letter" aria-hidden="true">ZK</span><span class="name">Zambian kwacha</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="K" data-search="K Malawian kwacha / kina MWK PGK Malawi Papua New Guinea U+004B LATIN CAPITAL LETTER K Currency Abbreviations and Local Notation" title="Malawian kwacha / kina (U+004B)" aria-label="Copy Malawian kwacha / kina">
+                                <span class="letter" aria-hidden="true">K</span><span class="name">Malawian kwacha / kina</span><span class="currency-code">U+004B</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Br" data-search="Br Ethiopian birr ETB Ethiopia U+0042 U+0072  Currency Abbreviations and Local Notation" title="Ethiopian birr (U+0042 U+0072)" aria-label="Copy Ethiopian birr">
+                                <span class="letter" aria-hidden="true">Br</span><span class="name">Ethiopian birr</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="DH" data-search="DH Moroccan dirham (abbreviation) MAD Morocco U+0044 U+0048  Currency Abbreviations and Local Notation" title="Moroccan dirham (abbreviation) (U+0044 U+0048)" aria-label="Copy Moroccan dirham (abbreviation)">
+                                <span class="letter" aria-hidden="true">DH</span><span class="name">Moroccan dirham (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="E£" data-search="E£ Egyptian pound EGP Egypt U+0045 U+00A3  Currency Abbreviations and Local Notation" title="Egyptian pound (U+0045 U+00A3)" aria-label="Copy Egyptian pound">
+                                <span class="letter" aria-hidden="true">E£</span><span class="name">Egyptian pound</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="د.إ" data-search="د.إ UAE dirham (abbreviation) AED United Arab Emirates U+062F U+002E U+0625  Currency Abbreviations and Local Notation" title="UAE dirham (abbreviation) (U+062F U+002E U+0625)" aria-label="Copy UAE dirham (abbreviation)">
+                                <span class="letter" aria-hidden="true">د.إ</span><span class="name">UAE dirham (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ر.س" data-search="ر.س Saudi riyal (abbreviation) SAR Saudi Arabia U+0631 U+002E U+0633  Currency Abbreviations and Local Notation" title="Saudi riyal (abbreviation) (U+0631 U+002E U+0633)" aria-label="Copy Saudi riyal (abbreviation)">
+                                <span class="letter" aria-hidden="true">ر.س</span><span class="name">Saudi riyal (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ر.ع." data-search="ر.ع. Omani rial (abbreviation) OMR Oman U+0631 U+002E U+0639 U+002E  Currency Abbreviations and Local Notation" title="Omani rial (abbreviation) (U+0631 U+002E U+0639 U+002E)" aria-label="Copy Omani rial (abbreviation)">
+                                <span class="letter" aria-hidden="true">ر.ع.</span><span class="name">Omani rial (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ر.ق" data-search="ر.ق Qatari riyal (abbreviation) QAR Qatar U+0631 U+002E U+0642  Currency Abbreviations and Local Notation" title="Qatari riyal (abbreviation) (U+0631 U+002E U+0642)" aria-label="Copy Qatari riyal (abbreviation)">
+                                <span class="letter" aria-hidden="true">ر.ق</span><span class="name">Qatari riyal (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="د.ك" data-search="د.ك Kuwaiti dinar (abbreviation) KWD Kuwait U+062F U+002E U+0643  Currency Abbreviations and Local Notation" title="Kuwaiti dinar (abbreviation) (U+062F U+002E U+0643)" aria-label="Copy Kuwaiti dinar (abbreviation)">
+                                <span class="letter" aria-hidden="true">د.ك</span><span class="name">Kuwaiti dinar (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="د.ب" data-search="د.ب Bahraini dinar (abbreviation) BHD Bahrain U+062F U+002E U+0628  Currency Abbreviations and Local Notation" title="Bahraini dinar (abbreviation) (U+062F U+002E U+0628)" aria-label="Copy Bahraini dinar (abbreviation)">
+                                <span class="letter" aria-hidden="true">د.ب</span><span class="name">Bahraini dinar (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="د.أ" data-search="د.أ Jordanian dinar (abbreviation) JOD Jordan U+062F U+002E U+0623  Currency Abbreviations and Local Notation" title="Jordanian dinar (abbreviation) (U+062F U+002E U+0623)" aria-label="Copy Jordanian dinar (abbreviation)">
+                                <span class="letter" aria-hidden="true">د.أ</span><span class="name">Jordanian dinar (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="د.ع" data-search="د.ع Iraqi dinar (abbreviation) IQD Iraq U+062F U+002E U+0639  Currency Abbreviations and Local Notation" title="Iraqi dinar (abbreviation) (U+062F U+002E U+0639)" aria-label="Copy Iraqi dinar (abbreviation)">
+                                <span class="letter" aria-hidden="true">د.ع</span><span class="name">Iraqi dinar (abbreviation)</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Rf" data-search="Rf Maldivian rufiyaa (abbreviation) MVR Maldives U+0052 U+0066  Currency Abbreviations and Local Notation" title="Maldivian rufiyaa (abbreviation) (U+0052 U+0066)" aria-label="Copy Maldivian rufiyaa (abbreviation)">
+                                <span class="letter" aria-hidden="true">Rf</span><span class="name">Maldivian rufiyaa (abbreviation)</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Historical Currency Symbols</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">Historical, regional and traditional monetary signs, including former currencies.</p>
+                                <div class="currency-grid" id="historical-currency-container">
+                            <button type="button" class="alphabet-key" data-currency="₠" data-search="₠ European Currency Unit ECU XEU U+20A0 EURO-CURRENCY SIGN Historical Currency Symbols" title="European Currency Unit (U+20A0)" aria-label="Copy European Currency Unit" id="ecu">
+                                <span class="letter" aria-hidden="true">₠</span><span class="name">European Currency Unit</span><span class="currency-code">U+20A0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₧" data-search="₧ Spanish peseta ESP Spain U+20A7 PESETA SIGN Historical Currency Symbols" title="Spanish peseta (U+20A7)" aria-label="Copy Spanish peseta">
+                                <span class="letter" aria-hidden="true">₧</span><span class="name">Spanish peseta</span><span class="currency-code">U+20A7</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₯" data-search="₯ Greek drachma GRD Greece U+20AF DRACHMA SIGN Historical Currency Symbols" title="Greek drachma (U+20AF)" aria-label="Copy Greek drachma">
+                                <span class="letter" aria-hidden="true">₯</span><span class="name">Greek drachma</span><span class="currency-code">U+20AF</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₤" data-search="₤ Lira sign Italian lira ITL Italy historical U+20A4 LIRA SIGN Historical Currency Symbols" title="Lira sign (U+20A4)" aria-label="Copy Lira sign">
+                                <span class="letter" aria-hidden="true">₤</span><span class="name">Lira sign</span><span class="currency-code">U+20A4</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₣" data-search="₣ French franc sign FRF France historical U+20A3 FRENCH FRANC SIGN Historical Currency Symbols" title="French franc sign (U+20A3)" aria-label="Copy French franc sign">
+                                <span class="letter" aria-hidden="true">₣</span><span class="name">French franc sign</span><span class="currency-code">U+20A3</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₢" data-search="₢ Brazilian cruzeiro BRB BRC Brazil U+20A2 CRUZEIRO SIGN Historical Currency Symbols" title="Brazilian cruzeiro (U+20A2)" aria-label="Copy Brazilian cruzeiro" id="brazilian-cruzeiro">
+                                <span class="letter" aria-hidden="true">₢</span><span class="name">Brazilian cruzeiro</span><span class="currency-code">U+20A2</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ℳ" data-search="ℳ German mark (script M) Germany historical mark U+2133 SCRIPT CAPITAL M Historical Currency Symbols" title="German mark (script M) (U+2133)" aria-label="Copy German mark (script M)" id="german-mark">
+                                <span class="letter" aria-hidden="true">ℳ</span><span class="name">German mark (script M)</span><span class="currency-code">U+2133</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₳" data-search="₳ Argentine austral ARA Argentina U+20B3 AUSTRAL SIGN Historical Currency Symbols" title="Argentine austral (U+20B3)" aria-label="Copy Argentine austral">
+                                <span class="letter" aria-hidden="true">₳</span><span class="name">Argentine austral</span><span class="currency-code">U+20B3</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₰" data-search="₰ German penny pfennig Germany U+20B0 GERMAN PENNY SIGN Historical Currency Symbols" title="German penny (U+20B0)" aria-label="Copy German penny">
+                                <span class="letter" aria-hidden="true">₰</span><span class="name">German penny</span><span class="currency-code">U+20B0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₶" data-search="₶ Livre tournois France historical livre U+20B6 LIVRE TOURNOIS SIGN Historical Currency Symbols" title="Livre tournois (U+20B6)" aria-label="Copy Livre tournois">
+                                <span class="letter" aria-hidden="true">₶</span><span class="name">Livre tournois</span><span class="currency-code">U+20B6</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₷" data-search="₷ Spesmilo Esperanto historical currency U+20B7 SPESMILO SIGN Historical Currency Symbols" title="Spesmilo (U+20B7)" aria-label="Copy Spesmilo">
+                                <span class="letter" aria-hidden="true">₷</span><span class="name">Spesmilo</span><span class="currency-code">U+20B7</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₻" data-search="₻ Nordic mark Scandinavia historical mark U+20BB NORDIC MARK SIGN Historical Currency Symbols" title="Nordic mark (U+20BB)" aria-label="Copy Nordic mark">
+                                <span class="letter" aria-hidden="true">₻</span><span class="name">Nordic mark</span><span class="currency-code">U+20BB</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="৲" data-search="৲ Bengali rupee mark historical Bengali U+09F2 BENGALI RUPEE MARK Historical Currency Symbols" title="Bengali rupee mark (U+09F2)" aria-label="Copy Bengali rupee mark">
+                                <span class="letter" aria-hidden="true">৲</span><span class="name">Bengali rupee mark</span><span class="currency-code">U+09F2</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="৻" data-search="৻ Bengali ganda mark historical Bengali U+09FB BENGALI GANDA MARK Historical Currency Symbols" title="Bengali ganda mark (U+09FB)" aria-label="Copy Bengali ganda mark">
+                                <span class="letter" aria-hidden="true">৻</span><span class="name">Bengali ganda mark</span><span class="currency-code">U+09FB</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="૱" data-search="૱ Gujarati rupee sign India Gujarati U+0AF1 GUJARATI RUPEE SIGN Historical Currency Symbols" title="Gujarati rupee sign (U+0AF1)" aria-label="Copy Gujarati rupee sign">
+                                <span class="letter" aria-hidden="true">૱</span><span class="name">Gujarati rupee sign</span><span class="currency-code">U+0AF1</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="௹" data-search="௹ Tamil rupee sign India Tamil U+0BF9 TAMIL RUPEE SIGN Historical Currency Symbols" title="Tamil rupee sign (U+0BF9)" aria-label="Copy Tamil rupee sign">
+                                <span class="letter" aria-hidden="true">௹</span><span class="name">Tamil rupee sign</span><span class="currency-code">U+0BF9</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="꠸" data-search="꠸ North Indic rupee mark India historical U+A838 NORTH INDIC RUPEE MARK Historical Currency Symbols" title="North Indic rupee mark (U+A838)" aria-label="Copy North Indic rupee mark">
+                                <span class="letter" aria-hidden="true">꠸</span><span class="name">North Indic rupee mark</span><span class="currency-code">U+A838</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𑿝" data-search="𑿝 Tamil kaacu historical Tamil coin cash U+11FDD TAMIL SIGN KAACU Historical Currency Symbols" title="Tamil kaacu (U+11FDD)" aria-label="Copy Tamil kaacu">
+                                <span class="letter" aria-hidden="true">𑿝</span><span class="name">Tamil kaacu</span><span class="currency-code">U+11FDD</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𑿞" data-search="𑿞 Tamil panam historical Tamil money U+11FDE TAMIL SIGN PANAM Historical Currency Symbols" title="Tamil panam (U+11FDE)" aria-label="Copy Tamil panam">
+                                <span class="letter" aria-hidden="true">𑿞</span><span class="name">Tamil panam</span><span class="currency-code">U+11FDE</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𑿟" data-search="𑿟 Tamil pon historical Tamil gold U+11FDF TAMIL SIGN PON Historical Currency Symbols" title="Tamil pon (U+11FDF)" aria-label="Copy Tamil pon">
+                                <span class="letter" aria-hidden="true">𑿟</span><span class="name">Tamil pon</span><span class="currency-code">U+11FDF</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𑿠" data-search="𑿠 Tamil varaakan historical Tamil coin U+11FE0 TAMIL SIGN VARAAKAN Historical Currency Symbols" title="Tamil varaakan (U+11FE0)" aria-label="Copy Tamil varaakan">
+                                <span class="letter" aria-hidden="true">𑿠</span><span class="name">Tamil varaakan</span><span class="currency-code">U+11FE0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𞲰" data-search="𞲰 Indic Siyaq rupee mark historical rupee U+1ECB0 INDIC SIYAQ RUPEE MARK Historical Currency Symbols" title="Indic Siyaq rupee mark (U+1ECB0)" aria-label="Copy Indic Siyaq rupee mark">
+                                <span class="letter" aria-hidden="true">𞲰</span><span class="name">Indic Siyaq rupee mark</span><span class="currency-code">U+1ECB0</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Other Monetary Signs and Variants</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">Minor units, regional signs and compatibility forms.</p>
+                                <div class="currency-grid" id="other-currency-container">
+                            <button type="button" class="alphabet-key" data-currency="¢" data-search="¢ Cent sign centavo centime minor unit U+00A2 CENT SIGN Other Monetary Signs and Variants" title="Cent sign (U+00A2)" aria-label="Copy Cent sign">
+                                <span class="letter" aria-hidden="true">¢</span><span class="name">Cent sign</span><span class="currency-code">U+00A2</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="¤" data-search="¤ Generic currency sign currency placeholder U+00A4 CURRENCY SIGN Other Monetary Signs and Variants" title="Generic currency sign (U+00A4)" aria-label="Copy Generic currency sign">
+                                <span class="letter" aria-hidden="true">¤</span><span class="name">Generic currency sign</span><span class="currency-code">U+00A4</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="₥" data-search="₥ Mill sign one thousandth of a currency unit U+20A5 MILL SIGN Other Monetary Signs and Variants" title="Mill sign (U+20A5)" aria-label="Copy Mill sign">
+                                <span class="letter" aria-hidden="true">₥</span><span class="name">Mill sign</span><span class="currency-code">U+20A5</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="߾" data-search="߾ N’Ko dorome sign Nko West Africa U+07FE NKO DOROME SIGN Other Monetary Signs and Variants" title="N’Ko dorome sign (U+07FE)" aria-label="Copy N’Ko dorome sign">
+                                <span class="letter" aria-hidden="true">߾</span><span class="name">N’Ko dorome sign</span><span class="currency-code">U+07FE</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="߿" data-search="߿ N’Ko taman sign Nko West Africa U+07FF NKO TAMAN SIGN Other Monetary Signs and Variants" title="N’Ko taman sign (U+07FF)" aria-label="Copy N’Ko taman sign">
+                                <span class="letter" aria-hidden="true">߿</span><span class="name">N’Ko taman sign</span><span class="currency-code">U+07FF</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="𞋿" data-search="𞋿 Wancho ngun sign Wancho India U+1E2FF WANCHO NGUN SIGN Other Monetary Signs and Variants" title="Wancho ngun sign (U+1E2FF)" aria-label="Copy Wancho ngun sign">
+                                <span class="letter" aria-hidden="true">𞋿</span><span class="name">Wancho ngun sign</span><span class="currency-code">U+1E2FF</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="﹩" data-search="﹩ Small dollar sign compatibility small form U+FE69 SMALL DOLLAR SIGN Other Monetary Signs and Variants" title="Small dollar sign (U+FE69)" aria-label="Copy Small dollar sign">
+                                <span class="letter" aria-hidden="true">﹩</span><span class="name">Small dollar sign</span><span class="currency-code">U+FE69</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="＄" data-search="＄ Fullwidth dollar compatibility full width U+FF04 FULLWIDTH DOLLAR SIGN Other Monetary Signs and Variants" title="Fullwidth dollar (U+FF04)" aria-label="Copy Fullwidth dollar">
+                                <span class="letter" aria-hidden="true">＄</span><span class="name">Fullwidth dollar</span><span class="currency-code">U+FF04</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="￠" data-search="￠ Fullwidth cent compatibility full width U+FFE0 FULLWIDTH CENT SIGN Other Monetary Signs and Variants" title="Fullwidth cent (U+FFE0)" aria-label="Copy Fullwidth cent">
+                                <span class="letter" aria-hidden="true">￠</span><span class="name">Fullwidth cent</span><span class="currency-code">U+FFE0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="￡" data-search="￡ Fullwidth pound compatibility full width U+FFE1 FULLWIDTH POUND SIGN Other Monetary Signs and Variants" title="Fullwidth pound (U+FFE1)" aria-label="Copy Fullwidth pound">
+                                <span class="letter" aria-hidden="true">￡</span><span class="name">Fullwidth pound</span><span class="currency-code">U+FFE1</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="￥" data-search="￥ Fullwidth yen compatibility full width yuan U+FFE5 FULLWIDTH YEN SIGN Other Monetary Signs and Variants" title="Fullwidth yen (U+FFE5)" aria-label="Copy Fullwidth yen">
+                                <span class="letter" aria-hidden="true">￥</span><span class="name">Fullwidth yen</span><span class="currency-code">U+FFE5</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="￦" data-search="￦ Fullwidth won compatibility full width U+FFE6 FULLWIDTH WON SIGN Other Monetary Signs and Variants" title="Fullwidth won (U+FFE6)" aria-label="Copy Fullwidth won">
+                                <span class="letter" aria-hidden="true">￦</span><span class="name">Fullwidth won</span><span class="currency-code">U+FFE6</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Crypto Currency Symbols</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">Bitcoin has a dedicated Unicode currency sign. The other letter forms are informal text substitutes, and tickers are ordinary text rather than Unicode currency signs.</p>
+                                <div class="currency-grid" id="crypto-currency-container">
+                            <button type="button" class="alphabet-key" data-currency="₿" data-search="₿ Bitcoin sign BTC official Unicode currency sign U+20BF BITCOIN SIGN Crypto Currency Symbols" title="Bitcoin sign (U+20BF)" aria-label="Copy Bitcoin sign">
+                                <span class="letter" aria-hidden="true">₿</span><span class="name">Bitcoin sign</span><span class="currency-code">U+20BF</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Ξ" data-search="Ξ Ether (text substitute) ETH Ethereum Greek capital xi informal U+039E GREEK CAPITAL LETTER XI Crypto Currency Symbols" title="Ether (text substitute) (U+039E)" aria-label="Copy Ether (text substitute)">
+                                <span class="letter" aria-hidden="true">Ξ</span><span class="name">Ether (text substitute)</span><span class="currency-code">U+039E</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Ł" data-search="Ł Litecoin (text substitute) LTC L with stroke informal U+0141 LATIN CAPITAL LETTER L WITH STROKE Crypto Currency Symbols" title="Litecoin (text substitute) (U+0141)" aria-label="Copy Litecoin (text substitute)">
+                                <span class="letter" aria-hidden="true">Ł</span><span class="name">Litecoin (text substitute)</span><span class="currency-code">U+0141</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Ð" data-search="Ð Dogecoin (text substitute) DOGE capital eth informal U+00D0 LATIN CAPITAL LETTER ETH Crypto Currency Symbols" title="Dogecoin (text substitute) (U+00D0)" aria-label="Copy Dogecoin (text substitute)">
+                                <span class="letter" aria-hidden="true">Ð</span><span class="name">Dogecoin (text substitute)</span><span class="currency-code">U+00D0</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="BTC" data-search="BTC Bitcoin ticker Bitcoin U+0042 U+0054 U+0043  Crypto Currency Symbols" title="Bitcoin ticker (U+0042 U+0054 U+0043)" aria-label="Copy Bitcoin ticker">
+                                <span class="letter" aria-hidden="true">BTC</span><span class="name">Bitcoin ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ETH" data-search="ETH Ether ticker Ethereum U+0045 U+0054 U+0048  Crypto Currency Symbols" title="Ether ticker (U+0045 U+0054 U+0048)" aria-label="Copy Ether ticker">
+                                <span class="letter" aria-hidden="true">ETH</span><span class="name">Ether ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="LTC" data-search="LTC Litecoin ticker Litecoin U+004C U+0054 U+0043  Crypto Currency Symbols" title="Litecoin ticker (U+004C U+0054 U+0043)" aria-label="Copy Litecoin ticker">
+                                <span class="letter" aria-hidden="true">LTC</span><span class="name">Litecoin ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="DOGE" data-search="DOGE Dogecoin ticker Dogecoin U+0044 U+004F U+0047 U+0045  Crypto Currency Symbols" title="Dogecoin ticker (U+0044 U+004F U+0047 U+0045)" aria-label="Copy Dogecoin ticker">
+                                <span class="letter" aria-hidden="true">DOGE</span><span class="name">Dogecoin ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="BCH" data-search="BCH Bitcoin Cash ticker Bitcoin Cash U+0042 U+0043 U+0048  Crypto Currency Symbols" title="Bitcoin Cash ticker (U+0042 U+0043 U+0048)" aria-label="Copy Bitcoin Cash ticker">
+                                <span class="letter" aria-hidden="true">BCH</span><span class="name">Bitcoin Cash ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="XRP" data-search="XRP XRP ticker Ripple U+0058 U+0052 U+0050  Crypto Currency Symbols" title="XRP ticker (U+0058 U+0052 U+0050)" aria-label="Copy XRP ticker">
+                                <span class="letter" aria-hidden="true">XRP</span><span class="name">XRP ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="XMR" data-search="XMR Monero ticker Monero U+0058 U+004D U+0052  Crypto Currency Symbols" title="Monero ticker (U+0058 U+004D U+0052)" aria-label="Copy Monero ticker">
+                                <span class="letter" aria-hidden="true">XMR</span><span class="name">Monero ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="SOL" data-search="SOL Solana ticker Solana U+0053 U+004F U+004C  Crypto Currency Symbols" title="Solana ticker (U+0053 U+004F U+004C)" aria-label="Copy Solana ticker">
+                                <span class="letter" aria-hidden="true">SOL</span><span class="name">Solana ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ADA" data-search="ADA Cardano ticker Cardano U+0041 U+0044 U+0041  Crypto Currency Symbols" title="Cardano ticker (U+0041 U+0044 U+0041)" aria-label="Copy Cardano ticker">
+                                <span class="letter" aria-hidden="true">ADA</span><span class="name">Cardano ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="USDT" data-search="USDT Tether ticker Tether U+0055 U+0053 U+0044 U+0054  Crypto Currency Symbols" title="Tether ticker (U+0055 U+0053 U+0044 U+0054)" aria-label="Copy Tether ticker">
+                                <span class="letter" aria-hidden="true">USDT</span><span class="name">Tether ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="USDC" data-search="USDC USD Coin ticker USD Coin U+0055 U+0053 U+0044 U+0043  Crypto Currency Symbols" title="USD Coin ticker (U+0055 U+0053 U+0044 U+0043)" aria-label="Copy USD Coin ticker">
+                                <span class="letter" aria-hidden="true">USDC</span><span class="name">USD Coin ticker</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="BCN" data-search="BCN Bytecoin ticker Bytecoin U+0042 U+0043 U+004E  Crypto Currency Symbols" title="Bytecoin ticker (U+0042 U+0043 U+004E)" aria-label="Copy Bytecoin ticker">
+                                <span class="letter" aria-hidden="true">BCN</span><span class="name">Bytecoin ticker</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mb-4" data-currency-row>
+                    <div class="col-12">
+                        <section class="card alphabet-card">
+                            <h2 class="card-header text-center h5">Decorative Lookalikes</h2>
+                            <div class="card-body">
+                                <p class="small mb-3">Retained from the original collection for copying. These are unrelated Unicode letters, shapes or mathematical operators, not official cryptocurrency signs.</p>
+                                <div class="currency-grid" id="currency-lookalike-container">
+                            <button type="button" class="alphabet-key" data-currency="◈" data-search="◈ Diamond within diamond geometric decorative symbol U+25C8 WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND Decorative Lookalikes" title="Diamond within diamond (U+25C8)" aria-label="Copy Diamond within diamond">
+                                <span class="letter" aria-hidden="true">◈</span><span class="name">Diamond within diamond</span><span class="currency-code">U+25C8</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="⩫" data-search="⩫ Tilde operator with rising dots math symbol not XRP Ripple U+2A6B TILDE OPERATOR WITH RISING DOTS Decorative Lookalikes" title="Tilde operator with rising dots (U+2A6B)" aria-label="Copy Tilde operator with rising dots">
+                                <span class="letter" aria-hidden="true">⩫</span><span class="name">Tilde operator with rising dots</span><span class="currency-code">U+2A6B</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="⧫" data-search="⧫ Black lozenge geometric decorative symbol U+29EB BLACK LOZENGE Decorative Lookalikes" title="Black lozenge (U+29EB)" aria-label="Copy Black lozenge">
+                                <span class="letter" aria-hidden="true">⧫</span><span class="name">Black lozenge</span><span class="currency-code">U+29EB</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="ↄ" data-search="ↄ Reversed lowercase C letter not Bitcoin Cash U+2184 LATIN SMALL LETTER REVERSED C Decorative Lookalikes" title="Reversed lowercase C (U+2184)" aria-label="Copy Reversed lowercase C" id="bitcoin-cash">
+                                <span class="letter" aria-hidden="true">ↄ</span><span class="name">Reversed lowercase C</span><span class="currency-code">U+2184</span>
+                            </button>
+                            <button type="button" class="alphabet-key" data-currency="Ⓑ" data-search="Ⓑ Circled capital B decorative letter not Bytecoin U+24B7 CIRCLED LATIN CAPITAL LETTER B Decorative Lookalikes" title="Circled capital B (U+24B7)" aria-label="Copy Circled capital B" id="bytecoin">
+                                <span class="letter" aria-hidden="true">Ⓑ</span><span class="name">Circled capital B</span><span class="currency-code">U+24B7</span>
+                            </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12">
                         <div class="card instruction-card text-center p-4">
                             <div class="card-body">
                                 <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any currency symbol above to copy it to your clipboard. Then,
-                                    you can paste it into your social media posts, comments, or any other platform. It's
-                                    that simple!</p>
-                                <small>Note: Some currency symbols may render differently depending on your device and
-                                    platform. This behavior is outside of this tool's control.</small>
+                                <p>Click a currency sign, abbreviation or ticker to copy it. Search using a name, country, currency code or Unicode code point. The same sign may represent several currencies, so use the appropriate currency code when precision matters.</p>
+                                <p>New or unusual characters may not be available in your font. A tile marked “Font unavailable” still copies the underlying character, not the label. This check is best effort. Use a supported font in the destination application, or copy a currency abbreviation instead.</p>
+                                <p class="mb-0">Reference: <a href="https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-22/" target="_blank" rel="noopener noreferrer">Unicode currency symbols</a> · <a href="/symbols_pages/mathematics_symbols.html">Mathematical symbols</a> · <a href="/symbols.html">All symbols</a>.</p>
                             </div>
                         </div>
                     </div>
@@ -117,13 +632,7 @@
             </div>
         </div>
     </main>
-
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
     <div id="footer-container"></div>
     <script src="../scripts/symbols/currency_symbols.js" defer></script>
 </body>
