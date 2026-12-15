@@ -610,7 +610,7 @@
     const characterRows = Array.from(content.children).filter(
       (row) =>
         row.classList.contains("row") &&
-        row.querySelector(".alphabet-card .card-header"),
+        row.querySelector(".alphabet-card"),
     );
 
     if (!characterRows.length) return;
