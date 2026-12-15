@@ -14,38 +14,25 @@ function normaliseInput(value) {
 }
 
 export function calculateSigFigs(value) {
-  let str = normaliseInput(value);
+  const input = normaliseInput(value);
 
-  if (str === "") return 0;
+  // Validate the entire number, including any exponent.
+  const match = input.match(/^[+-]?(\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i);
 
-  // Remove sign
-  str = str.replace(/^[+-]/, "");
+  if (!match) return 0;
 
-  // Scientific notation
-  if (/e/i.test(str)) {
-    const [coefficient] = str.split(/e/i);
-    return calculateSigFigs(coefficient);
-  }
-
-  // Reject invalid numeric-like strings
-  if (!/^\d*\.?\d+$/.test(str) && !/^\d+\.$/.test(str)) {
-    return 0;
-  }
+  // Only the coefficient determines significant figures.
+  const str = match[1];
 
   // Decimal numbers
   if (str.includes(".")) {
-    // Remove decimal point
     const digits = str.replace(".", "");
-
-    // Leading zeros are not significant
     const trimmed = digits.replace(/^0+/, "");
 
     return trimmed.length;
   }
 
-  // Integers without decimal point
-  // Leading zeros are not significant, trailing zeros are ambiguous and usually not significant
-  // So 1200 => 2 sig figs, 00120 => 2 sig figs
+  // Integers without a decimal point
   const noLeadingZeros = str.replace(/^0+/, "");
   const noTrailingZeros = noLeadingZeros.replace(/0+$/, "");
 
@@ -57,9 +44,11 @@ export function findLeastSigFigs(inputs) {
 
   for (const value of inputs) {
     const str = normaliseInput(value);
+
     if (str === "") continue;
 
     const sigFigs = calculateSigFigs(str);
+
     if (sigFigs > 0 && sigFigs < least) {
       least = sigFigs;
     }
@@ -77,11 +66,10 @@ export function formatToSigFigs(value, sigFigs) {
 
   const rounded = value.toPrecision(sigFigs);
 
-  // Keep the existing zero formatting convention.
+  // Preserve the existing zero formatting convention.
   if (value === 0) return rounded;
 
-  // Scientific notation makes significant
-  // trailing zeros explicit.
+  // Scientific notation makes significant trailing zeros explicit.
   return calculateSigFigs(rounded) === sigFigs
     ? rounded
     : value.toExponential(sigFigs - 1);
@@ -90,6 +78,6 @@ export function formatToSigFigs(value, sigFigs) {
 export function formatPlainNumber(value) {
   if (!Number.isFinite(value)) return "";
 
-  // Avoid ugly binary float noise and avoid forced trailing zeros
+  // Avoid binary floating-point noise and forced trailing zeros.
   return Number.parseFloat(Number(value).toPrecision(12)).toString();
 }
