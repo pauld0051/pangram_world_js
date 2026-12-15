@@ -17,6 +17,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 // ========================================
 // A.1.0 AVERAGE VELOCITY AND SPEED
@@ -370,11 +371,11 @@ export function initialise() {
       // measurement precision.
 
       fields[missing].value =
-        n === 0
+        scientificInput(n === 0
           ? "0"
           : sig.checked && digits.length
             ? formatToSigFigs(n, sf)
-            : formatPlainNumber(n);
+            : formatPlainNumber(n));
 
       // Lock and identify calculated field.
 

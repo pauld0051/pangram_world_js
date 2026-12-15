@@ -13,6 +13,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 // ========================================
 // PASSIVE DC CELL
@@ -670,7 +671,7 @@ export function initialise() {
     }
 
     if (!sig.checked || !Number.isFinite(digits)) {
-      fields[k].value = formatPlainNumber(converted);
+      fields[k].value = scientificInput(formatPlainNumber(converted));
 
       return;
     }
@@ -696,7 +697,7 @@ export function initialise() {
 
       const count = Math.max(1, Math.min(15, exponent(rounded) - p + 1));
 
-      fields[k].value = formatToSigFigs(rounded, count);
+      fields[k].value = scientificInput(formatToSigFigs(rounded, count));
 
       return;
     }
@@ -709,7 +710,7 @@ export function initialise() {
       return;
     }
 
-    fields[k].value = formatToSigFigs(converted, Math.min(15, digits));
+    fields[k].value = scientificInput(formatToSigFigs(converted, Math.min(15, digits)));
   }
 
   // ========================================

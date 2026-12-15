@@ -18,6 +18,7 @@ import {
   findLeastSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 import { gravityByName as planets } from "../../utils/gravity_presets.js";
 
@@ -706,7 +707,7 @@ export function initialise() {
                   unknowns
                     .map(
                       (k) =>
-                        `${k} = ${display(r, k)} ${units[k].selectedOptions[0].textContent}`,
+                        `${k} = ${scientificText(display(r, k))} ${units[k].selectedOptions[0].textContent}`,
                     )
                     .join("; "),
 
@@ -733,7 +734,7 @@ export function initialise() {
       }
 
       for (const [k, text] of Object.entries(outputs)) {
-        fields[k].value = text;
+        fields[k].value = scientificInput(text);
 
         fields[k].readOnly = true;
 

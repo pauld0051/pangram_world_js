@@ -17,6 +17,7 @@ import {
   findLeastSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 // ========================================
 // CELESTIAL BODY PRESETS
@@ -312,7 +313,10 @@ export function initialise() {
   // SIGNIFICANT FIGURES
   // ========================================
 
-  function format(n, sources) {
+  function format(...args) {
+    return scientificInput(decimalFormat(...args));
+}
+function decimalFormat(n, sources) {
     if (n === null) return "";
 
     if (n === 0) return "0";

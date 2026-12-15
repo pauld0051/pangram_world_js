@@ -17,6 +17,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 // ========================================
 // MASS–SPRING SIMPLE HARMONIC MOTION
@@ -288,7 +289,7 @@ export function initialise() {
       const sf = Math.min(15, ...digits);
 
       fields[missing].value =
-        sig.checked && sf > 0 ? formatToSigFigs(n, sf) : formatPlainNumber(n);
+        scientificInput(sig.checked && sf > 0 ? formatToSigFigs(n, sf) : formatPlainNumber(n));
 
       // Lock and identify calculated field.
 

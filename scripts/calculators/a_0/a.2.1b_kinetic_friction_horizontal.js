@@ -17,6 +17,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
@@ -261,7 +262,10 @@ export function initialise() {
   // SIGNIFICANT FIGURES
   // ========================================
 
-  function format(n, raws) {
+  function format(...args) {
+    return scientificInput(decimalFormat(...args));
+}
+function decimalFormat(n, raws) {
     if (n === null) return "";
 
     if (!Number.isFinite(n)) {

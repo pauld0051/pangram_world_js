@@ -12,6 +12,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 (() => {
   "use strict";
@@ -515,7 +516,7 @@ import {
 
       // Populate and highlight the calculated field.
       if (rt === null || unknown >= 0) {
-        output.input.value = fmt(result / Number(output.unit.value));
+        output.input.value = scientificInput(fmt(result / Number(output.unit.value)));
 
         output.input.readOnly = true;
         output.input.dataset.calculated = "true";
@@ -529,7 +530,7 @@ import {
 
       $("answer").textContent =
         `${unknown < 0 ? "Rₜ" : "R" + (unknown + 1)} = ` +
-        `${fmt(result / Number(output.unit.value))} ` +
+        `${scientificText(fmt(result / Number(output.unit.value)))} ` +
         `${output.unit.selectedOptions[0].textContent}`;
 
       // ========================================
@@ -537,7 +538,7 @@ import {
       // ========================================
 
       const texNum = (n, rounded = false) =>
-        (rounded ? fmt(n) : String(Number(n.toPrecision(15)))).replace(
+        (rounded ? scientificInput(fmt(n)) : String(Number(n.toPrecision(15)))).replace(
           /e([+-]?\d+)/,
           (_, e) => `\\times10^{${Number(e)}}`,
         );
@@ -661,7 +662,7 @@ import {
         ].entries()) {
           const td = document.createElement("td");
 
-          td.textContent = fmt(x, col !== 0);
+          td.textContent = scientificText(fmt(x, col !== 0));
 
           tr.append(td);
         }

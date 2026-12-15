@@ -12,6 +12,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -186,7 +187,10 @@ function texNumber(text) {
   );
 }
 
-function format(n, originals) {
+function format(...args) {
+    return scientificInput(decimalFormat(...args));
+}
+function decimalFormat(n, originals) {
   const sf = Math.min(15, findLeastSigFigs(originals));
 
   return $("sigFigCheckbox").checked && sf && n !== 0
@@ -343,10 +347,10 @@ function update() {
     // Display all four results in SI units.
 
     for (const k of keys) {
-      $("ep-result-" + k).textContent = `${format(
+      $("ep-result-" + k).textContent = `${scientificText(format(
         values[k],
         calculated.has(k) ? originals : [cache[k].original],
-      )} ${base[k]}`;
+      ))} ${base[k]}`;
     }
 
     $("ep-results").hidden = false;

@@ -117,10 +117,16 @@ try {
                     </button>
                 </div>
                 <form id="periodForm" class="calculator-form" novalidate>
-                    <div class="calculator-toggle mb-4">
+                    <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle ">
                         <input class="form-check-input" id="sigFigCheckbox" type="checkbox">
                         <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
                     </div>
+    <div class="calculator-toggle">
+        <input class="form-check-input" type="checkbox" id="scientificNotationCheckbox">
+        <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+    </div>
+</div>
                     <div id="periodStatusBox" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" aria-live="polite">
                         <h3 id="periodStatusHeading" class="h5 mb-2">Solution status</h3>
                         <p id="periodStatus" class="mb-0">Enter one known quantity. The other two are calculated automatically.</p>

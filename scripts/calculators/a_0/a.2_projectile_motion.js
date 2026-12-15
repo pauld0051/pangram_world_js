@@ -18,6 +18,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
@@ -363,11 +364,11 @@ export function initialise() {
       const digits = Math.min(15, findLeastSigFigs(raws));
 
       field.value =
-        value === 0
+        scientificInput(value === 0
           ? "0"
           : sig.checked && digits
             ? formatToSigFigs(value, digits)
-            : formatPlainNumber(value);
+            : formatPlainNumber(value));
     }
 
     if (launchKeys.includes(k)) {

@@ -13,6 +13,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 // ========================================
 // PERIOD, FREQUENCY AND ANGULAR FREQUENCY
@@ -233,7 +234,7 @@ export function initialise() {
       for (const k of keys) {
         if (k === source) continue;
 
-        fields[k].value = outputs[k];
+        fields[k].value = scientificInput(outputs[k]);
 
         fields[k].readOnly = true;
 

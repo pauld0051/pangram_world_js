@@ -108,10 +108,16 @@
                 Help
               </button>
             </div>
-            <div class="calculator-toggle mb-3">
+            <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle ">
               <input class="form-check-input" id="rc-sig" type="checkbox">
               <label class="form-check-label" for="rc-sig">Use significant figures</label>
             </div>
+    <div class="calculator-toggle">
+        <input class="form-check-input" type="checkbox" id="scientificNotationCheckbox">
+        <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+    </div>
+</div>
             <div class="row g-2 mb-3">
               <div class="col-6"><label for="rc-mode" class="form-label">Connection</label><select id="rc-mode" class="form-select"><option value="series">Series</option><option value="parallel">Parallel</option></select></div>
               <div class="col-6"><label for="rc-count" class="form-label">Number of resistors</label><select id="rc-count" class="form-select"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>

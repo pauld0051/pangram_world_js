@@ -18,6 +18,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 const keys = ["R", "rho", "L", "A"];
 
@@ -393,12 +394,12 @@ export function initialise() {
     $("areaResult").textContent =
       area === null
         ? "Area: not yet determined."
-        : `Area: ${format(areaToGeometry(area, "area", "mm2"), raws)} mm²`;
+        : `Area: ${scientificText(format(areaToGeometry(area, "area", "mm2"), raws))} mm²`;
 
     $("diameterResult").textContent =
       area === null
         ? "Equivalent circular diameter: not yet determined."
-        : `Equivalent circular diameter: ${format(areaToGeometry(area, "diameter", "mm"), raws)} mm`;
+        : `Equivalent circular diameter: ${scientificText(format(areaToGeometry(area, "diameter", "mm"), raws))} mm`;
   }
 
   // ====================================
@@ -488,7 +489,7 @@ export function initialise() {
 
       locked = k;
 
-      fields[k].value = output;
+      fields[k].value = scientificInput(output);
 
       fields[k].readOnly = true;
 

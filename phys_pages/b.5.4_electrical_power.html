@@ -96,10 +96,16 @@
                             <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover" data-bs-html="true" data-bs-title="B.5.4 Electrical Power" data-bs-content="<p>Enter any two independent known quantities. Results appear in the other two fields. Clear a known field to choose a different pair.</p><p>Use non-negative magnitudes and a positive, finite resistance. If two zero values are entered without resistance, the resistance cannot be determined.</p><p>Decimal commas and scientific notation are accepted. Changing units preserves the physical quantity and the precision of the original input. Use significant figures to round the calculated results. Click a calculated value to copy it.</p><p>The model assumes a steady DC resistive load.</p>"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</button>
                         </div>
                         <form id="ep-form" class="calculator-form" novalidate>
-                            <div class="calculator-toggle mb-4">
+                            <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle ">
                                 <input class="form-check-input" id="sigFigCheckbox" type="checkbox">
                                 <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
                             </div>
+    <div class="calculator-toggle">
+        <input class="form-check-input" type="checkbox" id="scientificNotationCheckbox">
+        <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+    </div>
+</div>
                             <div class="calculator-inputs">
                                 <div class="ep-row">
                                     <label for="ep-P" id="ep-label-P">Power (P)</label>

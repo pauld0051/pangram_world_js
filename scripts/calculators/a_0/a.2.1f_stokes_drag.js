@@ -13,6 +13,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 const keys = ["Fd", "eta", "r", "v"];
 
@@ -370,11 +371,11 @@ export function initialise() {
       const digits = Math.min(15, findLeastSigFigs(raws));
 
       fields[k].value =
-        n === 0
+        scientificInput(n === 0
           ? "0"
           : sig.checked && digits
             ? formatToSigFigs(n, digits)
-            : formatPlainNumber(n);
+            : formatPlainNumber(n));
 
       fields[k].readOnly = true;
 

@@ -98,10 +98,16 @@
                             </button>
                         </div>
                         <form id="slopeForm" class="calculator-form" novalidate>
-                            <div class="calculator-toggle mb-3">
+                            <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle ">
                                 <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
                                 <label for="sigFigCheckbox" class="form-check-label">Use significant figures</label>
                             </div>
+    <div class="calculator-toggle">
+        <input class="form-check-input" type="checkbox" id="scientificNotationCheckbox">
+        <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+    </div>
+</div>
                             <div id="slopeWarning" class="alert alert-danger border-danger mb-3" hidden aria-hidden="true">
                                 <strong id="slopeWarningHeading" class="d-block mb-1">Check your inputs</strong>
                                 <div id="slopeWarningText"></div>

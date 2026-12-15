@@ -17,6 +17,7 @@ import {
   formatToSigFigs,
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
+import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 
 import { attachGravityPresets } from "../../utils/gravity_presets.js";
 
@@ -342,11 +343,11 @@ export function initialise() {
       );
 
       fields[k].value =
-        n === 0
+        scientificInput(n === 0
           ? "0"
           : sig.checked && digits
             ? formatToSigFigs(n, digits)
-            : formatPlainNumber(n);
+            : formatPlainNumber(n));
 
       fields[k].readOnly = true;
 

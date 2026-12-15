@@ -125,10 +125,16 @@
                             </div>
 
                             <form class="calculator-form" id="kineticFrictionForm">
-                                <div class="calculator-toggle mb-4">
+                                <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle ">
                                     <input class="form-check-input" type="checkbox" id="sigFigCheckbox">
                                     <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
                                 </div>
+    <div class="calculator-toggle">
+        <input class="form-check-input" type="checkbox" id="scientificNotationCheckbox">
+        <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+    </div>
+</div>
 
                                 <div id="kineticWarning" class="alert alert-danger border-danger mb-3" hidden>
                                     <strong id="kineticWarningHeading" class="d-block mb-2">Check your inputs</strong>
