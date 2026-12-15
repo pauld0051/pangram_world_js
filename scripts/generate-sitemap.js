@@ -38,13 +38,16 @@ const IGNORE_DIRS = new Set([
 ]);
 
 // HTML files that should not appear in Google
+// HTML files that should not appear in the sitemap or search index
 const IGNORE_FILES = new Set([
   "404.html",
   "header.html",
   "footer.html",
   "main-template.html",
   "latex_generator_partial.html",
-]);
+  "DP1_Christmas_Physics_Review_Interactive.html",
+  "M10_Christmas_Physics_Review_Interactive.html",
+].map(name => name.toLowerCase()));
 
 const excludedPages = [];
 const canonicalWarnings = [];

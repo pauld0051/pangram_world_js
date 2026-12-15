@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Power Calculator | Pangram-World</title>
+    <meta name="description" content="Calculate electrical power, potential difference, current or resistance from two known quantities using P = VI, Ohm's law, P = I²R and P = V²/R.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/b.5.4_electrical_power.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:title" content="Electrical Power Calculator | Pangram-World">
+    <meta property="og:description" content="Calculate electrical power, potential difference, current or resistance from two known quantities using P = VI, Ohm's law, P = I²R and P = V²/R.">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/b.5.4_electrical_power.html">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Electrical Power Calculator | Pangram-World">
+    <meta name="twitter:description" content="Calculate electrical power, potential difference, current or resistance from two known quantities using P = VI, Ohm's law, P = I²R and P = V²/R.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/katex.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/katex.js"></script>
+    <script defer src="../scripts/auto-render.js" onload="renderMathInElement(document.body);"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script type="module" src="../scripts/calculators/b_0/b.5.4_electrical_power.js"></script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebApplication", "name": "Electrical Power Calculator", "url": "https://www.pangram-world.com/phys_pages/b.5.4_electrical_power.html", "description": "Calculate electrical power, potential difference, current or resistance from two known quantities using P = VI, Ohm's law, P = I²R and P = V²/R.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pangram-World"}}
+    </script>
+    <style>
+        #electricalPowerPage [hidden] { display: none !important; }
+        #electricalPowerPage .card { min-width: 0; }
+        #electricalPowerPage .calculator-toggle { width: fit-content; max-width: 100%; align-self: flex-start; }
+        #electricalPowerPage .ep-row { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.65fr); gap: .45rem; align-items: stretch; background: #fafafa; border: 1px solid #e5e5e8; border-radius: 14px; padding: .45rem; }
+        #electricalPowerPage .ep-row label { display: flex; align-items: center; padding: .65rem; background: var(--calc-accent-soft); color: var(--calc-accent); border-radius: 10px; font-weight: 500; overflow-wrap: anywhere; }
+        #electricalPowerPage .ep-row input, #electricalPowerPage .ep-row select { width: 100%; min-width: 0; min-height: 52px; margin: 0; border-radius: 10px; }
+        #electricalPowerPage input.calculated-value { background: #e0efe5; border-color: #9abfa6; color: #234b36; font-weight: 600; cursor: copy; }
+        #electricalPowerPage .ep-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+        #electricalPowerPage .ep-equation { border: 1px solid #dce1e7; border-radius: .65rem; padding: .85rem; min-width: 0; overflow-wrap: anywhere; }
+        #electricalPowerPage .ep-math { overflow-x: auto; padding: .25rem 0; }
+        #electricalPowerPage code { display: block; white-space: normal; overflow-wrap: anywhere; }
+        #electricalPowerPage .ep-result { font-size: clamp(1.05rem,2vw,1.5rem); font-weight: 700; overflow-wrap: anywhere; }
+        #electricalPowerPage .ep-formula { min-height: 65px; display: flex; justify-content: center; align-items: center; padding: .5rem; border-radius: .5rem; background: #f7f8fc; overflow-x: auto; }
+        @media (max-width: 575px) {
+            #electricalPowerPage .ep-row { grid-template-columns: minmax(0,1fr) minmax(0,.7fr); }
+            #electricalPowerPage .ep-row label { grid-column: 1 / -1; }
+            #electricalPowerPage .ep-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="electricalPowerPage">
+        <div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+            <section class="constants-hero card shadow-sm border-0 mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
+                        <div>
+                            <p class="eyebrow mb-2">Physics calculator · Current and circuits</p>
+                            <h1 class="mb-3">B.5.4 Electrical Power</h1>
+                            <p class="lead mb-0">Calculate electrical power, potential difference, current and resistance from two known quantities.</p>
+                        </div>
+                        <div class="hero-badges" aria-label="Page features">
+                            <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> Six input combinations</span>
+                            <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span> SI unit conversions</span>
+                            <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">functions</span> Worked solutions</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="controls-grid calculator-layout mb-4" data-book-ad-after aria-label="Electrical power calculator">
+                <div class="card shadow-sm border-0 control-card">
+                    <div class="card-body p-3 p-lg-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+                            <div>
+                                <h2 class="h4 mb-1">Calculator inputs</h2>
+                                <p class="text-muted mb-0">Enter two known quantities and leave the other two blank.</p>
+                            </div>
+                            <button type="button" class="btn btn-help calculator-help-btn" data-bs-toggle="popover" data-bs-html="true" data-bs-title="B.5.4 Electrical Power" data-bs-content="<p>Enter any two independent known quantities. Results appear in the other two fields. Clear a known field to choose a different pair.</p><p>Use non-negative magnitudes and a positive, finite resistance. If two zero values are entered without resistance, the resistance cannot be determined.</p><p>Decimal commas and scientific notation are accepted. Changing units preserves the physical quantity and the precision of the original input. Use significant figures to round the calculated results. Click a calculated value to copy it.</p><p>The model assumes a steady DC resistive load.</p>"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</button>
+                        </div>
+                        <form id="ep-form" class="calculator-form" novalidate>
+                            <div class="calculator-toggle mb-4">
+                                <input class="form-check-input" id="sigFigCheckbox" type="checkbox">
+                                <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
+                            </div>
+                            <div class="calculator-inputs">
+                                <div class="ep-row">
+                                    <label for="ep-P" id="ep-label-P">Power (P)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="ep-P" autocomplete="off" spellcheck="false" placeholder="Unknown">
+                                    <select class="form-select" id="ep-unit-P" aria-label="Unit of power">
+                                        <option value="0.000001">µW</option>
+                                        <option value="0.001">mW</option>
+                                        <option value="1" selected>W</option>
+                                        <option value="1000">kW</option>
+                                        <option value="1000000">MW</option>
+                                        <option value="1000000000">GW</option>
+                                    </select>
+                                </div>
+                                <div class="ep-row">
+                                    <label for="ep-V" id="ep-label-V">Potential difference (V)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="ep-V" autocomplete="off" spellcheck="false" placeholder="Unknown">
+                                    <select class="form-select" id="ep-unit-V" aria-label="Unit of potential difference">
+                                        <option value="0.000001">µV</option>
+                                        <option value="0.001">mV</option>
+                                        <option value="1" selected>V</option>
+                                        <option value="1000">kV</option>
+                                        <option value="1000000">MV</option>
+                                    </select>
+                                </div>
+                                <div class="ep-row">
+                                    <label for="ep-I" id="ep-label-I">Current (I)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="ep-I" autocomplete="off" spellcheck="false" placeholder="Unknown">
+                                    <select class="form-select" id="ep-unit-I" aria-label="Unit of current">
+                                        <option value="0.000000001">nA</option>
+                                        <option value="0.000001">µA</option>
+                                        <option value="0.001">mA</option>
+                                        <option value="1" selected>A</option>
+                                        <option value="1000">kA</option>
+                                    </select>
+                                </div>
+                                <div class="ep-row">
+                                    <label for="ep-R" id="ep-label-R">Resistance (R)</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="ep-R" autocomplete="off" spellcheck="false" placeholder="Unknown">
+                                    <select class="form-select" id="ep-unit-R" aria-label="Unit of resistance">
+                                        <option value="0.000001">µΩ</option>
+                                        <option value="0.001">mΩ</option>
+                                        <option value="1" selected>Ω</option>
+                                        <option value="1000">kΩ</option>
+                                        <option value="1000000">MΩ</option>
+                                        <option value="1000000000">GΩ</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="small text-muted mt-3 mb-2">Calculated values are labelled and read-only. Clear either known value to select a different pair.</p>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <button type="button" class="btn btn-outline-secondary" id="ep-example">Load example</button>
+                                <button type="button" class="bulk-btn" id="clearButton"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button>
+                            </div>
+                        </form>
+                        <p id="ep-copy-feedback" class="small mt-3 mb-0" role="status"></p>
+                        <noscript><p class="alert alert-warning mt-3">JavaScript is required for calculations.</p></noscript>
+                    </div>
+                </div>
+                <div class="card shadow-sm border-0 selected-card">
+                    <div class="card-body p-3 p-lg-4">
+                        <h2 class="h4 mb-3">Calculation results</h2>
+                        <div id="ep-status-box" class="border rounded-3 bg-light p-3 mb-3" role="status">
+                            <p id="ep-status" class="mb-0">Enter two known quantities.</p>
+                        </div>
+                        <div id="ep-results" hidden>
+                            <div class="ep-grid mb-4">
+                                <div class="ep-equation bg-light"><div class="small text-muted">Power (P)</div><div class="ep-result" id="ep-result-P"></div></div>
+                                <div class="ep-equation bg-light"><div class="small text-muted">Potential difference (V)</div><div class="ep-result" id="ep-result-V"></div></div>
+                                <div class="ep-equation bg-light"><div class="small text-muted">Current (I)</div><div class="ep-result" id="ep-result-I"></div></div>
+                                <div class="ep-equation bg-light"><div class="small text-muted">Resistance (R)</div><div class="ep-result" id="ep-result-R"></div></div>
+                            </div>
+                            <h3 class="h5">Worked calculations</h3>
+                            <p class="small text-muted">Substitutions use SI units. Intermediate and final values are rounded only for display.</p>
+                            <div class="d-grid gap-2 mb-4" id="ep-working"></div>
+                        </div>
+                        <h3 class="h5">Equations used</h3>
+                        <div class="ep-grid">
+                            <div class="ep-equation">
+                                <strong>Electrical power</strong>
+                                <div class="ep-formula my-2">\(P=VI\)</div>
+                                <details><summary>Raw LaTeX</summary><code>P=VI</code></details>
+                            </div>
+                            <div class="ep-equation">
+                                <strong>Ohm's law</strong>
+                                <div class="ep-formula my-2">\(V=IR\)</div>
+                                <details><summary>Raw LaTeX</summary><code>V=IR</code></details>
+                            </div>
+                            <div class="ep-equation">
+                                <strong>Power from current</strong>
+                                <div class="ep-formula my-2">\(P=I^2R\)</div>
+                                <details><summary>Raw LaTeX</summary><code>P=I^2R</code></details>
+                            </div>
+                            <div class="ep-equation">
+                                <strong>Power from voltage</strong>
+                                <div class="ep-formula my-2">\(P=\frac{V^2}{R}\)</div>
+                                <details><summary>Raw LaTeX</summary><code>P=\frac{V^2}{R}</code></details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="card shadow-sm border-0 seo-card mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h4">Electrical power in circuits</h2>
+                    <p>Electrical power is the rate of electrical energy transfer. One watt is one joule per second. The power equation relates potential difference and current; combining it with Ohm's law gives the two resistance-based expressions above.</p>
+                    <p>Use this calculator for a single ohmic component or an equivalent resistive load under steady DC conditions. Values refer to non-negative magnitudes. Zero resistance, open circuits, AC phase differences and power delivered by an active source are outside this model.</p>
+                    <p class="mb-0">Related resources: <a href="/phys_pages/b.5.3_resistors.html">Resistors in Series and Parallel</a> · <a href="/phys_pages/b.5.1_internal_resistance.html">Internal Resistance</a> · <a href="/phys_pages/b.5.2_resistivity.html">Resistivity</a> · <a href="/tools_pages/circuit_drawer.html">Circuit Diagram Maker</a> · <a href="/equations/B5_current_and_circuits.html">Current and Circuits Equations</a> · <a href="/physics_calculators.html">All Physics Calculators</a>.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>
