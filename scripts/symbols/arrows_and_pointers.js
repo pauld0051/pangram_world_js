@@ -6,283 +6,329 @@
  * See LICENSE for usage permissions.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
-  const basicArrows = [
-    { letter: "→", unicode: "\u2192", name: "Right Arrow" },
-    { letter: "←", unicode: "\u2190", name: "Left Arrow" },
-    { letter: "↑", unicode: "\u2191", name: "Up Arrow" },
-    { letter: "↓", unicode: "\u2193", name: "Down Arrow" },
-    {
-      letter: "↔",
-      unicode: "\u2194",
-      name: "Left-Right Arrow",
-      id: "left-right-arrow",
-    },
-    {
-      letter: "↕",
-      unicode: "\u2195",
-      name: "Up-Down Arrow",
-      id: "up-down-arrow",
-    },
-    {
-      letter: "↖",
-      unicode: "\u2196",
-      name: "North-West Arrow",
-      id: "north-west-arrow",
-    },
-    {
-      letter: "↗",
-      unicode: "\u2197",
-      name: "North-East Arrow",
-      id: "north-east-arrow",
-    },
-    {
-      letter: "↘",
-      unicode: "\u2198",
-      name: "South-East Arrow",
-      id: "south-east-arrow",
-    },
-    {
-      letter: "↙",
-      unicode: "\u2199",
-      name: "South-West Arrow",
-      id: "south-west-arrow",
-    },
-    {
-      letter: "↚",
-      unicode: "\u219A",
-      name: "Left Arrow with Stroke",
-      id: "left-arrow-with-stroke",
-    },
-    {
-      letter: "↛",
-      unicode: "\u219B",
-      name: "Right Arrow with Stroke",
-      id: "right-arrow-with-stroke",
-    },
-    {
-      letter: "↮",
-      unicode: "\u21AE",
-      name: "Left-Right Arrow with Stroke",
-      id: "left-right-arrow-with-stroke",
-    },
-    {
-      letter: "↦",
-      unicode: "\u21A6",
-      name: "Rightwards Arrow from Bar",
-      id: "rightwards-arrow-from-bar",
-    },
-    {
-      letter: "↟",
-      unicode: "\u219F",
-      name: "Upwards Two Headed Arrow",
-      id: "upwards-two-headed-arrow",
-    },
-    {
-      letter: "↡",
-      unicode: "\u21A1",
-      name: "Downwards Two Headed Arrow",
-      id: "downwards-two-headed-arrow",
-    },
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  const doubleArrows = [
-    {
-      letter: "⇐",
-      unicode: "\u21D0",
-      name: "Left Double Arrow",
-      id: "left-double-arrow",
-    },
-    {
-      letter: "⇒",
-      unicode: "\u21D2",
-      name: "Right Double Arrow",
-      id: "right-double-arrow",
-    },
-    {
-      letter: "⇑",
-      unicode: "\u21D1",
-      name: "Up Double Arrow",
-      id: "up-double-arrow",
-    },
-    {
-      letter: "⇓",
-      unicode: "\u21D3",
-      name: "Down Double Arrow",
-      id: "down-double-arrow",
-    },
-    {
-      letter: "⇔",
-      unicode: "\u21D4",
-      name: "Left-Right Double Arrow",
-      id: "left-right-double-arrow",
-    },
-    {
-      letter: "⇕",
-      unicode: "\u21D5",
-      name: "Up-Down Double Arrow",
-      id: "up-down-double-arrow",
-    },
-    {
-      letter: "⇤",
-      unicode: "\u21E4",
-      name: "Leftwards Arrow to Bar",
-      id: "leftwards-arrow-to-bar",
-    },
-    {
-      letter: "⇥",
-      unicode: "\u21E5",
-      name: "Rightwards Arrow to Bar",
-      id: "rightwards-arrow-to-bar",
-    },
-    {
-      letter: "⇚",
-      unicode: "\u21DA",
-      name: "Left Triple Arrow",
-      id: "left-triple-arrow",
-    },
-    {
-      letter: "⇛",
-      unicode: "\u21DB",
-      name: "Right Triple Arrow",
-      id: "right-triple-arrow",
-    },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const groups = JSON.parse($("arrow-data").textContent);
+  const search = $("arrow-search");
+  const status = $("arrow-status");
+  const manual = $("arrow-manual");
+  const manualValue = $("arrow-manual-value");
+  const panels = [];
+  const timers = new WeakMap();
 
-  const curvedArrows = [
-    { letter: "↩", unicode: "\u21A9", name: "Left Hook Arrow" },
-    { letter: "↪", unicode: "\u21AA", name: "Right Hook Arrow" },
-    { letter: "↫", unicode: "\u21AB", name: "Left Loop Arrow" },
-    { letter: "↬", unicode: "\u21AC", name: "Right Loop Arrow" },
-    {
-      letter: "⤴",
-      unicode: "\u2934",
-      name: "Curved Up Arrow",
-      id: "curved-up-arrow",
-    },
-    {
-      letter: "⤵",
-      unicode: "\u2935",
-      name: "Curved Down Arrow",
-      id: "curved-down-arrow",
-    },
-    {
-      letter: "↶",
-      unicode: "\u21B6",
-      name: "Anticlockwise Top Semicircle Arrow",
-      id: "anticlockwise-top-semicircle-arrow",
-    },
-    {
-      letter: "↷",
-      unicode: "\u21B7",
-      name: "Clockwise Top Semicircle Arrow",
-      id: "clockwise-top-semicircle-arrow",
-    },
-    {
-      letter: "↺",
-      unicode: "\u21BA",
-      name: "Anticlockwise Open Circle Arrow",
-      id: "anticlockwise-open-circle-arrow",
-    },
-    {
-      letter: "↻",
-      unicode: "\u21BB",
-      name: "Clockwise Open Circle Arrow",
-      id: "clockwise-open-circle-arrow",
-    },
-    {
-      letter: "⤿",
-      unicode: "\u293F",
-      name: "Wave Arrow Pointing Directly Right",
-      id: "wave-arrow-right",
-    },
-  ];
+  let request = 0;
 
-  function createKeys(containerId, symbols) {
-    const container = document.getElementById(containerId);
-    symbols.forEach((item) => {
-      const key = document.createElement("div");
-      key.className = "alphabet-key";
+  // ========================================
+  // CLIPBOARD
+  // ========================================
 
-      // Add the unique id if provided (for Acetate key)
-      if (item.id) {
-        key.id = item.id;
+  function fallbackCopy(value) {
+    const field = document.createElement("textarea");
+
+    field.value = value;
+    field.readOnly = true;
+
+    field.style.cssText = "position:fixed;left:0;top:0;opacity:0;";
+
+    const focused = document.activeElement;
+
+    document.body.append(field);
+
+    field.focus();
+    field.select();
+
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+
+      focused?.focus({ preventScroll: true });
+    }
+  }
+
+  async function copy(value, name, button, caption) {
+    const current = ++request;
+
+    let success = false;
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw Error();
       }
 
-      const letterSpan = document.createElement("span");
-      letterSpan.className = "letter";
-      letterSpan.innerText = item.letter;
+      await navigator.clipboard.writeText(value);
 
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "name";
-      nameSpan.innerText = item.name;
+      success = true;
+    } catch {
+      if (current !== request) return;
 
-      key.appendChild(letterSpan);
-      key.appendChild(nameSpan);
+      success = fallbackCopy(value);
+    }
 
-      key.dataset.unicode = item.unicode;
+    if (current !== request) return;
 
-      key.onclick = function (event) {
-        copyToClipboard(item.unicode);
-        showTooltip("Copied", event);
-      };
+    clearTimeout(timers.get(button));
 
-      container.appendChild(key);
+    manual.hidden = success;
+
+    if (success) {
+      status.textContent = `Copied: ${value} (${name})`;
+
+      caption.textContent = "Copied!";
+
+      button.classList.add("arrow-copied");
+    } else {
+      status.textContent =
+        "Clipboard unavailable. Copy the selected character manually.";
+
+      manualValue.value = value;
+
+      manualValue.focus();
+      manualValue.select();
+    }
+
+    timers.set(
+      button,
+      setTimeout(() => {
+        caption.textContent = name;
+
+        button.classList.remove("arrow-copied");
+      }, 1400),
+    );
+  }
+
+  // ========================================
+  // CREATE SYMBOL BUTTONS
+  // ========================================
+
+  for (const [id, records] of Object.entries(groups)) {
+    const container = $(id);
+
+    const items = [];
+
+    const category = container
+      .closest(".card")
+      .querySelector(".card-header").textContent;
+
+    for (const [hex, name, legacyId] of records) {
+      const value = String.fromCodePoint(parseInt(hex, 16));
+
+      const code = "U+" + hex;
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className = "alphabet-key";
+
+      if (legacyId) button.id = legacyId;
+
+      button.dataset.unicode = value;
+
+      button.title = `${name} (${code})`;
+
+      button.setAttribute("aria-label", `Copy ${name}, ${code}`);
+
+      const letter = document.createElement("span");
+
+      letter.className = "letter";
+
+      letter.textContent = value;
+
+      letter.setAttribute("aria-hidden", "true");
+
+      const caption = document.createElement("span");
+
+      caption.className = "name";
+
+      caption.textContent = name;
+
+      const codeLabel = document.createElement("span");
+
+      codeLabel.className = "arrow-code";
+
+      codeLabel.textContent = code;
+
+      button.append(letter, caption, codeLabel);
+
+      button.addEventListener("click", () =>
+        copy(value, name, button, caption),
+      );
+
+      container.append(button);
+
+      // Include alternative terminology for searches.
+
+      const aliases = name
+        .toLowerCase()
+
+        .replace(/wards\b/g, "")
+
+        .replace(/white/g, "hollow outline")
+
+        .replace(/black/g, "solid filled")
+
+        .replace(/anticlockwise/g, "counterclockwise")
+
+        .replace(/harpoon/g, "harpoon equilibrium");
+
+      items.push({
+        button,
+
+        letter,
+
+        value,
+
+        supported: true,
+
+        text: `${name} ${aliases} ${category} ${code} ${value}`.toLowerCase(),
+      });
+    }
+
+    panels.push({
+      panel: container.closest("[data-arrow-panel]"),
+
+      items,
     });
   }
 
-  // Function to copy to clipboard
-  function copyToClipboard(text) {
-    const tempInput = document.createElement("input");
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand("copy");
-    document.body.removeChild(tempInput);
+  // ========================================
+  // SEARCH AND COUNTS
+  // ========================================
+
+  function filter() {
+    const terms = search.value
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    let shown = 0;
+
+    let total = 0;
+
+    for (const { panel, items } of panels) {
+      let matches = 0;
+
+      for (const item of items) {
+        if (item.supported) total++;
+
+        const visible =
+          item.supported && terms.every((term) => item.text.includes(term));
+
+        item.button.hidden = !visible;
+
+        if (visible) matches++;
+      }
+
+      panel.hidden = matches === 0;
+
+      shown += matches;
+    }
+
+    $("arrow-count").textContent = `${shown} of ${total} available symbols`;
+
+    $("arrow-no-results").hidden = shown !== 0;
   }
 
-  // Function to show tooltip
-  function showTooltip(message, event) {
-    removeExistingTooltips();
+  search.addEventListener("input", filter);
 
-    const tooltip = document.createElement("div");
-    tooltip.className = "copy-tooltip";
-    tooltip.innerText = message;
-    tooltip.style.position = "absolute";
-    tooltip.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
-    tooltip.style.color = "#fff";
-    tooltip.style.padding = "5px 10px";
-    tooltip.style.borderRadius = "5px";
-    tooltip.style.zIndex = "1000";
-    tooltip.style.fontSize = "14px";
-    tooltip.style.pointerEvents = "none";
+  $("arrow-clear").addEventListener("click", () => {
+    search.value = "";
 
-    document.body.appendChild(tooltip);
+    filter();
 
-    const x = event.pageX;
-    const y = event.pageY;
-    tooltip.style.left = `${x - tooltip.offsetWidth / 2}px`; // Center horizontally
-    tooltip.style.top = `${y - tooltip.offsetHeight - 10}px`; // Position above the click
+    search.focus();
+  });
 
-    setTimeout(() => {
-      if (tooltip.parentElement) {
-        document.body.removeChild(tooltip);
-      }
-    }, 1500);
-  }
+  // ========================================
+  // MISSING-GLYPH CHECK
+  // ========================================
 
-  // Function to remove existing tooltips
-  function removeExistingTooltips() {
-    const tooltips = document.querySelectorAll(".copy-tooltip");
-    tooltips.forEach((tooltip) => {
-      if (tooltip.parentElement) {
-        tooltip.parentElement.removeChild(tooltip);
-      }
+  // After the fonts load, compare glyph images against known missing
+  // characters. Hide blank or matching placeholder glyphs. This is a
+  // best-effort check, not a universal font coverage detector.
+
+  function checkGlyphs() {
+    const items = panels.flatMap((p) => p.items);
+
+    if (!items.length) return;
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 180;
+
+    canvas.height = 80;
+
+    const ctx = canvas.getContext("2d", {
+      willReadFrequently: true,
     });
+
+    if (!ctx) return;
+
+    const style = getComputedStyle(items[0].letter);
+
+    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#000";
+
+    function pixels(value) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillText(value, 16, 40);
+
+      return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    try {
+      const missing = ["\u0378", "\u0380", "\u{10FFFF}", "\uFFFD"].map(pixels);
+
+      let hidden = 0;
+
+      for (const item of items) {
+        const data = pixels(item.value);
+
+        const blank = !data.some((v, i) => i % 4 === 3 && v !== 0);
+
+        const placeholder = missing.some((sample) =>
+          data.every((v, i) => v === sample[i]),
+        );
+
+        item.supported = !blank && !placeholder;
+
+        if (!item.supported) hidden++;
+      }
+
+      const note = $("arrow-font-note");
+
+      note.hidden = hidden === 0;
+
+      note.textContent = `${hidden} symbol(s) hidden because a usable glyph could not be detected.`;
+
+      filter();
+    } catch {
+      // Canvas access can be restricted by privacy settings.
+      // Keep the normal font fallbacks in that case.
+    }
   }
 
-  // Create keys for all categories
-  createKeys("basic-arrows-container", basicArrows);
-  createKeys("double-arrows-container", doubleArrows);
-  createKeys("curved-arrows-container", curvedArrows);
+  // ========================================
+  // INITIALISE
+  // ========================================
+
+  filter();
+
+  requestAnimationFrame(() => {
+    if (document.fonts) {
+      document.fonts.ready.then(checkGlyphs).catch(() => {});
+    } else {
+      checkGlyphs();
+    }
+  });
 });

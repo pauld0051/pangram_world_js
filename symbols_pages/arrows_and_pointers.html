@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Pangram World - Arrows and Pointers">
-    <meta property="og:description" content="Copy directional arrows, pointers and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:description" content="Copy 205 Unicode arrows and pointers, including directional, curved, mathematical, decorative arrows and pointing hands. Search by name or code point and copy into your own text.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/arrows_and_pointers.html">
     <title>Pangram World - Arrows and Pointers</title>
@@ -35,20 +35,50 @@
     <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/arrows_and_pointers.html">
-    <meta name="description" content="Copy directional arrows, pointers and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy 205 Unicode arrows and pointers, including directional, curved, mathematical, decorative arrows and pointing hands. Search by name or code point and copy into your own text.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pangram World - Arrows and Pointers">
-    <meta name="twitter:description" content="Copy directional arrows, pointers and related symbols. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:description" content="Copy 205 Unicode arrows and pointers, including directional, curved, mathematical, decorative arrows and pointing hands. Search by name or code point and copy into your own text.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+    <style>
+        #arrow-content [hidden] { display: none !important; }
+        #arrow-content .arrow-search { max-width: 720px; margin: 0 auto; }
+        #arrow-content .arrow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+            gap: 8px;
+            padding: 14px;
+        }
+        #arrow-content .arrow-grid .alphabet-key {
+            width: 100%; min-width: 0; height: auto; min-height: 124px;
+            margin: 0; padding: 10px 6px; color: #212529;
+        }
+        #arrow-content .arrow-grid .letter {
+            font-family: 'Noto Sans Math', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', 'Apple Symbols', Arial, sans-serif;
+            font-size: 32px; font-weight: 400; height: auto; line-height: 1.3;
+        }
+        #arrow-content .arrow-grid .name {
+            height: auto; min-height: 32px; line-height: 1.25;
+            overflow: visible; overflow-wrap: anywhere; font-size: 13px;
+        }
+        #arrow-content .arrow-code { font-size: 11px; color: #53606d; margin-top: 6px; }
+        #arrow-content .arrow-copied { background: #e4ecf1; border-color: #53606d; }
+        #arrow-content .alphabet-key:focus-visible { outline: 2px solid #264a69; outline-offset: 2px; }
+        #arrow-content .arrow-grid .alphabet-key:only-child { max-width: 220px; }
+        @media (max-width: 480px) {
+            #arrow-content .arrow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; }
+        }
+    </style>
 </head>
 <body>
     <main>
         <div id="header-container"></div>
         <!-- New outer container for newspaper-like look -->
         <div class="outer-container mx-auto my-5">
-            <div class="container my-5">
+            <div class="container my-5" id="arrow-content">
                 <!-- Main Heading Section -->
                 <div class="row mb-5">
                     <div class="col-md-12">
@@ -60,48 +90,96 @@
                     </div>
                 </div>
     
-                <!-- Basic Arrows Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Basic Arrows
-                            </div>
-                            <div class="card-body text-center" id="basic-arrows-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                <div class="card alphabet-card mb-4">
+                    <div class="card-body arrow-search w-100">
+                        <label for="arrow-search" class="form-label">Find an arrow or pointer</label>
+                        <div class="input-group mb-2">
+                            <input type="search" id="arrow-search" class="form-control" placeholder="Name, symbol or Unicode code point" autocomplete="off">
+                            <button type="button" class="btn btn-outline-secondary" id="arrow-clear">Clear</button>
+                        </div>
+                        <p id="arrow-count" class="small mb-1" aria-live="polite"></p>
+                        <p id="arrow-status" class="small mb-0" role="status" aria-live="polite">Select a symbol to copy it.</p>
+                        <p id="arrow-font-note" class="small mb-0" hidden></p>
+                        <div id="arrow-manual" class="mt-2" hidden>
+                            <label for="arrow-manual-value" class="form-label">Copy this character manually</label>
+                            <input id="arrow-manual-value" class="form-control" readonly>
                         </div>
                     </div>
                 </div>
-    
-                <!-- Double Arrows Symbols Card -->
-                <div class="row mb-4">
+                <p id="arrow-no-results" class="text-center" hidden>No matching symbols. Try another search.</p>
+
+                <div class="row mb-4" data-arrow-panel>
                     <div class="col-md-12">
                         <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Double Arrows
-                            </div>
-                            <div class="card-body text-center" id="double-arrows-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                            <div class="card-header text-center">Basic Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="basic-arrows-container"></div>
                         </div>
                     </div>
                 </div>
-    
-                <!-- Curved Arrows Symbols Card -->
-                <div class="row mb-4">
+
+                <div class="row mb-4" data-arrow-panel>
                     <div class="col-md-12">
                         <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Curved Arrows
-                            </div>
-                            <div class="card-body text-center" id="curved-arrows-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
+                            <div class="card-header text-center">Double Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="double-arrows-container"></div>
                         </div>
                     </div>
                 </div>
-    
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Curved Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="curved-arrows-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Long Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="long-arrows-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Paired Arrows and Harpoons</div>
+                            <div class="card-body text-center arrow-grid" id="paired-arrows-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Solid and Hollow Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="solid-arrows-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Decorative Arrows</div>
+                            <div class="card-body text-center arrow-grid" id="decorative-arrows-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4" data-arrow-panel>
+                    <div class="col-md-12">
+                        <div class="card alphabet-card">
+                            <div class="card-header text-center">Hand Pointers</div>
+                            <div class="card-body text-center arrow-grid" id="hand-pointers-container"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Instruction Card -->
                 <div class="row">
                     <div class="col-md-12">
@@ -111,8 +189,7 @@
                                 <p class="card-text">Click on any symbol above to copy it to your clipboard. Then, you can
                                     paste it into your social media posts, comments, or any other platform. It's that
                                     simple!</p>
-                                <small>Note: Some symbols may render differently depending on your device and platform. This
-                                    behavior is outside of this tool's control.</small>
+                                <small>Note: Font support varies between apps. For manuscripts, check the selected font and the final PDF or e-book. Search by name, symbol or Unicode code point. The page uses specialist web fonts and hides previews it detects as missing glyphs.</small>
                             </div>
                         </div>
                     </div>
@@ -128,6 +205,232 @@
         </span></button>
     <!-- ... Footer Content ... -->
     <div id="footer-container"></div>
+    <!-- Unicode character data: one code point, name and optional legacy ID per entry. -->
+    <script type="application/json" id="arrow-data">
+{
+    "basic-arrows-container": [
+        ["2190", "Leftwards arrow"],
+        ["2191", "Upwards arrow"],
+        ["2192", "Rightwards arrow"],
+        ["2193", "Downwards arrow"],
+        ["2194", "Left right arrow", "left-right-arrow"],
+        ["2195", "Up down arrow", "up-down-arrow"],
+        ["2196", "North west arrow", "north-west-arrow"],
+        ["2197", "North east arrow", "north-east-arrow"],
+        ["2198", "South east arrow", "south-east-arrow"],
+        ["2199", "South west arrow", "south-west-arrow"],
+        ["219A", "Leftwards arrow with stroke", "left-arrow-with-stroke"],
+        ["219B", "Rightwards arrow with stroke", "right-arrow-with-stroke"],
+        ["219E", "Leftwards two headed arrow"],
+        ["219F", "Upwards two headed arrow", "upwards-two-headed-arrow"],
+        ["21A0", "Rightwards two headed arrow"],
+        ["21A1", "Downwards two headed arrow", "downwards-two-headed-arrow"],
+        ["21A2", "Leftwards arrow with tail"],
+        ["21A3", "Rightwards arrow with tail"],
+        ["21A4", "Leftwards arrow from bar"],
+        ["21A5", "Upwards arrow from bar"],
+        ["21A6", "Rightwards arrow from bar", "rightwards-arrow-from-bar"],
+        ["21A7", "Downwards arrow from bar"],
+        ["21A8", "Up down arrow with base"],
+        ["21AE", "Left right arrow with stroke", "left-right-arrow-with-stroke"],
+        ["21B8", "North west arrow to long bar"],
+        ["21DE", "Upwards arrow with double stroke"],
+        ["21DF", "Downwards arrow with double stroke"],
+        ["21E0", "Leftwards dashed arrow"],
+        ["21E1", "Upwards dashed arrow"],
+        ["21E2", "Rightwards dashed arrow"],
+        ["21E3", "Downwards dashed arrow"],
+        ["21E4", "Leftwards arrow to bar", "leftwards-arrow-to-bar"],
+        ["21E5", "Rightwards arrow to bar", "rightwards-arrow-to-bar"],
+        ["21F1", "North west arrow to corner"],
+        ["21F2", "South east arrow to corner"],
+        ["21F4", "Right arrow with small circle"],
+        ["21F7", "Leftwards arrow with vertical stroke"],
+        ["21F8", "Rightwards arrow with vertical stroke"],
+        ["21F9", "Left right arrow with vertical stroke"],
+        ["21FA", "Leftwards arrow with double vertical stroke"],
+        ["21FB", "Rightwards arrow with double vertical stroke"],
+        ["21FC", "Left right arrow with double vertical stroke"],
+        ["21FD", "Leftwards open-headed arrow"],
+        ["21FE", "Rightwards open-headed arrow"],
+        ["21FF", "Left right open-headed arrow"],
+        ["2912", "Upwards arrow to bar"],
+        ["2913", "Downwards arrow to bar"]
+    ],
+    "double-arrows-container": [
+        ["21D0", "Leftwards double arrow", "left-double-arrow"],
+        ["21D1", "Upwards double arrow", "up-double-arrow"],
+        ["21D2", "Rightwards double arrow", "right-double-arrow"],
+        ["21D3", "Downwards double arrow", "down-double-arrow"],
+        ["21D4", "Left right double arrow", "left-right-double-arrow"],
+        ["21D5", "Up down double arrow", "up-down-double-arrow"],
+        ["21D6", "North west double arrow"],
+        ["21D7", "North east double arrow"],
+        ["21D8", "South east double arrow"],
+        ["21D9", "South west double arrow"],
+        ["21DA", "Leftwards triple arrow", "left-triple-arrow"],
+        ["21DB", "Rightwards triple arrow", "right-triple-arrow"],
+        ["21CD", "Leftwards double arrow with stroke"],
+        ["21CE", "Left right double arrow with stroke"],
+        ["21CF", "Rightwards double arrow with stroke"],
+        ["27F0", "Upwards quadruple arrow"],
+        ["27F1", "Downwards quadruple arrow"],
+        ["2B45", "Leftwards quadruple arrow"],
+        ["2B46", "Rightwards quadruple arrow"],
+        ["290A", "Upwards triple arrow"],
+        ["290B", "Downwards triple arrow"]
+    ],
+    "curved-arrows-container": [
+        ["219C", "Leftwards wave arrow"],
+        ["219D", "Rightwards wave arrow"],
+        ["21A9", "Leftwards arrow with hook"],
+        ["21AA", "Rightwards arrow with hook"],
+        ["21AB", "Leftwards arrow with loop"],
+        ["21AC", "Rightwards arrow with loop"],
+        ["21AD", "Left right wave arrow"],
+        ["21AF", "Downwards zigzag arrow"],
+        ["21B0", "Upwards arrow with tip leftwards"],
+        ["21B1", "Upwards arrow with tip rightwards"],
+        ["21B2", "Downwards arrow with tip leftwards"],
+        ["21B3", "Downwards arrow with tip rightwards"],
+        ["21B4", "Rightwards arrow with corner downwards"],
+        ["21B5", "Downwards arrow with corner leftwards"],
+        ["21B6", "Anticlockwise top semicircle arrow", "anticlockwise-top-semicircle-arrow"],
+        ["21B7", "Clockwise top semicircle arrow", "clockwise-top-semicircle-arrow"],
+        ["21BA", "Anticlockwise open circle arrow", "anticlockwise-open-circle-arrow"],
+        ["21BB", "Clockwise open circle arrow", "clockwise-open-circle-arrow"],
+        ["21DC", "Leftwards squiggle arrow"],
+        ["21DD", "Rightwards squiggle arrow"],
+        ["27F2", "Anticlockwise gapped circle arrow"],
+        ["27F3", "Clockwise gapped circle arrow"],
+        ["27F4", "Right arrow with circled plus"],
+        ["2933", "Wave arrow pointing directly right"],
+        ["2934", "Arrow pointing rightwards then curving upwards", "curved-up-arrow"],
+        ["2935", "Arrow pointing rightwards then curving downwards", "curved-down-arrow"],
+        ["2936", "Arrow pointing downwards then curving leftwards"],
+        ["2937", "Arrow pointing downwards then curving rightwards"],
+        ["2938", "Right-side arc clockwise arrow"],
+        ["2939", "Left-side arc anticlockwise arrow"],
+        ["293F", "Lower left semicircular anticlockwise arrow", "wave-arrow-right"],
+        ["2940", "Anticlockwise closed circle arrow"],
+        ["2941", "Clockwise closed circle arrow"]
+    ],
+    "long-arrows-container": [
+        ["27F5", "Long leftwards arrow"],
+        ["27F6", "Long rightwards arrow"],
+        ["27F7", "Long left right arrow"],
+        ["27F8", "Long leftwards double arrow"],
+        ["27F9", "Long rightwards double arrow"],
+        ["27FA", "Long left right double arrow"],
+        ["27FB", "Long leftwards arrow from bar"],
+        ["27FC", "Long rightwards arrow from bar"],
+        ["27FD", "Long leftwards double arrow from bar"],
+        ["27FE", "Long rightwards double arrow from bar"],
+        ["27FF", "Long rightwards squiggle arrow"]
+    ],
+    "paired-arrows-container": [
+        ["21B9", "Leftwards arrow to bar over rightwards arrow to bar"],
+        ["21C4", "Rightwards arrow over leftwards arrow"],
+        ["21C5", "Upwards arrow leftwards of downwards arrow"],
+        ["21C6", "Leftwards arrow over rightwards arrow"],
+        ["21C7", "Leftwards paired arrows"],
+        ["21C8", "Upwards paired arrows"],
+        ["21C9", "Rightwards paired arrows"],
+        ["21CA", "Downwards paired arrows"],
+        ["21BC", "Leftwards harpoon with barb upwards"],
+        ["21BD", "Leftwards harpoon with barb downwards"],
+        ["21BE", "Upwards harpoon with barb rightwards"],
+        ["21BF", "Upwards harpoon with barb leftwards"],
+        ["21C0", "Rightwards harpoon with barb upwards"],
+        ["21C1", "Rightwards harpoon with barb downwards"],
+        ["21C2", "Downwards harpoon with barb rightwards"],
+        ["21C3", "Downwards harpoon with barb leftwards"],
+        ["21CB", "Leftwards harpoon over rightwards harpoon"],
+        ["21CC", "Rightwards harpoon over leftwards harpoon"],
+        ["21F5", "Downwards arrow leftwards of upwards arrow"],
+        ["21F6", "Three rightwards arrows"]
+    ],
+    "solid-arrows-container": [
+        ["21E6", "Leftwards white arrow"],
+        ["21E7", "Upwards white arrow"],
+        ["21E8", "Rightwards white arrow"],
+        ["21E9", "Downwards white arrow"],
+        ["21EA", "Upwards white arrow from bar"],
+        ["21EB", "Upwards white arrow on pedestal"],
+        ["21EC", "Upwards white arrow on pedestal with horizontal bar"],
+        ["21ED", "Upwards white arrow on pedestal with vertical bar"],
+        ["21EE", "Upwards white double arrow"],
+        ["21EF", "Upwards white double arrow on pedestal"],
+        ["21F0", "Rightwards white arrow from wall"],
+        ["21F3", "Up down white arrow"],
+        ["2B00", "North east white arrow"],
+        ["2B01", "North west white arrow"],
+        ["2B02", "South east white arrow"],
+        ["2B03", "South west white arrow"],
+        ["2B04", "Left right white arrow"],
+        ["2B05", "Leftwards black arrow"],
+        ["2B06", "Upwards black arrow"],
+        ["2B07", "Downwards black arrow"],
+        ["2B08", "North east black arrow"],
+        ["2B09", "North west black arrow"],
+        ["2B0A", "South east black arrow"],
+        ["2B0B", "South west black arrow"],
+        ["2B0C", "Left right black arrow"],
+        ["2B0D", "Up down black arrow"],
+        ["2B0E", "Rightwards arrow with tip downwards"],
+        ["2B0F", "Rightwards arrow with tip upwards"]
+    ],
+    "decorative-arrows-container": [
+        ["2794", "Heavy wide-headed rightwards arrow"],
+        ["2798", "Heavy south east arrow"],
+        ["2799", "Heavy rightwards arrow"],
+        ["279A", "Heavy north east arrow"],
+        ["279B", "Drafting point rightwards arrow"],
+        ["279C", "Heavy round-tipped rightwards arrow"],
+        ["279D", "Triangle-headed rightwards arrow"],
+        ["279E", "Heavy triangle-headed rightwards arrow"],
+        ["279F", "Dashed triangle-headed rightwards arrow"],
+        ["27A0", "Heavy dashed triangle-headed rightwards arrow"],
+        ["27A1", "Black rightwards arrow"],
+        ["27A2", "Three-d top-lighted rightwards arrowhead"],
+        ["27A3", "Three-d bottom-lighted rightwards arrowhead"],
+        ["27A4", "Black rightwards arrowhead"],
+        ["27A5", "Heavy black curved downwards and rightwards arrow"],
+        ["27A6", "Heavy black curved upwards and rightwards arrow"],
+        ["27A7", "Squat black rightwards arrow"],
+        ["27A8", "Heavy concave-pointed black rightwards arrow"],
+        ["27A9", "Right-shaded white rightwards arrow"],
+        ["27AA", "Left-shaded white rightwards arrow"],
+        ["27AB", "Back-tilted shadowed white rightwards arrow"],
+        ["27AC", "Front-tilted shadowed white rightwards arrow"],
+        ["27AD", "Heavy lower right-shadowed white rightwards arrow"],
+        ["27AE", "Heavy upper right-shadowed white rightwards arrow"],
+        ["27AF", "Notched lower right-shadowed white rightwards arrow"],
+        ["27B1", "Notched upper right-shadowed white rightwards arrow"],
+        ["27B2", "Circled heavy white rightwards arrow"],
+        ["27B3", "White-feathered rightwards arrow"],
+        ["27B4", "Black-feathered south east arrow"],
+        ["27B5", "Black-feathered rightwards arrow"],
+        ["27B6", "Black-feathered north east arrow"],
+        ["27B7", "Heavy black-feathered south east arrow"],
+        ["27B8", "Heavy black-feathered rightwards arrow"],
+        ["27B9", "Heavy black-feathered north east arrow"],
+        ["27BA", "Teardrop-barbed rightwards arrow"],
+        ["27BB", "Heavy teardrop-shanked rightwards arrow"],
+        ["27BC", "Wedge-tailed rightwards arrow"],
+        ["27BD", "Heavy wedge-tailed rightwards arrow"],
+        ["27BE", "Open-outlined rightwards arrow"]
+    ],
+    "hand-pointers-container": [
+        ["261A", "Black left pointing index"],
+        ["261B", "Black right pointing index"],
+        ["261C", "White left pointing index"],
+        ["261D", "White up pointing index"],
+        ["261E", "White right pointing index"],
+        ["261F", "White down pointing index"]
+    ]
+}
+    </script>
     <script src="../scripts/symbols/arrows_and_pointers.js" defer></script>
 </body>
 </html>
