@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Export Pangram World ZIP",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (git status --porcelain) { Write-Host 'Please commit your changes before exporting.'; exit 1 }; $zip = Join-Path '..' ('pangram-world-' + (Get-Date -Format 'yyyy-MM-dd_HHmmss') + '.zip'); git archive --format=zip \"--output=$zip\" HEAD; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Host ('ZIP created: ' + (Resolve-Path $zip).Path)"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
