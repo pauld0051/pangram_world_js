@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertMass,
   convertForce,
@@ -341,6 +343,7 @@ function decimalFormat(n, sources) {
   // ========================================
 
   function clearOutputs() {
+    clearWorking(form);
     for (const id of outputs) {
       $(id).value = "";
     }
@@ -632,6 +635,7 @@ function decimalFormat(n, sources) {
       // Update the force diagram.
 
       draw(N, F, r.actual, right);
+      showWorking(form, "static", {m:m?.si,N:normal?.si,g:g?.si,mu:mu?.si,F}, {N,m:m?.si ?? (g ? N/g.si : null),W:N,limit:r.limit,minimumMu:r.minimumMu,actual:r.actual}, (key,n) => format(n,key==="actual"?[force?.raw]:key==="minimumMu"?[...nSources,force?.raw]:key==="limit"?[...nSources,mu?.raw]:key==="m"?[normal?.raw,g?.raw]:nSources));
     } catch (e) {
       clearOutputs();
 

@@ -13,6 +13,11 @@ import {
   formatPlainNumber,
 } from "../../utils/sig_fig_util.js";
 import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
+import {
+  latexNumber as texNumber,
+  buildWorkedLatex,
+  appendWorkedLatex,
+} from "../../utils/worked_latex.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -180,13 +185,6 @@ function solve(known) {
 // NUMBER FORMATTING
 // ========================================
 
-function texNumber(text) {
-  return String(text).replace(
-    /e([+-]?\d+)$/i,
-    (_, e) => raw`\times 10^{${Number(e)}}`,
-  );
-}
-
 function format(...args) {
     return scientificInput(decimalFormat(...args));
 }
@@ -241,45 +239,18 @@ function clearResults() {
 // ========================================
 
 function addWorking(k, formula, substitution, value, originals) {
-  const unitTex = k === "R" ? "\\Omega" : base[k];
+  const latex = buildWorkedLatex({
+    symbol: k,
+    formula,
+    substitution,
+    result: format(value, originals),
+    unit: k === "R" ? raw`\Omega` : raw`\mathrm{${base[k]}}`,
+  });
 
-  const latex = raw`${k}=${formula}=${substitution}\approx ${texNumber(format(value, originals))}\,\mathrm{${unitTex}}`;
-
-  const card = document.createElement("div");
-
-  card.className = "ep-equation";
-
-  const heading = document.createElement("strong");
-
-  heading.textContent = names[k];
-
-  const math = document.createElement("div");
-
-  math.className = "ep-math my-2";
-
-  math.textContent = latex;
-
-  if (window.katex) {
-    window.katex.render(latex, math, {
-      throwOnError: false,
-    });
-  }
-
-  const details = document.createElement("details");
-
-  const summary = document.createElement("summary");
-
-  summary.textContent = "Raw LaTeX";
-
-  const code = document.createElement("code");
-
-  code.textContent = latex;
-
-  details.append(summary, code);
-
-  card.append(heading, math, details);
-
-  $("ep-working").append(card);
+  appendWorkedLatex($("ep-working"), latex, {
+    title: names[k],
+    cardClass: "ep-equation",
+  });
 }
 
 // ========================================

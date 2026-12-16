@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertTime,
   convertMass,
@@ -226,6 +228,7 @@ export function initialise() {
   // ====================================
 
   function clearResult() {
+    clearWorking(form);
     if (locked !== null) {
       fields[locked].value = "";
 
@@ -294,6 +297,7 @@ export function initialise() {
       // Lock and identify calculated field.
 
       locked = missing;
+      showWorking(form, "spring", known, values, (k,n) => n === 0 ? "0" : sig.checked && sf > 0 ? formatToSigFigs(n, sf) : formatPlainNumber(n));
 
       fields[missing].readOnly = true;
 

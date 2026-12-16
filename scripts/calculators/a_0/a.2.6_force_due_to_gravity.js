@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertForce,
   convertMass,
@@ -271,6 +273,7 @@ export function initialise() {
   // ========================================
 
   function clearResult() {
+    clearWorking(form);
     if (locked === null) return;
 
     fields[locked].value = "";
@@ -354,6 +357,7 @@ export function initialise() {
       fields[k].classList.add("calculated-value");
 
       locked = k;
+      showWorking(form, "gravity", known, {...known, [k]: result.value}, (k,n) => n === 0 ? "0" : sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n));
 
       // Explain the physical quantity.
 

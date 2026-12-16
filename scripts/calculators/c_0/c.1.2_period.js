@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import { convertTime, convertFrequency } from "../../utils/units.js";
 
 import {
@@ -163,6 +165,7 @@ export function initialise() {
   // ====================================
 
   function clearOutputs() {
+    clearWorking(form);
     for (const k of keys) {
       if (k !== source) {
         fields[k].value = "";
@@ -217,6 +220,7 @@ export function initialise() {
       const digits = Math.min(15, calculateSigFigs(entry.raw));
 
       const outputs = {};
+      showWorking(form, "period", {[source]: entry.si}, result, (k,n) => n === 0 ? "0" : sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n));
 
       for (const k of keys) {
         if (k === source) continue;

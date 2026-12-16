@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import { convertForce } from "../../utils/units.js";
 
 import {
@@ -311,6 +313,7 @@ export function initialise() {
   // ========================================
 
   function clearResult() {
+    clearWorking(form);
     if (locked === null) return;
 
     fields[locked].value = "";
@@ -382,6 +385,7 @@ export function initialise() {
       fields[k].classList.add("calculated-value");
 
       locked = k;
+      showWorking(form, "stokes", known, {...known, [k]: result.value}, (k,n) => n === 0 ? "0" : sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n));
 
       message(
         `Solved ${names[k].toLowerCase()}. ${result.value === 0 ? "At zero relative speed, Stokes drag is zero. " : "Drag opposes relative motion. "}The model assumes a Reynolds number much less than 1; fluid density is needed to verify this.`,

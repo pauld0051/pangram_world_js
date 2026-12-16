@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertVelocity,
   convertDisplacement,
@@ -324,6 +326,7 @@ export function initialise() {
   // ========================================
 
   function clearResults() {
+    clearWorking(form);
     for (const k of locked) {
       fields[k].value = "";
 
@@ -471,6 +474,7 @@ export function initialise() {
       // Display trajectory results.
 
       for (const k of outputs) put(k, trajectory[k], allRaws);
+      showWorking(form, "projectile", Object.fromEntries(Object.entries(known).map(([k,e])=>[k,e.si])), {...resolved,...trajectory}, (k,n)=>{const digits=Math.min(15,findLeastSigFigs(launchKeys.includes(k)?launchRaws:allRaws));return n === 0 ? "0" : sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n);});
 
       // ====================================
       // EXPLAIN PHYSICAL OUTCOME

@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertMass,
   convertForce,
@@ -272,6 +274,7 @@ export function initialise() {
   // ========================================
 
   function clearResults() {
+    clearWorking(form);
     for (const k of locked) {
       fields[k].value = "";
 
@@ -349,6 +352,7 @@ export function initialise() {
       // EXPLAIN THE PHYSICAL SOLUTION
       // ====================================
 
+      showWorking(form, "hooke", known, values, (k,n) => n === 0 ? "0" : sig.checked ? formatToSigFigs(n, Math.min(15, findLeastSigFigs(sources[k].map(p => entries[p].raw)))) : formatPlainNumber(n));
       const missing = ["m", "F", "x", "k", "E"].filter(
         (k) => !Object.hasOwn(values, k),
       );

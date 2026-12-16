@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import { convertForce, convertAcceleration } from "../../utils/units.js";
 
 import {
@@ -334,6 +336,7 @@ export function initialise() {
   // ========================================
 
   function clearResult() {
+    clearWorking(form);
     if (locked !== null) {
       fields[locked].value = "";
 
@@ -407,6 +410,7 @@ export function initialise() {
       fields[k].classList.add("calculated-value");
 
       locked = k;
+      showWorking(form, "buoyancy", known, {...known, [k]: result.value}, (k,n) => n === 0 ? "0" : sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n));
 
       message(
         `Solved ${names[k].toLowerCase()}. ${result.value === 0 ? "The calculated quantity is zero. " : ""}A non-zero buoyant force acts upwards, opposite gravity.`,

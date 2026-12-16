@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertResistance,
   convertResistivity,
@@ -407,6 +409,7 @@ export function initialise() {
   // ====================================
 
   function clearResult() {
+    clearWorking(form);
     if (locked !== null) {
       fields[locked].value = "";
 
@@ -499,6 +502,7 @@ export function initialise() {
         showGeometry(result.value, raws);
       }
 
+      showWorking(form, "resistivity", known, {...known,[k]:result.value, ...(k === "A" && mode !== "area" ? {[mode]:areaToGeometry(result.value,mode,"m")} : {})}, (key,n) => format(n,raws));
       const label = k === "A" ? geometryLabels[mode] : names[k];
 
       message(

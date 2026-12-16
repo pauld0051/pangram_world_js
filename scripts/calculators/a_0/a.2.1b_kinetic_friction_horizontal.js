@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearWorking, showWorking } from "../../utils/calculator_worked.js";
+
 import {
   convertMass,
   convertForce,
@@ -286,6 +288,7 @@ function decimalFormat(n, raws) {
   // ========================================
 
   function clearResults() {
+    clearWorking(form);
     for (const k of derived) {
       fields[k].value = "";
 
@@ -442,6 +445,7 @@ function decimalFormat(n, raws) {
           : [...massRaws, ...normalRaws, F?.raw, a?.raw],
       );
 
+      showWorking(form, "kinetic", {m:m?.si,N:N?.si,g:g.si,F:signed("F",F),mu:mu?.si,a:signed("a",a),direction}, {m:mass,N:normal,W:normal,F:r.F,mu:r.mu,a:r.a,fk:r.fk,net:r.net}, (key,n) => format(n,key==="m"?massRaws:["N","W"].includes(key)?normalRaws:key==="fk"&&mu?[...normalRaws,mu.raw]:[...massRaws,...normalRaws,F?.raw,mu?.raw,a?.raw]));
       if (!r.complete) {
         return message(
           "Enter any two of applied force, kinetic friction coefficient and acceleration. Leave the third blank.",

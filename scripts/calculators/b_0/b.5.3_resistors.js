@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { appendWorkedLatex } from "../../utils/worked_latex.js";
+
 import {
   calculateSigFigs,
   findLeastSigFigs,
@@ -566,35 +568,7 @@ import { scientificInput, scientificText } from "../../utils/scientific_notation
 
       const latex = `${target}=${expression}\\approx ${texNum(result, true)}\\,\\Omega`;
 
-      const note = document.createElement("p");
-
-      note.className = "mb-2";
-
-      note.textContent = "Substitution in ohms (answer rounded for display):";
-
-      const equation = document.createElement("div");
-
-      equation.className = "mb-2 overflow-auto";
-
-      equation.textContent = latex;
-
-      if (window.katex) {
-        window.katex.render(latex, equation, { throwOnError: false });
-      }
-
-      const details = document.createElement("details");
-
-      const summary = document.createElement("summary");
-
-      summary.textContent = "Raw LaTeX";
-
-      const code = document.createElement("code");
-
-      code.textContent = latex;
-
-      details.append(summary, code);
-
-      $("working").append(note, equation, details);
+      appendWorkedLatex($("working"), latex, {title:"Substitution in ohms"});
 
       // ========================================
       // OPTIONAL ELECTRICAL QUANTITIES
