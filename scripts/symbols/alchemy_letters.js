@@ -140,6 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Powdered brick",
         "Amalgam",
       ]),
+      [0x1ced2, "Oil inverted"],
+      [0x1ced4, "Salt of tartar"],
     ],
 
     // ========================================
@@ -195,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Half dram",
         "Half ounce",
       ]),
+      [0x1ced3, "Moon-Jupiter"],
     ],
   };
 
