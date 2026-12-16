@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearAdvancedWorking, showInternal } from "../../utils/calculator_advanced_worked.js";
+
 import { convertBUnit, getBUnitConversionRate } from "../../utils/units.js";
 
 import {
@@ -636,6 +638,7 @@ export function initialise() {
   // ========================================
 
   function clearResults() {
+    clearAdvancedWorking(form);
     for (const k of locked) {
       fields[k].value = "";
 
@@ -773,6 +776,22 @@ export function initialise() {
 
       put("loss", values.loss, d.loss, places.loss ?? null);
 
+      // Do not publish a numerical derivation below input precision.
+      if (!sig.checked || [...unknowns,"loss"].every(k=>!(d[k]<=0 && values[k]!==0))) {
+        showInternal(form,known,values,(k,n)=>{
+          if(n===0)return "0";
+          if(!sig.checked||!Number.isFinite(d[k]))return formatPlainNumber(n);
+          const p=places[k];
+          if(p!==null && Number.isFinite(p)){
+            const step=10**p;
+            const rounded=Math.round(Number((n/step).toPrecision(15)))*step;
+            if(rounded===0)return "0";
+            const count=Math.max(1,Math.min(15,exponent(rounded)-p+1));
+            return formatToSigFigs(rounded,count);
+          }
+          return d[k]>0?formatToSigFigs(n,Math.min(15,d[k])):null;
+        });
+      }
       let text = result.message;
 
       // Detect insufficient input precision.

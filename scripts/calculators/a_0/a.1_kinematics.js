@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearAdvancedWorking, showSUVAT } from "../../utils/calculator_advanced_worked.js";
+
 import {
   convertDisplacement,
   convertVelocity,
@@ -516,6 +518,7 @@ export function initialise() {
   // ========================================
 
   function clearOutputs() {
+    clearAdvancedWorking($("gravityForm"));
     for (const k of locked) {
       fields[k].value = "";
 
@@ -743,6 +746,7 @@ export function initialise() {
         locked.add(k);
       }
 
+      showSUVAT($("gravityForm"), known, chosen, (k,n)=>format(n,digits));
       const warning = ["u", "v"].some(
         (k) => Math.abs(chosen[k]) > 0.01 * 299792458,
       )

@@ -6,6 +6,8 @@
  * See LICENSE for usage permissions.
  */
 
+import { clearAdvancedWorking, showSlope } from "../../utils/calculator_advanced_worked.js";
+
 import {
   convertMass,
   convertForce,
@@ -492,6 +494,7 @@ const decimalFmt = (n, sources) => {
   };
 
   function clearOutputs() {
+    clearAdvancedWorking(form);
     for (const id of outputs) {
       $(id).value = "";
     }
@@ -923,6 +926,12 @@ const decimalFmt = (n, sources) => {
 
       $("outputAccelerationDirection").value = direction(r.a);
 
+      showSlope(form,{m,W,g,theta,a,mode,target,weightSource},r,(key,n)=>fmt(n,({
+    m:wg,W:wg,N:geometry,P:geometry,F:forceSources,
+    muS:coefficientSources,muK:coefficientSources,
+    minimum:driveSources,limit:[...geometry,...staticSources],
+    f:frictionSources,net:motionSources,a:[...motionSources,...wg]
+  })[key]||[]));
       draw(theta, W, r);
 
       status(r.status, r.error === true, r.slipping === true);
