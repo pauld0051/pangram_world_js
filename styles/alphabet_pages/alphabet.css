@@ -144,3 +144,12 @@
         font-size: 12px;
     }
 }
+
+/* Unicode compatibility note */
+
+.main-heading p[data-unicode-compatibility-note] {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
