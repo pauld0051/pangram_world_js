@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Braille Patterns | Pangram World">
+    <meta property="og:description" content="Copy all 256 six-dot and eight-dot Unicode Braille patterns, including the blank cell.">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
+    <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/braille_patterns.html">
+    <title>Braille Patterns | Pangram World</title>
+    <link rel="stylesheet" href="/styles/bootstrap.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/symbols.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&amp;family=Noto+Sans+Symbols+2&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&amp;display=swap&amp;text=%E3%80%88%E3%80%89%E3%80%8A%E3%80%8B%E3%80%8C%E3%80%8D%E3%80%8E%E3%80%8F%E3%80%90%E3%80%91">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+    <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="/scripts/bootstrap.bundle.js"></script>
+    <script src="/scripts/main.js" defer></script>
+    <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/braille_patterns.html">
+    <meta name="description" content="Copy all 256 six-dot and eight-dot Unicode Braille patterns, including the blank cell.">
+    <meta name="keywords" content="Braille Patterns, Copy all 256 six-dot and eight-dot Unicode Braille patterns, including the blank cell., Unicode, copy and paste">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Braille Patterns | Pangram World">
+    <meta name="twitter:description" content="Copy all 256 six-dot and eight-dot Unicode Braille patterns, including the blank cell.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #symbol-page .symbol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr)); gap:.55rem; }
+        #symbol-page .symbol-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #symbol-page .symbol-grid .letter { font-family:"Segoe UI Symbol","Noto Sans Symbols","Noto Sans Symbols 2",Arial,"Noto Sans JP",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #symbol-page .symbol-grid .emoji-glyph { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        #symbol-page .symbol-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #symbol-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #symbol-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #symbol-page .symbol-grid .symbol-copied { background:#d1e7dd; border-color:#146c43; }
+        #symbol-page [hidden] { display:none !important; }
+        #symbol-page #symbol-status { overflow-wrap:anywhere; }
+        #symbol-page .symbol-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #symbol-page .symbol-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr)); } #symbol-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
+<style>
+    @font-face {
+      font-family: PWEmojiCollection;
+      src: url('/styles/fonts/Noto-COLRv1.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: PWGlyphBMP;
+      src: url('/styles/fonts/unifont-18.0.02.otf') format('opentype');
+      font-display: swap;
+      unicode-range: U+0-FFFF;
+    }
+
+    @font-face {
+      font-family: PWGlyphUpper;
+      src: url('/styles/fonts/unifont_upper-18.0.02.otf') format('opentype');
+      font-display: swap;
+      unicode-range: U+10000-10FFFF;
+    }
+
+    #symbol-page .symbol-grid .letter, .inspect-glyph {
+      font-family: "Noto Sans Symbols 2", "Noto Sans Symbols",
+        "Noto Music", "Segoe UI Symbol", Arial,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+      font-weight: 400;
+    }
+
+    #symbol-page .symbol-grid .emoji-glyph {
+      font-family: PWEmojiCollection, "Apple Color Emoji",
+        "Segoe UI Emoji", "Noto Color Emoji",
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+    }
+
+    .inspect-glyph {
+      font-family: PWEmojiCollection, "Noto Sans Symbols 2",
+        "Noto Sans Symbols", "Segoe UI Symbol", Arial,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+      font-size: 1.75rem;
+      unicode-bidi: isolate;
+    }
+
+    #inspect-text {
+      font-family: Roboto, Arial, PWEmojiCollection,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+    }
+  </style>
+</head>
+<body>
+<main id="symbol-page" data-unit="symbols">
+    <div id="header-container"></div>
+    <div class="outer-container mx-auto my-5"><div class="container my-5">
+        <div class="row mb-5"><div class="col-12"><div class="main-heading text-center p-4">
+            <h1 class="display-4 text-white">Braille Patterns</h1><p class="lead text-light">Copy all 256 six-dot and eight-dot Unicode Braille patterns, including the blank cell.</p>
+        </div></div></div>
+        <div class="row mb-4"><div class="col-12"><section class="card symbol-search-card p-3 p-md-4">
+            <label class="form-label" for="symbol-search">Find a symbol</label>
+            <div class="input-group"><input class="form-control" id="symbol-search" type="search" placeholder="Name, symbol or Unicode code point" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="symbol-clear">Clear</button></div>
+            <p class="small mt-3 mb-1" id="symbol-count" aria-live="polite">256 tiles</p>
+            <p class="small mb-1" id="symbol-status" role="status">Select any tile to copy its symbol.</p>
+            <p class="small text-muted mt-2 mb-0" data-unicode-compatibility-note>Some Unicode characters may not display correctly in other applications or on older devices, depending on font and Unicode support.</p>
+            <div id="symbol-manual" hidden class="mt-2"><label for="symbol-manual-value" class="form-label">Manual copy</label><input id="symbol-manual-value" class="form-control" readonly></div>
+            <p id="symbol-no-results" class="mb-0 mt-2" hidden>No matching symbols. Try another search term.</p>
+            <noscript><p>JavaScript is required for automatic copying and filtering. The symbols remain available as text.</p></noscript>
+        </section></div></div>
+
+            <div class="row mb-4" data-symbol-row data-book-ad-early>
+              <div class="col-12">
+                <section class="card alphabet-card">
+                  <h2 class="card-header text-center h6 mb-0">
+                    Six-dot Braille patterns
+                  </h2>
+                  <div class="card-body symbol-grid">
+                    
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠀"
+              data-search="⠀ Braille Pattern Blank BRAILLE PATTERN BLANK blank cell no dots Six-dot Braille patterns U+2800 2800"
+              title="Braille Pattern Blank | U+2800"
+              aria-label="Copy Braille Pattern Blank (U+2800)">
+              <span class="letter"
+                aria-hidden="true">⠀</span>
+              <span class="name">Braille Pattern Blank</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠁"
+              data-search="⠁ Braille Pattern Dots-1 BRAILLE PATTERN DOTS-1  Six-dot Braille patterns U+2801 2801"
+              title="Braille Pattern Dots-1 | U+2801"
+              aria-label="Copy Braille Pattern Dots-1 (U+2801)">
+              <span class="letter"
+                aria-hidden="true">⠁</span>
+              <span class="name">Braille Pattern Dots-1</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠂"
+              data-search="⠂ Braille Pattern Dots-2 BRAILLE PATTERN DOTS-2  Six-dot Braille patterns U+2802 2802"
+              title="Braille Pattern Dots-2 | U+2802"
+              aria-label="Copy Braille Pattern Dots-2 (U+2802)">
+              <span class="letter"
+                aria-hidden="true">⠂</span>
+              <span class="name">Braille Pattern Dots-2</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠃"
+              data-search="⠃ Braille Pattern Dots-12 BRAILLE PATTERN DOTS-12  Six-dot Braille patterns U+2803 2803"
+              title="Braille Pattern Dots-12 | U+2803"
+              aria-label="Copy Braille Pattern Dots-12 (U+2803)">
+              <span class="letter"
+                aria-hidden="true">⠃</span>
+              <span class="name">Braille Pattern Dots-12</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠄"
+              data-search="⠄ Braille Pattern Dots-3 BRAILLE PATTERN DOTS-3  Six-dot Braille patterns U+2804 2804"
+              title="Braille Pattern Dots-3 | U+2804"
+              aria-label="Copy Braille Pattern Dots-3 (U+2804)">
+              <span class="letter"
+                aria-hidden="true">⠄</span>
+              <span class="name">Braille Pattern Dots-3</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠅"
+              data-search="⠅ Braille Pattern Dots-13 BRAILLE PATTERN DOTS-13  Six-dot Braille patterns U+2805 2805"
+              title="Braille Pattern Dots-13 | U+2805"
+              aria-label="Copy Braille Pattern Dots-13 (U+2805)">
+              <span class="letter"
+                aria-hidden="true">⠅</span>
+              <span class="name">Braille Pattern Dots-13</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠆"
+              data-search="⠆ Braille Pattern Dots-23 BRAILLE PATTERN DOTS-23  Six-dot Braille patterns U+2806 2806"
+              title="Braille Pattern Dots-23 | U+2806"
+              aria-label="Copy Braille Pattern Dots-23 (U+2806)">
+              <span class="letter"
+                aria-hidden="true">⠆</span>
+              <span class="name">Braille Pattern Dots-23</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠇"
+              data-search="⠇ Braille Pattern Dots-123 BRAILLE PATTERN DOTS-123  Six-dot Braille patterns U+2807 2807"
+              title="Braille Pattern Dots-123 | U+2807"
+              aria-label="Copy Braille Pattern Dots-123 (U+2807)">
+              <span class="letter"
+                aria-hidden="true">⠇</span>
+              <span class="name">Braille Pattern Dots-123</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠈"
+              data-search="⠈ Braille Pattern Dots-4 BRAILLE PATTERN DOTS-4  Six-dot Braille patterns U+2808 2808"
+              title="Braille Pattern Dots-4 | U+2808"
+              aria-label="Copy Braille Pattern Dots-4 (U+2808)">
+              <span class="letter"
+                aria-hidden="true">⠈</span>
+              <span class="name">Braille Pattern Dots-4</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠉"
+              data-search="⠉ Braille Pattern Dots-14 BRAILLE PATTERN DOTS-14  Six-dot Braille patterns U+2809 2809"
+              title="Braille Pattern Dots-14 | U+2809"
+              aria-label="Copy Braille Pattern Dots-14 (U+2809)">
+              <span class="letter"
+                aria-hidden="true">⠉</span>
+              <span class="name">Braille Pattern Dots-14</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠊"
+              data-search="⠊ Braille Pattern Dots-24 BRAILLE PATTERN DOTS-24  Six-dot Braille patterns U+280A 280A"
+              title="Braille Pattern Dots-24 | U+280A"
+              aria-label="Copy Braille Pattern Dots-24 (U+280A)">
+              <span class="letter"
+                aria-hidden="true">⠊</span>
+              <span class="name">Braille Pattern Dots-24</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠋"
+              data-search="⠋ Braille Pattern Dots-124 BRAILLE PATTERN DOTS-124  Six-dot Braille patterns U+280B 280B"
+              title="Braille Pattern Dots-124 | U+280B"
+              aria-label="Copy Braille Pattern Dots-124 (U+280B)">
+              <span class="letter"
+                aria-hidden="true">⠋</span>
+              <span class="name">Braille Pattern Dots-124</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠌"
+              data-search="⠌ Braille Pattern Dots-34 BRAILLE PATTERN DOTS-34  Six-dot Braille patterns U+280C 280C"
+              title="Braille Pattern Dots-34 | U+280C"
+              aria-label="Copy Braille Pattern Dots-34 (U+280C)">
+              <span class="letter"
+                aria-hidden="true">⠌</span>
+              <span class="name">Braille Pattern Dots-34</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠍"
+              data-search="⠍ Braille Pattern Dots-134 BRAILLE PATTERN DOTS-134  Six-dot Braille patterns U+280D 280D"
+              title="Braille Pattern Dots-134 | U+280D"
+              aria-label="Copy Braille Pattern Dots-134 (U+280D)">
+              <span class="letter"
+                aria-hidden="true">⠍</span>
+              <span class="name">Braille Pattern Dots-134</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠎"
+              data-search="⠎ Braille Pattern Dots-234 BRAILLE PATTERN DOTS-234  Six-dot Braille patterns U+280E 280E"
+              title="Braille Pattern Dots-234 | U+280E"
+              aria-label="Copy Braille Pattern Dots-234 (U+280E)">
+              <span class="letter"
+                aria-hidden="true">⠎</span>
+              <span class="name">Braille Pattern Dots-234</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠏"
+              data-search="⠏ Braille Pattern Dots-1234 BRAILLE PATTERN DOTS-1234  Six-dot Braille patterns U+280F 280F"
+              title="Braille Pattern Dots-1234 | U+280F"
+              aria-label="Copy Braille Pattern Dots-1234 (U+280F)">
+              <span class="letter"
+                aria-hidden="true">⠏</span>
+              <span class="name">Braille Pattern Dots-1234</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠐"
+              data-search="⠐ Braille Pattern Dots-5 BRAILLE PATTERN DOTS-5  Six-dot Braille patterns U+2810 2810"
+              title="Braille Pattern Dots-5 | U+2810"
+              aria-label="Copy Braille Pattern Dots-5 (U+2810)">
+              <span class="letter"
+                aria-hidden="true">⠐</span>
+              <span class="name">Braille Pattern Dots-5</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠑"
+              data-search="⠑ Braille Pattern Dots-15 BRAILLE PATTERN DOTS-15  Six-dot Braille patterns U+2811 2811"
+              title="Braille Pattern Dots-15 | U+2811"
+              aria-label="Copy Braille Pattern Dots-15 (U+2811)">
+              <span class="letter"
+                aria-hidden="true">⠑</span>
+              <span class="name">Braille Pattern Dots-15</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠒"
+              data-search="⠒ Braille Pattern Dots-25 BRAILLE PATTERN DOTS-25  Six-dot Braille patterns U+2812 2812"
+              title="Braille Pattern Dots-25 | U+2812"
+              aria-label="Copy Braille Pattern Dots-25 (U+2812)">
+              <span class="letter"
+                aria-hidden="true">⠒</span>
+              <span class="name">Braille Pattern Dots-25</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠓"
+              data-search="⠓ Braille Pattern Dots-125 BRAILLE PATTERN DOTS-125  Six-dot Braille patterns U+2813 2813"
+              title="Braille Pattern Dots-125 | U+2813"
+              aria-label="Copy Braille Pattern Dots-125 (U+2813)">
+              <span class="letter"
+                aria-hidden="true">⠓</span>
+              <span class="name">Braille Pattern Dots-125</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠔"
+              data-search="⠔ Braille Pattern Dots-35 BRAILLE PATTERN DOTS-35  Six-dot Braille patterns U+2814 2814"
+              title="Braille Pattern Dots-35 | U+2814"
+              aria-label="Copy Braille Pattern Dots-35 (U+2814)">
+              <span class="letter"
+                aria-hidden="true">⠔</span>
+              <span class="name">Braille Pattern Dots-35</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠕"
+              data-search="⠕ Braille Pattern Dots-135 BRAILLE PATTERN DOTS-135  Six-dot Braille patterns U+2815 2815"
+              title="Braille Pattern Dots-135 | U+2815"
+              aria-label="Copy Braille Pattern Dots-135 (U+2815)">
+              <span class="letter"
+                aria-hidden="true">⠕</span>
+              <span class="name">Braille Pattern Dots-135</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠖"
+              data-search="⠖ Braille Pattern Dots-235 BRAILLE PATTERN DOTS-235  Six-dot Braille patterns U+2816 2816"
+              title="Braille Pattern Dots-235 | U+2816"
+              aria-label="Copy Braille Pattern Dots-235 (U+2816)">
+              <span class="letter"
+                aria-hidden="true">⠖</span>
+              <span class="name">Braille Pattern Dots-235</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠗"
+              data-search="⠗ Braille Pattern Dots-1235 BRAILLE PATTERN DOTS-1235  Six-dot Braille patterns U+2817 2817"
+              title="Braille Pattern Dots-1235 | U+2817"
+              aria-label="Copy Braille Pattern Dots-1235 (U+2817)">
+              <span class="letter"
+                aria-hidden="true">⠗</span>
+              <span class="name">Braille Pattern Dots-1235</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠘"
+              data-search="⠘ Braille Pattern Dots-45 BRAILLE PATTERN DOTS-45  Six-dot Braille patterns U+2818 2818"
+              title="Braille Pattern Dots-45 | U+2818"
+              aria-label="Copy Braille Pattern Dots-45 (U+2818)">
+              <span class="letter"
+                aria-hidden="true">⠘</span>
+              <span class="name">Braille Pattern Dots-45</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠙"
+              data-search="⠙ Braille Pattern Dots-145 BRAILLE PATTERN DOTS-145  Six-dot Braille patterns U+2819 2819"
+              title="Braille Pattern Dots-145 | U+2819"
+              aria-label="Copy Braille Pattern Dots-145 (U+2819)">
+              <span class="letter"
+                aria-hidden="true">⠙</span>
+              <span class="name">Braille Pattern Dots-145</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠚"
+              data-search="⠚ Braille Pattern Dots-245 BRAILLE PATTERN DOTS-245  Six-dot Braille patterns U+281A 281A"
+              title="Braille Pattern Dots-245 | U+281A"
+              aria-label="Copy Braille Pattern Dots-245 (U+281A)">
+              <span class="letter"
+                aria-hidden="true">⠚</span>
+              <span class="name">Braille Pattern Dots-245</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠛"
+              data-search="⠛ Braille Pattern Dots-1245 BRAILLE PATTERN DOTS-1245  Six-dot Braille patterns U+281B 281B"
+              title="Braille Pattern Dots-1245 | U+281B"
+              aria-label="Copy Braille Pattern Dots-1245 (U+281B)">
+              <span class="letter"
+                aria-hidden="true">⠛</span>
+              <span class="name">Braille Pattern Dots-1245</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠜"
+              data-search="⠜ Braille Pattern Dots-345 BRAILLE PATTERN DOTS-345  Six-dot Braille patterns U+281C 281C"
+              title="Braille Pattern Dots-345 | U+281C"
+              aria-label="Copy Braille Pattern Dots-345 (U+281C)">
+              <span class="letter"
+                aria-hidden="true">⠜</span>
+              <span class="name">Braille Pattern Dots-345</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠝"
+              data-search="⠝ Braille Pattern Dots-1345 BRAILLE PATTERN DOTS-1345  Six-dot Braille patterns U+281D 281D"
+              title="Braille Pattern Dots-1345 | U+281D"
+              aria-label="Copy Braille Pattern Dots-1345 (U+281D)">
+              <span class="letter"
+                aria-hidden="true">⠝</span>
+              <span class="name">Braille Pattern Dots-1345</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠞"
+              data-search="⠞ Braille Pattern Dots-2345 BRAILLE PATTERN DOTS-2345  Six-dot Braille patterns U+281E 281E"
+              title="Braille Pattern Dots-2345 | U+281E"
+              aria-label="Copy Braille Pattern Dots-2345 (U+281E)">
+              <span class="letter"
+                aria-hidden="true">⠞</span>
+              <span class="name">Braille Pattern Dots-2345</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠟"
+              data-search="⠟ Braille Pattern Dots-12345 BRAILLE PATTERN DOTS-12345  Six-dot Braille patterns U+281F 281F"
+              title="Braille Pattern Dots-12345 | U+281F"
+              aria-label="Copy Braille Pattern Dots-12345 (U+281F)">
+              <span class="letter"
+                aria-hidden="true">⠟</span>
+              <span class="name">Braille Pattern Dots-12345</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠠"
+              data-search="⠠ Braille Pattern Dots-6 BRAILLE PATTERN DOTS-6  Six-dot Braille patterns U+2820 2820"
+              title="Braille Pattern Dots-6 | U+2820"
+              aria-label="Copy Braille Pattern Dots-6 (U+2820)">
+              <span class="letter"
+                aria-hidden="true">⠠</span>
+              <span class="name">Braille Pattern Dots-6</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠡"
+              data-search="⠡ Braille Pattern Dots-16 BRAILLE PATTERN DOTS-16  Six-dot Braille patterns U+2821 2821"
+              title="Braille Pattern Dots-16 | U+2821"
+              aria-label="Copy Braille Pattern Dots-16 (U+2821)">
+              <span class="letter"
+                aria-hidden="true">⠡</span>
+              <span class="name">Braille Pattern Dots-16</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠢"
+              data-search="⠢ Braille Pattern Dots-26 BRAILLE PATTERN DOTS-26  Six-dot Braille patterns U+2822 2822"
+              title="Braille Pattern Dots-26 | U+2822"
+              aria-label="Copy Braille Pattern Dots-26 (U+2822)">
+              <span class="letter"
+                aria-hidden="true">⠢</span>
+              <span class="name">Braille Pattern Dots-26</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠣"
+              data-search="⠣ Braille Pattern Dots-126 BRAILLE PATTERN DOTS-126  Six-dot Braille patterns U+2823 2823"
+              title="Braille Pattern Dots-126 | U+2823"
+              aria-label="Copy Braille Pattern Dots-126 (U+2823)">
+              <span class="letter"
+                aria-hidden="true">⠣</span>
+              <span class="name">Braille Pattern Dots-126</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠤"
+              data-search="⠤ Braille Pattern Dots-36 BRAILLE PATTERN DOTS-36  Six-dot Braille patterns U+2824 2824"
+              title="Braille Pattern Dots-36 | U+2824"
+              aria-label="Copy Braille Pattern Dots-36 (U+2824)">
+              <span class="letter"
+                aria-hidden="true">⠤</span>
+              <span class="name">Braille Pattern Dots-36</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠥"
+              data-search="⠥ Braille Pattern Dots-136 BRAILLE PATTERN DOTS-136  Six-dot Braille patterns U+2825 2825"
+              title="Braille Pattern Dots-136 | U+2825"
+              aria-label="Copy Braille Pattern Dots-136 (U+2825)">
+              <span class="letter"
+                aria-hidden="true">⠥</span>
+              <span class="name">Braille Pattern Dots-136</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠦"
+              data-search="⠦ Braille Pattern Dots-236 BRAILLE PATTERN DOTS-236  Six-dot Braille patterns U+2826 2826"
+              title="Braille Pattern Dots-236 | U+2826"
+              aria-label="Copy Braille Pattern Dots-236 (U+2826)">
+              <span class="letter"
+                aria-hidden="true">⠦</span>
+              <span class="name">Braille Pattern Dots-236</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠧"
+              data-search="⠧ Braille Pattern Dots-1236 BRAILLE PATTERN DOTS-1236  Six-dot Braille patterns U+2827 2827"
+              title="Braille Pattern Dots-1236 | U+2827"
+              aria-label="Copy Braille Pattern Dots-1236 (U+2827)">
+              <span class="letter"
+                aria-hidden="true">⠧</span>
+              <span class="name">Braille Pattern Dots-1236</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠨"
+              data-search="⠨ Braille Pattern Dots-46 BRAILLE PATTERN DOTS-46  Six-dot Braille patterns U+2828 2828"
+              title="Braille Pattern Dots-46 | U+2828"
+              aria-label="Copy Braille Pattern Dots-46 (U+2828)">
+              <span class="letter"
+                aria-hidden="true">⠨</span>
+              <span class="name">Braille Pattern Dots-46</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠩"
+              data-search="⠩ Braille Pattern Dots-146 BRAILLE PATTERN DOTS-146  Six-dot Braille patterns U+2829 2829"
+              title="Braille Pattern Dots-146 | U+2829"
+              aria-label="Copy Braille Pattern Dots-146 (U+2829)">
+              <span class="letter"
+                aria-hidden="true">⠩</span>
+              <span class="name">Braille Pattern Dots-146</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠪"
+              data-search="⠪ Braille Pattern Dots-246 BRAILLE PATTERN DOTS-246  Six-dot Braille patterns U+282A 282A"
+              title="Braille Pattern Dots-246 | U+282A"
+              aria-label="Copy Braille Pattern Dots-246 (U+282A)">
+              <span class="letter"
+                aria-hidden="true">⠪</span>
+              <span class="name">Braille Pattern Dots-246</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠫"
+              data-search="⠫ Braille Pattern Dots-1246 BRAILLE PATTERN DOTS-1246  Six-dot Braille patterns U+282B 282B"
+              title="Braille Pattern Dots-1246 | U+282B"
+              aria-label="Copy Braille Pattern Dots-1246 (U+282B)">
+              <span class="letter"
+                aria-hidden="true">⠫</span>
+              <span class="name">Braille Pattern Dots-1246</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠬"
+              data-search="⠬ Braille Pattern Dots-346 BRAILLE PATTERN DOTS-346  Six-dot Braille patterns U+282C 282C"
+              title="Braille Pattern Dots-346 | U+282C"
+              aria-label="Copy Braille Pattern Dots-346 (U+282C)">
+              <span class="letter"
+                aria-hidden="true">⠬</span>
+              <span class="name">Braille Pattern Dots-346</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠭"
+              data-search="⠭ Braille Pattern Dots-1346 BRAILLE PATTERN DOTS-1346  Six-dot Braille patterns U+282D 282D"
+              title="Braille Pattern Dots-1346 | U+282D"
+              aria-label="Copy Braille Pattern Dots-1346 (U+282D)">
+              <span class="letter"
+                aria-hidden="true">⠭</span>
+              <span class="name">Braille Pattern Dots-1346</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠮"
+              data-search="⠮ Braille Pattern Dots-2346 BRAILLE PATTERN DOTS-2346  Six-dot Braille patterns U+282E 282E"
+              title="Braille Pattern Dots-2346 | U+282E"
+              aria-label="Copy Braille Pattern Dots-2346 (U+282E)">
+              <span class="letter"
+                aria-hidden="true">⠮</span>
+              <span class="name">Braille Pattern Dots-2346</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠯"
+              data-search="⠯ Braille Pattern Dots-12346 BRAILLE PATTERN DOTS-12346  Six-dot Braille patterns U+282F 282F"
+              title="Braille Pattern Dots-12346 | U+282F"
+              aria-label="Copy Braille Pattern Dots-12346 (U+282F)">
+              <span class="letter"
+                aria-hidden="true">⠯</span>
+              <span class="name">Braille Pattern Dots-12346</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠰"
+              data-search="⠰ Braille Pattern Dots-56 BRAILLE PATTERN DOTS-56  Six-dot Braille patterns U+2830 2830"
+              title="Braille Pattern Dots-56 | U+2830"
+              aria-label="Copy Braille Pattern Dots-56 (U+2830)">
+              <span class="letter"
+                aria-hidden="true">⠰</span>
+              <span class="name">Braille Pattern Dots-56</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠱"
+              data-search="⠱ Braille Pattern Dots-156 BRAILLE PATTERN DOTS-156  Six-dot Braille patterns U+2831 2831"
+              title="Braille Pattern Dots-156 | U+2831"
+              aria-label="Copy Braille Pattern Dots-156 (U+2831)">
+              <span class="letter"
+                aria-hidden="true">⠱</span>
+              <span class="name">Braille Pattern Dots-156</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠲"
+              data-search="⠲ Braille Pattern Dots-256 BRAILLE PATTERN DOTS-256  Six-dot Braille patterns U+2832 2832"
+              title="Braille Pattern Dots-256 | U+2832"
+              aria-label="Copy Braille Pattern Dots-256 (U+2832)">
+              <span class="letter"
+                aria-hidden="true">⠲</span>
+              <span class="name">Braille Pattern Dots-256</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠳"
+              data-search="⠳ Braille Pattern Dots-1256 BRAILLE PATTERN DOTS-1256  Six-dot Braille patterns U+2833 2833"
+              title="Braille Pattern Dots-1256 | U+2833"
+              aria-label="Copy Braille Pattern Dots-1256 (U+2833)">
+              <span class="letter"
+                aria-hidden="true">⠳</span>
+              <span class="name">Braille Pattern Dots-1256</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠴"
+              data-search="⠴ Braille Pattern Dots-356 BRAILLE PATTERN DOTS-356  Six-dot Braille patterns U+2834 2834"
+              title="Braille Pattern Dots-356 | U+2834"
+              aria-label="Copy Braille Pattern Dots-356 (U+2834)">
+              <span class="letter"
+                aria-hidden="true">⠴</span>
+              <span class="name">Braille Pattern Dots-356</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠵"
+              data-search="⠵ Braille Pattern Dots-1356 BRAILLE PATTERN DOTS-1356  Six-dot Braille patterns U+2835 2835"
+              title="Braille Pattern Dots-1356 | U+2835"
+              aria-label="Copy Braille Pattern Dots-1356 (U+2835)">
+              <span class="letter"
+                aria-hidden="true">⠵</span>
+              <span class="name">Braille Pattern Dots-1356</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠶"
+              data-search="⠶ Braille Pattern Dots-2356 BRAILLE PATTERN DOTS-2356  Six-dot Braille patterns U+2836 2836"
+              title="Braille Pattern Dots-2356 | U+2836"
+              aria-label="Copy Braille Pattern Dots-2356 (U+2836)">
+              <span class="letter"
+                aria-hidden="true">⠶</span>
+              <span class="name">Braille Pattern Dots-2356</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠷"
+              data-search="⠷ Braille Pattern Dots-12356 BRAILLE PATTERN DOTS-12356  Six-dot Braille patterns U+2837 2837"
+              title="Braille Pattern Dots-12356 | U+2837"
+              aria-label="Copy Braille Pattern Dots-12356 (U+2837)">
+              <span class="letter"
+                aria-hidden="true">⠷</span>
+              <span class="name">Braille Pattern Dots-12356</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠸"
+              data-search="⠸ Braille Pattern Dots-456 BRAILLE PATTERN DOTS-456  Six-dot Braille patterns U+2838 2838"
+              title="Braille Pattern Dots-456 | U+2838"
+              aria-label="Copy Braille Pattern Dots-456 (U+2838)">
+              <span class="letter"
+                aria-hidden="true">⠸</span>
+              <span class="name">Braille Pattern Dots-456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠹"
+              data-search="⠹ Braille Pattern Dots-1456 BRAILLE PATTERN DOTS-1456  Six-dot Braille patterns U+2839 2839"
+              title="Braille Pattern Dots-1456 | U+2839"
+              aria-label="Copy Braille Pattern Dots-1456 (U+2839)">
+              <span class="letter"
+                aria-hidden="true">⠹</span>
+              <span class="name">Braille Pattern Dots-1456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠺"
+              data-search="⠺ Braille Pattern Dots-2456 BRAILLE PATTERN DOTS-2456  Six-dot Braille patterns U+283A 283A"
+              title="Braille Pattern Dots-2456 | U+283A"
+              aria-label="Copy Braille Pattern Dots-2456 (U+283A)">
+              <span class="letter"
+                aria-hidden="true">⠺</span>
+              <span class="name">Braille Pattern Dots-2456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠻"
+              data-search="⠻ Braille Pattern Dots-12456 BRAILLE PATTERN DOTS-12456  Six-dot Braille patterns U+283B 283B"
+              title="Braille Pattern Dots-12456 | U+283B"
+              aria-label="Copy Braille Pattern Dots-12456 (U+283B)">
+              <span class="letter"
+                aria-hidden="true">⠻</span>
+              <span class="name">Braille Pattern Dots-12456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠼"
+              data-search="⠼ Braille Pattern Dots-3456 BRAILLE PATTERN DOTS-3456  Six-dot Braille patterns U+283C 283C"
+              title="Braille Pattern Dots-3456 | U+283C"
+              aria-label="Copy Braille Pattern Dots-3456 (U+283C)">
+              <span class="letter"
+                aria-hidden="true">⠼</span>
+              <span class="name">Braille Pattern Dots-3456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠽"
+              data-search="⠽ Braille Pattern Dots-13456 BRAILLE PATTERN DOTS-13456  Six-dot Braille patterns U+283D 283D"
+              title="Braille Pattern Dots-13456 | U+283D"
+              aria-label="Copy Braille Pattern Dots-13456 (U+283D)">
+              <span class="letter"
+                aria-hidden="true">⠽</span>
+              <span class="name">Braille Pattern Dots-13456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠾"
+              data-search="⠾ Braille Pattern Dots-23456 BRAILLE PATTERN DOTS-23456  Six-dot Braille patterns U+283E 283E"
+              title="Braille Pattern Dots-23456 | U+283E"
+              aria-label="Copy Braille Pattern Dots-23456 (U+283E)">
+              <span class="letter"
+                aria-hidden="true">⠾</span>
+              <span class="name">Braille Pattern Dots-23456</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⠿"
+              data-search="⠿ Braille Pattern Dots-123456 BRAILLE PATTERN DOTS-123456  Six-dot Braille patterns U+283F 283F"
+              title="Braille Pattern Dots-123456 | U+283F"
+              aria-label="Copy Braille Pattern Dots-123456 (U+283F)">
+              <span class="letter"
+                aria-hidden="true">⠿</span>
+              <span class="name">Braille Pattern Dots-123456</span>
+            </button>
+          
+                  </div>
+                </section>
+              </div>
+            </div>
+          
+            <div class="row mb-4" data-symbol-row>
+              <div class="col-12">
+                <section class="card alphabet-card">
+                  <h2 class="card-header text-center h6 mb-0">
+                    Extended eight-dot Braille patterns
+                  </h2>
+                  <div class="card-body symbol-grid">
+                    
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡀"
+              data-search="⡀ Braille Pattern Dots-7 BRAILLE PATTERN DOTS-7  Extended eight-dot Braille patterns U+2840 2840"
+              title="Braille Pattern Dots-7 | U+2840"
+              aria-label="Copy Braille Pattern Dots-7 (U+2840)">
+              <span class="letter"
+                aria-hidden="true">⡀</span>
+              <span class="name">Braille Pattern Dots-7</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡁"
+              data-search="⡁ Braille Pattern Dots-17 BRAILLE PATTERN DOTS-17  Extended eight-dot Braille patterns U+2841 2841"
+              title="Braille Pattern Dots-17 | U+2841"
+              aria-label="Copy Braille Pattern Dots-17 (U+2841)">
+              <span class="letter"
+                aria-hidden="true">⡁</span>
+              <span class="name">Braille Pattern Dots-17</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡂"
+              data-search="⡂ Braille Pattern Dots-27 BRAILLE PATTERN DOTS-27  Extended eight-dot Braille patterns U+2842 2842"
+              title="Braille Pattern Dots-27 | U+2842"
+              aria-label="Copy Braille Pattern Dots-27 (U+2842)">
+              <span class="letter"
+                aria-hidden="true">⡂</span>
+              <span class="name">Braille Pattern Dots-27</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡃"
+              data-search="⡃ Braille Pattern Dots-127 BRAILLE PATTERN DOTS-127  Extended eight-dot Braille patterns U+2843 2843"
+              title="Braille Pattern Dots-127 | U+2843"
+              aria-label="Copy Braille Pattern Dots-127 (U+2843)">
+              <span class="letter"
+                aria-hidden="true">⡃</span>
+              <span class="name">Braille Pattern Dots-127</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡄"
+              data-search="⡄ Braille Pattern Dots-37 BRAILLE PATTERN DOTS-37  Extended eight-dot Braille patterns U+2844 2844"
+              title="Braille Pattern Dots-37 | U+2844"
+              aria-label="Copy Braille Pattern Dots-37 (U+2844)">
+              <span class="letter"
+                aria-hidden="true">⡄</span>
+              <span class="name">Braille Pattern Dots-37</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡅"
+              data-search="⡅ Braille Pattern Dots-137 BRAILLE PATTERN DOTS-137  Extended eight-dot Braille patterns U+2845 2845"
+              title="Braille Pattern Dots-137 | U+2845"
+              aria-label="Copy Braille Pattern Dots-137 (U+2845)">
+              <span class="letter"
+                aria-hidden="true">⡅</span>
+              <span class="name">Braille Pattern Dots-137</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡆"
+              data-search="⡆ Braille Pattern Dots-237 BRAILLE PATTERN DOTS-237  Extended eight-dot Braille patterns U+2846 2846"
+              title="Braille Pattern Dots-237 | U+2846"
+              aria-label="Copy Braille Pattern Dots-237 (U+2846)">
+              <span class="letter"
+                aria-hidden="true">⡆</span>
+              <span class="name">Braille Pattern Dots-237</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡇"
+              data-search="⡇ Braille Pattern Dots-1237 BRAILLE PATTERN DOTS-1237  Extended eight-dot Braille patterns U+2847 2847"
+              title="Braille Pattern Dots-1237 | U+2847"
+              aria-label="Copy Braille Pattern Dots-1237 (U+2847)">
+              <span class="letter"
+                aria-hidden="true">⡇</span>
+              <span class="name">Braille Pattern Dots-1237</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡈"
+              data-search="⡈ Braille Pattern Dots-47 BRAILLE PATTERN DOTS-47  Extended eight-dot Braille patterns U+2848 2848"
+              title="Braille Pattern Dots-47 | U+2848"
+              aria-label="Copy Braille Pattern Dots-47 (U+2848)">
+              <span class="letter"
+                aria-hidden="true">⡈</span>
+              <span class="name">Braille Pattern Dots-47</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡉"
+              data-search="⡉ Braille Pattern Dots-147 BRAILLE PATTERN DOTS-147  Extended eight-dot Braille patterns U+2849 2849"
+              title="Braille Pattern Dots-147 | U+2849"
+              aria-label="Copy Braille Pattern Dots-147 (U+2849)">
+              <span class="letter"
+                aria-hidden="true">⡉</span>
+              <span class="name">Braille Pattern Dots-147</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡊"
+              data-search="⡊ Braille Pattern Dots-247 BRAILLE PATTERN DOTS-247  Extended eight-dot Braille patterns U+284A 284A"
+              title="Braille Pattern Dots-247 | U+284A"
+              aria-label="Copy Braille Pattern Dots-247 (U+284A)">
+              <span class="letter"
+                aria-hidden="true">⡊</span>
+              <span class="name">Braille Pattern Dots-247</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡋"
+              data-search="⡋ Braille Pattern Dots-1247 BRAILLE PATTERN DOTS-1247  Extended eight-dot Braille patterns U+284B 284B"
+              title="Braille Pattern Dots-1247 | U+284B"
+              aria-label="Copy Braille Pattern Dots-1247 (U+284B)">
+              <span class="letter"
+                aria-hidden="true">⡋</span>
+              <span class="name">Braille Pattern Dots-1247</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡌"
+              data-search="⡌ Braille Pattern Dots-347 BRAILLE PATTERN DOTS-347  Extended eight-dot Braille patterns U+284C 284C"
+              title="Braille Pattern Dots-347 | U+284C"
+              aria-label="Copy Braille Pattern Dots-347 (U+284C)">
+              <span class="letter"
+                aria-hidden="true">⡌</span>
+              <span class="name">Braille Pattern Dots-347</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡍"
+              data-search="⡍ Braille Pattern Dots-1347 BRAILLE PATTERN DOTS-1347  Extended eight-dot Braille patterns U+284D 284D"
+              title="Braille Pattern Dots-1347 | U+284D"
+              aria-label="Copy Braille Pattern Dots-1347 (U+284D)">
+              <span class="letter"
+                aria-hidden="true">⡍</span>
+              <span class="name">Braille Pattern Dots-1347</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡎"
+              data-search="⡎ Braille Pattern Dots-2347 BRAILLE PATTERN DOTS-2347  Extended eight-dot Braille patterns U+284E 284E"
+              title="Braille Pattern Dots-2347 | U+284E"
+              aria-label="Copy Braille Pattern Dots-2347 (U+284E)">
+              <span class="letter"
+                aria-hidden="true">⡎</span>
+              <span class="name">Braille Pattern Dots-2347</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡏"
+              data-search="⡏ Braille Pattern Dots-12347 BRAILLE PATTERN DOTS-12347  Extended eight-dot Braille patterns U+284F 284F"
+              title="Braille Pattern Dots-12347 | U+284F"
+              aria-label="Copy Braille Pattern Dots-12347 (U+284F)">
+              <span class="letter"
+                aria-hidden="true">⡏</span>
+              <span class="name">Braille Pattern Dots-12347</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡐"
+              data-search="⡐ Braille Pattern Dots-57 BRAILLE PATTERN DOTS-57  Extended eight-dot Braille patterns U+2850 2850"
+              title="Braille Pattern Dots-57 | U+2850"
+              aria-label="Copy Braille Pattern Dots-57 (U+2850)">
+              <span class="letter"
+                aria-hidden="true">⡐</span>
+              <span class="name">Braille Pattern Dots-57</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡑"
+              data-search="⡑ Braille Pattern Dots-157 BRAILLE PATTERN DOTS-157  Extended eight-dot Braille patterns U+2851 2851"
+              title="Braille Pattern Dots-157 | U+2851"
+              aria-label="Copy Braille Pattern Dots-157 (U+2851)">
+              <span class="letter"
+                aria-hidden="true">⡑</span>
+              <span class="name">Braille Pattern Dots-157</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡒"
+              data-search="⡒ Braille Pattern Dots-257 BRAILLE PATTERN DOTS-257  Extended eight-dot Braille patterns U+2852 2852"
+              title="Braille Pattern Dots-257 | U+2852"
+              aria-label="Copy Braille Pattern Dots-257 (U+2852)">
+              <span class="letter"
+                aria-hidden="true">⡒</span>
+              <span class="name">Braille Pattern Dots-257</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡓"
+              data-search="⡓ Braille Pattern Dots-1257 BRAILLE PATTERN DOTS-1257  Extended eight-dot Braille patterns U+2853 2853"
+              title="Braille Pattern Dots-1257 | U+2853"
+              aria-label="Copy Braille Pattern Dots-1257 (U+2853)">
+              <span class="letter"
+                aria-hidden="true">⡓</span>
+              <span class="name">Braille Pattern Dots-1257</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡔"
+              data-search="⡔ Braille Pattern Dots-357 BRAILLE PATTERN DOTS-357  Extended eight-dot Braille patterns U+2854 2854"
+              title="Braille Pattern Dots-357 | U+2854"
+              aria-label="Copy Braille Pattern Dots-357 (U+2854)">
+              <span class="letter"
+                aria-hidden="true">⡔</span>
+              <span class="name">Braille Pattern Dots-357</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡕"
+              data-search="⡕ Braille Pattern Dots-1357 BRAILLE PATTERN DOTS-1357  Extended eight-dot Braille patterns U+2855 2855"
+              title="Braille Pattern Dots-1357 | U+2855"
+              aria-label="Copy Braille Pattern Dots-1357 (U+2855)">
+              <span class="letter"
+                aria-hidden="true">⡕</span>
+              <span class="name">Braille Pattern Dots-1357</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡖"
+              data-search="⡖ Braille Pattern Dots-2357 BRAILLE PATTERN DOTS-2357  Extended eight-dot Braille patterns U+2856 2856"
+              title="Braille Pattern Dots-2357 | U+2856"
+              aria-label="Copy Braille Pattern Dots-2357 (U+2856)">
+              <span class="letter"
+                aria-hidden="true">⡖</span>
+              <span class="name">Braille Pattern Dots-2357</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡗"
+              data-search="⡗ Braille Pattern Dots-12357 BRAILLE PATTERN DOTS-12357  Extended eight-dot Braille patterns U+2857 2857"
+              title="Braille Pattern Dots-12357 | U+2857"
+              aria-label="Copy Braille Pattern Dots-12357 (U+2857)">
+              <span class="letter"
+                aria-hidden="true">⡗</span>
+              <span class="name">Braille Pattern Dots-12357</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡘"
+              data-search="⡘ Braille Pattern Dots-457 BRAILLE PATTERN DOTS-457  Extended eight-dot Braille patterns U+2858 2858"
+              title="Braille Pattern Dots-457 | U+2858"
+              aria-label="Copy Braille Pattern Dots-457 (U+2858)">
+              <span class="letter"
+                aria-hidden="true">⡘</span>
+              <span class="name">Braille Pattern Dots-457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡙"
+              data-search="⡙ Braille Pattern Dots-1457 BRAILLE PATTERN DOTS-1457  Extended eight-dot Braille patterns U+2859 2859"
+              title="Braille Pattern Dots-1457 | U+2859"
+              aria-label="Copy Braille Pattern Dots-1457 (U+2859)">
+              <span class="letter"
+                aria-hidden="true">⡙</span>
+              <span class="name">Braille Pattern Dots-1457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡚"
+              data-search="⡚ Braille Pattern Dots-2457 BRAILLE PATTERN DOTS-2457  Extended eight-dot Braille patterns U+285A 285A"
+              title="Braille Pattern Dots-2457 | U+285A"
+              aria-label="Copy Braille Pattern Dots-2457 (U+285A)">
+              <span class="letter"
+                aria-hidden="true">⡚</span>
+              <span class="name">Braille Pattern Dots-2457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡛"
+              data-search="⡛ Braille Pattern Dots-12457 BRAILLE PATTERN DOTS-12457  Extended eight-dot Braille patterns U+285B 285B"
+              title="Braille Pattern Dots-12457 | U+285B"
+              aria-label="Copy Braille Pattern Dots-12457 (U+285B)">
+              <span class="letter"
+                aria-hidden="true">⡛</span>
+              <span class="name">Braille Pattern Dots-12457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡜"
+              data-search="⡜ Braille Pattern Dots-3457 BRAILLE PATTERN DOTS-3457  Extended eight-dot Braille patterns U+285C 285C"
+              title="Braille Pattern Dots-3457 | U+285C"
+              aria-label="Copy Braille Pattern Dots-3457 (U+285C)">
+              <span class="letter"
+                aria-hidden="true">⡜</span>
+              <span class="name">Braille Pattern Dots-3457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡝"
+              data-search="⡝ Braille Pattern Dots-13457 BRAILLE PATTERN DOTS-13457  Extended eight-dot Braille patterns U+285D 285D"
+              title="Braille Pattern Dots-13457 | U+285D"
+              aria-label="Copy Braille Pattern Dots-13457 (U+285D)">
+              <span class="letter"
+                aria-hidden="true">⡝</span>
+              <span class="name">Braille Pattern Dots-13457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡞"
+              data-search="⡞ Braille Pattern Dots-23457 BRAILLE PATTERN DOTS-23457  Extended eight-dot Braille patterns U+285E 285E"
+              title="Braille Pattern Dots-23457 | U+285E"
+              aria-label="Copy Braille Pattern Dots-23457 (U+285E)">
+              <span class="letter"
+                aria-hidden="true">⡞</span>
+              <span class="name">Braille Pattern Dots-23457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡟"
+              data-search="⡟ Braille Pattern Dots-123457 BRAILLE PATTERN DOTS-123457  Extended eight-dot Braille patterns U+285F 285F"
+              title="Braille Pattern Dots-123457 | U+285F"
+              aria-label="Copy Braille Pattern Dots-123457 (U+285F)">
+              <span class="letter"
+                aria-hidden="true">⡟</span>
+              <span class="name">Braille Pattern Dots-123457</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡠"
+              data-search="⡠ Braille Pattern Dots-67 BRAILLE PATTERN DOTS-67  Extended eight-dot Braille patterns U+2860 2860"
+              title="Braille Pattern Dots-67 | U+2860"
+              aria-label="Copy Braille Pattern Dots-67 (U+2860)">
+              <span class="letter"
+                aria-hidden="true">⡠</span>
+              <span class="name">Braille Pattern Dots-67</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡡"
+              data-search="⡡ Braille Pattern Dots-167 BRAILLE PATTERN DOTS-167  Extended eight-dot Braille patterns U+2861 2861"
+              title="Braille Pattern Dots-167 | U+2861"
+              aria-label="Copy Braille Pattern Dots-167 (U+2861)">
+              <span class="letter"
+                aria-hidden="true">⡡</span>
+              <span class="name">Braille Pattern Dots-167</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡢"
+              data-search="⡢ Braille Pattern Dots-267 BRAILLE PATTERN DOTS-267  Extended eight-dot Braille patterns U+2862 2862"
+              title="Braille Pattern Dots-267 | U+2862"
+              aria-label="Copy Braille Pattern Dots-267 (U+2862)">
+              <span class="letter"
+                aria-hidden="true">⡢</span>
+              <span class="name">Braille Pattern Dots-267</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡣"
+              data-search="⡣ Braille Pattern Dots-1267 BRAILLE PATTERN DOTS-1267  Extended eight-dot Braille patterns U+2863 2863"
+              title="Braille Pattern Dots-1267 | U+2863"
+              aria-label="Copy Braille Pattern Dots-1267 (U+2863)">
+              <span class="letter"
+                aria-hidden="true">⡣</span>
+              <span class="name">Braille Pattern Dots-1267</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡤"
+              data-search="⡤ Braille Pattern Dots-367 BRAILLE PATTERN DOTS-367  Extended eight-dot Braille patterns U+2864 2864"
+              title="Braille Pattern Dots-367 | U+2864"
+              aria-label="Copy Braille Pattern Dots-367 (U+2864)">
+              <span class="letter"
+                aria-hidden="true">⡤</span>
+              <span class="name">Braille Pattern Dots-367</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡥"
+              data-search="⡥ Braille Pattern Dots-1367 BRAILLE PATTERN DOTS-1367  Extended eight-dot Braille patterns U+2865 2865"
+              title="Braille Pattern Dots-1367 | U+2865"
+              aria-label="Copy Braille Pattern Dots-1367 (U+2865)">
+              <span class="letter"
+                aria-hidden="true">⡥</span>
+              <span class="name">Braille Pattern Dots-1367</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡦"
+              data-search="⡦ Braille Pattern Dots-2367 BRAILLE PATTERN DOTS-2367  Extended eight-dot Braille patterns U+2866 2866"
+              title="Braille Pattern Dots-2367 | U+2866"
+              aria-label="Copy Braille Pattern Dots-2367 (U+2866)">
+              <span class="letter"
+                aria-hidden="true">⡦</span>
+              <span class="name">Braille Pattern Dots-2367</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡧"
+              data-search="⡧ Braille Pattern Dots-12367 BRAILLE PATTERN DOTS-12367  Extended eight-dot Braille patterns U+2867 2867"
+              title="Braille Pattern Dots-12367 | U+2867"
+              aria-label="Copy Braille Pattern Dots-12367 (U+2867)">
+              <span class="letter"
+                aria-hidden="true">⡧</span>
+              <span class="name">Braille Pattern Dots-12367</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡨"
+              data-search="⡨ Braille Pattern Dots-467 BRAILLE PATTERN DOTS-467  Extended eight-dot Braille patterns U+2868 2868"
+              title="Braille Pattern Dots-467 | U+2868"
+              aria-label="Copy Braille Pattern Dots-467 (U+2868)">
+              <span class="letter"
+                aria-hidden="true">⡨</span>
+              <span class="name">Braille Pattern Dots-467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡩"
+              data-search="⡩ Braille Pattern Dots-1467 BRAILLE PATTERN DOTS-1467  Extended eight-dot Braille patterns U+2869 2869"
+              title="Braille Pattern Dots-1467 | U+2869"
+              aria-label="Copy Braille Pattern Dots-1467 (U+2869)">
+              <span class="letter"
+                aria-hidden="true">⡩</span>
+              <span class="name">Braille Pattern Dots-1467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡪"
+              data-search="⡪ Braille Pattern Dots-2467 BRAILLE PATTERN DOTS-2467  Extended eight-dot Braille patterns U+286A 286A"
+              title="Braille Pattern Dots-2467 | U+286A"
+              aria-label="Copy Braille Pattern Dots-2467 (U+286A)">
+              <span class="letter"
+                aria-hidden="true">⡪</span>
+              <span class="name">Braille Pattern Dots-2467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡫"
+              data-search="⡫ Braille Pattern Dots-12467 BRAILLE PATTERN DOTS-12467  Extended eight-dot Braille patterns U+286B 286B"
+              title="Braille Pattern Dots-12467 | U+286B"
+              aria-label="Copy Braille Pattern Dots-12467 (U+286B)">
+              <span class="letter"
+                aria-hidden="true">⡫</span>
+              <span class="name">Braille Pattern Dots-12467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡬"
+              data-search="⡬ Braille Pattern Dots-3467 BRAILLE PATTERN DOTS-3467  Extended eight-dot Braille patterns U+286C 286C"
+              title="Braille Pattern Dots-3467 | U+286C"
+              aria-label="Copy Braille Pattern Dots-3467 (U+286C)">
+              <span class="letter"
+                aria-hidden="true">⡬</span>
+              <span class="name">Braille Pattern Dots-3467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡭"
+              data-search="⡭ Braille Pattern Dots-13467 BRAILLE PATTERN DOTS-13467  Extended eight-dot Braille patterns U+286D 286D"
+              title="Braille Pattern Dots-13467 | U+286D"
+              aria-label="Copy Braille Pattern Dots-13467 (U+286D)">
+              <span class="letter"
+                aria-hidden="true">⡭</span>
+              <span class="name">Braille Pattern Dots-13467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡮"
+              data-search="⡮ Braille Pattern Dots-23467 BRAILLE PATTERN DOTS-23467  Extended eight-dot Braille patterns U+286E 286E"
+              title="Braille Pattern Dots-23467 | U+286E"
+              aria-label="Copy Braille Pattern Dots-23467 (U+286E)">
+              <span class="letter"
+                aria-hidden="true">⡮</span>
+              <span class="name">Braille Pattern Dots-23467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡯"
+              data-search="⡯ Braille Pattern Dots-123467 BRAILLE PATTERN DOTS-123467  Extended eight-dot Braille patterns U+286F 286F"
+              title="Braille Pattern Dots-123467 | U+286F"
+              aria-label="Copy Braille Pattern Dots-123467 (U+286F)">
+              <span class="letter"
+                aria-hidden="true">⡯</span>
+              <span class="name">Braille Pattern Dots-123467</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡰"
+              data-search="⡰ Braille Pattern Dots-567 BRAILLE PATTERN DOTS-567  Extended eight-dot Braille patterns U+2870 2870"
+              title="Braille Pattern Dots-567 | U+2870"
+              aria-label="Copy Braille Pattern Dots-567 (U+2870)">
+              <span class="letter"
+                aria-hidden="true">⡰</span>
+              <span class="name">Braille Pattern Dots-567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡱"
+              data-search="⡱ Braille Pattern Dots-1567 BRAILLE PATTERN DOTS-1567  Extended eight-dot Braille patterns U+2871 2871"
+              title="Braille Pattern Dots-1567 | U+2871"
+              aria-label="Copy Braille Pattern Dots-1567 (U+2871)">
+              <span class="letter"
+                aria-hidden="true">⡱</span>
+              <span class="name">Braille Pattern Dots-1567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡲"
+              data-search="⡲ Braille Pattern Dots-2567 BRAILLE PATTERN DOTS-2567  Extended eight-dot Braille patterns U+2872 2872"
+              title="Braille Pattern Dots-2567 | U+2872"
+              aria-label="Copy Braille Pattern Dots-2567 (U+2872)">
+              <span class="letter"
+                aria-hidden="true">⡲</span>
+              <span class="name">Braille Pattern Dots-2567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡳"
+              data-search="⡳ Braille Pattern Dots-12567 BRAILLE PATTERN DOTS-12567  Extended eight-dot Braille patterns U+2873 2873"
+              title="Braille Pattern Dots-12567 | U+2873"
+              aria-label="Copy Braille Pattern Dots-12567 (U+2873)">
+              <span class="letter"
+                aria-hidden="true">⡳</span>
+              <span class="name">Braille Pattern Dots-12567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡴"
+              data-search="⡴ Braille Pattern Dots-3567 BRAILLE PATTERN DOTS-3567  Extended eight-dot Braille patterns U+2874 2874"
+              title="Braille Pattern Dots-3567 | U+2874"
+              aria-label="Copy Braille Pattern Dots-3567 (U+2874)">
+              <span class="letter"
+                aria-hidden="true">⡴</span>
+              <span class="name">Braille Pattern Dots-3567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡵"
+              data-search="⡵ Braille Pattern Dots-13567 BRAILLE PATTERN DOTS-13567  Extended eight-dot Braille patterns U+2875 2875"
+              title="Braille Pattern Dots-13567 | U+2875"
+              aria-label="Copy Braille Pattern Dots-13567 (U+2875)">
+              <span class="letter"
+                aria-hidden="true">⡵</span>
+              <span class="name">Braille Pattern Dots-13567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡶"
+              data-search="⡶ Braille Pattern Dots-23567 BRAILLE PATTERN DOTS-23567  Extended eight-dot Braille patterns U+2876 2876"
+              title="Braille Pattern Dots-23567 | U+2876"
+              aria-label="Copy Braille Pattern Dots-23567 (U+2876)">
+              <span class="letter"
+                aria-hidden="true">⡶</span>
+              <span class="name">Braille Pattern Dots-23567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡷"
+              data-search="⡷ Braille Pattern Dots-123567 BRAILLE PATTERN DOTS-123567  Extended eight-dot Braille patterns U+2877 2877"
+              title="Braille Pattern Dots-123567 | U+2877"
+              aria-label="Copy Braille Pattern Dots-123567 (U+2877)">
+              <span class="letter"
+                aria-hidden="true">⡷</span>
+              <span class="name">Braille Pattern Dots-123567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡸"
+              data-search="⡸ Braille Pattern Dots-4567 BRAILLE PATTERN DOTS-4567  Extended eight-dot Braille patterns U+2878 2878"
+              title="Braille Pattern Dots-4567 | U+2878"
+              aria-label="Copy Braille Pattern Dots-4567 (U+2878)">
+              <span class="letter"
+                aria-hidden="true">⡸</span>
+              <span class="name">Braille Pattern Dots-4567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡹"
+              data-search="⡹ Braille Pattern Dots-14567 BRAILLE PATTERN DOTS-14567  Extended eight-dot Braille patterns U+2879 2879"
+              title="Braille Pattern Dots-14567 | U+2879"
+              aria-label="Copy Braille Pattern Dots-14567 (U+2879)">
+              <span class="letter"
+                aria-hidden="true">⡹</span>
+              <span class="name">Braille Pattern Dots-14567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡺"
+              data-search="⡺ Braille Pattern Dots-24567 BRAILLE PATTERN DOTS-24567  Extended eight-dot Braille patterns U+287A 287A"
+              title="Braille Pattern Dots-24567 | U+287A"
+              aria-label="Copy Braille Pattern Dots-24567 (U+287A)">
+              <span class="letter"
+                aria-hidden="true">⡺</span>
+              <span class="name">Braille Pattern Dots-24567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡻"
+              data-search="⡻ Braille Pattern Dots-124567 BRAILLE PATTERN DOTS-124567  Extended eight-dot Braille patterns U+287B 287B"
+              title="Braille Pattern Dots-124567 | U+287B"
+              aria-label="Copy Braille Pattern Dots-124567 (U+287B)">
+              <span class="letter"
+                aria-hidden="true">⡻</span>
+              <span class="name">Braille Pattern Dots-124567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡼"
+              data-search="⡼ Braille Pattern Dots-34567 BRAILLE PATTERN DOTS-34567  Extended eight-dot Braille patterns U+287C 287C"
+              title="Braille Pattern Dots-34567 | U+287C"
+              aria-label="Copy Braille Pattern Dots-34567 (U+287C)">
+              <span class="letter"
+                aria-hidden="true">⡼</span>
+              <span class="name">Braille Pattern Dots-34567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡽"
+              data-search="⡽ Braille Pattern Dots-134567 BRAILLE PATTERN DOTS-134567  Extended eight-dot Braille patterns U+287D 287D"
+              title="Braille Pattern Dots-134567 | U+287D"
+              aria-label="Copy Braille Pattern Dots-134567 (U+287D)">
+              <span class="letter"
+                aria-hidden="true">⡽</span>
+              <span class="name">Braille Pattern Dots-134567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡾"
+              data-search="⡾ Braille Pattern Dots-234567 BRAILLE PATTERN DOTS-234567  Extended eight-dot Braille patterns U+287E 287E"
+              title="Braille Pattern Dots-234567 | U+287E"
+              aria-label="Copy Braille Pattern Dots-234567 (U+287E)">
+              <span class="letter"
+                aria-hidden="true">⡾</span>
+              <span class="name">Braille Pattern Dots-234567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⡿"
+              data-search="⡿ Braille Pattern Dots-1234567 BRAILLE PATTERN DOTS-1234567  Extended eight-dot Braille patterns U+287F 287F"
+              title="Braille Pattern Dots-1234567 | U+287F"
+              aria-label="Copy Braille Pattern Dots-1234567 (U+287F)">
+              <span class="letter"
+                aria-hidden="true">⡿</span>
+              <span class="name">Braille Pattern Dots-1234567</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢀"
+              data-search="⢀ Braille Pattern Dots-8 BRAILLE PATTERN DOTS-8  Extended eight-dot Braille patterns U+2880 2880"
+              title="Braille Pattern Dots-8 | U+2880"
+              aria-label="Copy Braille Pattern Dots-8 (U+2880)">
+              <span class="letter"
+                aria-hidden="true">⢀</span>
+              <span class="name">Braille Pattern Dots-8</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢁"
+              data-search="⢁ Braille Pattern Dots-18 BRAILLE PATTERN DOTS-18  Extended eight-dot Braille patterns U+2881 2881"
+              title="Braille Pattern Dots-18 | U+2881"
+              aria-label="Copy Braille Pattern Dots-18 (U+2881)">
+              <span class="letter"
+                aria-hidden="true">⢁</span>
+              <span class="name">Braille Pattern Dots-18</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢂"
+              data-search="⢂ Braille Pattern Dots-28 BRAILLE PATTERN DOTS-28  Extended eight-dot Braille patterns U+2882 2882"
+              title="Braille Pattern Dots-28 | U+2882"
+              aria-label="Copy Braille Pattern Dots-28 (U+2882)">
+              <span class="letter"
+                aria-hidden="true">⢂</span>
+              <span class="name">Braille Pattern Dots-28</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢃"
+              data-search="⢃ Braille Pattern Dots-128 BRAILLE PATTERN DOTS-128  Extended eight-dot Braille patterns U+2883 2883"
+              title="Braille Pattern Dots-128 | U+2883"
+              aria-label="Copy Braille Pattern Dots-128 (U+2883)">
+              <span class="letter"
+                aria-hidden="true">⢃</span>
+              <span class="name">Braille Pattern Dots-128</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢄"
+              data-search="⢄ Braille Pattern Dots-38 BRAILLE PATTERN DOTS-38  Extended eight-dot Braille patterns U+2884 2884"
+              title="Braille Pattern Dots-38 | U+2884"
+              aria-label="Copy Braille Pattern Dots-38 (U+2884)">
+              <span class="letter"
+                aria-hidden="true">⢄</span>
+              <span class="name">Braille Pattern Dots-38</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢅"
+              data-search="⢅ Braille Pattern Dots-138 BRAILLE PATTERN DOTS-138  Extended eight-dot Braille patterns U+2885 2885"
+              title="Braille Pattern Dots-138 | U+2885"
+              aria-label="Copy Braille Pattern Dots-138 (U+2885)">
+              <span class="letter"
+                aria-hidden="true">⢅</span>
+              <span class="name">Braille Pattern Dots-138</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢆"
+              data-search="⢆ Braille Pattern Dots-238 BRAILLE PATTERN DOTS-238  Extended eight-dot Braille patterns U+2886 2886"
+              title="Braille Pattern Dots-238 | U+2886"
+              aria-label="Copy Braille Pattern Dots-238 (U+2886)">
+              <span class="letter"
+                aria-hidden="true">⢆</span>
+              <span class="name">Braille Pattern Dots-238</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢇"
+              data-search="⢇ Braille Pattern Dots-1238 BRAILLE PATTERN DOTS-1238  Extended eight-dot Braille patterns U+2887 2887"
+              title="Braille Pattern Dots-1238 | U+2887"
+              aria-label="Copy Braille Pattern Dots-1238 (U+2887)">
+              <span class="letter"
+                aria-hidden="true">⢇</span>
+              <span class="name">Braille Pattern Dots-1238</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢈"
+              data-search="⢈ Braille Pattern Dots-48 BRAILLE PATTERN DOTS-48  Extended eight-dot Braille patterns U+2888 2888"
+              title="Braille Pattern Dots-48 | U+2888"
+              aria-label="Copy Braille Pattern Dots-48 (U+2888)">
+              <span class="letter"
+                aria-hidden="true">⢈</span>
+              <span class="name">Braille Pattern Dots-48</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢉"
+              data-search="⢉ Braille Pattern Dots-148 BRAILLE PATTERN DOTS-148  Extended eight-dot Braille patterns U+2889 2889"
+              title="Braille Pattern Dots-148 | U+2889"
+              aria-label="Copy Braille Pattern Dots-148 (U+2889)">
+              <span class="letter"
+                aria-hidden="true">⢉</span>
+              <span class="name">Braille Pattern Dots-148</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢊"
+              data-search="⢊ Braille Pattern Dots-248 BRAILLE PATTERN DOTS-248  Extended eight-dot Braille patterns U+288A 288A"
+              title="Braille Pattern Dots-248 | U+288A"
+              aria-label="Copy Braille Pattern Dots-248 (U+288A)">
+              <span class="letter"
+                aria-hidden="true">⢊</span>
+              <span class="name">Braille Pattern Dots-248</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢋"
+              data-search="⢋ Braille Pattern Dots-1248 BRAILLE PATTERN DOTS-1248  Extended eight-dot Braille patterns U+288B 288B"
+              title="Braille Pattern Dots-1248 | U+288B"
+              aria-label="Copy Braille Pattern Dots-1248 (U+288B)">
+              <span class="letter"
+                aria-hidden="true">⢋</span>
+              <span class="name">Braille Pattern Dots-1248</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢌"
+              data-search="⢌ Braille Pattern Dots-348 BRAILLE PATTERN DOTS-348  Extended eight-dot Braille patterns U+288C 288C"
+              title="Braille Pattern Dots-348 | U+288C"
+              aria-label="Copy Braille Pattern Dots-348 (U+288C)">
+              <span class="letter"
+                aria-hidden="true">⢌</span>
+              <span class="name">Braille Pattern Dots-348</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢍"
+              data-search="⢍ Braille Pattern Dots-1348 BRAILLE PATTERN DOTS-1348  Extended eight-dot Braille patterns U+288D 288D"
+              title="Braille Pattern Dots-1348 | U+288D"
+              aria-label="Copy Braille Pattern Dots-1348 (U+288D)">
+              <span class="letter"
+                aria-hidden="true">⢍</span>
+              <span class="name">Braille Pattern Dots-1348</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢎"
+              data-search="⢎ Braille Pattern Dots-2348 BRAILLE PATTERN DOTS-2348  Extended eight-dot Braille patterns U+288E 288E"
+              title="Braille Pattern Dots-2348 | U+288E"
+              aria-label="Copy Braille Pattern Dots-2348 (U+288E)">
+              <span class="letter"
+                aria-hidden="true">⢎</span>
+              <span class="name">Braille Pattern Dots-2348</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢏"
+              data-search="⢏ Braille Pattern Dots-12348 BRAILLE PATTERN DOTS-12348  Extended eight-dot Braille patterns U+288F 288F"
+              title="Braille Pattern Dots-12348 | U+288F"
+              aria-label="Copy Braille Pattern Dots-12348 (U+288F)">
+              <span class="letter"
+                aria-hidden="true">⢏</span>
+              <span class="name">Braille Pattern Dots-12348</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢐"
+              data-search="⢐ Braille Pattern Dots-58 BRAILLE PATTERN DOTS-58  Extended eight-dot Braille patterns U+2890 2890"
+              title="Braille Pattern Dots-58 | U+2890"
+              aria-label="Copy Braille Pattern Dots-58 (U+2890)">
+              <span class="letter"
+                aria-hidden="true">⢐</span>
+              <span class="name">Braille Pattern Dots-58</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢑"
+              data-search="⢑ Braille Pattern Dots-158 BRAILLE PATTERN DOTS-158  Extended eight-dot Braille patterns U+2891 2891"
+              title="Braille Pattern Dots-158 | U+2891"
+              aria-label="Copy Braille Pattern Dots-158 (U+2891)">
+              <span class="letter"
+                aria-hidden="true">⢑</span>
+              <span class="name">Braille Pattern Dots-158</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢒"
+              data-search="⢒ Braille Pattern Dots-258 BRAILLE PATTERN DOTS-258  Extended eight-dot Braille patterns U+2892 2892"
+              title="Braille Pattern Dots-258 | U+2892"
+              aria-label="Copy Braille Pattern Dots-258 (U+2892)">
+              <span class="letter"
+                aria-hidden="true">⢒</span>
+              <span class="name">Braille Pattern Dots-258</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢓"
+              data-search="⢓ Braille Pattern Dots-1258 BRAILLE PATTERN DOTS-1258  Extended eight-dot Braille patterns U+2893 2893"
+              title="Braille Pattern Dots-1258 | U+2893"
+              aria-label="Copy Braille Pattern Dots-1258 (U+2893)">
+              <span class="letter"
+                aria-hidden="true">⢓</span>
+              <span class="name">Braille Pattern Dots-1258</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢔"
+              data-search="⢔ Braille Pattern Dots-358 BRAILLE PATTERN DOTS-358  Extended eight-dot Braille patterns U+2894 2894"
+              title="Braille Pattern Dots-358 | U+2894"
+              aria-label="Copy Braille Pattern Dots-358 (U+2894)">
+              <span class="letter"
+                aria-hidden="true">⢔</span>
+              <span class="name">Braille Pattern Dots-358</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢕"
+              data-search="⢕ Braille Pattern Dots-1358 BRAILLE PATTERN DOTS-1358  Extended eight-dot Braille patterns U+2895 2895"
+              title="Braille Pattern Dots-1358 | U+2895"
+              aria-label="Copy Braille Pattern Dots-1358 (U+2895)">
+              <span class="letter"
+                aria-hidden="true">⢕</span>
+              <span class="name">Braille Pattern Dots-1358</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢖"
+              data-search="⢖ Braille Pattern Dots-2358 BRAILLE PATTERN DOTS-2358  Extended eight-dot Braille patterns U+2896 2896"
+              title="Braille Pattern Dots-2358 | U+2896"
+              aria-label="Copy Braille Pattern Dots-2358 (U+2896)">
+              <span class="letter"
+                aria-hidden="true">⢖</span>
+              <span class="name">Braille Pattern Dots-2358</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢗"
+              data-search="⢗ Braille Pattern Dots-12358 BRAILLE PATTERN DOTS-12358  Extended eight-dot Braille patterns U+2897 2897"
+              title="Braille Pattern Dots-12358 | U+2897"
+              aria-label="Copy Braille Pattern Dots-12358 (U+2897)">
+              <span class="letter"
+                aria-hidden="true">⢗</span>
+              <span class="name">Braille Pattern Dots-12358</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢘"
+              data-search="⢘ Braille Pattern Dots-458 BRAILLE PATTERN DOTS-458  Extended eight-dot Braille patterns U+2898 2898"
+              title="Braille Pattern Dots-458 | U+2898"
+              aria-label="Copy Braille Pattern Dots-458 (U+2898)">
+              <span class="letter"
+                aria-hidden="true">⢘</span>
+              <span class="name">Braille Pattern Dots-458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢙"
+              data-search="⢙ Braille Pattern Dots-1458 BRAILLE PATTERN DOTS-1458  Extended eight-dot Braille patterns U+2899 2899"
+              title="Braille Pattern Dots-1458 | U+2899"
+              aria-label="Copy Braille Pattern Dots-1458 (U+2899)">
+              <span class="letter"
+                aria-hidden="true">⢙</span>
+              <span class="name">Braille Pattern Dots-1458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢚"
+              data-search="⢚ Braille Pattern Dots-2458 BRAILLE PATTERN DOTS-2458  Extended eight-dot Braille patterns U+289A 289A"
+              title="Braille Pattern Dots-2458 | U+289A"
+              aria-label="Copy Braille Pattern Dots-2458 (U+289A)">
+              <span class="letter"
+                aria-hidden="true">⢚</span>
+              <span class="name">Braille Pattern Dots-2458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢛"
+              data-search="⢛ Braille Pattern Dots-12458 BRAILLE PATTERN DOTS-12458  Extended eight-dot Braille patterns U+289B 289B"
+              title="Braille Pattern Dots-12458 | U+289B"
+              aria-label="Copy Braille Pattern Dots-12458 (U+289B)">
+              <span class="letter"
+                aria-hidden="true">⢛</span>
+              <span class="name">Braille Pattern Dots-12458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢜"
+              data-search="⢜ Braille Pattern Dots-3458 BRAILLE PATTERN DOTS-3458  Extended eight-dot Braille patterns U+289C 289C"
+              title="Braille Pattern Dots-3458 | U+289C"
+              aria-label="Copy Braille Pattern Dots-3458 (U+289C)">
+              <span class="letter"
+                aria-hidden="true">⢜</span>
+              <span class="name">Braille Pattern Dots-3458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢝"
+              data-search="⢝ Braille Pattern Dots-13458 BRAILLE PATTERN DOTS-13458  Extended eight-dot Braille patterns U+289D 289D"
+              title="Braille Pattern Dots-13458 | U+289D"
+              aria-label="Copy Braille Pattern Dots-13458 (U+289D)">
+              <span class="letter"
+                aria-hidden="true">⢝</span>
+              <span class="name">Braille Pattern Dots-13458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢞"
+              data-search="⢞ Braille Pattern Dots-23458 BRAILLE PATTERN DOTS-23458  Extended eight-dot Braille patterns U+289E 289E"
+              title="Braille Pattern Dots-23458 | U+289E"
+              aria-label="Copy Braille Pattern Dots-23458 (U+289E)">
+              <span class="letter"
+                aria-hidden="true">⢞</span>
+              <span class="name">Braille Pattern Dots-23458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢟"
+              data-search="⢟ Braille Pattern Dots-123458 BRAILLE PATTERN DOTS-123458  Extended eight-dot Braille patterns U+289F 289F"
+              title="Braille Pattern Dots-123458 | U+289F"
+              aria-label="Copy Braille Pattern Dots-123458 (U+289F)">
+              <span class="letter"
+                aria-hidden="true">⢟</span>
+              <span class="name">Braille Pattern Dots-123458</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢠"
+              data-search="⢠ Braille Pattern Dots-68 BRAILLE PATTERN DOTS-68  Extended eight-dot Braille patterns U+28A0 28A0"
+              title="Braille Pattern Dots-68 | U+28A0"
+              aria-label="Copy Braille Pattern Dots-68 (U+28A0)">
+              <span class="letter"
+                aria-hidden="true">⢠</span>
+              <span class="name">Braille Pattern Dots-68</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢡"
+              data-search="⢡ Braille Pattern Dots-168 BRAILLE PATTERN DOTS-168  Extended eight-dot Braille patterns U+28A1 28A1"
+              title="Braille Pattern Dots-168 | U+28A1"
+              aria-label="Copy Braille Pattern Dots-168 (U+28A1)">
+              <span class="letter"
+                aria-hidden="true">⢡</span>
+              <span class="name">Braille Pattern Dots-168</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢢"
+              data-search="⢢ Braille Pattern Dots-268 BRAILLE PATTERN DOTS-268  Extended eight-dot Braille patterns U+28A2 28A2"
+              title="Braille Pattern Dots-268 | U+28A2"
+              aria-label="Copy Braille Pattern Dots-268 (U+28A2)">
+              <span class="letter"
+                aria-hidden="true">⢢</span>
+              <span class="name">Braille Pattern Dots-268</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢣"
+              data-search="⢣ Braille Pattern Dots-1268 BRAILLE PATTERN DOTS-1268  Extended eight-dot Braille patterns U+28A3 28A3"
+              title="Braille Pattern Dots-1268 | U+28A3"
+              aria-label="Copy Braille Pattern Dots-1268 (U+28A3)">
+              <span class="letter"
+                aria-hidden="true">⢣</span>
+              <span class="name">Braille Pattern Dots-1268</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢤"
+              data-search="⢤ Braille Pattern Dots-368 BRAILLE PATTERN DOTS-368  Extended eight-dot Braille patterns U+28A4 28A4"
+              title="Braille Pattern Dots-368 | U+28A4"
+              aria-label="Copy Braille Pattern Dots-368 (U+28A4)">
+              <span class="letter"
+                aria-hidden="true">⢤</span>
+              <span class="name">Braille Pattern Dots-368</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢥"
+              data-search="⢥ Braille Pattern Dots-1368 BRAILLE PATTERN DOTS-1368  Extended eight-dot Braille patterns U+28A5 28A5"
+              title="Braille Pattern Dots-1368 | U+28A5"
+              aria-label="Copy Braille Pattern Dots-1368 (U+28A5)">
+              <span class="letter"
+                aria-hidden="true">⢥</span>
+              <span class="name">Braille Pattern Dots-1368</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢦"
+              data-search="⢦ Braille Pattern Dots-2368 BRAILLE PATTERN DOTS-2368  Extended eight-dot Braille patterns U+28A6 28A6"
+              title="Braille Pattern Dots-2368 | U+28A6"
+              aria-label="Copy Braille Pattern Dots-2368 (U+28A6)">
+              <span class="letter"
+                aria-hidden="true">⢦</span>
+              <span class="name">Braille Pattern Dots-2368</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢧"
+              data-search="⢧ Braille Pattern Dots-12368 BRAILLE PATTERN DOTS-12368  Extended eight-dot Braille patterns U+28A7 28A7"
+              title="Braille Pattern Dots-12368 | U+28A7"
+              aria-label="Copy Braille Pattern Dots-12368 (U+28A7)">
+              <span class="letter"
+                aria-hidden="true">⢧</span>
+              <span class="name">Braille Pattern Dots-12368</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢨"
+              data-search="⢨ Braille Pattern Dots-468 BRAILLE PATTERN DOTS-468  Extended eight-dot Braille patterns U+28A8 28A8"
+              title="Braille Pattern Dots-468 | U+28A8"
+              aria-label="Copy Braille Pattern Dots-468 (U+28A8)">
+              <span class="letter"
+                aria-hidden="true">⢨</span>
+              <span class="name">Braille Pattern Dots-468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢩"
+              data-search="⢩ Braille Pattern Dots-1468 BRAILLE PATTERN DOTS-1468  Extended eight-dot Braille patterns U+28A9 28A9"
+              title="Braille Pattern Dots-1468 | U+28A9"
+              aria-label="Copy Braille Pattern Dots-1468 (U+28A9)">
+              <span class="letter"
+                aria-hidden="true">⢩</span>
+              <span class="name">Braille Pattern Dots-1468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢪"
+              data-search="⢪ Braille Pattern Dots-2468 BRAILLE PATTERN DOTS-2468  Extended eight-dot Braille patterns U+28AA 28AA"
+              title="Braille Pattern Dots-2468 | U+28AA"
+              aria-label="Copy Braille Pattern Dots-2468 (U+28AA)">
+              <span class="letter"
+                aria-hidden="true">⢪</span>
+              <span class="name">Braille Pattern Dots-2468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢫"
+              data-search="⢫ Braille Pattern Dots-12468 BRAILLE PATTERN DOTS-12468  Extended eight-dot Braille patterns U+28AB 28AB"
+              title="Braille Pattern Dots-12468 | U+28AB"
+              aria-label="Copy Braille Pattern Dots-12468 (U+28AB)">
+              <span class="letter"
+                aria-hidden="true">⢫</span>
+              <span class="name">Braille Pattern Dots-12468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢬"
+              data-search="⢬ Braille Pattern Dots-3468 BRAILLE PATTERN DOTS-3468  Extended eight-dot Braille patterns U+28AC 28AC"
+              title="Braille Pattern Dots-3468 | U+28AC"
+              aria-label="Copy Braille Pattern Dots-3468 (U+28AC)">
+              <span class="letter"
+                aria-hidden="true">⢬</span>
+              <span class="name">Braille Pattern Dots-3468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢭"
+              data-search="⢭ Braille Pattern Dots-13468 BRAILLE PATTERN DOTS-13468  Extended eight-dot Braille patterns U+28AD 28AD"
+              title="Braille Pattern Dots-13468 | U+28AD"
+              aria-label="Copy Braille Pattern Dots-13468 (U+28AD)">
+              <span class="letter"
+                aria-hidden="true">⢭</span>
+              <span class="name">Braille Pattern Dots-13468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢮"
+              data-search="⢮ Braille Pattern Dots-23468 BRAILLE PATTERN DOTS-23468  Extended eight-dot Braille patterns U+28AE 28AE"
+              title="Braille Pattern Dots-23468 | U+28AE"
+              aria-label="Copy Braille Pattern Dots-23468 (U+28AE)">
+              <span class="letter"
+                aria-hidden="true">⢮</span>
+              <span class="name">Braille Pattern Dots-23468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢯"
+              data-search="⢯ Braille Pattern Dots-123468 BRAILLE PATTERN DOTS-123468  Extended eight-dot Braille patterns U+28AF 28AF"
+              title="Braille Pattern Dots-123468 | U+28AF"
+              aria-label="Copy Braille Pattern Dots-123468 (U+28AF)">
+              <span class="letter"
+                aria-hidden="true">⢯</span>
+              <span class="name">Braille Pattern Dots-123468</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢰"
+              data-search="⢰ Braille Pattern Dots-568 BRAILLE PATTERN DOTS-568  Extended eight-dot Braille patterns U+28B0 28B0"
+              title="Braille Pattern Dots-568 | U+28B0"
+              aria-label="Copy Braille Pattern Dots-568 (U+28B0)">
+              <span class="letter"
+                aria-hidden="true">⢰</span>
+              <span class="name">Braille Pattern Dots-568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢱"
+              data-search="⢱ Braille Pattern Dots-1568 BRAILLE PATTERN DOTS-1568  Extended eight-dot Braille patterns U+28B1 28B1"
+              title="Braille Pattern Dots-1568 | U+28B1"
+              aria-label="Copy Braille Pattern Dots-1568 (U+28B1)">
+              <span class="letter"
+                aria-hidden="true">⢱</span>
+              <span class="name">Braille Pattern Dots-1568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢲"
+              data-search="⢲ Braille Pattern Dots-2568 BRAILLE PATTERN DOTS-2568  Extended eight-dot Braille patterns U+28B2 28B2"
+              title="Braille Pattern Dots-2568 | U+28B2"
+              aria-label="Copy Braille Pattern Dots-2568 (U+28B2)">
+              <span class="letter"
+                aria-hidden="true">⢲</span>
+              <span class="name">Braille Pattern Dots-2568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢳"
+              data-search="⢳ Braille Pattern Dots-12568 BRAILLE PATTERN DOTS-12568  Extended eight-dot Braille patterns U+28B3 28B3"
+              title="Braille Pattern Dots-12568 | U+28B3"
+              aria-label="Copy Braille Pattern Dots-12568 (U+28B3)">
+              <span class="letter"
+                aria-hidden="true">⢳</span>
+              <span class="name">Braille Pattern Dots-12568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢴"
+              data-search="⢴ Braille Pattern Dots-3568 BRAILLE PATTERN DOTS-3568  Extended eight-dot Braille patterns U+28B4 28B4"
+              title="Braille Pattern Dots-3568 | U+28B4"
+              aria-label="Copy Braille Pattern Dots-3568 (U+28B4)">
+              <span class="letter"
+                aria-hidden="true">⢴</span>
+              <span class="name">Braille Pattern Dots-3568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢵"
+              data-search="⢵ Braille Pattern Dots-13568 BRAILLE PATTERN DOTS-13568  Extended eight-dot Braille patterns U+28B5 28B5"
+              title="Braille Pattern Dots-13568 | U+28B5"
+              aria-label="Copy Braille Pattern Dots-13568 (U+28B5)">
+              <span class="letter"
+                aria-hidden="true">⢵</span>
+              <span class="name">Braille Pattern Dots-13568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢶"
+              data-search="⢶ Braille Pattern Dots-23568 BRAILLE PATTERN DOTS-23568  Extended eight-dot Braille patterns U+28B6 28B6"
+              title="Braille Pattern Dots-23568 | U+28B6"
+              aria-label="Copy Braille Pattern Dots-23568 (U+28B6)">
+              <span class="letter"
+                aria-hidden="true">⢶</span>
+              <span class="name">Braille Pattern Dots-23568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢷"
+              data-search="⢷ Braille Pattern Dots-123568 BRAILLE PATTERN DOTS-123568  Extended eight-dot Braille patterns U+28B7 28B7"
+              title="Braille Pattern Dots-123568 | U+28B7"
+              aria-label="Copy Braille Pattern Dots-123568 (U+28B7)">
+              <span class="letter"
+                aria-hidden="true">⢷</span>
+              <span class="name">Braille Pattern Dots-123568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢸"
+              data-search="⢸ Braille Pattern Dots-4568 BRAILLE PATTERN DOTS-4568  Extended eight-dot Braille patterns U+28B8 28B8"
+              title="Braille Pattern Dots-4568 | U+28B8"
+              aria-label="Copy Braille Pattern Dots-4568 (U+28B8)">
+              <span class="letter"
+                aria-hidden="true">⢸</span>
+              <span class="name">Braille Pattern Dots-4568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢹"
+              data-search="⢹ Braille Pattern Dots-14568 BRAILLE PATTERN DOTS-14568  Extended eight-dot Braille patterns U+28B9 28B9"
+              title="Braille Pattern Dots-14568 | U+28B9"
+              aria-label="Copy Braille Pattern Dots-14568 (U+28B9)">
+              <span class="letter"
+                aria-hidden="true">⢹</span>
+              <span class="name">Braille Pattern Dots-14568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢺"
+              data-search="⢺ Braille Pattern Dots-24568 BRAILLE PATTERN DOTS-24568  Extended eight-dot Braille patterns U+28BA 28BA"
+              title="Braille Pattern Dots-24568 | U+28BA"
+              aria-label="Copy Braille Pattern Dots-24568 (U+28BA)">
+              <span class="letter"
+                aria-hidden="true">⢺</span>
+              <span class="name">Braille Pattern Dots-24568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢻"
+              data-search="⢻ Braille Pattern Dots-124568 BRAILLE PATTERN DOTS-124568  Extended eight-dot Braille patterns U+28BB 28BB"
+              title="Braille Pattern Dots-124568 | U+28BB"
+              aria-label="Copy Braille Pattern Dots-124568 (U+28BB)">
+              <span class="letter"
+                aria-hidden="true">⢻</span>
+              <span class="name">Braille Pattern Dots-124568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢼"
+              data-search="⢼ Braille Pattern Dots-34568 BRAILLE PATTERN DOTS-34568  Extended eight-dot Braille patterns U+28BC 28BC"
+              title="Braille Pattern Dots-34568 | U+28BC"
+              aria-label="Copy Braille Pattern Dots-34568 (U+28BC)">
+              <span class="letter"
+                aria-hidden="true">⢼</span>
+              <span class="name">Braille Pattern Dots-34568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢽"
+              data-search="⢽ Braille Pattern Dots-134568 BRAILLE PATTERN DOTS-134568  Extended eight-dot Braille patterns U+28BD 28BD"
+              title="Braille Pattern Dots-134568 | U+28BD"
+              aria-label="Copy Braille Pattern Dots-134568 (U+28BD)">
+              <span class="letter"
+                aria-hidden="true">⢽</span>
+              <span class="name">Braille Pattern Dots-134568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢾"
+              data-search="⢾ Braille Pattern Dots-234568 BRAILLE PATTERN DOTS-234568  Extended eight-dot Braille patterns U+28BE 28BE"
+              title="Braille Pattern Dots-234568 | U+28BE"
+              aria-label="Copy Braille Pattern Dots-234568 (U+28BE)">
+              <span class="letter"
+                aria-hidden="true">⢾</span>
+              <span class="name">Braille Pattern Dots-234568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⢿"
+              data-search="⢿ Braille Pattern Dots-1234568 BRAILLE PATTERN DOTS-1234568  Extended eight-dot Braille patterns U+28BF 28BF"
+              title="Braille Pattern Dots-1234568 | U+28BF"
+              aria-label="Copy Braille Pattern Dots-1234568 (U+28BF)">
+              <span class="letter"
+                aria-hidden="true">⢿</span>
+              <span class="name">Braille Pattern Dots-1234568</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣀"
+              data-search="⣀ Braille Pattern Dots-78 BRAILLE PATTERN DOTS-78  Extended eight-dot Braille patterns U+28C0 28C0"
+              title="Braille Pattern Dots-78 | U+28C0"
+              aria-label="Copy Braille Pattern Dots-78 (U+28C0)">
+              <span class="letter"
+                aria-hidden="true">⣀</span>
+              <span class="name">Braille Pattern Dots-78</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣁"
+              data-search="⣁ Braille Pattern Dots-178 BRAILLE PATTERN DOTS-178  Extended eight-dot Braille patterns U+28C1 28C1"
+              title="Braille Pattern Dots-178 | U+28C1"
+              aria-label="Copy Braille Pattern Dots-178 (U+28C1)">
+              <span class="letter"
+                aria-hidden="true">⣁</span>
+              <span class="name">Braille Pattern Dots-178</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣂"
+              data-search="⣂ Braille Pattern Dots-278 BRAILLE PATTERN DOTS-278  Extended eight-dot Braille patterns U+28C2 28C2"
+              title="Braille Pattern Dots-278 | U+28C2"
+              aria-label="Copy Braille Pattern Dots-278 (U+28C2)">
+              <span class="letter"
+                aria-hidden="true">⣂</span>
+              <span class="name">Braille Pattern Dots-278</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣃"
+              data-search="⣃ Braille Pattern Dots-1278 BRAILLE PATTERN DOTS-1278  Extended eight-dot Braille patterns U+28C3 28C3"
+              title="Braille Pattern Dots-1278 | U+28C3"
+              aria-label="Copy Braille Pattern Dots-1278 (U+28C3)">
+              <span class="letter"
+                aria-hidden="true">⣃</span>
+              <span class="name">Braille Pattern Dots-1278</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣄"
+              data-search="⣄ Braille Pattern Dots-378 BRAILLE PATTERN DOTS-378  Extended eight-dot Braille patterns U+28C4 28C4"
+              title="Braille Pattern Dots-378 | U+28C4"
+              aria-label="Copy Braille Pattern Dots-378 (U+28C4)">
+              <span class="letter"
+                aria-hidden="true">⣄</span>
+              <span class="name">Braille Pattern Dots-378</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣅"
+              data-search="⣅ Braille Pattern Dots-1378 BRAILLE PATTERN DOTS-1378  Extended eight-dot Braille patterns U+28C5 28C5"
+              title="Braille Pattern Dots-1378 | U+28C5"
+              aria-label="Copy Braille Pattern Dots-1378 (U+28C5)">
+              <span class="letter"
+                aria-hidden="true">⣅</span>
+              <span class="name">Braille Pattern Dots-1378</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣆"
+              data-search="⣆ Braille Pattern Dots-2378 BRAILLE PATTERN DOTS-2378  Extended eight-dot Braille patterns U+28C6 28C6"
+              title="Braille Pattern Dots-2378 | U+28C6"
+              aria-label="Copy Braille Pattern Dots-2378 (U+28C6)">
+              <span class="letter"
+                aria-hidden="true">⣆</span>
+              <span class="name">Braille Pattern Dots-2378</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣇"
+              data-search="⣇ Braille Pattern Dots-12378 BRAILLE PATTERN DOTS-12378  Extended eight-dot Braille patterns U+28C7 28C7"
+              title="Braille Pattern Dots-12378 | U+28C7"
+              aria-label="Copy Braille Pattern Dots-12378 (U+28C7)">
+              <span class="letter"
+                aria-hidden="true">⣇</span>
+              <span class="name">Braille Pattern Dots-12378</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣈"
+              data-search="⣈ Braille Pattern Dots-478 BRAILLE PATTERN DOTS-478  Extended eight-dot Braille patterns U+28C8 28C8"
+              title="Braille Pattern Dots-478 | U+28C8"
+              aria-label="Copy Braille Pattern Dots-478 (U+28C8)">
+              <span class="letter"
+                aria-hidden="true">⣈</span>
+              <span class="name">Braille Pattern Dots-478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣉"
+              data-search="⣉ Braille Pattern Dots-1478 BRAILLE PATTERN DOTS-1478  Extended eight-dot Braille patterns U+28C9 28C9"
+              title="Braille Pattern Dots-1478 | U+28C9"
+              aria-label="Copy Braille Pattern Dots-1478 (U+28C9)">
+              <span class="letter"
+                aria-hidden="true">⣉</span>
+              <span class="name">Braille Pattern Dots-1478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣊"
+              data-search="⣊ Braille Pattern Dots-2478 BRAILLE PATTERN DOTS-2478  Extended eight-dot Braille patterns U+28CA 28CA"
+              title="Braille Pattern Dots-2478 | U+28CA"
+              aria-label="Copy Braille Pattern Dots-2478 (U+28CA)">
+              <span class="letter"
+                aria-hidden="true">⣊</span>
+              <span class="name">Braille Pattern Dots-2478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣋"
+              data-search="⣋ Braille Pattern Dots-12478 BRAILLE PATTERN DOTS-12478  Extended eight-dot Braille patterns U+28CB 28CB"
+              title="Braille Pattern Dots-12478 | U+28CB"
+              aria-label="Copy Braille Pattern Dots-12478 (U+28CB)">
+              <span class="letter"
+                aria-hidden="true">⣋</span>
+              <span class="name">Braille Pattern Dots-12478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣌"
+              data-search="⣌ Braille Pattern Dots-3478 BRAILLE PATTERN DOTS-3478  Extended eight-dot Braille patterns U+28CC 28CC"
+              title="Braille Pattern Dots-3478 | U+28CC"
+              aria-label="Copy Braille Pattern Dots-3478 (U+28CC)">
+              <span class="letter"
+                aria-hidden="true">⣌</span>
+              <span class="name">Braille Pattern Dots-3478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣍"
+              data-search="⣍ Braille Pattern Dots-13478 BRAILLE PATTERN DOTS-13478  Extended eight-dot Braille patterns U+28CD 28CD"
+              title="Braille Pattern Dots-13478 | U+28CD"
+              aria-label="Copy Braille Pattern Dots-13478 (U+28CD)">
+              <span class="letter"
+                aria-hidden="true">⣍</span>
+              <span class="name">Braille Pattern Dots-13478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣎"
+              data-search="⣎ Braille Pattern Dots-23478 BRAILLE PATTERN DOTS-23478  Extended eight-dot Braille patterns U+28CE 28CE"
+              title="Braille Pattern Dots-23478 | U+28CE"
+              aria-label="Copy Braille Pattern Dots-23478 (U+28CE)">
+              <span class="letter"
+                aria-hidden="true">⣎</span>
+              <span class="name">Braille Pattern Dots-23478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣏"
+              data-search="⣏ Braille Pattern Dots-123478 BRAILLE PATTERN DOTS-123478  Extended eight-dot Braille patterns U+28CF 28CF"
+              title="Braille Pattern Dots-123478 | U+28CF"
+              aria-label="Copy Braille Pattern Dots-123478 (U+28CF)">
+              <span class="letter"
+                aria-hidden="true">⣏</span>
+              <span class="name">Braille Pattern Dots-123478</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣐"
+              data-search="⣐ Braille Pattern Dots-578 BRAILLE PATTERN DOTS-578  Extended eight-dot Braille patterns U+28D0 28D0"
+              title="Braille Pattern Dots-578 | U+28D0"
+              aria-label="Copy Braille Pattern Dots-578 (U+28D0)">
+              <span class="letter"
+                aria-hidden="true">⣐</span>
+              <span class="name">Braille Pattern Dots-578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣑"
+              data-search="⣑ Braille Pattern Dots-1578 BRAILLE PATTERN DOTS-1578  Extended eight-dot Braille patterns U+28D1 28D1"
+              title="Braille Pattern Dots-1578 | U+28D1"
+              aria-label="Copy Braille Pattern Dots-1578 (U+28D1)">
+              <span class="letter"
+                aria-hidden="true">⣑</span>
+              <span class="name">Braille Pattern Dots-1578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣒"
+              data-search="⣒ Braille Pattern Dots-2578 BRAILLE PATTERN DOTS-2578  Extended eight-dot Braille patterns U+28D2 28D2"
+              title="Braille Pattern Dots-2578 | U+28D2"
+              aria-label="Copy Braille Pattern Dots-2578 (U+28D2)">
+              <span class="letter"
+                aria-hidden="true">⣒</span>
+              <span class="name">Braille Pattern Dots-2578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣓"
+              data-search="⣓ Braille Pattern Dots-12578 BRAILLE PATTERN DOTS-12578  Extended eight-dot Braille patterns U+28D3 28D3"
+              title="Braille Pattern Dots-12578 | U+28D3"
+              aria-label="Copy Braille Pattern Dots-12578 (U+28D3)">
+              <span class="letter"
+                aria-hidden="true">⣓</span>
+              <span class="name">Braille Pattern Dots-12578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣔"
+              data-search="⣔ Braille Pattern Dots-3578 BRAILLE PATTERN DOTS-3578  Extended eight-dot Braille patterns U+28D4 28D4"
+              title="Braille Pattern Dots-3578 | U+28D4"
+              aria-label="Copy Braille Pattern Dots-3578 (U+28D4)">
+              <span class="letter"
+                aria-hidden="true">⣔</span>
+              <span class="name">Braille Pattern Dots-3578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣕"
+              data-search="⣕ Braille Pattern Dots-13578 BRAILLE PATTERN DOTS-13578  Extended eight-dot Braille patterns U+28D5 28D5"
+              title="Braille Pattern Dots-13578 | U+28D5"
+              aria-label="Copy Braille Pattern Dots-13578 (U+28D5)">
+              <span class="letter"
+                aria-hidden="true">⣕</span>
+              <span class="name">Braille Pattern Dots-13578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣖"
+              data-search="⣖ Braille Pattern Dots-23578 BRAILLE PATTERN DOTS-23578  Extended eight-dot Braille patterns U+28D6 28D6"
+              title="Braille Pattern Dots-23578 | U+28D6"
+              aria-label="Copy Braille Pattern Dots-23578 (U+28D6)">
+              <span class="letter"
+                aria-hidden="true">⣖</span>
+              <span class="name">Braille Pattern Dots-23578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣗"
+              data-search="⣗ Braille Pattern Dots-123578 BRAILLE PATTERN DOTS-123578  Extended eight-dot Braille patterns U+28D7 28D7"
+              title="Braille Pattern Dots-123578 | U+28D7"
+              aria-label="Copy Braille Pattern Dots-123578 (U+28D7)">
+              <span class="letter"
+                aria-hidden="true">⣗</span>
+              <span class="name">Braille Pattern Dots-123578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣘"
+              data-search="⣘ Braille Pattern Dots-4578 BRAILLE PATTERN DOTS-4578  Extended eight-dot Braille patterns U+28D8 28D8"
+              title="Braille Pattern Dots-4578 | U+28D8"
+              aria-label="Copy Braille Pattern Dots-4578 (U+28D8)">
+              <span class="letter"
+                aria-hidden="true">⣘</span>
+              <span class="name">Braille Pattern Dots-4578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣙"
+              data-search="⣙ Braille Pattern Dots-14578 BRAILLE PATTERN DOTS-14578  Extended eight-dot Braille patterns U+28D9 28D9"
+              title="Braille Pattern Dots-14578 | U+28D9"
+              aria-label="Copy Braille Pattern Dots-14578 (U+28D9)">
+              <span class="letter"
+                aria-hidden="true">⣙</span>
+              <span class="name">Braille Pattern Dots-14578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣚"
+              data-search="⣚ Braille Pattern Dots-24578 BRAILLE PATTERN DOTS-24578  Extended eight-dot Braille patterns U+28DA 28DA"
+              title="Braille Pattern Dots-24578 | U+28DA"
+              aria-label="Copy Braille Pattern Dots-24578 (U+28DA)">
+              <span class="letter"
+                aria-hidden="true">⣚</span>
+              <span class="name">Braille Pattern Dots-24578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣛"
+              data-search="⣛ Braille Pattern Dots-124578 BRAILLE PATTERN DOTS-124578  Extended eight-dot Braille patterns U+28DB 28DB"
+              title="Braille Pattern Dots-124578 | U+28DB"
+              aria-label="Copy Braille Pattern Dots-124578 (U+28DB)">
+              <span class="letter"
+                aria-hidden="true">⣛</span>
+              <span class="name">Braille Pattern Dots-124578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣜"
+              data-search="⣜ Braille Pattern Dots-34578 BRAILLE PATTERN DOTS-34578  Extended eight-dot Braille patterns U+28DC 28DC"
+              title="Braille Pattern Dots-34578 | U+28DC"
+              aria-label="Copy Braille Pattern Dots-34578 (U+28DC)">
+              <span class="letter"
+                aria-hidden="true">⣜</span>
+              <span class="name">Braille Pattern Dots-34578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣝"
+              data-search="⣝ Braille Pattern Dots-134578 BRAILLE PATTERN DOTS-134578  Extended eight-dot Braille patterns U+28DD 28DD"
+              title="Braille Pattern Dots-134578 | U+28DD"
+              aria-label="Copy Braille Pattern Dots-134578 (U+28DD)">
+              <span class="letter"
+                aria-hidden="true">⣝</span>
+              <span class="name">Braille Pattern Dots-134578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣞"
+              data-search="⣞ Braille Pattern Dots-234578 BRAILLE PATTERN DOTS-234578  Extended eight-dot Braille patterns U+28DE 28DE"
+              title="Braille Pattern Dots-234578 | U+28DE"
+              aria-label="Copy Braille Pattern Dots-234578 (U+28DE)">
+              <span class="letter"
+                aria-hidden="true">⣞</span>
+              <span class="name">Braille Pattern Dots-234578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣟"
+              data-search="⣟ Braille Pattern Dots-1234578 BRAILLE PATTERN DOTS-1234578  Extended eight-dot Braille patterns U+28DF 28DF"
+              title="Braille Pattern Dots-1234578 | U+28DF"
+              aria-label="Copy Braille Pattern Dots-1234578 (U+28DF)">
+              <span class="letter"
+                aria-hidden="true">⣟</span>
+              <span class="name">Braille Pattern Dots-1234578</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣠"
+              data-search="⣠ Braille Pattern Dots-678 BRAILLE PATTERN DOTS-678  Extended eight-dot Braille patterns U+28E0 28E0"
+              title="Braille Pattern Dots-678 | U+28E0"
+              aria-label="Copy Braille Pattern Dots-678 (U+28E0)">
+              <span class="letter"
+                aria-hidden="true">⣠</span>
+              <span class="name">Braille Pattern Dots-678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣡"
+              data-search="⣡ Braille Pattern Dots-1678 BRAILLE PATTERN DOTS-1678  Extended eight-dot Braille patterns U+28E1 28E1"
+              title="Braille Pattern Dots-1678 | U+28E1"
+              aria-label="Copy Braille Pattern Dots-1678 (U+28E1)">
+              <span class="letter"
+                aria-hidden="true">⣡</span>
+              <span class="name">Braille Pattern Dots-1678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣢"
+              data-search="⣢ Braille Pattern Dots-2678 BRAILLE PATTERN DOTS-2678  Extended eight-dot Braille patterns U+28E2 28E2"
+              title="Braille Pattern Dots-2678 | U+28E2"
+              aria-label="Copy Braille Pattern Dots-2678 (U+28E2)">
+              <span class="letter"
+                aria-hidden="true">⣢</span>
+              <span class="name">Braille Pattern Dots-2678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣣"
+              data-search="⣣ Braille Pattern Dots-12678 BRAILLE PATTERN DOTS-12678  Extended eight-dot Braille patterns U+28E3 28E3"
+              title="Braille Pattern Dots-12678 | U+28E3"
+              aria-label="Copy Braille Pattern Dots-12678 (U+28E3)">
+              <span class="letter"
+                aria-hidden="true">⣣</span>
+              <span class="name">Braille Pattern Dots-12678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣤"
+              data-search="⣤ Braille Pattern Dots-3678 BRAILLE PATTERN DOTS-3678  Extended eight-dot Braille patterns U+28E4 28E4"
+              title="Braille Pattern Dots-3678 | U+28E4"
+              aria-label="Copy Braille Pattern Dots-3678 (U+28E4)">
+              <span class="letter"
+                aria-hidden="true">⣤</span>
+              <span class="name">Braille Pattern Dots-3678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣥"
+              data-search="⣥ Braille Pattern Dots-13678 BRAILLE PATTERN DOTS-13678  Extended eight-dot Braille patterns U+28E5 28E5"
+              title="Braille Pattern Dots-13678 | U+28E5"
+              aria-label="Copy Braille Pattern Dots-13678 (U+28E5)">
+              <span class="letter"
+                aria-hidden="true">⣥</span>
+              <span class="name">Braille Pattern Dots-13678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣦"
+              data-search="⣦ Braille Pattern Dots-23678 BRAILLE PATTERN DOTS-23678  Extended eight-dot Braille patterns U+28E6 28E6"
+              title="Braille Pattern Dots-23678 | U+28E6"
+              aria-label="Copy Braille Pattern Dots-23678 (U+28E6)">
+              <span class="letter"
+                aria-hidden="true">⣦</span>
+              <span class="name">Braille Pattern Dots-23678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣧"
+              data-search="⣧ Braille Pattern Dots-123678 BRAILLE PATTERN DOTS-123678  Extended eight-dot Braille patterns U+28E7 28E7"
+              title="Braille Pattern Dots-123678 | U+28E7"
+              aria-label="Copy Braille Pattern Dots-123678 (U+28E7)">
+              <span class="letter"
+                aria-hidden="true">⣧</span>
+              <span class="name">Braille Pattern Dots-123678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣨"
+              data-search="⣨ Braille Pattern Dots-4678 BRAILLE PATTERN DOTS-4678  Extended eight-dot Braille patterns U+28E8 28E8"
+              title="Braille Pattern Dots-4678 | U+28E8"
+              aria-label="Copy Braille Pattern Dots-4678 (U+28E8)">
+              <span class="letter"
+                aria-hidden="true">⣨</span>
+              <span class="name">Braille Pattern Dots-4678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣩"
+              data-search="⣩ Braille Pattern Dots-14678 BRAILLE PATTERN DOTS-14678  Extended eight-dot Braille patterns U+28E9 28E9"
+              title="Braille Pattern Dots-14678 | U+28E9"
+              aria-label="Copy Braille Pattern Dots-14678 (U+28E9)">
+              <span class="letter"
+                aria-hidden="true">⣩</span>
+              <span class="name">Braille Pattern Dots-14678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣪"
+              data-search="⣪ Braille Pattern Dots-24678 BRAILLE PATTERN DOTS-24678  Extended eight-dot Braille patterns U+28EA 28EA"
+              title="Braille Pattern Dots-24678 | U+28EA"
+              aria-label="Copy Braille Pattern Dots-24678 (U+28EA)">
+              <span class="letter"
+                aria-hidden="true">⣪</span>
+              <span class="name">Braille Pattern Dots-24678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣫"
+              data-search="⣫ Braille Pattern Dots-124678 BRAILLE PATTERN DOTS-124678  Extended eight-dot Braille patterns U+28EB 28EB"
+              title="Braille Pattern Dots-124678 | U+28EB"
+              aria-label="Copy Braille Pattern Dots-124678 (U+28EB)">
+              <span class="letter"
+                aria-hidden="true">⣫</span>
+              <span class="name">Braille Pattern Dots-124678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣬"
+              data-search="⣬ Braille Pattern Dots-34678 BRAILLE PATTERN DOTS-34678  Extended eight-dot Braille patterns U+28EC 28EC"
+              title="Braille Pattern Dots-34678 | U+28EC"
+              aria-label="Copy Braille Pattern Dots-34678 (U+28EC)">
+              <span class="letter"
+                aria-hidden="true">⣬</span>
+              <span class="name">Braille Pattern Dots-34678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣭"
+              data-search="⣭ Braille Pattern Dots-134678 BRAILLE PATTERN DOTS-134678  Extended eight-dot Braille patterns U+28ED 28ED"
+              title="Braille Pattern Dots-134678 | U+28ED"
+              aria-label="Copy Braille Pattern Dots-134678 (U+28ED)">
+              <span class="letter"
+                aria-hidden="true">⣭</span>
+              <span class="name">Braille Pattern Dots-134678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣮"
+              data-search="⣮ Braille Pattern Dots-234678 BRAILLE PATTERN DOTS-234678  Extended eight-dot Braille patterns U+28EE 28EE"
+              title="Braille Pattern Dots-234678 | U+28EE"
+              aria-label="Copy Braille Pattern Dots-234678 (U+28EE)">
+              <span class="letter"
+                aria-hidden="true">⣮</span>
+              <span class="name">Braille Pattern Dots-234678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣯"
+              data-search="⣯ Braille Pattern Dots-1234678 BRAILLE PATTERN DOTS-1234678  Extended eight-dot Braille patterns U+28EF 28EF"
+              title="Braille Pattern Dots-1234678 | U+28EF"
+              aria-label="Copy Braille Pattern Dots-1234678 (U+28EF)">
+              <span class="letter"
+                aria-hidden="true">⣯</span>
+              <span class="name">Braille Pattern Dots-1234678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣰"
+              data-search="⣰ Braille Pattern Dots-5678 BRAILLE PATTERN DOTS-5678  Extended eight-dot Braille patterns U+28F0 28F0"
+              title="Braille Pattern Dots-5678 | U+28F0"
+              aria-label="Copy Braille Pattern Dots-5678 (U+28F0)">
+              <span class="letter"
+                aria-hidden="true">⣰</span>
+              <span class="name">Braille Pattern Dots-5678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣱"
+              data-search="⣱ Braille Pattern Dots-15678 BRAILLE PATTERN DOTS-15678  Extended eight-dot Braille patterns U+28F1 28F1"
+              title="Braille Pattern Dots-15678 | U+28F1"
+              aria-label="Copy Braille Pattern Dots-15678 (U+28F1)">
+              <span class="letter"
+                aria-hidden="true">⣱</span>
+              <span class="name">Braille Pattern Dots-15678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣲"
+              data-search="⣲ Braille Pattern Dots-25678 BRAILLE PATTERN DOTS-25678  Extended eight-dot Braille patterns U+28F2 28F2"
+              title="Braille Pattern Dots-25678 | U+28F2"
+              aria-label="Copy Braille Pattern Dots-25678 (U+28F2)">
+              <span class="letter"
+                aria-hidden="true">⣲</span>
+              <span class="name">Braille Pattern Dots-25678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣳"
+              data-search="⣳ Braille Pattern Dots-125678 BRAILLE PATTERN DOTS-125678  Extended eight-dot Braille patterns U+28F3 28F3"
+              title="Braille Pattern Dots-125678 | U+28F3"
+              aria-label="Copy Braille Pattern Dots-125678 (U+28F3)">
+              <span class="letter"
+                aria-hidden="true">⣳</span>
+              <span class="name">Braille Pattern Dots-125678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣴"
+              data-search="⣴ Braille Pattern Dots-35678 BRAILLE PATTERN DOTS-35678  Extended eight-dot Braille patterns U+28F4 28F4"
+              title="Braille Pattern Dots-35678 | U+28F4"
+              aria-label="Copy Braille Pattern Dots-35678 (U+28F4)">
+              <span class="letter"
+                aria-hidden="true">⣴</span>
+              <span class="name">Braille Pattern Dots-35678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣵"
+              data-search="⣵ Braille Pattern Dots-135678 BRAILLE PATTERN DOTS-135678  Extended eight-dot Braille patterns U+28F5 28F5"
+              title="Braille Pattern Dots-135678 | U+28F5"
+              aria-label="Copy Braille Pattern Dots-135678 (U+28F5)">
+              <span class="letter"
+                aria-hidden="true">⣵</span>
+              <span class="name">Braille Pattern Dots-135678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣶"
+              data-search="⣶ Braille Pattern Dots-235678 BRAILLE PATTERN DOTS-235678  Extended eight-dot Braille patterns U+28F6 28F6"
+              title="Braille Pattern Dots-235678 | U+28F6"
+              aria-label="Copy Braille Pattern Dots-235678 (U+28F6)">
+              <span class="letter"
+                aria-hidden="true">⣶</span>
+              <span class="name">Braille Pattern Dots-235678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣷"
+              data-search="⣷ Braille Pattern Dots-1235678 BRAILLE PATTERN DOTS-1235678  Extended eight-dot Braille patterns U+28F7 28F7"
+              title="Braille Pattern Dots-1235678 | U+28F7"
+              aria-label="Copy Braille Pattern Dots-1235678 (U+28F7)">
+              <span class="letter"
+                aria-hidden="true">⣷</span>
+              <span class="name">Braille Pattern Dots-1235678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣸"
+              data-search="⣸ Braille Pattern Dots-45678 BRAILLE PATTERN DOTS-45678  Extended eight-dot Braille patterns U+28F8 28F8"
+              title="Braille Pattern Dots-45678 | U+28F8"
+              aria-label="Copy Braille Pattern Dots-45678 (U+28F8)">
+              <span class="letter"
+                aria-hidden="true">⣸</span>
+              <span class="name">Braille Pattern Dots-45678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣹"
+              data-search="⣹ Braille Pattern Dots-145678 BRAILLE PATTERN DOTS-145678  Extended eight-dot Braille patterns U+28F9 28F9"
+              title="Braille Pattern Dots-145678 | U+28F9"
+              aria-label="Copy Braille Pattern Dots-145678 (U+28F9)">
+              <span class="letter"
+                aria-hidden="true">⣹</span>
+              <span class="name">Braille Pattern Dots-145678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣺"
+              data-search="⣺ Braille Pattern Dots-245678 BRAILLE PATTERN DOTS-245678  Extended eight-dot Braille patterns U+28FA 28FA"
+              title="Braille Pattern Dots-245678 | U+28FA"
+              aria-label="Copy Braille Pattern Dots-245678 (U+28FA)">
+              <span class="letter"
+                aria-hidden="true">⣺</span>
+              <span class="name">Braille Pattern Dots-245678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣻"
+              data-search="⣻ Braille Pattern Dots-1245678 BRAILLE PATTERN DOTS-1245678  Extended eight-dot Braille patterns U+28FB 28FB"
+              title="Braille Pattern Dots-1245678 | U+28FB"
+              aria-label="Copy Braille Pattern Dots-1245678 (U+28FB)">
+              <span class="letter"
+                aria-hidden="true">⣻</span>
+              <span class="name">Braille Pattern Dots-1245678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣼"
+              data-search="⣼ Braille Pattern Dots-345678 BRAILLE PATTERN DOTS-345678  Extended eight-dot Braille patterns U+28FC 28FC"
+              title="Braille Pattern Dots-345678 | U+28FC"
+              aria-label="Copy Braille Pattern Dots-345678 (U+28FC)">
+              <span class="letter"
+                aria-hidden="true">⣼</span>
+              <span class="name">Braille Pattern Dots-345678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣽"
+              data-search="⣽ Braille Pattern Dots-1345678 BRAILLE PATTERN DOTS-1345678  Extended eight-dot Braille patterns U+28FD 28FD"
+              title="Braille Pattern Dots-1345678 | U+28FD"
+              aria-label="Copy Braille Pattern Dots-1345678 (U+28FD)">
+              <span class="letter"
+                aria-hidden="true">⣽</span>
+              <span class="name">Braille Pattern Dots-1345678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣾"
+              data-search="⣾ Braille Pattern Dots-2345678 BRAILLE PATTERN DOTS-2345678  Extended eight-dot Braille patterns U+28FE 28FE"
+              title="Braille Pattern Dots-2345678 | U+28FE"
+              aria-label="Copy Braille Pattern Dots-2345678 (U+28FE)">
+              <span class="letter"
+                aria-hidden="true">⣾</span>
+              <span class="name">Braille Pattern Dots-2345678</span>
+            </button>
+          
+
+            <button type="button"
+              class="alphabet-key"
+              data-copy-symbol="⣿"
+              data-search="⣿ Braille Pattern Dots-12345678 BRAILLE PATTERN DOTS-12345678  Extended eight-dot Braille patterns U+28FF 28FF"
+              title="Braille Pattern Dots-12345678 | U+28FF"
+              aria-label="Copy Braille Pattern Dots-12345678 (U+28FF)">
+              <span class="letter"
+                aria-hidden="true">⣿</span>
+              <span class="name">Braille Pattern Dots-12345678</span>
+            </button>
+          
+                  </div>
+                </section>
+              </div>
+            </div>
+          
+      <div class="row">
+        <div class="col-12">
+          <div class="card instruction-card text-center p-4">
+            <div class="card-body">
+              <h2 class="card-title h5">How to use</h2>
+
+              <p>Select a tile to copy its exact Unicode character or sequence. Search by name, symbol or code point. Combining marks are shown with a dotted circle that is not copied. Braille patterns represent dot combinations, not a universal mapping to letters. The blank pattern is not an ordinary space.</p>
+
+              <p>
+                <a href="/symbols.html">All symbols</a> |
+                <a href="https://www.unicode.org/charts/"
+                   target="_blank" rel="noopener noreferrer">
+                  Unicode charts
+                </a> |
+                <a href="/data/unicode18/LICENSE.txt">
+                  Unicode data licence
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>    </div></div>
+</main>
+<button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+<div id="footer-container"></div>
+<script src="/scripts/symbols/unicode_collections.js" defer></script>
+</body></html>

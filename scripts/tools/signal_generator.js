@@ -57,8 +57,8 @@
 
     const volume = Number($("volume").value) / 100;
 
-    if (!Number.isFinite(volume) || volume < 0 || volume > 0.25) {
-      throw new Error("Choose a digital amplitude from 0 to 25%.");
+    if (!Number.isFinite(volume) || volume < 0 || volume > 0.5) {
+      throw new Error("Choose a digital amplitude from 0 to 50%.");
     }
 
     return {
