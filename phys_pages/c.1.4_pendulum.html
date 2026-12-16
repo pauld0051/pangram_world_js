@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simple Pendulum Calculator | Pangram-World</title>
+<meta content="Calculate pendulum period, length or gravitational field strength with the small-angle approximation. Free IB Physics C.1 calculator with unit conversions, gravity presets and copyable LaTeX." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Pangram World" name="author"/>
+<meta content="#7b2d39" name="theme-color"/>
+<link href="https://www.pangram-world.com/phys_pages/c.1.4_pendulum.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Simple Pendulum Calculator" property="og:title"/>
+<meta content="Calculate pendulum period, length or gravitational field strength with the small-angle approximation. Free IB Physics C.1 calculator with unit conversions, gravity presets and copyable LaTeX." property="og:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" property="og:image"/>
+<meta content="https://www.pangram-world.com/phys_pages/c.1.4_pendulum.html" property="og:url"/>
+<meta content="Pangram-World" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Simple Pendulum Calculator" name="twitter:title"/>
+<meta content="Calculate pendulum period, length or gravitational field strength with the small-angle approximation. Free IB Physics C.1 calculator with unit conversions, gravity presets and copyable LaTeX." name="twitter:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" name="twitter:image"/>
+<!-- Existing website styles -->
+<link href="../styles/bootstrap.css" rel="stylesheet"/>
+<link href="../styles/katex.css" rel="stylesheet"/>
+<link href="../styles/main.css" rel="stylesheet"/>
+<link href="../styles/equations/equations.css" rel="stylesheet"/>
+<link href="../styles/calculators.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Favicons -->
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../favicon-16x16.png" rel="shortcut icon" sizes="16x16" type="image/png"/>
+<link href="../favicon-32x32.png" rel="shortcut icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../android-chrome-192x192.png" rel="shortcut icon" sizes="192x192" type="image/png"/>
+<link href="../android-chrome-512x512.png" rel="shortcut icon" sizes="512x512" type="image/png"/>
+<!-- Scripts -->
+<script src="../scripts/handlebars/dist/handlebars.min.js"></script>
+<script src="../scripts/bootstrap.bundle.js"></script>
+<script defer="" src="../scripts/katex.js"></script>
+<script defer="" src="../scripts/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simple Pendulum Calculator",
+  "url": "https://www.pangram-world.com/phys_pages/c.1.4_pendulum.html",
+  "description": "Calculate pendulum period, length or gravitational field strength with the small-angle approximation. Free IB Physics C.1 calculator with unit conversions, gravity presets and copyable LaTeX.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<meta name="keywords" content="simple pendulum calculator, period of a pendulum, pendulum length, gravitational field strength, acceleration due to gravity, small-angle approximation, simple harmonic motion, IB Physics">
+<script type="module">
+    try {
+        const { initialise } = await import("../scripts/calculators/c_0/c.1.4_pendulum.js");
+        initialise();
+    } catch (error) {
+        document.getElementById("pendulumStatusHeading").textContent = "Calculator could not start";
+        document.getElementById("pendulumStatus").textContent = "Please reload the page. If the problem persists, check that the calculator script is present.";
+        document.getElementById("pendulumStatusBox").classList.add("border-danger", "bg-danger-subtle");
+        console.error(error);
+    }
+</script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+    <section class="constants-hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <p class="eyebrow mb-2">Physics calculator · Standard and higher level</p>
+            <h1 class="mb-3">C.1.4 Simple Pendulum</h1>
+            <p class="lead mb-0">Calculate the period, length or gravitational field strength of an ideal simple pendulum undergoing small oscillations.</p>
+        </div>
+    </section>
+    <section class="controls-grid calculator-layout mb-4" aria-label="Pendulum calculator and equations" data-book-ad-after>
+        <div class="card shadow-sm border-0 control-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div>
+                        <h2 class="h4 mb-1">Calculator inputs</h2>
+                        <p class="text-muted mb-0">Enter two known values. Leave the unknown field blank.</p>
+                    </div>
+                    <button class="btn btn-help calculator-help-btn" type="button" data-bs-toggle="popover" data-bs-html="true" data-bs-title="Simple pendulum calculator"
+                        data-bs-content="&lt;p&gt;Enter two positive values: period, length or gravitational field strength. Choose a celestial body to fill in gravity, or leave gravity blank to calculate it.&lt;/p&gt;&lt;p&gt;Decimal points, decimal commas and scientific notation are accepted. Changing units converts the physical quantity without changing its original measurement precision.&lt;/p&gt;&lt;p&gt;Use the significant-figures and scientific-notation options to format your result. Copy the full worked equation as LaTeX. To solve for a different quantity, erase a known input or press Clear.&lt;/p&gt;">
+                        <span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help
+                    </button>
+                </div>
+                <form id="pendulumForm" class="calculator-form" novalidate>
+                    <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+                        <div class="calculator-toggle">
+                            <input class="form-check-input" id="sigFigCheckbox" type="checkbox">
+                            <label class="form-check-label" for="sigFigCheckbox">Use significant figures</label>
+                        </div>
+                        <div class="calculator-toggle">
+                            <input class="form-check-input" id="scientificNotationCheckbox" type="checkbox">
+                            <label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label>
+                        </div>
+                    </div>
+                    <div aria-live="polite" class="rounded-4 border bg-light p-3 p-lg-4 mb-4" id="pendulumStatusBox">
+                        <h3 class="h5 mb-2" id="pendulumStatusHeading">Solution status</h3>
+                        <p class="mb-0" id="pendulumStatus">Enter two known quantities. Leave the unknown field blank.</p>
+                    </div>
+                    <div class="calculator-inputs">
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputT">Period (T)</label>
+                            <div class="row g-2">
+                                <div class="col-7"><input class="form-control" id="inputT" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="128" aria-describedby="roleT"></div>
+                                <div class="col-5"><select class="form-select" id="unitT" aria-label="Unit of Period (T)"><option value="micros">µs</option><option value="ms">ms</option><option value="s" selected>s</option><option value="min">min</option><option value="hr">h</option></select></div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small class="text-muted" id="roleT"></small>
+                                <button class="btn btn-sm btn-outline-secondary" type="button" id="copyT" aria-label="Copy Period (T)" disabled>Copy value</button>
+                            </div>
+                        </div>
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputL">Pendulum length (L)</label>
+                            <div class="row g-2">
+                                <div class="col-7"><input class="form-control" id="inputL" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="128" aria-describedby="roleL"></div>
+                                <div class="col-5"><select class="form-select" id="unitL" aria-label="Unit of Pendulum length (L)"><option value="mm">mm</option><option value="cm">cm</option><option value="m" selected>m</option><option value="km">km</option></select></div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small class="text-muted" id="roleL"></small>
+                                <button class="btn btn-sm btn-outline-secondary" type="button" id="copyL" aria-label="Copy Pendulum length (L)" disabled>Copy value</button>
+                            </div>
+                        </div>
+                        <div class="border rounded-3 bg-light p-3">
+                            <label class="form-label fw-bold" for="inputg">Gravitational field strength (g)</label>
+                            <div class="row g-2">
+                                <div class="col-7"><input class="form-control" id="inputg" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="128" aria-describedby="roleg"></div>
+                                <div class="col-5"><select class="form-select" id="unitg" aria-label="Unit of Gravitational field strength (g)"><option value="ms2" selected>m s⁻²</option><option value="gal">cm s⁻²</option><option value="g">g₀</option></select></div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                <small class="text-muted" id="roleg"></small>
+                                <button class="btn btn-sm btn-outline-secondary" type="button" id="copyg" aria-label="Copy Gravitational field strength (g)" disabled>Copy value</button>
+                            </div>
+                            <label class="form-label fw-bold mt-3" for="gravityPreset">Gravity preset (optional)</label>
+                            <select class="form-select" id="gravityPreset">
+                                <option value="">Choose a celestial body</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calculator-actions mt-4 flex-wrap gap-2">
+                        <button class="bulk-btn" id="clearButton" type="button"><span class="material-symbols-outlined" aria-hidden="true">refresh</span>Clear</button>
+                        <span id="copyFeedback" class="small text-muted align-self-center" role="status"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0 selected-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4 mb-1">Equations used</h2>
+                <p class="text-muted mb-3">Simple harmonic motion, small-angle approximation.</p>
+                <div class="equations-stage">
+                    <div>
+                        <div class="equation calculator-equation" data-equation="T=2\pi\sqrt{\frac{L}{g}}">T = 2π√(L/g)</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">T=2\pi\sqrt{\frac{L}{g}}</code></details>
+                    </div>
+                    <div>
+                        <div class="equation calculator-equation" data-equation="L=g\left(\frac{T}{2\pi}\right)^2">L = g(T/2π)²</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">L=g\left(\frac{T}{2\pi}\right)^2</code></details>
+                    </div>
+                    <div>
+                        <div class="equation calculator-equation" data-equation="g=\frac{4\pi^2L}{T^2}">g = 4π²L/T²</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">g=\frac{4\pi^2L}{T^2}</code></details>
+                    </div>
+                    <dl class="mb-0 mt-2">
+                        <dt>T: period</dt><dd>Time for one complete oscillation (s).</dd>
+                        <dt>L: pendulum length</dt><dd>Distance from the pivot to the centre of mass of the bob (m).</dd>
+                        <dt>g: gravitational field strength</dt><dd>Magnitude of local gravitational acceleration (m s⁻²). The unit g₀ denotes standard gravity (9.80665 m s⁻²).</dd>
+                    </dl>
+                </div>
+                <hr class="my-4">
+                <h2 class="h4 mb-2">Your worked solution</h2>
+                <p class="text-muted mb-3" id="solutionHint">Enter two known values to see the substituted equation in SI units.</p>
+                <div id="workedEquation" class="calculator-equation d-none" style="display:block; text-align:center" aria-live="polite"></div>
+                <div id="latexPanel" class="d-none mt-3">
+                    <label class="form-label fw-bold" for="workedLatex">Raw LaTeX</label>
+                    <textarea id="workedLatex" class="form-control font-monospace mb-2" rows="4" readonly spellcheck="false"></textarea>
+                    <button id="copyLatex" type="button" class="btn btn-outline-secondary btn-sm">Copy LaTeX</button>
+                    <span id="latexFeedback" class="small text-muted ms-2" role="status"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 seo-card mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h4 mb-3">Worked example</h2>
+            <p>A pendulum has a length of 1.00 m on Earth, where g = 9.81 m s⁻². Calculate its period.</p>
+            <div class="equation calculator-equation" data-equation="T=2\pi\sqrt{\frac{1.00}{9.81}}\approx2.01\,\mathrm{s}">T = 2π√(1.00/9.81) ≈ 2.01 s</div>
+            <details class="small mt-1 mb-3"><summary>Raw LaTeX</summary><code class="text-break">T=2\pi\sqrt{\frac{1.00}{9.81}}\approx2.01\,\mathrm{s}</code></details>
+            <p class="mb-0">With significant figures enabled, the result is 2.01 s (three significant figures). To measure the period experimentally, time several complete oscillations and divide by their number.</p>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 seo-card mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h4 mb-3">The ideal pendulum and the small-angle approximation</h2>
+            <p>This calculator models an ideal simple pendulum: a point mass suspended from a fixed pivot by a massless, inextensible string, oscillating in a uniform gravitational field with negligible air resistance and friction.</p>
+            <p>For an angular displacement θ from the vertical, the tangential acceleration is proportional to −sin θ. When θ is small and measured in radians, we can use the small-angle approximation:</p>
+            <div class="equation calculator-equation" data-equation="\sin\theta\approx\theta">sin θ ≈ θ</div>
+            <details class="small mt-1 mb-3"><summary>Raw LaTeX</summary><code>\sin\theta\approx\theta</code></details>
+            <p>The restoring acceleration is then approximately proportional to displacement and directed towards equilibrium. The motion is approximately simple harmonic, giving the period equation used above.</p>
+            <p>A small release angle, such as 5° to 10°, is a useful starting point for classroom experiments. The approximation becomes less accurate as amplitude increases. Larger amplitudes give longer periods than predicted by this model. There is no angle input here because the calculator uses the ideal small-angle model, in which period is independent of amplitude and bob mass.</p>
+            <p class="mb-0">Related tools: <a href="/phys_pages/c.1.2_period.html">period and frequency</a>, <a href="/phys_pages/c.1.3_spring.html">mass–spring oscillations</a>, <a href="/equations/C1_simple_harmonic_motion.html">simple harmonic motion equations</a> and <a href="/physics_calculators.html">all physics calculators</a>.</p>
+        </div>
+    </section>
+    <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+</div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>
