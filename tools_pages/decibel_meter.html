@@ -46,7 +46,7 @@
 
     <script defer src="../scripts/bootstrap.bundle.js"></script>
     <script defer src="../scripts/main.js?v=20261217-native"></script>
-    <script defer src="../scripts/tools/decibel_meter.js"></script>
+    <script defer src="../scripts/tools/decibel_meter.js?v=20261217-levels"></script>
     <script defer src="../scripts/tools/screen_wake_lock.js"></script>
     <script type="application/ld+json">
 {
@@ -126,7 +126,7 @@
                             <p class="au-help" id="dm-processing">Automatic gain, noise suppression and echo cancellation will be requested off.</p>
                             <hr class="my-4">
                             <h2>2. Calibration (optional)</h2>
-                            <p class="au-help">Without calibration, readings are digital dBFS, not acoustic dB SPL. Use a steady sound and an independent, unweighted sound level meter at the same position.</p>
+                            <p class="au-help">Calibrate to enable estimated dB SPL. Use a steady sound and an independent, unweighted sound level meter at the same position. Relative and dBFS modes do not require calibration.</p>
                             <label class="form-label" for="dm-reference">Reference sound level (dB SPL)</label>
                             <input class="form-control" id="dm-reference" type="number" min="20" max="130" step="0.1" value="70" inputmode="decimal">
                             <div class="au-actions mt-3">
@@ -136,7 +136,7 @@
                             <p class="au-help" id="dm-calibration" role="status">No calibration applied.</p>
                             <hr class="my-4">
                             <h2>3. Experimental data</h2>
-                            <p class="au-help">Export elapsed time, RMS level, optional calibrated estimate and digital peak as CSV. Up to 10,000 samples per session. Starting again creates a fresh session; export before restarting.</p>
+                            <p class="au-help">Export elapsed time, digital RMS level in dBFS, optional calibrated dB SPL, digital peak and relative dB as CSV. Up to 10,000 samples per session. Starting again creates a fresh session; export before restarting.</p>
                             <div class="au-actions">
                                 <button class="btn au-primary" type="button" id="dm-csv" disabled>Download CSV</button>
                                 <button class="btn au-secondary" type="button" id="dm-reset" disabled>Reset measurements</button>
@@ -146,11 +146,23 @@
                     <div class="col-12 col-lg-7 d-flex">
                         <section class="au-panel w-100 pw-tool-panel" aria-labelledby="dm-live-title">
                             <h2 id="dm-live-title">Live sound level</h2>
+                            <fieldset class="mb-3">
+                                <legend class="form-label fs-6 fw-semibold">Display mode</legend>
+                                <div class="btn-group w-100" role="group" aria-label="Sound level display mode">
+                                    <input type="radio" class="btn-check" name="dm-display-mode" id="dm-mode-relative" aria-describedby="dm-mode-help" checked>
+                                    <label class="btn btn-outline-secondary" for="dm-mode-relative">Relative</label>
+                                    <input type="radio" class="btn-check" name="dm-display-mode" id="dm-mode-dbfs" aria-describedby="dm-mode-help">
+                                    <label class="btn btn-outline-secondary" for="dm-mode-dbfs">dBFS</label>
+                                    <input type="radio" class="btn-check" name="dm-display-mode" id="dm-mode-spl" aria-describedby="dm-mode-help dm-calibration" disabled>
+                                    <label class="btn btn-outline-secondary" for="dm-mode-spl" title="Calibrate first to enable this mode">dB SPL</label>
+                                </div>
+                                <p id="dm-mode-help" class="au-help mt-2 mb-0" aria-live="polite">Relative to −120 dBFS; zero is the display floor, not acoustic silence. Not dB SPL.</p>
+                            </fieldset>
                             <div class="au-reading">
                                 <div id="dm-level" class="au-number">—</div>
-                                <div id="dm-unit">dBFS · digital RMS</div>
-                                <meter id="dm-meter" min="-120" max="0" value="-120" aria-label="Digital RMS level in dBFS"></meter>
-                                <p class="au-help mb-0" id="dm-clip">Digital signal meter (−120 to 0 dBFS)</p>
+                                <div id="dm-unit">Relative dB · digital reference</div>
+                                <meter id="dm-meter" min="0" max="120" value="0" aria-label="Relative digital sound level in dB"></meter>
+                                <p class="au-help mb-0" id="dm-clip">Relative meter (0 to 120 dB)</p>
                             </div>
                             <dl class="au-stats mt-3">
                                 <dt>Minimum sampled level</dt><dd id="dm-min">—</dd>
@@ -160,7 +172,7 @@
                             </dl>
                             <h3>Sound level over time</h3>
                             <canvas class="au-chart" id="dm-history" width="800" height="260" role="img" aria-label="Graph of sampled sound level over time"></canvas>
-                            <p class="au-help">Most recent 60 seconds. Vertical scale adjusts to the data.</p>
+                            <p class="au-help">Most recent 60 seconds in the selected mode. Vertical scale adjusts to the data. Levels below −120 dBFS are plotted at the display floor.</p>
                             <h3>Live waveform</h3>
                             <canvas class="au-chart" id="dm-wave" width="800" height="170" role="img" aria-label="Digital microphone waveform"></canvas>
                             <h3>Frequency spectrum</h3>
@@ -173,8 +185,14 @@
                 <section class="au-panel mt-4 pw-tool-panel" aria-labelledby="dm-about">
                     <h2 id="dm-about">How to use the online decibel meter</h2>
                     <p>Allow microphone access on HTTPS or localhost, then measure relative sound levels or export sampled readings for a physics experiment. Compare the sound level at different distances from a steady source, investigate acoustic attenuation, or explore frequency and harmonics. Stop the microphone when finished. Switching away from this tab stops the session and releases the microphone.</p>
-                    <h3>What is the difference between dBFS, dB SPL and dBA?</h3>
-                    <p>dBFS measures the amplitude of a digital signal relative to full scale. This tool uses RMS amplitude, with full-scale sample amplitude defined as 1. dB SPL measures sound pressure relative to 20 µPa. Calibration adds an offset to the digital readings, giving an approximate unweighted sound level for the same microphone, gain and conditions. dBA applies frequency weighting; this tool does not implement A-weighting.</p>
+                    <h3>What do the three display modes mean?</h3>
+                    <ul>
+                        <li><strong>Relative dB (default):</strong> The digital RMS level plus 120 dB. Readings at or below −120 dBFS are displayed as zero. This uses a fixed digital reference and is useful for comparisons on the same device with unchanged gain. It is not a measurement of acoustic dB SPL.</li>
+                        <li><strong>dBFS:</strong> The original digital RMS level, relative to a full-scale sample amplitude of 1. Ordinary readings are negative because the recorded signal is below full scale. Zero dBFS means full scale, not silence.</li>
+                        <li><strong>Estimated dB SPL:</strong> The approximate sound pressure level relative to 20 µPa, available after calibration against an independent unweighted sound level meter. Keep the same microphone, gain and measurement conditions.</li>
+                    </ul>
+                    <p>You can switch modes without losing measurements. Changes in level above the display floor are identical in all three modes. For example, −60 dBFS is 60 relative dB; −50 dBFS is 70 relative dB. Neither specifies the actual acoustic sound pressure without calibration.</p>
+                    <p>dBA uses frequency weighting. This tool does not implement A-weighting. The waveform and frequency spectrum always show digital microphone data.</p>
                     <h3>Can I use this as a professional sound level meter?</h3>
                     <p>No. Microphone sensitivity, automatic processing, frequency response, clipping and operating-system gain can affect the measurements. The average is calculated from sampled RMS powers rather than a continuous integrating sound level measurement. Do not use this tool for hearing safety, regulatory compliance or occupational noise assessment.</p>
                     <h3>Is microphone audio recorded or uploaded?</h3>

@@ -32,7 +32,37 @@
 
   const db = (power) => (power > 0 ? 10 * Math.log10(power) : -Infinity);
 
-  const level = (power) => db(power) + (offset ?? 0);
+  const displayModes = {
+    relative: {
+      unit: "Relative dB · digital reference",
+      help: "Relative to −120 dBFS; zero is the display floor, not acoustic silence. Not dB SPL.",
+      axis: "Relative dB",
+      meter: "Relative meter (0 to 120 dB)",
+    },
+    dbfs: {
+      unit: "dBFS · digital RMS",
+      help: "Relative to digital full scale; 0 dBFS is full scale, not silence.",
+      axis: "dBFS",
+      meter: "Digital signal meter (−120 to 0 dBFS)",
+    },
+    spl: {
+      unit: "Estimated dB SPL · unweighted",
+      help: "Estimated sound pressure level from your calibration, without frequency weighting.",
+      axis: "Est. dB SPL",
+      meter: "Calibrated estimate gauge (digital range)",
+    },
+  };
+
+  const displayMode = () => $("mode-dbfs").checked ? "dbfs"
+    : $("mode-spl").checked && offset !== null ? "spl" : "relative";
+
+  const displayOffset = () => displayMode() === "relative" ? -FLOOR
+    : displayMode() === "spl" ? offset : 0;
+
+  const relativeLevel = (power) => Math.max(FLOOR, db(power)) - FLOOR;
+
+  const level = (power) => displayMode() === "relative"
+    ? relativeLevel(power) : db(power) + displayOffset();
 
   const fmt = (n) => (Number.isFinite(n) ? n.toFixed(1) : "−∞");
 
@@ -158,7 +188,7 @@
     const xmin = Math.max(0, end - 60);
     const xmax = Math.max(10, end);
 
-    const base = offset ?? 0;
+    const base = displayOffset();
 
     const points = samples
       .filter((s) => s.time >= xmin)
@@ -181,7 +211,7 @@
       ymin,
       ymax,
       "Elapsed time (s)",
-      offset === null ? "dBFS" : "Est. dB SPL",
+      displayModes[displayMode()].axis,
       points,
     );
   }
@@ -193,14 +223,24 @@
   function render() {
     const last = samples.at(-1);
 
-    $("unit").textContent =
-      offset === null ? "dBFS · digital RMS" : "Estimated dB SPL · unweighted";
+    $("mode-spl").disabled = offset === null;
+    if (offset === null && $("mode-spl").checked) {
+      $("mode-relative").checked = true;
+    }
 
+    const info = displayModes[displayMode()];
+    const base = displayOffset();
+    $("unit").textContent = info.unit;
+    if ($("mode-help").textContent !== info.help) {
+      $("mode-help").textContent = info.help;
+    }
     $("level").textContent = last ? fmt(level(last.power)) : "—";
 
-    $("meter").value = last
-      ? Math.max(FLOOR, Math.min(0, db(last.power)))
-      : FLOOR;
+    const meter = $("meter");
+    meter.min = FLOOR + base;
+    meter.max = base;
+    meter.value = last ? Math.max(FLOOR, Math.min(0, db(last.power))) + base : FLOOR + base;
+    meter.setAttribute("aria-label", info.unit);
 
     $("min").textContent = last ? fmt(level(low)) : "—";
 
@@ -213,7 +253,7 @@
 
     $("clip").textContent = clipping
       ? "Warning: near-full-scale digital peaks detected; readings may be unreliable."
-      : "Digital signal meter (−120 to 0 dBFS)";
+      : info.meter;
 
     $("csv").disabled = $("reset").disabled = !last;
 
@@ -605,6 +645,8 @@
     const average = recent.reduce((a, s) => a + s.power, 0) / recent.length;
 
     offset = ref - db(average);
+    $("mode-spl").disabled = false;
+    $("mode-spl").checked = true;
 
     render();
 
@@ -621,7 +663,7 @@
     if (!samples.length) return;
 
     const rows = [
-      "elapsed_s,rms_dbfs,estimated_unweighted_db_spl,peak_full_scale",
+      "elapsed_s,rms_dbfs,estimated_unweighted_db_spl,peak_full_scale,relative_db_above_minus120_dbfs",
     ];
 
     for (const s of samples) {
@@ -636,6 +678,7 @@
           offset !== null && Number.isFinite(d) ? (d + offset).toFixed(3) : "",
 
           s.peak.toFixed(6),
+          relativeLevel(s.power).toFixed(3),
         ].join(","),
       );
     }
@@ -677,6 +720,10 @@
     );
   });
 
+  ["relative", "dbfs", "spl"].forEach((mode) => {
+    $("mode-" + mode).addEventListener("change", render);
+  });
+
   $("calibrate").addEventListener("click", calibrate);
 
   $("uncalibrate").addEventListener("click", () => {
@@ -684,7 +731,7 @@
 
     render();
 
-    status("Calibration removed. Readings are digital dBFS.");
+    status("Calibration removed. Estimated dB SPL is unavailable until recalibrated.");
   });
 
   $("csv").addEventListener("click", download);
