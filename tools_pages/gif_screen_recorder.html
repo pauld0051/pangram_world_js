@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free GIF Screen Recorder | Record Screen to GIF | Pangram-World</title>
+    <meta name="description" content="Record a screen, window or browser tab, select a region, trim the clip and create an animated GIF locally in your browser.">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/gif_screen_recorder.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free GIF Screen Recorder | Record Screen to GIF | Pangram-World">
+    <meta property="og:description" content="Record a screen, window or browser tab, select a region, trim the clip and create an animated GIF locally in your browser.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/gif_screen_recorder.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free GIF Screen Recorder | Record Screen to GIF | Pangram-World">
+    <meta name="twitter:description" content="Record a screen, window or browser tab, select a region, trim the clip and create an animated GIF locally in your browser.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link rel="stylesheet" href="../styles/tools_pages/gif_screen_recorder.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="shortcut icon" type="image/png" sizes="192x192" href="../android-chrome-192x192.png">
+    <link rel="shortcut icon" type="image/png" sizes="512x512" href="../android-chrome-512x512.png">
+
+    <script defer src="../scripts/handlebars/dist/handlebars.min.js"></script>
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/tools/gif_screen_recorder.js"></script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://www.pangram-world.com/tools_pages/gif_screen_recorder.html#application",
+  "name": "GIF Screen Recorder",
+  "url": "https://www.pangram-world.com/tools_pages/gif_screen_recorder.html",
+  "description": "Record a screen, window or browser tab, select a region, trim the clip and create an animated GIF locally in your browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Desktop browsers",
+  "browserRequirements": "HTTPS and browser screen capture support",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+
+<body>
+<div id="header-container"></div>
+
+<main id="gc-page">
+  <div class="outer-container mx-auto my-5">
+    <div class="container my-4" id="pw-tool-shell">
+
+      <header class="pw-tool-hero">
+        <div class="pw-tool-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">screen_record</span>
+        </div>
+
+        <div class="pw-tool-intro">
+          <p class="pw-tool-kicker">
+            Pangram-World · Free online tools
+          </p>
+
+          <h1>GIF Screen Recorder</h1>
+
+          <p class="pw-tool-description">
+            Capture a screen, window or tab, choose an area
+            and turn it into an animated GIF.
+          </p>
+
+          <p class="pw-tool-badge">
+            Local processing · No recording uploads · No account
+          </p>
+        </div>
+      </header>
+
+      <noscript>
+        <p class="alert alert-warning">
+          JavaScript is required for screen recording and GIF encoding.
+        </p>
+      </noscript>
+
+      <div id="gc-status" role="status" aria-live="polite"
+        class="alert alert-info mb-3">
+        Choose a source to begin.
+      </div>
+
+      <div class="row g-4" data-book-ad-after>
+
+        <div class="col-12 col-lg-8">
+          <section class="gc-panel pw-tool-panel h-100"
+            aria-labelledby="gc-capture-heading">
+
+            <h2 id="gc-capture-heading">Capture and crop</h2>
+
+            <div class="gc-toolbar mb-3">
+              <button class="btn btn-primary" id="gc-choose"
+                type="button">Choose screen, window or tab</button>
+
+              <button class="btn btn-outline-success" id="gc-start"
+                type="button" disabled>Start recording</button>
+
+              <button class="btn btn-danger" id="gc-stop"
+                type="button" disabled>Stop recording</button>
+
+              <button class="btn btn-outline-secondary" id="gc-discard"
+                type="button" disabled>Discard</button>
+
+              <span class="gc-clock" id="gc-elapsed">0:00</span>
+            </div>
+
+            <div id="gc-empty" class="gc-empty">
+              <div>
+                <span class="material-symbols-outlined"
+                  aria-hidden="true">desktop_windows</span>
+
+                <p class="mb-0 mt-2">
+                  Your screen preview appears here.
+                </p>
+              </div>
+            </div>
+
+            <div id="gc-stage" class="gc-stage" hidden>
+              <video id="gc-video" muted playsinline></video>
+
+              <div id="gc-crop" class="gc-crop"
+                aria-hidden="true" hidden></div>
+            </div>
+
+            <div id="gc-review" class="border-top mt-3 pt-3" hidden>
+
+              <p id="gc-clip-info" class="gc-info"></p>
+
+              <div class="d-flex align-items-center flex-wrap gap-3 mb-2">
+    <button id="gc-play"
+      class="btn btn-primary d-inline-flex align-items-center gap-2"
+      type="button">
+      <span id="gc-play-icon"
+        class="material-symbols-outlined"
+        aria-hidden="true">play_arrow</span>
+      <span id="gc-play-label">Play preview</span>
+    </button>
+
+    <span id="gc-play-time" class="small text-muted">
+      0:00 / 0:00
+    </span>
+  </div>
+
+              <label for="gc-seek" class="form-label mt-2 d-block">
+                Preview position
+              </label>
+
+              <input id="gc-seek" type="range" class="form-range"
+                min="0" max="1" step="0.01" value="0">
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="gc-trim-start" class="form-label">
+                    Trim start (s)
+                  </label>
+
+                  <input id="gc-trim-start" class="form-control"
+                    type="number" min="0" step="0.001">
+                </div>
+
+                <div class="col-6">
+                  <label for="gc-trim-end" class="form-label">
+                    Trim end (s)
+                  </label>
+
+                  <input id="gc-trim-end" class="form-control"
+                    type="number" min="0" step="0.001">
+                </div>
+              </div>
+            </div>
+
+            <p class="gc-info mt-3 mb-2">
+              Drag over the preview to select an area, or enter its
+              pixel coordinates. The highlighted rectangle is the
+              region exported to GIF.
+            </p>
+
+            <div class="gc-fields mb-3">
+              
+                <div>
+                  <label class="form-label" for="gc-x">
+                    Left (px)
+                  </label>
+
+                  <input id="gc-x" class="form-control"
+                    type="number"
+                    min="0"
+                    step="1" disabled>
+                </div>
+              
+                <div>
+                  <label class="form-label" for="gc-y">
+                    Top (px)
+                  </label>
+
+                  <input id="gc-y" class="form-control"
+                    type="number"
+                    min="0"
+                    step="1" disabled>
+                </div>
+              
+                <div>
+                  <label class="form-label" for="gc-w">
+                    Width (px)
+                  </label>
+
+                  <input id="gc-w" class="form-control"
+                    type="number"
+                    min="1"
+                    step="1" disabled>
+                </div>
+              
+                <div>
+                  <label class="form-label" for="gc-h">
+                    Height (px)
+                  </label>
+
+                  <input id="gc-h" class="form-control"
+                    type="number"
+                    min="1"
+                    step="1" disabled>
+                </div>
+              
+            </div>
+
+            <button id="gc-full" class="btn btn-outline-secondary btn-sm"
+              type="button" disabled>Full source</button>
+
+            <p id="gc-dimensions" class="gc-info mt-2 mb-0">
+              No capture source selected.
+            </p>
+
+          </section>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <section class="gc-panel pw-tool-panel h-100"
+            aria-labelledby="gc-settings-heading">
+
+            <h2 id="gc-settings-heading">GIF settings</h2>
+
+            <label class="form-label" for="gc-limit">
+              Maximum recording duration
+            </label>
+
+            <select class="form-select mb-3" id="gc-limit">
+              <option value="10">10 seconds</option>
+              <option value="20">20 seconds</option>
+              <option value="30" selected>30 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+
+            <label class="form-label" for="gc-fps">
+              GIF frames per second
+            </label>
+
+            <select class="form-select mb-3" id="gc-fps">
+              <option value="5">5 FPS</option>
+              <option value="8">8 FPS</option>
+              <option value="10" selected>10 FPS</option>
+              <option value="12">12 FPS</option>
+              <option value="15">15 FPS</option>
+              <option value="20">20 FPS</option>
+            </select>
+
+            <label class="form-label" for="gc-edge">
+              Maximum GIF width or height
+            </label>
+
+            <select class="form-select mb-3" id="gc-edge">
+              <option value="480">480 px (small)</option>
+              <option value="720" selected>720 px (balanced)</option>
+              <option value="960">960 px (detailed)</option>
+              <option value="1280">1280 px (large)</option>
+            </select>
+
+            <label class="form-label" for="gc-colours">
+              Colours per frame
+            </label>
+
+            <select class="form-select mb-3" id="gc-colours">
+              <option value="64">64 colours</option>
+              <option value="128">128 colours</option>
+              <option value="256" selected>256 colours</option>
+            </select>
+
+            <div class="form-check mb-3">
+              <input type="checkbox" class="form-check-input"
+                id="gc-loop" checked>
+
+              <label class="form-check-label" for="gc-loop">
+                Loop forever
+              </label>
+            </div>
+
+            <div class="gc-toolbar">
+              <button class="btn btn-primary" id="gc-create"
+                type="button" disabled>Create GIF</button>
+
+              <button class="btn btn-outline-danger"
+                type="button" id="gc-cancel" hidden>
+                Cancel encoding
+              </button>
+            </div>
+
+            <div id="gc-progress-wrap" class="mt-3" hidden>
+              <label class="form-label" for="gc-progress"
+                id="gc-progress-text">Preparing GIF…</label>
+
+              <progress id="gc-progress" value="0" max="100">
+              </progress>
+            </div>
+
+            <p class="gc-info mt-3 mb-0">
+              Higher frame rates and larger dimensions produce bigger
+              GIFs. Audio is not recorded. Encoding may take a little time.
+            </p>
+
+          </section>
+        </div>
+      </div>
+
+      <section id="gc-result"
+        class="gc-panel pw-tool-panel gc-result mt-4"
+        hidden aria-labelledby="gc-result-heading">
+
+        <h2 id="gc-result-heading">Last generated GIF</h2>
+
+        <p id="gc-result-info" class="gc-info"></p>
+
+        <img id="gc-gif"
+          alt="Preview of your animated screen recording">
+
+        <a class="btn btn-primary" id="gc-download"
+          download="pangram-screen.gif">Download GIF</a>
+
+      </section>
+
+      <section class="gc-panel pw-tool-panel mt-4"
+        aria-labelledby="gc-help">
+
+        <h2 id="gc-help">How to record your screen as a GIF</h2>
+
+        <ol>
+          <li>
+            Choose a screen, window or browser tab and approve sharing.
+            Avoid sharing the recorder tab itself to prevent a mirror effect.
+          </li>
+          <li>
+            Drag a rectangle over the live preview, or select Full source.
+          </li>
+          <li>
+            Start recording and perform the actions you want to show.
+            Use Stop recording or the browser's Stop sharing control
+            when finished.
+          </li>
+          <li>
+            Review the clip, refine the crop and trim the start and end
+            if needed.
+          </li>
+          <li>
+            Choose the GIF settings, select Create GIF and download
+            the result.
+          </li>
+        </ol>
+
+        <!-- Add the tutorial GIF figure here after recording it. -->
+
+        <h3>Privacy and compatibility</h3>
+
+        <p>
+          Recording, cropping and encoding are performed in your browser.
+          The browser shares the selected source with this page; the full
+          selected source is temporarily recorded in local memory, and
+          only the chosen region is exported to GIF. Nothing from the
+          recording is uploaded. Choose a source that does not contain
+          private information. The website itself may still request
+          normal site assets, fonts and promotions.
+        </p>
+
+        <p>
+          Use a supported desktop browser on HTTPS or localhost.
+          Browser screen-sharing permissions are required each time.
+          GIF files have no audio and a limited colour palette.
+          Large clips take longer to encode; the tool limits recording
+          duration and GIF size. The browser may delay automatic
+          stopping while a tab is in the background.
+        </p>
+
+        <p class="mb-0">
+          GIF encoding uses
+          <a href="https://github.com/mattdesl/gifenc"
+            target="_blank" rel="noopener noreferrer">gifenc</a>
+          (<a href="/scripts/vendor/gifenc/LICENSE.txt">MIT licence</a>).
+        </p>
+
+      </section>
+    </div>
+  </div>
+</main>
+
+<button onclick="scrollToTop()" id="scrollToTopButton"
+  class="scroll-button" aria-label="Scroll to top">
+  <span class="material-symbols-outlined"
+    aria-hidden="true">arrow_upward</span>
+</button>
+
+<div id="footer-container"></div>
+
+</body>
+</html>
+

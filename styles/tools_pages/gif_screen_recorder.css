@@ -1,0 +1,112 @@
+
+/* Pangram World: GIF screen recorder */
+
+#gc-page [hidden] {
+  display:none !important;
+}
+
+#gc-page .gc-panel {
+  background:white;
+  border:1px solid #dce1e6;
+  border-radius:1rem;
+  padding:clamp(1rem,2.4vw,1.6rem);
+  box-shadow:0 .25rem .8rem #18263c0b;
+}
+
+#gc-page .gc-stage {
+  position:relative;
+  overflow:hidden;
+  background:#101827;
+  border-radius:.65rem;
+  line-height:0;
+  isolation:isolate;
+  width:100%;
+  margin-inline:auto;
+}
+
+#gc-page .gc-stage video {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  pointer-events:none;
+}
+
+#gc-page .gc-stage.gc-editable {
+  cursor:crosshair;
+  touch-action:none;
+}
+
+#gc-page .gc-crop {
+  position:absolute;
+  border:2px solid #ffdc65;
+  box-shadow:0 0 0 9999px #0b1429a0;
+  pointer-events:none;
+}
+
+#gc-page .gc-empty {
+  min-height:240px;
+  background:#172337;
+  border-radius:.65rem;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  text-align:center;
+  padding:1.5rem;
+}
+
+#gc-page .gc-empty .material-symbols-outlined {
+  font-size:3rem;
+  color:#f4d58d;
+}
+
+#gc-page .gc-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.55rem;
+  align-items:center;
+}
+
+#gc-page .gc-fields {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.5rem;
+}
+
+#gc-page .gc-fields label {
+  font-size:.86rem;
+  font-weight:600;
+}
+
+#gc-page .gc-result img {
+  display:block;
+  max-width:100%;
+  max-height:70vh;
+  object-fit:contain;
+  margin:1rem auto;
+  background:#f4f6f9;
+  border:1px solid #dce1e6;
+  border-radius:.5rem;
+}
+
+#gc-page progress {
+  width:100%;
+  height:1.25rem;
+  accent-color:#1b6383;
+}
+
+#gc-page .gc-info {
+  font-size:.9rem;
+  color:#465368;
+}
+
+#gc-page .gc-clock {
+  font:700 1.15rem/1.2 Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+@media(max-width:575px) {
+  #gc-page .gc-fields {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
