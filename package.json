@@ -1,8 +1,9 @@
 {
   "dependencies": {
     "country-flag-emoji-polyfill": "^0.1.8",
-    "handlebars": "^4.7.9",
+    "gifenc": "1.0.3",
+    "handlebars": "4.7.10",
     "html-to-image": "^1.11.13",
-    "katex": "^0.16.11"
+    "katex": "0.18.2"
   }
 }
