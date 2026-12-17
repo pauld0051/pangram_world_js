@@ -942,7 +942,7 @@
 
       $("result").hidden = false;
 
-      note("Your GIF is ready to preview and download.", "success");
+      note("Your GIF is ready to preview, scroll down to download.", "success");
     } catch (e) {
       note(
         e.name === "AbortError"

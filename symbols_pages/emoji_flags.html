@@ -11,254 +11,3364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Pangram World - Emoji Flags">
-    <meta property="og:description" content="Browse country and other flag emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta property="og:title" content="Emoji Flags | Pangram World">
+    <meta property="og:description" content="Copy all 270 Unicode 18 flag emojis, including country, territory, subdivision and other flags.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/emoji_flags.html">
-    <title>Pangram World - Emoji Flags</title>
+    <title>Emoji Flags | Pangram World</title>
     <link rel="stylesheet" href="/styles/bootstrap.css">
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/symbols.css">
+
+
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="shortcut icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="shortcut icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="shortcut icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
     <script src="/scripts/handlebars/dist/handlebars.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
-    <script src="/scripts/bootstrap.bundle.js"></script>
+        <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js" defer></script>
-    <style>
-        .flag-copy-key {
-            font-family: inherit;
-            color: inherit;
-            cursor: pointer;
-        }
-
-        .flag-copy-key:focus-visible {
-            outline: 3px solid #1f2937;
-            outline-offset: 3px;
-        }
-
-        .flag-artwork {
-            display: inline-block;
-            width: 44px;
-            height: 44px;
-            object-fit: contain;
-            vertical-align: middle;
-        }
-    </style>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/emoji_flags.html">
-    <meta name="description" content="Browse country and other flag emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="description" content="Copy all 270 Unicode 18 flag emojis, including country, territory, subdivision and other flags.">
+    <meta name="keywords" content="Emoji Flags, Copy all 270 Unicode 18 flag emojis, including country, territory, subdivision and other flags., Unicode, copy and paste">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pangram World - Emoji Flags">
-    <meta name="twitter:description" content="Browse country and other flag emojis. Copy and paste Unicode symbols or emojis into your own text.">
+    <meta name="twitter:title" content="Emoji Flags | Pangram World">
+    <meta name="twitter:description" content="Copy all 270 Unicode 18 flag emojis, including country, territory, subdivision and other flags.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+<style>
+        #symbol-page .symbol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr)); gap:.55rem; }
+        #symbol-page .symbol-grid .alphabet-key { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; max-width:none; height:auto; min-height:104px; margin:0; padding:.55rem .3rem; gap:.3rem; border:1px solid #d5d9de; border-radius:.6rem; background:#f8f9fa; color:#212529; }
+        #symbol-page .symbol-grid .letter { font-family:"Segoe UI Symbol","Noto Sans Symbols","Noto Sans Symbols 2",Arial,"Noto Sans JP",sans-serif; font-size:2rem; line-height:1.35; width:100%; height:auto; max-height:none; overflow:visible; text-align:center; }
+        #symbol-page .symbol-grid .emoji-glyph { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+        #symbol-page .symbol-grid .name { display:block; height:auto; min-height:0; max-height:none; width:100%; overflow:visible; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.8rem; color:#343a40; }
+        #symbol-page .alphabet-key:hover { background:#e9edf0; border-color:#6c757d; }
+        #symbol-page .alphabet-key:focus-visible { outline:3px solid #1659a5; outline-offset:2px; }
+        #symbol-page .symbol-grid .symbol-copied { background:#d1e7dd; border-color:#146c43; }
+        #symbol-page [hidden] { display:none !important; }
+        #symbol-page #symbol-status { overflow-wrap:anywhere; }
+        #symbol-page .symbol-search-card { scroll-margin-top:1rem; }
+        @media(max-width:575px) { #symbol-page .symbol-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr)); } #symbol-page .outer-container { max-width:96%; padding:8px; } }
+    </style>
+<style>
+    @font-face {
+      font-family: PWEmojiCollection;
+      src: url('/styles/fonts/Noto-COLRv1.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: PWGlyphBMP;
+      src: url('/styles/fonts/unifont-18.0.02.otf') format('opentype');
+      font-display: swap;
+      unicode-range: U+0-FFFF;
+    }
+
+    @font-face {
+      font-family: PWGlyphUpper;
+      src: url('/styles/fonts/unifont_upper-18.0.02.otf') format('opentype');
+      font-display: swap;
+      unicode-range: U+10000-10FFFF;
+    }
+
+    #symbol-page .symbol-grid .letter, .inspect-glyph {
+      font-family: "Noto Sans Symbols 2", "Noto Sans Symbols",
+        "Noto Music", "Segoe UI Symbol", Arial,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+      font-weight: 400;
+    }
+
+    #symbol-page .symbol-grid .emoji-glyph {
+      font-family: PWEmojiCollection, "Apple Color Emoji",
+        "Segoe UI Emoji", "Noto Color Emoji",
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+    }
+
+    .inspect-glyph {
+      font-family: PWEmojiCollection, "Noto Sans Symbols 2",
+        "Noto Sans Symbols", "Segoe UI Symbol", Arial,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+      font-size: 1.75rem;
+      unicode-bidi: isolate;
+    }
+
+    #inspect-text {
+      font-family: Roboto, Arial, PWEmojiCollection,
+        PWGlyphBMP, PWGlyphUpper, sans-serif;
+    }
+  </style>
+
+<style>
+  #symbol-page .symbol-grid .emoji-glyph {
+    font-size: 2.5rem;
+  }
+
+  #symbol-page .symbol-grid .alphabet-key {
+    min-height: 115px;
+  }
+</style>
 </head>
+
 <body>
-    <main>
-        <div id="header-container"></div>
-        <!-- New outer container for newspaper-like look -->
-        <div class="outer-container mx-auto my-5">
-            <div class="container my-5">
-                <!-- Main Heading Section -->
-                <div class="row mb-5">
-                    <div class="col-md-12">
-                        <div class="main-heading text-center p-4">
-                            <h1 class="display-4 text-white">Country Flags Copy Tool 🌎</h1>
-                            <p class="lead text-light">Easily copy country flag emojis for use on social media or other
-                                platforms.</p>
-                            <p class="small text-light mt-2 mb-0" data-unicode-compatibility-note>Some Unicode characters may not display correctly in other applications or on older devices, depending on font and Unicode support.</p>
-                            <small class="text-light">Click a flag to copy its Unicode emoji. Flag artwork is displayed independently of your device's emoji support.</small>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- North America Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                North American Flags
-                            </div>
-                            <div class="card-body text-center" id="north-america-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- Central America Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Central American Flags
-                            </div>
-                            <div class="card-body text-center" id="central-america-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- South America Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                South American Flags
-                            </div>
-                            <div class="card-body text-center" id="south-america-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Europe Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                European Flags
-                            </div>
-                            <div class="card-body text-center" id="europe-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<main id="symbol-page" data-unit="symbols">
 
-                <!-- Africa Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                African Flags
-                            </div>
-                            <div class="card-body text-center" id="africa-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <div id="header-container"></div>
 
-                <!-- Asian Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Asian Flags
-                            </div>
-                            <div class="card-body text-center" id="asia-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <div class="outer-container mx-auto my-5">
+    <div class="container my-5">
 
-                <!-- Oceanian Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Oceanian Flags
-                            </div>
-                            <div class="card-body text-center" id="oceania-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="row mb-5">
+        <div class="col-12">
+          <div class="main-heading text-center p-4">
 
-                <!-- International Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                International Flags
-                            </div>
-                            <div class="card-body text-center" id="international-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h1 class="display-4 text-white">Emoji Flags</h1>
 
-                <!-- territories Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Territory Flags
-                            </div>
-                            <div class="card-body text-center" id="territories-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <p class="lead text-light">
+              Copy country, territory and other flag emojis in one click.
+            </p>
 
-                <!-- Other Flags Symbols Card -->
-                <div class="row mb-4">
-                    <div class="col-md-12">
-                        <div class="card alphabet-card">
-                            <div class="card-header text-center">
-                                Other Flags
-                            </div>
-                            <div class="card-body text-center" id="other-flags-container">
-                                <!-- Keys will be injected here by JavaScript -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-    
-                <!-- Instruction Card -->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card instruction-card text-center p-4">
-                            <div class="card-body">
-                                <h5 class="card-title">How to Use</h5>
-                                <p class="card-text">Click on any country flag above to copy it to your clipboard. Then, you
-                                    can paste it into your social media posts, comments, or any other platform. It's that
-                                    simple!</p>
-                                <small>
-                                    Flag artwork is shown as an image for consistent display. Clicking a flag copies
-                                    the actual Unicode emoji, not an image. The app or website where you paste it
-                                    determines how it appears.
-                                </small>
-                                <p class="small text-muted mt-3 mb-0">
-                                    Flag artwork: <a href="https://github.com/twitter/twemoji" target="_blank"
-                                        rel="noopener noreferrer">Twemoji</a> by Twitter, Inc. and other contributors,
-                                    licensed under <a href="https://creativecommons.org/licenses/by/4.0/"
-                                        target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-    </main>
+      </div>
 
+      <div class="row mb-4">
+        <div class="col-12">
 
-    <!-- .. Scroll Button ... -->
-    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button"><span
-            class="material-symbols-outlined">
-            arrow_upward
-        </span></button>
-    <!-- ... Footer Content ... -->
-    <div id="footer-container"></div>
-    <div id="flag-copy-status" class="visually-hidden" role="status" aria-live="polite"></div>
-    <script src="/scripts/symbols/emoji_flags.js?v=2" defer></script>
+          <section class="card symbol-search-card p-3 p-md-4">
+
+            <label class="form-label" for="symbol-search">
+              Find a flag
+            </label>
+
+            <div class="input-group">
+              <input class="form-control"
+                     id="symbol-search"
+                     type="search"
+                     placeholder="Country, flag or code (e.g. Sweden, SE)"
+                     autocomplete="off">
+
+              <button type="button"
+                      class="btn btn-outline-secondary"
+                      id="symbol-clear">Clear</button>
+            </div>
+
+            <p class="small mt-3 mb-1"
+               id="symbol-count"
+               aria-live="polite">270 flags</p>
+
+            <p class="small mb-1"
+               id="symbol-status"
+               role="status">Select a flag to copy its emoji.</p>
+
+            <p class="small text-muted mt-2 mb-0">
+              Flag appearance depends on the device and application
+              where you paste it.
+            </p>
+
+            <div id="symbol-manual" hidden class="mt-2">
+              <label for="symbol-manual-value"
+                     class="form-label">Manual copy</label>
+
+              <input id="symbol-manual-value"
+                     class="form-control" readonly>
+            </div>
+
+            <p id="symbol-no-results" hidden>
+              No matching flags. Try another search term.
+            </p>
+
+            <noscript>
+              <p>JavaScript is required for automatic copying and filtering.
+                 Flags remain available as text.</p>
+            </noscript>
+
+          </section>
+        </div>
+      </div>
+
+      
+<div class="row mb-4"
+     data-symbol-row data-book-ad-early>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        North America, Central America and Caribbean
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇮"
+    data-search="🇦🇮 Anguilla Anguilla AI North America, Central America and Caribbean  U+1F1E6 U+1F1EE 1F1E6 1F1EE"
+    title="Anguilla | U+1F1E6 U+1F1EE"
+    aria-label="Copy Anguilla">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇮</span>
+
+    <span class="name">Anguilla</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇬"
+    data-search="🇦🇬 Antigua &amp; Barbuda Antigua &amp; Barbuda AG North America, Central America and Caribbean  U+1F1E6 U+1F1EC 1F1E6 1F1EC"
+    title="Antigua &amp; Barbuda | U+1F1E6 U+1F1EC"
+    aria-label="Copy Antigua &amp; Barbuda">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇬</span>
+
+    <span class="name">Antigua &amp; Barbuda</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇼"
+    data-search="🇦🇼 Aruba Aruba AW North America, Central America and Caribbean  U+1F1E6 U+1F1FC 1F1E6 1F1FC"
+    title="Aruba | U+1F1E6 U+1F1FC"
+    aria-label="Copy Aruba">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇼</span>
+
+    <span class="name">Aruba</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇸"
+    data-search="🇧🇸 Bahamas Bahamas BS North America, Central America and Caribbean  U+1F1E7 U+1F1F8 1F1E7 1F1F8"
+    title="Bahamas | U+1F1E7 U+1F1F8"
+    aria-label="Copy Bahamas">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇸</span>
+
+    <span class="name">Bahamas</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇧"
+    data-search="🇧🇧 Barbados Barbados BB North America, Central America and Caribbean  U+1F1E7 U+1F1E7 1F1E7 1F1E7"
+    title="Barbados | U+1F1E7 U+1F1E7"
+    aria-label="Copy Barbados">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇧</span>
+
+    <span class="name">Barbados</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇿"
+    data-search="🇧🇿 Belize Belize BZ North America, Central America and Caribbean  U+1F1E7 U+1F1FF 1F1E7 1F1FF"
+    title="Belize | U+1F1E7 U+1F1FF"
+    aria-label="Copy Belize">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇿</span>
+
+    <span class="name">Belize</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇲"
+    data-search="🇧🇲 Bermuda Bermuda BM North America, Central America and Caribbean  U+1F1E7 U+1F1F2 1F1E7 1F1F2"
+    title="Bermuda | U+1F1E7 U+1F1F2"
+    aria-label="Copy Bermuda">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇲</span>
+
+    <span class="name">Bermuda</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇬"
+    data-search="🇻🇬 British Virgin Islands British Virgin Islands VG North America, Central America and Caribbean  U+1F1FB U+1F1EC 1F1FB 1F1EC"
+    title="British Virgin Islands | U+1F1FB U+1F1EC"
+    aria-label="Copy British Virgin Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇬</span>
+
+    <span class="name">British Virgin Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇦"
+    data-search="🇨🇦 Canada Canada CA North America, Central America and Caribbean  U+1F1E8 U+1F1E6 1F1E8 1F1E6"
+    title="Canada | U+1F1E8 U+1F1E6"
+    aria-label="Copy Canada">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇦</span>
+
+    <span class="name">Canada</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇶"
+    data-search="🇧🇶 Caribbean Netherlands Caribbean Netherlands BQ North America, Central America and Caribbean  U+1F1E7 U+1F1F6 1F1E7 1F1F6"
+    title="Caribbean Netherlands | U+1F1E7 U+1F1F6"
+    aria-label="Copy Caribbean Netherlands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇶</span>
+
+    <span class="name">Caribbean Netherlands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇾"
+    data-search="🇰🇾 Cayman Islands Cayman Islands KY North America, Central America and Caribbean  U+1F1F0 U+1F1FE 1F1F0 1F1FE"
+    title="Cayman Islands | U+1F1F0 U+1F1FE"
+    aria-label="Copy Cayman Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇾</span>
+
+    <span class="name">Cayman Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇵"
+    data-search="🇨🇵 Clipperton Island Clipperton Island CP North America, Central America and Caribbean  U+1F1E8 U+1F1F5 1F1E8 1F1F5"
+    title="Clipperton Island | U+1F1E8 U+1F1F5"
+    aria-label="Copy Clipperton Island">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇵</span>
+
+    <span class="name">Clipperton Island</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇷"
+    data-search="🇨🇷 Costa Rica Costa Rica CR North America, Central America and Caribbean  U+1F1E8 U+1F1F7 1F1E8 1F1F7"
+    title="Costa Rica | U+1F1E8 U+1F1F7"
+    aria-label="Copy Costa Rica">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇷</span>
+
+    <span class="name">Costa Rica</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇺"
+    data-search="🇨🇺 Cuba Cuba CU North America, Central America and Caribbean  U+1F1E8 U+1F1FA 1F1E8 1F1FA"
+    title="Cuba | U+1F1E8 U+1F1FA"
+    aria-label="Copy Cuba">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇺</span>
+
+    <span class="name">Cuba</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇼"
+    data-search="🇨🇼 Curaçao Curacao CW North America, Central America and Caribbean  U+1F1E8 U+1F1FC 1F1E8 1F1FC"
+    title="Curaçao | U+1F1E8 U+1F1FC"
+    aria-label="Copy Curaçao">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇼</span>
+
+    <span class="name">Curaçao</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇲"
+    data-search="🇩🇲 Dominica Dominica DM North America, Central America and Caribbean  U+1F1E9 U+1F1F2 1F1E9 1F1F2"
+    title="Dominica | U+1F1E9 U+1F1F2"
+    aria-label="Copy Dominica">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇲</span>
+
+    <span class="name">Dominica</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇴"
+    data-search="🇩🇴 Dominican Republic Dominican Republic DO North America, Central America and Caribbean  U+1F1E9 U+1F1F4 1F1E9 1F1F4"
+    title="Dominican Republic | U+1F1E9 U+1F1F4"
+    aria-label="Copy Dominican Republic">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇴</span>
+
+    <span class="name">Dominican Republic</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇻"
+    data-search="🇸🇻 El Salvador El Salvador SV North America, Central America and Caribbean  U+1F1F8 U+1F1FB 1F1F8 1F1FB"
+    title="El Salvador | U+1F1F8 U+1F1FB"
+    aria-label="Copy El Salvador">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇻</span>
+
+    <span class="name">El Salvador</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇱"
+    data-search="🇬🇱 Greenland Greenland GL North America, Central America and Caribbean  U+1F1EC U+1F1F1 1F1EC 1F1F1"
+    title="Greenland | U+1F1EC U+1F1F1"
+    aria-label="Copy Greenland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇱</span>
+
+    <span class="name">Greenland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇩"
+    data-search="🇬🇩 Grenada Grenada GD North America, Central America and Caribbean  U+1F1EC U+1F1E9 1F1EC 1F1E9"
+    title="Grenada | U+1F1EC U+1F1E9"
+    aria-label="Copy Grenada">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇩</span>
+
+    <span class="name">Grenada</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇵"
+    data-search="🇬🇵 Guadeloupe Guadeloupe GP North America, Central America and Caribbean  U+1F1EC U+1F1F5 1F1EC 1F1F5"
+    title="Guadeloupe | U+1F1EC U+1F1F5"
+    aria-label="Copy Guadeloupe">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇵</span>
+
+    <span class="name">Guadeloupe</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇹"
+    data-search="🇬🇹 Guatemala Guatemala GT North America, Central America and Caribbean  U+1F1EC U+1F1F9 1F1EC 1F1F9"
+    title="Guatemala | U+1F1EC U+1F1F9"
+    aria-label="Copy Guatemala">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇹</span>
+
+    <span class="name">Guatemala</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇹"
+    data-search="🇭🇹 Haiti Haiti HT North America, Central America and Caribbean  U+1F1ED U+1F1F9 1F1ED 1F1F9"
+    title="Haiti | U+1F1ED U+1F1F9"
+    aria-label="Copy Haiti">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇹</span>
+
+    <span class="name">Haiti</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇳"
+    data-search="🇭🇳 Honduras Honduras HN North America, Central America and Caribbean  U+1F1ED U+1F1F3 1F1ED 1F1F3"
+    title="Honduras | U+1F1ED U+1F1F3"
+    aria-label="Copy Honduras">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇳</span>
+
+    <span class="name">Honduras</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇯🇲"
+    data-search="🇯🇲 Jamaica Jamaica JM North America, Central America and Caribbean  U+1F1EF U+1F1F2 1F1EF 1F1F2"
+    title="Jamaica | U+1F1EF U+1F1F2"
+    aria-label="Copy Jamaica">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇯🇲</span>
+
+    <span class="name">Jamaica</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇶"
+    data-search="🇲🇶 Martinique Martinique MQ North America, Central America and Caribbean  U+1F1F2 U+1F1F6 1F1F2 1F1F6"
+    title="Martinique | U+1F1F2 U+1F1F6"
+    aria-label="Copy Martinique">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇶</span>
+
+    <span class="name">Martinique</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇽"
+    data-search="🇲🇽 Mexico Mexico MX North America, Central America and Caribbean  U+1F1F2 U+1F1FD 1F1F2 1F1FD"
+    title="Mexico | U+1F1F2 U+1F1FD"
+    aria-label="Copy Mexico">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇽</span>
+
+    <span class="name">Mexico</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇸"
+    data-search="🇲🇸 Montserrat Montserrat MS North America, Central America and Caribbean  U+1F1F2 U+1F1F8 1F1F2 1F1F8"
+    title="Montserrat | U+1F1F2 U+1F1F8"
+    aria-label="Copy Montserrat">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇸</span>
+
+    <span class="name">Montserrat</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇮"
+    data-search="🇳🇮 Nicaragua Nicaragua NI North America, Central America and Caribbean  U+1F1F3 U+1F1EE 1F1F3 1F1EE"
+    title="Nicaragua | U+1F1F3 U+1F1EE"
+    aria-label="Copy Nicaragua">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇮</span>
+
+    <span class="name">Nicaragua</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇦"
+    data-search="🇵🇦 Panama Panama PA North America, Central America and Caribbean  U+1F1F5 U+1F1E6 1F1F5 1F1E6"
+    title="Panama | U+1F1F5 U+1F1E6"
+    aria-label="Copy Panama">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇦</span>
+
+    <span class="name">Panama</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇷"
+    data-search="🇵🇷 Puerto Rico Puerto Rico PR North America, Central America and Caribbean  U+1F1F5 U+1F1F7 1F1F5 1F1F7"
+    title="Puerto Rico | U+1F1F5 U+1F1F7"
+    aria-label="Copy Puerto Rico">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇷</span>
+
+    <span class="name">Puerto Rico</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇽"
+    data-search="🇸🇽 Sint Maarten Sint Maarten SX North America, Central America and Caribbean  U+1F1F8 U+1F1FD 1F1F8 1F1FD"
+    title="Sint Maarten | U+1F1F8 U+1F1FD"
+    aria-label="Copy Sint Maarten">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇽</span>
+
+    <span class="name">Sint Maarten</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇱"
+    data-search="🇧🇱 St Barthélemy St Barthelemy BL North America, Central America and Caribbean  U+1F1E7 U+1F1F1 1F1E7 1F1F1"
+    title="St Barthélemy | U+1F1E7 U+1F1F1"
+    aria-label="Copy St Barthélemy">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇱</span>
+
+    <span class="name">St Barthélemy</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇳"
+    data-search="🇰🇳 St Kitts &amp; Nevis St Kitts &amp; Nevis KN North America, Central America and Caribbean  U+1F1F0 U+1F1F3 1F1F0 1F1F3"
+    title="St Kitts &amp; Nevis | U+1F1F0 U+1F1F3"
+    aria-label="Copy St Kitts &amp; Nevis">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇳</span>
+
+    <span class="name">St Kitts &amp; Nevis</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇨"
+    data-search="🇱🇨 St Lucia St Lucia LC North America, Central America and Caribbean  U+1F1F1 U+1F1E8 1F1F1 1F1E8"
+    title="St Lucia | U+1F1F1 U+1F1E8"
+    aria-label="Copy St Lucia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇨</span>
+
+    <span class="name">St Lucia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇫"
+    data-search="🇲🇫 St Martin St Martin MF North America, Central America and Caribbean  U+1F1F2 U+1F1EB 1F1F2 1F1EB"
+    title="St Martin | U+1F1F2 U+1F1EB"
+    aria-label="Copy St Martin">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇫</span>
+
+    <span class="name">St Martin</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇲"
+    data-search="🇵🇲 St Pierre &amp; Miquelon St Pierre &amp; Miquelon PM North America, Central America and Caribbean  U+1F1F5 U+1F1F2 1F1F5 1F1F2"
+    title="St Pierre &amp; Miquelon | U+1F1F5 U+1F1F2"
+    aria-label="Copy St Pierre &amp; Miquelon">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇲</span>
+
+    <span class="name">St Pierre &amp; Miquelon</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇨"
+    data-search="🇻🇨 St Vincent &amp; the Grenadines St Vincent &amp; the Grenadines VC North America, Central America and Caribbean  U+1F1FB U+1F1E8 1F1FB 1F1E8"
+    title="St Vincent &amp; the Grenadines | U+1F1FB U+1F1E8"
+    aria-label="Copy St Vincent &amp; the Grenadines">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇨</span>
+
+    <span class="name">St Vincent &amp; the Grenadines</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇹"
+    data-search="🇹🇹 Trinidad &amp; Tobago Trinidad &amp; Tobago TT North America, Central America and Caribbean  U+1F1F9 U+1F1F9 1F1F9 1F1F9"
+    title="Trinidad &amp; Tobago | U+1F1F9 U+1F1F9"
+    aria-label="Copy Trinidad &amp; Tobago">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇹</span>
+
+    <span class="name">Trinidad &amp; Tobago</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇨"
+    data-search="🇹🇨 Turks &amp; Caicos Islands Turks &amp; Caicos Islands TC North America, Central America and Caribbean  U+1F1F9 U+1F1E8 1F1F9 1F1E8"
+    title="Turks &amp; Caicos Islands | U+1F1F9 U+1F1E8"
+    aria-label="Copy Turks &amp; Caicos Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇨</span>
+
+    <span class="name">Turks &amp; Caicos Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇸"
+    data-search="🇺🇸 United States United States US North America, Central America and Caribbean USA America U+1F1FA U+1F1F8 1F1FA 1F1F8"
+    title="United States | U+1F1FA U+1F1F8"
+    aria-label="Copy United States">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇸</span>
+
+    <span class="name">United States</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇮"
+    data-search="🇻🇮 US Virgin Islands US Virgin Islands VI North America, Central America and Caribbean  U+1F1FB U+1F1EE 1F1FB 1F1EE"
+    title="US Virgin Islands | U+1F1FB U+1F1EE"
+    aria-label="Copy US Virgin Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇮</span>
+
+    <span class="name">US Virgin Islands</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        South America
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇷"
+    data-search="🇦🇷 Argentina Argentina AR South America  U+1F1E6 U+1F1F7 1F1E6 1F1F7"
+    title="Argentina | U+1F1E6 U+1F1F7"
+    aria-label="Copy Argentina">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇷</span>
+
+    <span class="name">Argentina</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇴"
+    data-search="🇧🇴 Bolivia Bolivia BO South America  U+1F1E7 U+1F1F4 1F1E7 1F1F4"
+    title="Bolivia | U+1F1E7 U+1F1F4"
+    aria-label="Copy Bolivia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇴</span>
+
+    <span class="name">Bolivia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇷"
+    data-search="🇧🇷 Brazil Brazil BR South America  U+1F1E7 U+1F1F7 1F1E7 1F1F7"
+    title="Brazil | U+1F1E7 U+1F1F7"
+    aria-label="Copy Brazil">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇷</span>
+
+    <span class="name">Brazil</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇱"
+    data-search="🇨🇱 Chile Chile CL South America  U+1F1E8 U+1F1F1 1F1E8 1F1F1"
+    title="Chile | U+1F1E8 U+1F1F1"
+    aria-label="Copy Chile">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇱</span>
+
+    <span class="name">Chile</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇴"
+    data-search="🇨🇴 Colombia Colombia CO South America  U+1F1E8 U+1F1F4 1F1E8 1F1F4"
+    title="Colombia | U+1F1E8 U+1F1F4"
+    aria-label="Copy Colombia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇴</span>
+
+    <span class="name">Colombia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇨"
+    data-search="🇪🇨 Ecuador Ecuador EC South America  U+1F1EA U+1F1E8 1F1EA 1F1E8"
+    title="Ecuador | U+1F1EA U+1F1E8"
+    aria-label="Copy Ecuador">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇨</span>
+
+    <span class="name">Ecuador</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇰"
+    data-search="🇫🇰 Falkland Islands Falkland Islands FK South America  U+1F1EB U+1F1F0 1F1EB 1F1F0"
+    title="Falkland Islands | U+1F1EB U+1F1F0"
+    aria-label="Copy Falkland Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇰</span>
+
+    <span class="name">Falkland Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇫"
+    data-search="🇬🇫 French Guiana French Guiana GF South America  U+1F1EC U+1F1EB 1F1EC 1F1EB"
+    title="French Guiana | U+1F1EC U+1F1EB"
+    aria-label="Copy French Guiana">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇫</span>
+
+    <span class="name">French Guiana</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇾"
+    data-search="🇬🇾 Guyana Guyana GY South America  U+1F1EC U+1F1FE 1F1EC 1F1FE"
+    title="Guyana | U+1F1EC U+1F1FE"
+    aria-label="Copy Guyana">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇾</span>
+
+    <span class="name">Guyana</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇾"
+    data-search="🇵🇾 Paraguay Paraguay PY South America  U+1F1F5 U+1F1FE 1F1F5 1F1FE"
+    title="Paraguay | U+1F1F5 U+1F1FE"
+    aria-label="Copy Paraguay">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇾</span>
+
+    <span class="name">Paraguay</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇪"
+    data-search="🇵🇪 Peru Peru PE South America  U+1F1F5 U+1F1EA 1F1F5 1F1EA"
+    title="Peru | U+1F1F5 U+1F1EA"
+    aria-label="Copy Peru">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇪</span>
+
+    <span class="name">Peru</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇷"
+    data-search="🇸🇷 Suriname Suriname SR South America  U+1F1F8 U+1F1F7 1F1F8 1F1F7"
+    title="Suriname | U+1F1F8 U+1F1F7"
+    aria-label="Copy Suriname">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇷</span>
+
+    <span class="name">Suriname</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇾"
+    data-search="🇺🇾 Uruguay Uruguay UY South America  U+1F1FA U+1F1FE 1F1FA 1F1FE"
+    title="Uruguay | U+1F1FA U+1F1FE"
+    aria-label="Copy Uruguay">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇾</span>
+
+    <span class="name">Uruguay</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇪"
+    data-search="🇻🇪 Venezuela Venezuela VE South America  U+1F1FB U+1F1EA 1F1FB 1F1EA"
+    title="Venezuela | U+1F1FB U+1F1EA"
+    aria-label="Copy Venezuela">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇪</span>
+
+    <span class="name">Venezuela</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Europe
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇽"
+    data-search="🇦🇽 Åland Islands Aland Islands AX Europe  U+1F1E6 U+1F1FD 1F1E6 1F1FD"
+    title="Åland Islands | U+1F1E6 U+1F1FD"
+    aria-label="Copy Åland Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇽</span>
+
+    <span class="name">Åland Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇱"
+    data-search="🇦🇱 Albania Albania AL Europe  U+1F1E6 U+1F1F1 1F1E6 1F1F1"
+    title="Albania | U+1F1E6 U+1F1F1"
+    aria-label="Copy Albania">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇱</span>
+
+    <span class="name">Albania</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇩"
+    data-search="🇦🇩 Andorra Andorra AD Europe  U+1F1E6 U+1F1E9 1F1E6 1F1E9"
+    title="Andorra | U+1F1E6 U+1F1E9"
+    aria-label="Copy Andorra">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇩</span>
+
+    <span class="name">Andorra</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇹"
+    data-search="🇦🇹 Austria Austria AT Europe  U+1F1E6 U+1F1F9 1F1E6 1F1F9"
+    title="Austria | U+1F1E6 U+1F1F9"
+    aria-label="Copy Austria">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇹</span>
+
+    <span class="name">Austria</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇾"
+    data-search="🇧🇾 Belarus Belarus BY Europe  U+1F1E7 U+1F1FE 1F1E7 1F1FE"
+    title="Belarus | U+1F1E7 U+1F1FE"
+    aria-label="Copy Belarus">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇾</span>
+
+    <span class="name">Belarus</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇪"
+    data-search="🇧🇪 Belgium Belgium BE Europe  U+1F1E7 U+1F1EA 1F1E7 1F1EA"
+    title="Belgium | U+1F1E7 U+1F1EA"
+    aria-label="Copy Belgium">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇪</span>
+
+    <span class="name">Belgium</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇦"
+    data-search="🇧🇦 Bosnia &amp; Herzegovina Bosnia &amp; Herzegovina BA Europe  U+1F1E7 U+1F1E6 1F1E7 1F1E6"
+    title="Bosnia &amp; Herzegovina | U+1F1E7 U+1F1E6"
+    aria-label="Copy Bosnia &amp; Herzegovina">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇦</span>
+
+    <span class="name">Bosnia &amp; Herzegovina</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇬"
+    data-search="🇧🇬 Bulgaria Bulgaria BG Europe  U+1F1E7 U+1F1EC 1F1E7 1F1EC"
+    title="Bulgaria | U+1F1E7 U+1F1EC"
+    aria-label="Copy Bulgaria">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇬</span>
+
+    <span class="name">Bulgaria</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇷"
+    data-search="🇭🇷 Croatia Croatia HR Europe  U+1F1ED U+1F1F7 1F1ED 1F1F7"
+    title="Croatia | U+1F1ED U+1F1F7"
+    aria-label="Copy Croatia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇷</span>
+
+    <span class="name">Croatia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇾"
+    data-search="🇨🇾 Cyprus Cyprus CY Europe  U+1F1E8 U+1F1FE 1F1E8 1F1FE"
+    title="Cyprus | U+1F1E8 U+1F1FE"
+    aria-label="Copy Cyprus">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇾</span>
+
+    <span class="name">Cyprus</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇿"
+    data-search="🇨🇿 Czechia Czechia CZ Europe Czech Republic U+1F1E8 U+1F1FF 1F1E8 1F1FF"
+    title="Czechia | U+1F1E8 U+1F1FF"
+    aria-label="Copy Czechia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇿</span>
+
+    <span class="name">Czechia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇰"
+    data-search="🇩🇰 Denmark Denmark DK Europe  U+1F1E9 U+1F1F0 1F1E9 1F1F0"
+    title="Denmark | U+1F1E9 U+1F1F0"
+    aria-label="Copy Denmark">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇰</span>
+
+    <span class="name">Denmark</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇪"
+    data-search="🇪🇪 Estonia Estonia EE Europe  U+1F1EA U+1F1EA 1F1EA 1F1EA"
+    title="Estonia | U+1F1EA U+1F1EA"
+    aria-label="Copy Estonia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇪</span>
+
+    <span class="name">Estonia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇴"
+    data-search="🇫🇴 Faroe Islands Faroe Islands FO Europe  U+1F1EB U+1F1F4 1F1EB 1F1F4"
+    title="Faroe Islands | U+1F1EB U+1F1F4"
+    aria-label="Copy Faroe Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇴</span>
+
+    <span class="name">Faroe Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇮"
+    data-search="🇫🇮 Finland Finland FI Europe  U+1F1EB U+1F1EE 1F1EB 1F1EE"
+    title="Finland | U+1F1EB U+1F1EE"
+    aria-label="Copy Finland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇮</span>
+
+    <span class="name">Finland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇷"
+    data-search="🇫🇷 France France FR Europe  U+1F1EB U+1F1F7 1F1EB 1F1F7"
+    title="France | U+1F1EB U+1F1F7"
+    aria-label="Copy France">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇷</span>
+
+    <span class="name">France</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇪"
+    data-search="🇩🇪 Germany Germany DE Europe  U+1F1E9 U+1F1EA 1F1E9 1F1EA"
+    title="Germany | U+1F1E9 U+1F1EA"
+    aria-label="Copy Germany">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇪</span>
+
+    <span class="name">Germany</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇮"
+    data-search="🇬🇮 Gibraltar Gibraltar GI Europe  U+1F1EC U+1F1EE 1F1EC 1F1EE"
+    title="Gibraltar | U+1F1EC U+1F1EE"
+    aria-label="Copy Gibraltar">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇮</span>
+
+    <span class="name">Gibraltar</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇷"
+    data-search="🇬🇷 Greece Greece GR Europe  U+1F1EC U+1F1F7 1F1EC 1F1F7"
+    title="Greece | U+1F1EC U+1F1F7"
+    aria-label="Copy Greece">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇷</span>
+
+    <span class="name">Greece</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇬"
+    data-search="🇬🇬 Guernsey Guernsey GG Europe  U+1F1EC U+1F1EC 1F1EC 1F1EC"
+    title="Guernsey | U+1F1EC U+1F1EC"
+    aria-label="Copy Guernsey">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇬</span>
+
+    <span class="name">Guernsey</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇺"
+    data-search="🇭🇺 Hungary Hungary HU Europe  U+1F1ED U+1F1FA 1F1ED 1F1FA"
+    title="Hungary | U+1F1ED U+1F1FA"
+    aria-label="Copy Hungary">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇺</span>
+
+    <span class="name">Hungary</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇸"
+    data-search="🇮🇸 Iceland Iceland IS Europe  U+1F1EE U+1F1F8 1F1EE 1F1F8"
+    title="Iceland | U+1F1EE U+1F1F8"
+    aria-label="Copy Iceland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇸</span>
+
+    <span class="name">Iceland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇪"
+    data-search="🇮🇪 Ireland Ireland IE Europe  U+1F1EE U+1F1EA 1F1EE 1F1EA"
+    title="Ireland | U+1F1EE U+1F1EA"
+    aria-label="Copy Ireland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇪</span>
+
+    <span class="name">Ireland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇲"
+    data-search="🇮🇲 Isle of Man Isle of Man IM Europe  U+1F1EE U+1F1F2 1F1EE 1F1F2"
+    title="Isle of Man | U+1F1EE U+1F1F2"
+    aria-label="Copy Isle of Man">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇲</span>
+
+    <span class="name">Isle of Man</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇹"
+    data-search="🇮🇹 Italy Italy IT Europe  U+1F1EE U+1F1F9 1F1EE 1F1F9"
+    title="Italy | U+1F1EE U+1F1F9"
+    aria-label="Copy Italy">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇹</span>
+
+    <span class="name">Italy</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇯🇪"
+    data-search="🇯🇪 Jersey Jersey JE Europe  U+1F1EF U+1F1EA 1F1EF 1F1EA"
+    title="Jersey | U+1F1EF U+1F1EA"
+    aria-label="Copy Jersey">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇯🇪</span>
+
+    <span class="name">Jersey</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇽🇰"
+    data-search="🇽🇰 Kosovo Kosovo XK Europe  U+1F1FD U+1F1F0 1F1FD 1F1F0"
+    title="Kosovo | U+1F1FD U+1F1F0"
+    aria-label="Copy Kosovo">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇽🇰</span>
+
+    <span class="name">Kosovo</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇻"
+    data-search="🇱🇻 Latvia Latvia LV Europe  U+1F1F1 U+1F1FB 1F1F1 1F1FB"
+    title="Latvia | U+1F1F1 U+1F1FB"
+    aria-label="Copy Latvia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇻</span>
+
+    <span class="name">Latvia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇮"
+    data-search="🇱🇮 Liechtenstein Liechtenstein LI Europe  U+1F1F1 U+1F1EE 1F1F1 1F1EE"
+    title="Liechtenstein | U+1F1F1 U+1F1EE"
+    aria-label="Copy Liechtenstein">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇮</span>
+
+    <span class="name">Liechtenstein</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇹"
+    data-search="🇱🇹 Lithuania Lithuania LT Europe  U+1F1F1 U+1F1F9 1F1F1 1F1F9"
+    title="Lithuania | U+1F1F1 U+1F1F9"
+    aria-label="Copy Lithuania">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇹</span>
+
+    <span class="name">Lithuania</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇺"
+    data-search="🇱🇺 Luxembourg Luxembourg LU Europe  U+1F1F1 U+1F1FA 1F1F1 1F1FA"
+    title="Luxembourg | U+1F1F1 U+1F1FA"
+    aria-label="Copy Luxembourg">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇺</span>
+
+    <span class="name">Luxembourg</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇹"
+    data-search="🇲🇹 Malta Malta MT Europe  U+1F1F2 U+1F1F9 1F1F2 1F1F9"
+    title="Malta | U+1F1F2 U+1F1F9"
+    aria-label="Copy Malta">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇹</span>
+
+    <span class="name">Malta</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇩"
+    data-search="🇲🇩 Moldova Moldova MD Europe  U+1F1F2 U+1F1E9 1F1F2 1F1E9"
+    title="Moldova | U+1F1F2 U+1F1E9"
+    aria-label="Copy Moldova">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇩</span>
+
+    <span class="name">Moldova</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇨"
+    data-search="🇲🇨 Monaco Monaco MC Europe  U+1F1F2 U+1F1E8 1F1F2 1F1E8"
+    title="Monaco | U+1F1F2 U+1F1E8"
+    aria-label="Copy Monaco">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇨</span>
+
+    <span class="name">Monaco</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇪"
+    data-search="🇲🇪 Montenegro Montenegro ME Europe  U+1F1F2 U+1F1EA 1F1F2 1F1EA"
+    title="Montenegro | U+1F1F2 U+1F1EA"
+    aria-label="Copy Montenegro">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇪</span>
+
+    <span class="name">Montenegro</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇱"
+    data-search="🇳🇱 Netherlands Netherlands NL Europe  U+1F1F3 U+1F1F1 1F1F3 1F1F1"
+    title="Netherlands | U+1F1F3 U+1F1F1"
+    aria-label="Copy Netherlands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇱</span>
+
+    <span class="name">Netherlands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇰"
+    data-search="🇲🇰 North Macedonia North Macedonia MK Europe  U+1F1F2 U+1F1F0 1F1F2 1F1F0"
+    title="North Macedonia | U+1F1F2 U+1F1F0"
+    aria-label="Copy North Macedonia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇰</span>
+
+    <span class="name">North Macedonia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇴"
+    data-search="🇳🇴 Norway Norway NO Europe  U+1F1F3 U+1F1F4 1F1F3 1F1F4"
+    title="Norway | U+1F1F3 U+1F1F4"
+    aria-label="Copy Norway">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇴</span>
+
+    <span class="name">Norway</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇱"
+    data-search="🇵🇱 Poland Poland PL Europe  U+1F1F5 U+1F1F1 1F1F5 1F1F1"
+    title="Poland | U+1F1F5 U+1F1F1"
+    aria-label="Copy Poland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇱</span>
+
+    <span class="name">Poland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇹"
+    data-search="🇵🇹 Portugal Portugal PT Europe  U+1F1F5 U+1F1F9 1F1F5 1F1F9"
+    title="Portugal | U+1F1F5 U+1F1F9"
+    aria-label="Copy Portugal">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇹</span>
+
+    <span class="name">Portugal</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇷🇴"
+    data-search="🇷🇴 Romania Romania RO Europe  U+1F1F7 U+1F1F4 1F1F7 1F1F4"
+    title="Romania | U+1F1F7 U+1F1F4"
+    aria-label="Copy Romania">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇷🇴</span>
+
+    <span class="name">Romania</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇷🇺"
+    data-search="🇷🇺 Russia Russia RU Europe  U+1F1F7 U+1F1FA 1F1F7 1F1FA"
+    title="Russia | U+1F1F7 U+1F1FA"
+    aria-label="Copy Russia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇷🇺</span>
+
+    <span class="name">Russia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇲"
+    data-search="🇸🇲 San Marino San Marino SM Europe  U+1F1F8 U+1F1F2 1F1F8 1F1F2"
+    title="San Marino | U+1F1F8 U+1F1F2"
+    aria-label="Copy San Marino">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇲</span>
+
+    <span class="name">San Marino</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇶"
+    data-search="🇨🇶 Sark Sark CQ Europe Channel Islands U+1F1E8 U+1F1F6 1F1E8 1F1F6"
+    title="Sark | U+1F1E8 U+1F1F6"
+    aria-label="Copy Sark">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇶</span>
+
+    <span class="name">Sark</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇷🇸"
+    data-search="🇷🇸 Serbia Serbia RS Europe  U+1F1F7 U+1F1F8 1F1F7 1F1F8"
+    title="Serbia | U+1F1F7 U+1F1F8"
+    aria-label="Copy Serbia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇷🇸</span>
+
+    <span class="name">Serbia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇰"
+    data-search="🇸🇰 Slovakia Slovakia SK Europe  U+1F1F8 U+1F1F0 1F1F8 1F1F0"
+    title="Slovakia | U+1F1F8 U+1F1F0"
+    aria-label="Copy Slovakia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇰</span>
+
+    <span class="name">Slovakia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇮"
+    data-search="🇸🇮 Slovenia Slovenia SI Europe  U+1F1F8 U+1F1EE 1F1F8 1F1EE"
+    title="Slovenia | U+1F1F8 U+1F1EE"
+    aria-label="Copy Slovenia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇮</span>
+
+    <span class="name">Slovenia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇸"
+    data-search="🇪🇸 Spain Spain ES Europe  U+1F1EA U+1F1F8 1F1EA 1F1F8"
+    title="Spain | U+1F1EA U+1F1F8"
+    aria-label="Copy Spain">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇸</span>
+
+    <span class="name">Spain</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇯"
+    data-search="🇸🇯 Svalbard &amp; Jan Mayen Svalbard &amp; Jan Mayen SJ Europe  U+1F1F8 U+1F1EF 1F1F8 1F1EF"
+    title="Svalbard &amp; Jan Mayen | U+1F1F8 U+1F1EF"
+    aria-label="Copy Svalbard &amp; Jan Mayen">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇯</span>
+
+    <span class="name">Svalbard &amp; Jan Mayen</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇪"
+    data-search="🇸🇪 Sweden Sweden SE Europe  U+1F1F8 U+1F1EA 1F1F8 1F1EA"
+    title="Sweden | U+1F1F8 U+1F1EA"
+    aria-label="Copy Sweden">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇪</span>
+
+    <span class="name">Sweden</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇭"
+    data-search="🇨🇭 Switzerland Switzerland CH Europe  U+1F1E8 U+1F1ED 1F1E8 1F1ED"
+    title="Switzerland | U+1F1E8 U+1F1ED"
+    aria-label="Copy Switzerland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇭</span>
+
+    <span class="name">Switzerland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇦"
+    data-search="🇺🇦 Ukraine Ukraine UA Europe  U+1F1FA U+1F1E6 1F1FA 1F1E6"
+    title="Ukraine | U+1F1FA U+1F1E6"
+    aria-label="Copy Ukraine">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇦</span>
+
+    <span class="name">Ukraine</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇧"
+    data-search="🇬🇧 United Kingdom United Kingdom GB Europe UK Great Britain Britain U+1F1EC U+1F1E7 1F1EC 1F1E7"
+    title="United Kingdom | U+1F1EC U+1F1E7"
+    aria-label="Copy United Kingdom">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇧</span>
+
+    <span class="name">United Kingdom</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇦"
+    data-search="🇻🇦 Vatican City Vatican City VA Europe  U+1F1FB U+1F1E6 1F1FB 1F1E6"
+    title="Vatican City | U+1F1FB U+1F1E6"
+    aria-label="Copy Vatican City">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇦</span>
+
+    <span class="name">Vatican City</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Africa and Indian Ocean
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇿"
+    data-search="🇩🇿 Algeria Algeria DZ Africa and Indian Ocean  U+1F1E9 U+1F1FF 1F1E9 1F1FF"
+    title="Algeria | U+1F1E9 U+1F1FF"
+    aria-label="Copy Algeria">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇿</span>
+
+    <span class="name">Algeria</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇴"
+    data-search="🇦🇴 Angola Angola AO Africa and Indian Ocean  U+1F1E6 U+1F1F4 1F1E6 1F1F4"
+    title="Angola | U+1F1E6 U+1F1F4"
+    aria-label="Copy Angola">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇴</span>
+
+    <span class="name">Angola</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇨"
+    data-search="🇦🇨 Ascension Island Ascension Island AC Africa and Indian Ocean  U+1F1E6 U+1F1E8 1F1E6 1F1E8"
+    title="Ascension Island | U+1F1E6 U+1F1E8"
+    aria-label="Copy Ascension Island">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇨</span>
+
+    <span class="name">Ascension Island</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇯"
+    data-search="🇧🇯 Benin Benin BJ Africa and Indian Ocean  U+1F1E7 U+1F1EF 1F1E7 1F1EF"
+    title="Benin | U+1F1E7 U+1F1EF"
+    aria-label="Copy Benin">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇯</span>
+
+    <span class="name">Benin</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇼"
+    data-search="🇧🇼 Botswana Botswana BW Africa and Indian Ocean  U+1F1E7 U+1F1FC 1F1E7 1F1FC"
+    title="Botswana | U+1F1E7 U+1F1FC"
+    aria-label="Copy Botswana">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇼</span>
+
+    <span class="name">Botswana</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇴"
+    data-search="🇮🇴 British Indian Ocean Territory British Indian Ocean Territory IO Africa and Indian Ocean  U+1F1EE U+1F1F4 1F1EE 1F1F4"
+    title="British Indian Ocean Territory | U+1F1EE U+1F1F4"
+    aria-label="Copy British Indian Ocean Territory">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇴</span>
+
+    <span class="name">British Indian Ocean Territory</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇫"
+    data-search="🇧🇫 Burkina Faso Burkina Faso BF Africa and Indian Ocean  U+1F1E7 U+1F1EB 1F1E7 1F1EB"
+    title="Burkina Faso | U+1F1E7 U+1F1EB"
+    aria-label="Copy Burkina Faso">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇫</span>
+
+    <span class="name">Burkina Faso</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇮"
+    data-search="🇧🇮 Burundi Burundi BI Africa and Indian Ocean  U+1F1E7 U+1F1EE 1F1E7 1F1EE"
+    title="Burundi | U+1F1E7 U+1F1EE"
+    aria-label="Copy Burundi">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇮</span>
+
+    <span class="name">Burundi</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇲"
+    data-search="🇨🇲 Cameroon Cameroon CM Africa and Indian Ocean  U+1F1E8 U+1F1F2 1F1E8 1F1F2"
+    title="Cameroon | U+1F1E8 U+1F1F2"
+    aria-label="Copy Cameroon">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇲</span>
+
+    <span class="name">Cameroon</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇨"
+    data-search="🇮🇨 Canary Islands Canary Islands IC Africa and Indian Ocean  U+1F1EE U+1F1E8 1F1EE 1F1E8"
+    title="Canary Islands | U+1F1EE U+1F1E8"
+    aria-label="Copy Canary Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇨</span>
+
+    <span class="name">Canary Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇻"
+    data-search="🇨🇻 Cape Verde Cape Verde CV Africa and Indian Ocean  U+1F1E8 U+1F1FB 1F1E8 1F1FB"
+    title="Cape Verde | U+1F1E8 U+1F1FB"
+    aria-label="Copy Cape Verde">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇻</span>
+
+    <span class="name">Cape Verde</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇫"
+    data-search="🇨🇫 Central African Republic Central African Republic CF Africa and Indian Ocean  U+1F1E8 U+1F1EB 1F1E8 1F1EB"
+    title="Central African Republic | U+1F1E8 U+1F1EB"
+    aria-label="Copy Central African Republic">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇫</span>
+
+    <span class="name">Central African Republic</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇦"
+    data-search="🇪🇦 Ceuta and Melilla Ceuta and Melilla EA Africa and Indian Ocean  U+1F1EA U+1F1E6 1F1EA 1F1E6"
+    title="Ceuta and Melilla | U+1F1EA U+1F1E6"
+    aria-label="Copy Ceuta and Melilla">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇦</span>
+
+    <span class="name">Ceuta and Melilla</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇩"
+    data-search="🇹🇩 Chad Chad TD Africa and Indian Ocean  U+1F1F9 U+1F1E9 1F1F9 1F1E9"
+    title="Chad | U+1F1F9 U+1F1E9"
+    aria-label="Copy Chad">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇩</span>
+
+    <span class="name">Chad</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇲"
+    data-search="🇰🇲 Comoros Comoros KM Africa and Indian Ocean  U+1F1F0 U+1F1F2 1F1F0 1F1F2"
+    title="Comoros | U+1F1F0 U+1F1F2"
+    aria-label="Copy Comoros">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇲</span>
+
+    <span class="name">Comoros</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇬"
+    data-search="🇨🇬 Congo - Brazzaville Congo - Brazzaville CG Africa and Indian Ocean Republic of the Congo U+1F1E8 U+1F1EC 1F1E8 1F1EC"
+    title="Congo - Brazzaville | U+1F1E8 U+1F1EC"
+    aria-label="Copy Congo - Brazzaville">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇬</span>
+
+    <span class="name">Congo - Brazzaville</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇩"
+    data-search="🇨🇩 Congo - Kinshasa Congo - Kinshasa CD Africa and Indian Ocean DR Congo DRC U+1F1E8 U+1F1E9 1F1E8 1F1E9"
+    title="Congo - Kinshasa | U+1F1E8 U+1F1E9"
+    aria-label="Copy Congo - Kinshasa">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇩</span>
+
+    <span class="name">Congo - Kinshasa</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇮"
+    data-search="🇨🇮 Côte d’Ivoire Cote d’Ivoire CI Africa and Indian Ocean Ivory Coast Côte d’Ivoire U+1F1E8 U+1F1EE 1F1E8 1F1EE"
+    title="Côte d’Ivoire | U+1F1E8 U+1F1EE"
+    aria-label="Copy Côte d’Ivoire">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇮</span>
+
+    <span class="name">Côte d’Ivoire</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇬"
+    data-search="🇩🇬 Diego Garcia Diego Garcia DG Africa and Indian Ocean  U+1F1E9 U+1F1EC 1F1E9 1F1EC"
+    title="Diego Garcia | U+1F1E9 U+1F1EC"
+    aria-label="Copy Diego Garcia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇬</span>
+
+    <span class="name">Diego Garcia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇩🇯"
+    data-search="🇩🇯 Djibouti Djibouti DJ Africa and Indian Ocean  U+1F1E9 U+1F1EF 1F1E9 1F1EF"
+    title="Djibouti | U+1F1E9 U+1F1EF"
+    aria-label="Copy Djibouti">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇩🇯</span>
+
+    <span class="name">Djibouti</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇬"
+    data-search="🇪🇬 Egypt Egypt EG Africa and Indian Ocean  U+1F1EA U+1F1EC 1F1EA 1F1EC"
+    title="Egypt | U+1F1EA U+1F1EC"
+    aria-label="Copy Egypt">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇬</span>
+
+    <span class="name">Egypt</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇶"
+    data-search="🇬🇶 Equatorial Guinea Equatorial Guinea GQ Africa and Indian Ocean  U+1F1EC U+1F1F6 1F1EC 1F1F6"
+    title="Equatorial Guinea | U+1F1EC U+1F1F6"
+    aria-label="Copy Equatorial Guinea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇶</span>
+
+    <span class="name">Equatorial Guinea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇷"
+    data-search="🇪🇷 Eritrea Eritrea ER Africa and Indian Ocean  U+1F1EA U+1F1F7 1F1EA 1F1F7"
+    title="Eritrea | U+1F1EA U+1F1F7"
+    aria-label="Copy Eritrea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇷</span>
+
+    <span class="name">Eritrea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇿"
+    data-search="🇸🇿 Eswatini Eswatini SZ Africa and Indian Ocean Swaziland U+1F1F8 U+1F1FF 1F1F8 1F1FF"
+    title="Eswatini | U+1F1F8 U+1F1FF"
+    aria-label="Copy Eswatini">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇿</span>
+
+    <span class="name">Eswatini</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇹"
+    data-search="🇪🇹 Ethiopia Ethiopia ET Africa and Indian Ocean  U+1F1EA U+1F1F9 1F1EA 1F1F9"
+    title="Ethiopia | U+1F1EA U+1F1F9"
+    aria-label="Copy Ethiopia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇹</span>
+
+    <span class="name">Ethiopia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇦"
+    data-search="🇬🇦 Gabon Gabon GA Africa and Indian Ocean  U+1F1EC U+1F1E6 1F1EC 1F1E6"
+    title="Gabon | U+1F1EC U+1F1E6"
+    aria-label="Copy Gabon">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇦</span>
+
+    <span class="name">Gabon</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇲"
+    data-search="🇬🇲 Gambia Gambia GM Africa and Indian Ocean  U+1F1EC U+1F1F2 1F1EC 1F1F2"
+    title="Gambia | U+1F1EC U+1F1F2"
+    aria-label="Copy Gambia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇲</span>
+
+    <span class="name">Gambia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇭"
+    data-search="🇬🇭 Ghana Ghana GH Africa and Indian Ocean  U+1F1EC U+1F1ED 1F1EC 1F1ED"
+    title="Ghana | U+1F1EC U+1F1ED"
+    aria-label="Copy Ghana">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇭</span>
+
+    <span class="name">Ghana</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇳"
+    data-search="🇬🇳 Guinea Guinea GN Africa and Indian Ocean  U+1F1EC U+1F1F3 1F1EC 1F1F3"
+    title="Guinea | U+1F1EC U+1F1F3"
+    aria-label="Copy Guinea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇳</span>
+
+    <span class="name">Guinea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇼"
+    data-search="🇬🇼 Guinea-Bissau Guinea-Bissau GW Africa and Indian Ocean  U+1F1EC U+1F1FC 1F1EC 1F1FC"
+    title="Guinea-Bissau | U+1F1EC U+1F1FC"
+    aria-label="Copy Guinea-Bissau">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇼</span>
+
+    <span class="name">Guinea-Bissau</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇪"
+    data-search="🇰🇪 Kenya Kenya KE Africa and Indian Ocean  U+1F1F0 U+1F1EA 1F1F0 1F1EA"
+    title="Kenya | U+1F1F0 U+1F1EA"
+    aria-label="Copy Kenya">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇪</span>
+
+    <span class="name">Kenya</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇸"
+    data-search="🇱🇸 Lesotho Lesotho LS Africa and Indian Ocean  U+1F1F1 U+1F1F8 1F1F1 1F1F8"
+    title="Lesotho | U+1F1F1 U+1F1F8"
+    aria-label="Copy Lesotho">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇸</span>
+
+    <span class="name">Lesotho</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇷"
+    data-search="🇱🇷 Liberia Liberia LR Africa and Indian Ocean  U+1F1F1 U+1F1F7 1F1F1 1F1F7"
+    title="Liberia | U+1F1F1 U+1F1F7"
+    aria-label="Copy Liberia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇷</span>
+
+    <span class="name">Liberia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇾"
+    data-search="🇱🇾 Libya Libya LY Africa and Indian Ocean  U+1F1F1 U+1F1FE 1F1F1 1F1FE"
+    title="Libya | U+1F1F1 U+1F1FE"
+    aria-label="Copy Libya">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇾</span>
+
+    <span class="name">Libya</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇬"
+    data-search="🇲🇬 Madagascar Madagascar MG Africa and Indian Ocean  U+1F1F2 U+1F1EC 1F1F2 1F1EC"
+    title="Madagascar | U+1F1F2 U+1F1EC"
+    aria-label="Copy Madagascar">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇬</span>
+
+    <span class="name">Madagascar</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇼"
+    data-search="🇲🇼 Malawi Malawi MW Africa and Indian Ocean  U+1F1F2 U+1F1FC 1F1F2 1F1FC"
+    title="Malawi | U+1F1F2 U+1F1FC"
+    aria-label="Copy Malawi">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇼</span>
+
+    <span class="name">Malawi</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇱"
+    data-search="🇲🇱 Mali Mali ML Africa and Indian Ocean  U+1F1F2 U+1F1F1 1F1F2 1F1F1"
+    title="Mali | U+1F1F2 U+1F1F1"
+    aria-label="Copy Mali">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇱</span>
+
+    <span class="name">Mali</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇷"
+    data-search="🇲🇷 Mauritania Mauritania MR Africa and Indian Ocean  U+1F1F2 U+1F1F7 1F1F2 1F1F7"
+    title="Mauritania | U+1F1F2 U+1F1F7"
+    aria-label="Copy Mauritania">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇷</span>
+
+    <span class="name">Mauritania</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇺"
+    data-search="🇲🇺 Mauritius Mauritius MU Africa and Indian Ocean  U+1F1F2 U+1F1FA 1F1F2 1F1FA"
+    title="Mauritius | U+1F1F2 U+1F1FA"
+    aria-label="Copy Mauritius">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇺</span>
+
+    <span class="name">Mauritius</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇾🇹"
+    data-search="🇾🇹 Mayotte Mayotte YT Africa and Indian Ocean  U+1F1FE U+1F1F9 1F1FE 1F1F9"
+    title="Mayotte | U+1F1FE U+1F1F9"
+    aria-label="Copy Mayotte">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇾🇹</span>
+
+    <span class="name">Mayotte</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇦"
+    data-search="🇲🇦 Morocco Morocco MA Africa and Indian Ocean  U+1F1F2 U+1F1E6 1F1F2 1F1E6"
+    title="Morocco | U+1F1F2 U+1F1E6"
+    aria-label="Copy Morocco">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇦</span>
+
+    <span class="name">Morocco</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇿"
+    data-search="🇲🇿 Mozambique Mozambique MZ Africa and Indian Ocean  U+1F1F2 U+1F1FF 1F1F2 1F1FF"
+    title="Mozambique | U+1F1F2 U+1F1FF"
+    aria-label="Copy Mozambique">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇿</span>
+
+    <span class="name">Mozambique</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇦"
+    data-search="🇳🇦 Namibia Namibia NA Africa and Indian Ocean  U+1F1F3 U+1F1E6 1F1F3 1F1E6"
+    title="Namibia | U+1F1F3 U+1F1E6"
+    aria-label="Copy Namibia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇦</span>
+
+    <span class="name">Namibia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇪"
+    data-search="🇳🇪 Niger Niger NE Africa and Indian Ocean  U+1F1F3 U+1F1EA 1F1F3 1F1EA"
+    title="Niger | U+1F1F3 U+1F1EA"
+    aria-label="Copy Niger">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇪</span>
+
+    <span class="name">Niger</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇬"
+    data-search="🇳🇬 Nigeria Nigeria NG Africa and Indian Ocean  U+1F1F3 U+1F1EC 1F1F3 1F1EC"
+    title="Nigeria | U+1F1F3 U+1F1EC"
+    aria-label="Copy Nigeria">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇬</span>
+
+    <span class="name">Nigeria</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇷🇪"
+    data-search="🇷🇪 Réunion Reunion RE Africa and Indian Ocean  U+1F1F7 U+1F1EA 1F1F7 1F1EA"
+    title="Réunion | U+1F1F7 U+1F1EA"
+    aria-label="Copy Réunion">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇷🇪</span>
+
+    <span class="name">Réunion</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇷🇼"
+    data-search="🇷🇼 Rwanda Rwanda RW Africa and Indian Ocean  U+1F1F7 U+1F1FC 1F1F7 1F1FC"
+    title="Rwanda | U+1F1F7 U+1F1FC"
+    aria-label="Copy Rwanda">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇷🇼</span>
+
+    <span class="name">Rwanda</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇹"
+    data-search="🇸🇹 São Tomé &amp; Príncipe Sao Tome &amp; Principe ST Africa and Indian Ocean  U+1F1F8 U+1F1F9 1F1F8 1F1F9"
+    title="São Tomé &amp; Príncipe | U+1F1F8 U+1F1F9"
+    aria-label="Copy São Tomé &amp; Príncipe">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇹</span>
+
+    <span class="name">São Tomé &amp; Príncipe</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇳"
+    data-search="🇸🇳 Senegal Senegal SN Africa and Indian Ocean  U+1F1F8 U+1F1F3 1F1F8 1F1F3"
+    title="Senegal | U+1F1F8 U+1F1F3"
+    aria-label="Copy Senegal">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇳</span>
+
+    <span class="name">Senegal</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇨"
+    data-search="🇸🇨 Seychelles Seychelles SC Africa and Indian Ocean  U+1F1F8 U+1F1E8 1F1F8 1F1E8"
+    title="Seychelles | U+1F1F8 U+1F1E8"
+    aria-label="Copy Seychelles">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇨</span>
+
+    <span class="name">Seychelles</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇱"
+    data-search="🇸🇱 Sierra Leone Sierra Leone SL Africa and Indian Ocean  U+1F1F8 U+1F1F1 1F1F8 1F1F1"
+    title="Sierra Leone | U+1F1F8 U+1F1F1"
+    aria-label="Copy Sierra Leone">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇱</span>
+
+    <span class="name">Sierra Leone</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇴"
+    data-search="🇸🇴 Somalia Somalia SO Africa and Indian Ocean  U+1F1F8 U+1F1F4 1F1F8 1F1F4"
+    title="Somalia | U+1F1F8 U+1F1F4"
+    aria-label="Copy Somalia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇴</span>
+
+    <span class="name">Somalia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇿🇦"
+    data-search="🇿🇦 South Africa South Africa ZA Africa and Indian Ocean  U+1F1FF U+1F1E6 1F1FF 1F1E6"
+    title="South Africa | U+1F1FF U+1F1E6"
+    aria-label="Copy South Africa">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇿🇦</span>
+
+    <span class="name">South Africa</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇸"
+    data-search="🇸🇸 South Sudan South Sudan SS Africa and Indian Ocean  U+1F1F8 U+1F1F8 1F1F8 1F1F8"
+    title="South Sudan | U+1F1F8 U+1F1F8"
+    aria-label="Copy South Sudan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇸</span>
+
+    <span class="name">South Sudan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇭"
+    data-search="🇸🇭 St Helena St Helena SH Africa and Indian Ocean  U+1F1F8 U+1F1ED 1F1F8 1F1ED"
+    title="St Helena | U+1F1F8 U+1F1ED"
+    aria-label="Copy St Helena">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇭</span>
+
+    <span class="name">St Helena</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇩"
+    data-search="🇸🇩 Sudan Sudan SD Africa and Indian Ocean  U+1F1F8 U+1F1E9 1F1F8 1F1E9"
+    title="Sudan | U+1F1F8 U+1F1E9"
+    aria-label="Copy Sudan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇩</span>
+
+    <span class="name">Sudan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇿"
+    data-search="🇹🇿 Tanzania Tanzania TZ Africa and Indian Ocean  U+1F1F9 U+1F1FF 1F1F9 1F1FF"
+    title="Tanzania | U+1F1F9 U+1F1FF"
+    aria-label="Copy Tanzania">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇿</span>
+
+    <span class="name">Tanzania</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇬"
+    data-search="🇹🇬 Togo Togo TG Africa and Indian Ocean  U+1F1F9 U+1F1EC 1F1F9 1F1EC"
+    title="Togo | U+1F1F9 U+1F1EC"
+    aria-label="Copy Togo">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇬</span>
+
+    <span class="name">Togo</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇦"
+    data-search="🇹🇦 Tristan da Cunha Tristan da Cunha TA Africa and Indian Ocean  U+1F1F9 U+1F1E6 1F1F9 1F1E6"
+    title="Tristan da Cunha | U+1F1F9 U+1F1E6"
+    aria-label="Copy Tristan da Cunha">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇦</span>
+
+    <span class="name">Tristan da Cunha</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇳"
+    data-search="🇹🇳 Tunisia Tunisia TN Africa and Indian Ocean  U+1F1F9 U+1F1F3 1F1F9 1F1F3"
+    title="Tunisia | U+1F1F9 U+1F1F3"
+    aria-label="Copy Tunisia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇳</span>
+
+    <span class="name">Tunisia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇬"
+    data-search="🇺🇬 Uganda Uganda UG Africa and Indian Ocean  U+1F1FA U+1F1EC 1F1FA 1F1EC"
+    title="Uganda | U+1F1FA U+1F1EC"
+    aria-label="Copy Uganda">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇬</span>
+
+    <span class="name">Uganda</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇭"
+    data-search="🇪🇭 Western Sahara Western Sahara EH Africa and Indian Ocean  U+1F1EA U+1F1ED 1F1EA 1F1ED"
+    title="Western Sahara | U+1F1EA U+1F1ED"
+    aria-label="Copy Western Sahara">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇭</span>
+
+    <span class="name">Western Sahara</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇿🇲"
+    data-search="🇿🇲 Zambia Zambia ZM Africa and Indian Ocean  U+1F1FF U+1F1F2 1F1FF 1F1F2"
+    title="Zambia | U+1F1FF U+1F1F2"
+    aria-label="Copy Zambia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇿🇲</span>
+
+    <span class="name">Zambia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇿🇼"
+    data-search="🇿🇼 Zimbabwe Zimbabwe ZW Africa and Indian Ocean  U+1F1FF U+1F1FC 1F1FF 1F1FC"
+    title="Zimbabwe | U+1F1FF U+1F1FC"
+    aria-label="Copy Zimbabwe">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇿🇼</span>
+
+    <span class="name">Zimbabwe</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Asia
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇫"
+    data-search="🇦🇫 Afghanistan Afghanistan AF Asia  U+1F1E6 U+1F1EB 1F1E6 1F1EB"
+    title="Afghanistan | U+1F1E6 U+1F1EB"
+    aria-label="Copy Afghanistan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇫</span>
+
+    <span class="name">Afghanistan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇲"
+    data-search="🇦🇲 Armenia Armenia AM Asia  U+1F1E6 U+1F1F2 1F1E6 1F1F2"
+    title="Armenia | U+1F1E6 U+1F1F2"
+    aria-label="Copy Armenia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇲</span>
+
+    <span class="name">Armenia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇿"
+    data-search="🇦🇿 Azerbaijan Azerbaijan AZ Asia  U+1F1E6 U+1F1FF 1F1E6 1F1FF"
+    title="Azerbaijan | U+1F1E6 U+1F1FF"
+    aria-label="Copy Azerbaijan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇿</span>
+
+    <span class="name">Azerbaijan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇭"
+    data-search="🇧🇭 Bahrain Bahrain BH Asia  U+1F1E7 U+1F1ED 1F1E7 1F1ED"
+    title="Bahrain | U+1F1E7 U+1F1ED"
+    aria-label="Copy Bahrain">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇭</span>
+
+    <span class="name">Bahrain</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇩"
+    data-search="🇧🇩 Bangladesh Bangladesh BD Asia  U+1F1E7 U+1F1E9 1F1E7 1F1E9"
+    title="Bangladesh | U+1F1E7 U+1F1E9"
+    aria-label="Copy Bangladesh">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇩</span>
+
+    <span class="name">Bangladesh</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇹"
+    data-search="🇧🇹 Bhutan Bhutan BT Asia  U+1F1E7 U+1F1F9 1F1E7 1F1F9"
+    title="Bhutan | U+1F1E7 U+1F1F9"
+    aria-label="Copy Bhutan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇹</span>
+
+    <span class="name">Bhutan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇳"
+    data-search="🇧🇳 Brunei Brunei BN Asia  U+1F1E7 U+1F1F3 1F1E7 1F1F3"
+    title="Brunei | U+1F1E7 U+1F1F3"
+    aria-label="Copy Brunei">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇳</span>
+
+    <span class="name">Brunei</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇭"
+    data-search="🇰🇭 Cambodia Cambodia KH Asia  U+1F1F0 U+1F1ED 1F1F0 1F1ED"
+    title="Cambodia | U+1F1F0 U+1F1ED"
+    aria-label="Copy Cambodia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇭</span>
+
+    <span class="name">Cambodia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇳"
+    data-search="🇨🇳 China China CN Asia  U+1F1E8 U+1F1F3 1F1E8 1F1F3"
+    title="China | U+1F1E8 U+1F1F3"
+    aria-label="Copy China">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇳</span>
+
+    <span class="name">China</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇪"
+    data-search="🇬🇪 Georgia Georgia GE Asia  U+1F1EC U+1F1EA 1F1EC 1F1EA"
+    title="Georgia | U+1F1EC U+1F1EA"
+    aria-label="Copy Georgia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇪</span>
+
+    <span class="name">Georgia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇰"
+    data-search="🇭🇰 Hong Kong SAR China Hong Kong SAR China HK Asia  U+1F1ED U+1F1F0 1F1ED 1F1F0"
+    title="Hong Kong SAR China | U+1F1ED U+1F1F0"
+    aria-label="Copy Hong Kong SAR China">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇰</span>
+
+    <span class="name">Hong Kong SAR China</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇳"
+    data-search="🇮🇳 India India IN Asia  U+1F1EE U+1F1F3 1F1EE 1F1F3"
+    title="India | U+1F1EE U+1F1F3"
+    aria-label="Copy India">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇳</span>
+
+    <span class="name">India</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇩"
+    data-search="🇮🇩 Indonesia Indonesia ID Asia  U+1F1EE U+1F1E9 1F1EE 1F1E9"
+    title="Indonesia | U+1F1EE U+1F1E9"
+    aria-label="Copy Indonesia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇩</span>
+
+    <span class="name">Indonesia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇷"
+    data-search="🇮🇷 Iran Iran IR Asia  U+1F1EE U+1F1F7 1F1EE 1F1F7"
+    title="Iran | U+1F1EE U+1F1F7"
+    aria-label="Copy Iran">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇷</span>
+
+    <span class="name">Iran</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇶"
+    data-search="🇮🇶 Iraq Iraq IQ Asia  U+1F1EE U+1F1F6 1F1EE 1F1F6"
+    title="Iraq | U+1F1EE U+1F1F6"
+    aria-label="Copy Iraq">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇶</span>
+
+    <span class="name">Iraq</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇮🇱"
+    data-search="🇮🇱 Israel Israel IL Asia  U+1F1EE U+1F1F1 1F1EE 1F1F1"
+    title="Israel | U+1F1EE U+1F1F1"
+    aria-label="Copy Israel">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇮🇱</span>
+
+    <span class="name">Israel</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇯🇵"
+    data-search="🇯🇵 Japan Japan JP Asia  U+1F1EF U+1F1F5 1F1EF 1F1F5"
+    title="Japan | U+1F1EF U+1F1F5"
+    aria-label="Copy Japan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇯🇵</span>
+
+    <span class="name">Japan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇯🇴"
+    data-search="🇯🇴 Jordan Jordan JO Asia  U+1F1EF U+1F1F4 1F1EF 1F1F4"
+    title="Jordan | U+1F1EF U+1F1F4"
+    aria-label="Copy Jordan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇯🇴</span>
+
+    <span class="name">Jordan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇿"
+    data-search="🇰🇿 Kazakhstan Kazakhstan KZ Asia  U+1F1F0 U+1F1FF 1F1F0 1F1FF"
+    title="Kazakhstan | U+1F1F0 U+1F1FF"
+    aria-label="Copy Kazakhstan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇿</span>
+
+    <span class="name">Kazakhstan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇼"
+    data-search="🇰🇼 Kuwait Kuwait KW Asia  U+1F1F0 U+1F1FC 1F1F0 1F1FC"
+    title="Kuwait | U+1F1F0 U+1F1FC"
+    aria-label="Copy Kuwait">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇼</span>
+
+    <span class="name">Kuwait</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇬"
+    data-search="🇰🇬 Kyrgyzstan Kyrgyzstan KG Asia  U+1F1F0 U+1F1EC 1F1F0 1F1EC"
+    title="Kyrgyzstan | U+1F1F0 U+1F1EC"
+    aria-label="Copy Kyrgyzstan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇬</span>
+
+    <span class="name">Kyrgyzstan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇦"
+    data-search="🇱🇦 Laos Laos LA Asia  U+1F1F1 U+1F1E6 1F1F1 1F1E6"
+    title="Laos | U+1F1F1 U+1F1E6"
+    aria-label="Copy Laos">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇦</span>
+
+    <span class="name">Laos</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇧"
+    data-search="🇱🇧 Lebanon Lebanon LB Asia  U+1F1F1 U+1F1E7 1F1F1 1F1E7"
+    title="Lebanon | U+1F1F1 U+1F1E7"
+    aria-label="Copy Lebanon">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇧</span>
+
+    <span class="name">Lebanon</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇴"
+    data-search="🇲🇴 Macao SAR China Macao SAR China MO Asia  U+1F1F2 U+1F1F4 1F1F2 1F1F4"
+    title="Macao SAR China | U+1F1F2 U+1F1F4"
+    aria-label="Copy Macao SAR China">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇴</span>
+
+    <span class="name">Macao SAR China</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇾"
+    data-search="🇲🇾 Malaysia Malaysia MY Asia  U+1F1F2 U+1F1FE 1F1F2 1F1FE"
+    title="Malaysia | U+1F1F2 U+1F1FE"
+    aria-label="Copy Malaysia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇾</span>
+
+    <span class="name">Malaysia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇻"
+    data-search="🇲🇻 Maldives Maldives MV Asia  U+1F1F2 U+1F1FB 1F1F2 1F1FB"
+    title="Maldives | U+1F1F2 U+1F1FB"
+    aria-label="Copy Maldives">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇻</span>
+
+    <span class="name">Maldives</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇳"
+    data-search="🇲🇳 Mongolia Mongolia MN Asia  U+1F1F2 U+1F1F3 1F1F2 1F1F3"
+    title="Mongolia | U+1F1F2 U+1F1F3"
+    aria-label="Copy Mongolia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇳</span>
+
+    <span class="name">Mongolia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇲"
+    data-search="🇲🇲 Myanmar (Burma) Myanmar (Burma) MM Asia Burma U+1F1F2 U+1F1F2 1F1F2 1F1F2"
+    title="Myanmar (Burma) | U+1F1F2 U+1F1F2"
+    aria-label="Copy Myanmar (Burma)">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇲</span>
+
+    <span class="name">Myanmar (Burma)</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇵"
+    data-search="🇳🇵 Nepal Nepal NP Asia  U+1F1F3 U+1F1F5 1F1F3 1F1F5"
+    title="Nepal | U+1F1F3 U+1F1F5"
+    aria-label="Copy Nepal">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇵</span>
+
+    <span class="name">Nepal</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇵"
+    data-search="🇰🇵 North Korea North Korea KP Asia North Korea U+1F1F0 U+1F1F5 1F1F0 1F1F5"
+    title="North Korea | U+1F1F0 U+1F1F5"
+    aria-label="Copy North Korea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇵</span>
+
+    <span class="name">North Korea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇴🇲"
+    data-search="🇴🇲 Oman Oman OM Asia  U+1F1F4 U+1F1F2 1F1F4 1F1F2"
+    title="Oman | U+1F1F4 U+1F1F2"
+    aria-label="Copy Oman">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇴🇲</span>
+
+    <span class="name">Oman</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇰"
+    data-search="🇵🇰 Pakistan Pakistan PK Asia  U+1F1F5 U+1F1F0 1F1F5 1F1F0"
+    title="Pakistan | U+1F1F5 U+1F1F0"
+    aria-label="Copy Pakistan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇰</span>
+
+    <span class="name">Pakistan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇸"
+    data-search="🇵🇸 Palestine Palestine PS Asia Palestinian Territories U+1F1F5 U+1F1F8 1F1F5 1F1F8"
+    title="Palestine | U+1F1F5 U+1F1F8"
+    aria-label="Copy Palestine">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇸</span>
+
+    <span class="name">Palestine</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇭"
+    data-search="🇵🇭 Philippines Philippines PH Asia  U+1F1F5 U+1F1ED 1F1F5 1F1ED"
+    title="Philippines | U+1F1F5 U+1F1ED"
+    aria-label="Copy Philippines">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇭</span>
+
+    <span class="name">Philippines</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇶🇦"
+    data-search="🇶🇦 Qatar Qatar QA Asia  U+1F1F6 U+1F1E6 1F1F6 1F1E6"
+    title="Qatar | U+1F1F6 U+1F1E6"
+    aria-label="Copy Qatar">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇶🇦</span>
+
+    <span class="name">Qatar</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇦"
+    data-search="🇸🇦 Saudi Arabia Saudi Arabia SA Asia  U+1F1F8 U+1F1E6 1F1F8 1F1E6"
+    title="Saudi Arabia | U+1F1F8 U+1F1E6"
+    aria-label="Copy Saudi Arabia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇦</span>
+
+    <span class="name">Saudi Arabia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇬"
+    data-search="🇸🇬 Singapore Singapore SG Asia  U+1F1F8 U+1F1EC 1F1F8 1F1EC"
+    title="Singapore | U+1F1F8 U+1F1EC"
+    aria-label="Copy Singapore">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇬</span>
+
+    <span class="name">Singapore</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇷"
+    data-search="🇰🇷 South Korea South Korea KR Asia South Korea Republic of Korea U+1F1F0 U+1F1F7 1F1F0 1F1F7"
+    title="South Korea | U+1F1F0 U+1F1F7"
+    aria-label="Copy South Korea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇷</span>
+
+    <span class="name">South Korea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇱🇰"
+    data-search="🇱🇰 Sri Lanka Sri Lanka LK Asia  U+1F1F1 U+1F1F0 1F1F1 1F1F0"
+    title="Sri Lanka | U+1F1F1 U+1F1F0"
+    aria-label="Copy Sri Lanka">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇱🇰</span>
+
+    <span class="name">Sri Lanka</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇾"
+    data-search="🇸🇾 Syria Syria SY Asia  U+1F1F8 U+1F1FE 1F1F8 1F1FE"
+    title="Syria | U+1F1F8 U+1F1FE"
+    aria-label="Copy Syria">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇾</span>
+
+    <span class="name">Syria</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇼"
+    data-search="🇹🇼 Taiwan Taiwan TW Asia Taiwan U+1F1F9 U+1F1FC 1F1F9 1F1FC"
+    title="Taiwan | U+1F1F9 U+1F1FC"
+    aria-label="Copy Taiwan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇼</span>
+
+    <span class="name">Taiwan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇯"
+    data-search="🇹🇯 Tajikistan Tajikistan TJ Asia  U+1F1F9 U+1F1EF 1F1F9 1F1EF"
+    title="Tajikistan | U+1F1F9 U+1F1EF"
+    aria-label="Copy Tajikistan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇯</span>
+
+    <span class="name">Tajikistan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇭"
+    data-search="🇹🇭 Thailand Thailand TH Asia  U+1F1F9 U+1F1ED 1F1F9 1F1ED"
+    title="Thailand | U+1F1F9 U+1F1ED"
+    aria-label="Copy Thailand">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇭</span>
+
+    <span class="name">Thailand</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇱"
+    data-search="🇹🇱 Timor-Leste Timor-Leste TL Asia  U+1F1F9 U+1F1F1 1F1F9 1F1F1"
+    title="Timor-Leste | U+1F1F9 U+1F1F1"
+    aria-label="Copy Timor-Leste">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇱</span>
+
+    <span class="name">Timor-Leste</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇷"
+    data-search="🇹🇷 Türkiye Turkiye TR Asia Turkey Türkiye U+1F1F9 U+1F1F7 1F1F9 1F1F7"
+    title="Türkiye | U+1F1F9 U+1F1F7"
+    aria-label="Copy Türkiye">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇷</span>
+
+    <span class="name">Türkiye</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇲"
+    data-search="🇹🇲 Turkmenistan Turkmenistan TM Asia  U+1F1F9 U+1F1F2 1F1F9 1F1F2"
+    title="Turkmenistan | U+1F1F9 U+1F1F2"
+    aria-label="Copy Turkmenistan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇲</span>
+
+    <span class="name">Turkmenistan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇪"
+    data-search="🇦🇪 United Arab Emirates United Arab Emirates AE Asia  U+1F1E6 U+1F1EA 1F1E6 1F1EA"
+    title="United Arab Emirates | U+1F1E6 U+1F1EA"
+    aria-label="Copy United Arab Emirates">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇪</span>
+
+    <span class="name">United Arab Emirates</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇿"
+    data-search="🇺🇿 Uzbekistan Uzbekistan UZ Asia  U+1F1FA U+1F1FF 1F1FA 1F1FF"
+    title="Uzbekistan | U+1F1FA U+1F1FF"
+    aria-label="Copy Uzbekistan">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇿</span>
+
+    <span class="name">Uzbekistan</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇳"
+    data-search="🇻🇳 Vietnam Vietnam VN Asia  U+1F1FB U+1F1F3 1F1FB 1F1F3"
+    title="Vietnam | U+1F1FB U+1F1F3"
+    aria-label="Copy Vietnam">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇳</span>
+
+    <span class="name">Vietnam</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇾🇪"
+    data-search="🇾🇪 Yemen Yemen YE Asia  U+1F1FE U+1F1EA 1F1FE 1F1EA"
+    title="Yemen | U+1F1FE U+1F1EA"
+    aria-label="Copy Yemen">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇾🇪</span>
+
+    <span class="name">Yemen</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Oceania and Pacific
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇸"
+    data-search="🇦🇸 American Samoa American Samoa AS Oceania and Pacific  U+1F1E6 U+1F1F8 1F1E6 1F1F8"
+    title="American Samoa | U+1F1E6 U+1F1F8"
+    aria-label="Copy American Samoa">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇸</span>
+
+    <span class="name">American Samoa</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇺"
+    data-search="🇦🇺 Australia Australia AU Oceania and Pacific  U+1F1E6 U+1F1FA 1F1E6 1F1FA"
+    title="Australia | U+1F1E6 U+1F1FA"
+    aria-label="Copy Australia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇺</span>
+
+    <span class="name">Australia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇽"
+    data-search="🇨🇽 Christmas Island Christmas Island CX Oceania and Pacific  U+1F1E8 U+1F1FD 1F1E8 1F1FD"
+    title="Christmas Island | U+1F1E8 U+1F1FD"
+    aria-label="Copy Christmas Island">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇽</span>
+
+    <span class="name">Christmas Island</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇨"
+    data-search="🇨🇨 Cocos (Keeling) Islands Cocos (Keeling) Islands CC Oceania and Pacific  U+1F1E8 U+1F1E8 1F1E8 1F1E8"
+    title="Cocos (Keeling) Islands | U+1F1E8 U+1F1E8"
+    aria-label="Copy Cocos (Keeling) Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇨</span>
+
+    <span class="name">Cocos (Keeling) Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇨🇰"
+    data-search="🇨🇰 Cook Islands Cook Islands CK Oceania and Pacific  U+1F1E8 U+1F1F0 1F1E8 1F1F0"
+    title="Cook Islands | U+1F1E8 U+1F1F0"
+    aria-label="Copy Cook Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇨🇰</span>
+
+    <span class="name">Cook Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇯"
+    data-search="🇫🇯 Fiji Fiji FJ Oceania and Pacific  U+1F1EB U+1F1EF 1F1EB 1F1EF"
+    title="Fiji | U+1F1EB U+1F1EF"
+    aria-label="Copy Fiji">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇯</span>
+
+    <span class="name">Fiji</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇫"
+    data-search="🇵🇫 French Polynesia French Polynesia PF Oceania and Pacific  U+1F1F5 U+1F1EB 1F1F5 1F1EB"
+    title="French Polynesia | U+1F1F5 U+1F1EB"
+    aria-label="Copy French Polynesia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇫</span>
+
+    <span class="name">French Polynesia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇺"
+    data-search="🇬🇺 Guam Guam GU Oceania and Pacific  U+1F1EC U+1F1FA 1F1EC 1F1FA"
+    title="Guam | U+1F1EC U+1F1FA"
+    aria-label="Copy Guam">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇺</span>
+
+    <span class="name">Guam</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇰🇮"
+    data-search="🇰🇮 Kiribati Kiribati KI Oceania and Pacific  U+1F1F0 U+1F1EE 1F1F0 1F1EE"
+    title="Kiribati | U+1F1F0 U+1F1EE"
+    aria-label="Copy Kiribati">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇰🇮</span>
+
+    <span class="name">Kiribati</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇭"
+    data-search="🇲🇭 Marshall Islands Marshall Islands MH Oceania and Pacific  U+1F1F2 U+1F1ED 1F1F2 1F1ED"
+    title="Marshall Islands | U+1F1F2 U+1F1ED"
+    aria-label="Copy Marshall Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇭</span>
+
+    <span class="name">Marshall Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇫🇲"
+    data-search="🇫🇲 Micronesia Micronesia FM Oceania and Pacific  U+1F1EB U+1F1F2 1F1EB 1F1F2"
+    title="Micronesia | U+1F1EB U+1F1F2"
+    aria-label="Copy Micronesia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇫🇲</span>
+
+    <span class="name">Micronesia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇷"
+    data-search="🇳🇷 Nauru Nauru NR Oceania and Pacific  U+1F1F3 U+1F1F7 1F1F3 1F1F7"
+    title="Nauru | U+1F1F3 U+1F1F7"
+    aria-label="Copy Nauru">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇷</span>
+
+    <span class="name">Nauru</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇨"
+    data-search="🇳🇨 New Caledonia New Caledonia NC Oceania and Pacific  U+1F1F3 U+1F1E8 1F1F3 1F1E8"
+    title="New Caledonia | U+1F1F3 U+1F1E8"
+    aria-label="Copy New Caledonia">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇨</span>
+
+    <span class="name">New Caledonia</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇿"
+    data-search="🇳🇿 New Zealand New Zealand NZ Oceania and Pacific  U+1F1F3 U+1F1FF 1F1F3 1F1FF"
+    title="New Zealand | U+1F1F3 U+1F1FF"
+    aria-label="Copy New Zealand">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇿</span>
+
+    <span class="name">New Zealand</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇺"
+    data-search="🇳🇺 Niue Niue NU Oceania and Pacific  U+1F1F3 U+1F1FA 1F1F3 1F1FA"
+    title="Niue | U+1F1F3 U+1F1FA"
+    aria-label="Copy Niue">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇺</span>
+
+    <span class="name">Niue</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇳🇫"
+    data-search="🇳🇫 Norfolk Island Norfolk Island NF Oceania and Pacific  U+1F1F3 U+1F1EB 1F1F3 1F1EB"
+    title="Norfolk Island | U+1F1F3 U+1F1EB"
+    aria-label="Copy Norfolk Island">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇳🇫</span>
+
+    <span class="name">Norfolk Island</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇲🇵"
+    data-search="🇲🇵 Northern Mariana Islands Northern Mariana Islands MP Oceania and Pacific  U+1F1F2 U+1F1F5 1F1F2 1F1F5"
+    title="Northern Mariana Islands | U+1F1F2 U+1F1F5"
+    aria-label="Copy Northern Mariana Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇲🇵</span>
+
+    <span class="name">Northern Mariana Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇼"
+    data-search="🇵🇼 Palau Palau PW Oceania and Pacific  U+1F1F5 U+1F1FC 1F1F5 1F1FC"
+    title="Palau | U+1F1F5 U+1F1FC"
+    aria-label="Copy Palau">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇼</span>
+
+    <span class="name">Palau</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇬"
+    data-search="🇵🇬 Papua New Guinea Papua New Guinea PG Oceania and Pacific  U+1F1F5 U+1F1EC 1F1F5 1F1EC"
+    title="Papua New Guinea | U+1F1F5 U+1F1EC"
+    aria-label="Copy Papua New Guinea">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇬</span>
+
+    <span class="name">Papua New Guinea</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇵🇳"
+    data-search="🇵🇳 Pitcairn Islands Pitcairn Islands PN Oceania and Pacific  U+1F1F5 U+1F1F3 1F1F5 1F1F3"
+    title="Pitcairn Islands | U+1F1F5 U+1F1F3"
+    aria-label="Copy Pitcairn Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇵🇳</span>
+
+    <span class="name">Pitcairn Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇼🇸"
+    data-search="🇼🇸 Samoa Samoa WS Oceania and Pacific  U+1F1FC U+1F1F8 1F1FC 1F1F8"
+    title="Samoa | U+1F1FC U+1F1F8"
+    aria-label="Copy Samoa">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇼🇸</span>
+
+    <span class="name">Samoa</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇸🇧"
+    data-search="🇸🇧 Solomon Islands Solomon Islands SB Oceania and Pacific  U+1F1F8 U+1F1E7 1F1F8 1F1E7"
+    title="Solomon Islands | U+1F1F8 U+1F1E7"
+    aria-label="Copy Solomon Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇸🇧</span>
+
+    <span class="name">Solomon Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇰"
+    data-search="🇹🇰 Tokelau Tokelau TK Oceania and Pacific  U+1F1F9 U+1F1F0 1F1F9 1F1F0"
+    title="Tokelau | U+1F1F9 U+1F1F0"
+    aria-label="Copy Tokelau">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇰</span>
+
+    <span class="name">Tokelau</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇴"
+    data-search="🇹🇴 Tonga Tonga TO Oceania and Pacific  U+1F1F9 U+1F1F4 1F1F9 1F1F4"
+    title="Tonga | U+1F1F9 U+1F1F4"
+    aria-label="Copy Tonga">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇴</span>
+
+    <span class="name">Tonga</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇻"
+    data-search="🇹🇻 Tuvalu Tuvalu TV Oceania and Pacific  U+1F1F9 U+1F1FB 1F1F9 1F1FB"
+    title="Tuvalu | U+1F1F9 U+1F1FB"
+    aria-label="Copy Tuvalu">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇻</span>
+
+    <span class="name">Tuvalu</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇲"
+    data-search="🇺🇲 US Outlying Islands US Outlying Islands UM Oceania and Pacific  U+1F1FA U+1F1F2 1F1FA 1F1F2"
+    title="US Outlying Islands | U+1F1FA U+1F1F2"
+    aria-label="Copy US Outlying Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇲</span>
+
+    <span class="name">US Outlying Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇻🇺"
+    data-search="🇻🇺 Vanuatu Vanuatu VU Oceania and Pacific  U+1F1FB U+1F1FA 1F1FB 1F1FA"
+    title="Vanuatu | U+1F1FB U+1F1FA"
+    aria-label="Copy Vanuatu">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇻🇺</span>
+
+    <span class="name">Vanuatu</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇼🇫"
+    data-search="🇼🇫 Wallis &amp; Futuna Wallis &amp; Futuna WF Oceania and Pacific  U+1F1FC U+1F1EB 1F1FC 1F1EB"
+    title="Wallis &amp; Futuna | U+1F1FC U+1F1EB"
+    aria-label="Copy Wallis &amp; Futuna">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇼🇫</span>
+
+    <span class="name">Wallis &amp; Futuna</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Antarctica and Southern Ocean
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇦🇶"
+    data-search="🇦🇶 Antarctica Antarctica AQ Antarctica and Southern Ocean  U+1F1E6 U+1F1F6 1F1E6 1F1F6"
+    title="Antarctica | U+1F1E6 U+1F1F6"
+    aria-label="Copy Antarctica">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇦🇶</span>
+
+    <span class="name">Antarctica</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇧🇻"
+    data-search="🇧🇻 Bouvet Island Bouvet Island BV Antarctica and Southern Ocean  U+1F1E7 U+1F1FB 1F1E7 1F1FB"
+    title="Bouvet Island | U+1F1E7 U+1F1FB"
+    aria-label="Copy Bouvet Island">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇧🇻</span>
+
+    <span class="name">Bouvet Island</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇹🇫"
+    data-search="🇹🇫 French Southern Territories French Southern Territories TF Antarctica and Southern Ocean  U+1F1F9 U+1F1EB 1F1F9 1F1EB"
+    title="French Southern Territories | U+1F1F9 U+1F1EB"
+    aria-label="Copy French Southern Territories">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇹🇫</span>
+
+    <span class="name">French Southern Territories</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇭🇲"
+    data-search="🇭🇲 Heard &amp; McDonald Islands Heard &amp; McDonald Islands HM Antarctica and Southern Ocean  U+1F1ED U+1F1F2 1F1ED 1F1F2"
+    title="Heard &amp; McDonald Islands | U+1F1ED U+1F1F2"
+    aria-label="Copy Heard &amp; McDonald Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇭🇲</span>
+
+    <span class="name">Heard &amp; McDonald Islands</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇬🇸"
+    data-search="🇬🇸 South Georgia &amp; South Sandwich Islands South Georgia &amp; South Sandwich Islands GS Antarctica and Southern Ocean  U+1F1EC U+1F1F8 1F1EC 1F1F8"
+    title="South Georgia &amp; South Sandwich Islands | U+1F1EC U+1F1F8"
+    aria-label="Copy South Georgia &amp; South Sandwich Islands">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇬🇸</span>
+
+    <span class="name">South Georgia &amp; South Sandwich Islands</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        International organisations
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🇪🇺"
+    data-search="🇪🇺 European Union European Union EU International organisations  U+1F1EA U+1F1FA 1F1EA 1F1FA"
+    title="European Union | U+1F1EA U+1F1FA"
+    aria-label="Copy European Union">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇪🇺</span>
+
+    <span class="name">European Union</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🇺🇳"
+    data-search="🇺🇳 United Nations United Nations UN International organisations  U+1F1FA U+1F1F3 1F1FA 1F1F3"
+    title="United Nations | U+1F1FA U+1F1F3"
+    aria-label="Copy United Nations">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🇺🇳</span>
+
+    <span class="name">United Nations</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        United Kingdom subdivision flags
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    data-search="🏴󠁧󠁢󠁥󠁮󠁧󠁿 England England gbeng United Kingdom subdivision flags  U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F 1F3F4 E0067 E0062 E0065 E006E E0067 E007F"
+    title="England | U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F"
+    aria-label="Copy England">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+
+    <span class="name">England</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏴󠁧󠁢󠁳󠁣󠁴󠁿"
+    data-search="🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Scotland gbsct United Kingdom subdivision flags  U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F 1F3F4 E0067 E0062 E0073 E0063 E0074 E007F"
+    title="Scotland | U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F"
+    aria-label="Copy Scotland">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+
+    <span class="name">Scotland</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏴󠁧󠁢󠁷󠁬󠁳󠁿"
+    data-search="🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales Wales gbwls United Kingdom subdivision flags  U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F 1F3F4 E0067 E0062 E0077 E006C E0073 E007F"
+    title="Wales | U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F"
+    aria-label="Copy Wales">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏴󠁧󠁢󠁷󠁬󠁳󠁿</span>
+
+    <span class="name">Wales</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div class="row mb-4"
+     data-symbol-row>
+
+  <div class="col-12">
+    <section class="card alphabet-card">
+
+      <h2 class="card-header text-center h6 mb-0">
+        Other flags
+      </h2>
+
+      <div class="card-body symbol-grid">
+        <button type="button" class="alphabet-key"
+    data-copy-symbol="🏁"
+    data-search="🏁 Chequered flag Chequered flag  Other flags  U+1F3C1 1F3C1"
+    title="Chequered flag | U+1F3C1"
+    aria-label="Copy Chequered flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏁</span>
+
+    <span class="name">Chequered flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🚩"
+    data-search="🚩 Triangular flag Triangular flag  Other flags  U+1F6A9 1F6A9"
+    title="Triangular flag | U+1F6A9"
+    aria-label="Copy Triangular flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🚩</span>
+
+    <span class="name">Triangular flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🎌"
+    data-search="🎌 Crossed flags Crossed flags  Other flags  U+1F38C 1F38C"
+    title="Crossed flags | U+1F38C"
+    aria-label="Copy Crossed flags">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🎌</span>
+
+    <span class="name">Crossed flags</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏴"
+    data-search="🏴 Black flag Black flag  Other flags  U+1F3F4 1F3F4"
+    title="Black flag | U+1F3F4"
+    aria-label="Copy Black flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏴</span>
+
+    <span class="name">Black flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏳️"
+    data-search="🏳️ White flag White flag  Other flags  U+1F3F3 U+FE0F 1F3F3 FE0F"
+    title="White flag | U+1F3F3 U+FE0F"
+    aria-label="Copy White flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏳️</span>
+
+    <span class="name">White flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏳️‍🌈"
+    data-search="🏳️‍🌈 Rainbow flag Rainbow flag  Other flags  U+1F3F3 U+FE0F U+200D U+1F308 1F3F3 FE0F 200D 1F308"
+    title="Rainbow flag | U+1F3F3 U+FE0F U+200D U+1F308"
+    aria-label="Copy Rainbow flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏳️‍🌈</span>
+
+    <span class="name">Rainbow flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏳️‍⚧️"
+    data-search="🏳️‍⚧️ Transgender flag Transgender flag  Other flags  U+1F3F3 U+FE0F U+200D U+26A7 U+FE0F 1F3F3 FE0F 200D 26A7 FE0F"
+    title="Transgender flag | U+1F3F3 U+FE0F U+200D U+26A7 U+FE0F"
+    aria-label="Copy Transgender flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏳️‍⚧️</span>
+
+    <span class="name">Transgender flag</span>
+  </button>
+<button type="button" class="alphabet-key"
+    data-copy-symbol="🏴‍☠️"
+    data-search="🏴‍☠️ Pirate flag Pirate flag  Other flags  U+1F3F4 U+200D U+2620 U+FE0F 1F3F4 200D 2620 FE0F"
+    title="Pirate flag | U+1F3F4 U+200D U+2620 U+FE0F"
+    aria-label="Copy Pirate flag">
+
+    <span class="letter emoji-glyph"
+          aria-hidden="true">🏴‍☠️</span>
+
+    <span class="name">Pirate flag</span>
+  </button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+      <section class="card instruction-card text-center p-4">
+
+        <h2 class="h5">How to use</h2>
+
+        <p>
+          Click a flag to copy its exact Unicode emoji, not an image.
+          The flags on this page use the locally hosted Noto Color Emoji font.
+        </p>
+
+        <p class="small text-muted mb-0">
+          Unicode 18 flag catalogue ·
+          <a href="/data/unicode18/LICENSE.txt">Unicode data licence</a> ·
+          <a href="/license.html">Font licences</a> ·
+          <a href="/symbols.html">All symbols</a>
+        </p>
+
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<button onclick="scrollToTop()"
+        id="scrollToTopButton"
+        class="scroll-button"
+        aria-label="Scroll to top">
+
+  <span class="material-symbols-outlined">arrow_upward</span>
+
+</button>
+
+<div id="footer-container"></div>
+
+<script src="/scripts/symbols/unicode_collections.js" defer></script>
+
 </body>
 </html>
