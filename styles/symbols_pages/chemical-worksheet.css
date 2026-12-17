@@ -1,0 +1,38 @@
+/*
+ * Pangram World - chemical equation worksheets
+ * Copyright © 2026 Paul S. Davis. All rights reserved.
+ */
+#chemicalWorksheet .cw-help { color: #475569; }
+#chemicalWorksheet .cw-settings {
+  border: 1px solid #d5dce5; border-radius: 12px;
+  padding: clamp(12px, 2vw, 20px); background: #f8fafc;
+}
+#chemicalWorksheet .cw-preview {
+  border: 1px solid #cbd5e1; border-radius: 12px;
+  padding: clamp(12px, 2vw, 22px); background: #fff;
+}
+#chemicalWorksheet .cw-questions { padding-inline-start: 2rem; margin-bottom: 0; }
+#chemicalWorksheet .cw-questions li { padding: .8rem .25rem .9rem; border-bottom: 1px solid #e0e5ec; }
+#chemicalWorksheet .cw-questions li:last-child { border-bottom: 0; }
+#chemicalWorksheet .cw-questions li::marker { font-weight: 700; color: #263d52; }
+#chemicalWorksheet .cw-equation {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .32rem;
+  row-gap: .65rem; font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.8;
+  color: #182b3d; margin-bottom: .12rem;
+}
+#chemicalWorksheet .cw-term { white-space: nowrap; display: inline-block; }
+#chemicalWorksheet .cw-blank {
+  display: inline-block; min-width: 1.5em; height: 1.1em;
+  border-bottom: 1.5px solid #263d52; margin-right: .25em;
+  vertical-align: baseline;
+}
+#chemicalWorksheet .cw-separator { padding-inline: .12rem; }
+#chemicalWorksheet .cw-state { font-size: .79em; }
+#chemicalWorksheet .cw-equation sub, #chemicalWorksheet .cw-equation sup { font-size: .72em; }
+#chemicalWorksheet .cw-downloads { display: flex; flex-wrap: wrap; gap: .5rem; }
+#chemicalWorksheet #cwStatus { min-height: 1.5em; }
+@media (max-width: 560px) {
+  #chemicalWorksheet .cw-downloads .btn { flex: 1 1 100%; }
+  #chemicalWorksheet .cw-questions { padding-inline-start: 1.5rem; }
+}

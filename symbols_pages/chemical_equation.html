@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chemical Equation Editor &amp; Balancer | Pangram World</title>
+    <title>Chemical Equation Balancer &amp; Worksheet Generator | Pangram World</title>
 
-    <meta property="og:title" content="Chemical Equation Editor &amp; Balancer | Pangram World">
+    <meta property="og:title" content="Chemical Equation Balancer &amp; Worksheet Generator | Pangram World">
     <meta property="og:description"
-        content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+        content="Balance chemical equations, format and copy chemical notation, and generate free molecular and ionic balancing worksheets with matching PDF answer keys.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
     <meta property="og:url" content="https://www.pangram-world.com/symbols_pages/chemical_equation.html">
 
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="/styles/symbols_pages/large_symbols.css">
     <link rel="stylesheet" href="/styles/font_pages/font_pages.css">
     <link rel="stylesheet" href="/styles/symbols_pages/chemical-equation.css">
+    <link rel="stylesheet" href="/styles/symbols_pages/chemical-worksheet.css">
 
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -39,12 +40,12 @@
         <script src="/scripts/bootstrap.bundle.js"></script>
     <script src="/scripts/main.js?v=20261217-native" defer></script>
     <link rel="canonical" href="https://www.pangram-world.com/symbols_pages/chemical_equation.html">
-    <meta name="description" content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+    <meta name="description" content="Balance chemical equations, format and copy chemical notation, and generate free molecular and ionic balancing worksheets with matching PDF answer keys.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Chemical Equation Editor &amp; Balancer | Pangram World">
-    <meta name="twitter:description" content="Format chemical formulas, balance equations, check atom and charge conservation, and copy Unicode, LaTeX, PNG and SVG.">
+    <meta name="twitter:title" content="Chemical Equation Balancer &amp; Worksheet Generator | Pangram World">
+    <meta name="twitter:description" content="Balance chemical equations, format and copy chemical notation, and generate free molecular and ionic balancing worksheets with matching PDF answer keys.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
 </head>
 <body>
@@ -52,6 +53,7 @@
 <main id="chemicalEquationPage">
 <div class="outer-container mx-auto my-5">
 <div class="main-heading text-center p-4 mb-4"><h1 class="text-white">Chemical Equation Editor</h1><p class="lead mb-0">Format chemical formulas, check conservation of atoms and charge, balance reactions and export your notation.</p>
+<a class="btn btn-light btn-sm mt-3" href="#chemicalWorksheet">Worksheet generator</a>
 </div>
 <section class="tool-panel p-3 p-md-4 mb-4" aria-labelledby="ceHeading" data-book-ad-after>
 <div class="d-flex justify-content-between align-items-center gap-2 mb-2"><h2 id="ceHeading" class="h4 mb-0">Formula and equation editor</h2><button class="btn btn-outline-secondary rounded-pill" type="button" data-bs-toggle="collapse" data-bs-target="#ceHelp" aria-expanded="false" aria-controls="ceHelp">ⓘ Help</button></div>
@@ -91,8 +93,75 @@
 <div id="ceManual" hidden><label for="ceManualText" class="form-label">Manual copy</label><textarea id="ceManualText" class="form-control" rows="3" readonly></textarea></div>
 <noscript><p class="alert alert-warning">JavaScript is required for the interactive editor.</p></noscript>
 </section>
+<section id="chemicalWorksheet" class="tool-panel p-3 p-md-4 mb-4" aria-labelledby="cwHeading">
+  <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
+    <h2 id="cwHeading" class="h4 mb-0">Chemical equation worksheet generator</h2>
+    <button class="btn btn-outline-secondary rounded-pill" type="button" data-bs-toggle="collapse" data-bs-target="#cwHelp" aria-expanded="false" aria-controls="cwHelp">? Help</button>
+  </div>
+  <p>Generate printable balancing exercises from <strong id="cwBankCount">hundreds of</strong> verified equations. Download a student worksheet and its matching answer key as separate A4 PDFs.</p>
+  <div id="cwHelp" class="collapse">
+    <div class="border rounded p-3 mb-3">
+      <h3 class="h5">Choose the kind of balancing practice</h3>
+      <ul class="mb-2">
+        <li><strong>Molecular equations:</strong> balance complete formulas, for example methane combustion or acid-base reactions.</li>
+        <li><strong>Net ionic reactions:</strong> balance the reacting species without spectator ions. Both atoms and net charge must be conserved.</li>
+        <li><strong>Salt dissociation:</strong> balance the formal separation of a soluble ionic solid into its aqueous ions, such as calcium chloride yielding calcium and chloride ions.</li>
+        <li><strong>Redox half-equations:</strong> include electrons as reactants or products.</li>
+        <li><strong>Mixed:</strong> combine molecular and ionic practice. All ionic equations includes the three ionic categories without molecular equations.</li>
+      </ul>
+      <p class="mb-2">Students write the smallest positive whole-number coefficients, including 1, in every blank. The formulas, subscripts, ionic charges and indicated state symbols are already supplied. The reaction bank uses conventional reaction models under the stated conditions; it is not a set of practical experiment instructions.</p>
+      <p class="mb-0">Generate as many worksheets as you like. Download both PDFs before generating a different set. The worksheet ID and question order match between the student copy and the answer key. All generation runs locally in the browser.</p>
+    </div>
+  </div>
+  <div class="cw-settings">
+    <div class="row g-3 align-items-start">
+      <div class="col-12 col-md-8">
+        <label for="cwType" class="form-label fw-semibold">Equation type</label>
+        <select id="cwType" class="form-select" aria-describedby="cwModeHelp">
+          <option value="molecular">Molecular equations</option>
+          <option value="ionic">All ionic equations</option>
+          <option value="net">Net ionic reactions</option>
+          <option value="dissociation">Salt dissociation</option>
+          <option value="half">Redox half-equations</option>
+          <option value="mixed">Mixed molecular and ionic</option>
+        </select>
+        <p id="cwModeHelp" class="small cw-help mt-2 mb-0"></p>
+      </div>
+      <div class="col-12 col-md-4">
+        <label for="cwCount" class="form-label fw-semibold">Number of questions</label>
+        <select id="cwCount" class="form-select">
+          <option value="5">5</option><option value="10" selected>10</option><option value="15">15</option>
+          <option value="20">20</option><option value="25">25</option><option value="30">30</option>
+        </select>
+        <p id="cwPool" class="small cw-help mt-2 mb-0"></p>
+      </div>
+    </div>
+    <div class="form-check my-3">
+      <input type="checkbox" class="form-check-input" id="cwNontrivial">
+      <label class="form-check-label" for="cwNontrivial">Exclude equations where every coefficient is 1</label>
+    </div>
+    <button id="cwGenerate" class="btn btn-primary" type="button">Generate worksheet</button>
+  </div>
+  <div class="cw-downloads mt-3">
+    <button id="cwWorksheetPdf" class="btn btn-outline-primary" type="button" disabled>
+      <span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download worksheet PDF
+    </button>
+    <button id="cwAnswersPdf" class="btn btn-outline-secondary" type="button" disabled>
+      <span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download answer key PDF
+    </button>
+  </div>
+  <p id="cwStatus" class="small mt-2 mb-3" role="status" aria-live="polite">Choose the options above and generate a worksheet.</p>
+  <div id="cwPreview" class="cw-preview" hidden>
+    <h3 class="h5">Worksheet preview</h3>
+    <p id="cwGeneratedInfo" class="small text-secondary"></p>
+    <p>Fill in every blank, including coefficients of 1. Use the smallest whole-number ratio.</p>
+    <ol id="cwQuestions" class="cw-questions"></ol>
+  </div>
+  <noscript><p class="alert alert-warning">JavaScript is required to generate worksheets.</p></noscript>
+</section>
 <section class="info-panel p-3 p-md-4 mb-4"><h2 class="h4">How chemical equation balancing works</h2><p>Each element must have the same total number of atoms on both sides. For ionic equations, net charge must also be conserved. The coefficient multiplies the entire formula; a subscript belongs to the preceding element or bracket group.</p><p>For example, 3Al₂(SO₄)₃ represents 6 aluminium atoms, 9 sulfur atoms and 36 oxygen atoms in three formula units (or corresponding mole amounts). Methane combustion balances as CH₄ + 2O₂ → CO₂ + 2H₂O.</p><p>The automatic balancer solves conservation equations using exact rational arithmetic and reduces a unique positive solution to its smallest whole-number coefficients. It does not predict products, add missing water or electrons, or decide whether a reaction is chemically feasible. Fractional coefficients, isotope-specific balancing and reaction conditions above arrows are not supported.</p><p class="mb-0">Related tools: <a href="/symbols_pages/periodic_table.html">Interactive periodic table</a> · <a href="/symbols_pages/chemistry.html">Chemistry symbols</a> · <a href="/symbols_pages/symbols_powers.html">Powers and exponents</a> · <a href="/symbols.html">All symbols and icons</a></p></section>
 </div></main>
 <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button><div id="footer-container"></div>
 <script type="module" src="/scripts/symbols/chemical_equation.js"></script>
+<script type="module" src="/scripts/symbols/chemical_worksheet.js"></script>
 </body></html>
