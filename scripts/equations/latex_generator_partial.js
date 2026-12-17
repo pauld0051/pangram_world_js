@@ -303,10 +303,6 @@
       throw new Error("createLatexGenerator: mountId is required.");
     }
 
-    if (typeof Handlebars === "undefined") {
-      throw new Error("Handlebars is not loaded.");
-    }
-
     const mount = document.getElementById(settings.mountId);
     if (!mount) {
       throw new Error(
@@ -315,14 +311,46 @@
     }
 
     const templateSource = await fetchTemplate(settings.templatePath);
-    const template = Handlebars.compile(templateSource);
 
-    mount.innerHTML = template({
+    // Parse the trusted static partial using a native HTML template.
+    const template = document.createElement("template");
+    template.innerHTML = templateSource;
+
+    const values = {
       ns: settings.ns,
       title: settings.title,
       subtitle: settings.subtitle,
       placeholder: settings.placeholder,
-    });
+    };
+
+    // Bind only the four supported fields as DOM text or attributes.
+    // Values are never interpreted as HTML or executable templates.
+    const bind = text => text.replace(
+      /\{\{(ns|title|subtitle|placeholder)\}\}/g,
+      (_, key) => String(values[key] ?? ""),
+    );
+
+    for (const element of template.content.querySelectorAll("*")) {
+      for (const attribute of Array.from(element.attributes)) {
+        const value = bind(attribute.value);
+
+        if (value !== attribute.value) {
+          element.setAttribute(attribute.name, value);
+        }
+      }
+    }
+
+    const walker = document.createTreeWalker(
+      template.content,
+      NodeFilter.SHOW_TEXT,
+    );
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      node.nodeValue = bind(node.nodeValue);
+    }
+
+    mount.replaceChildren(template.content);
 
     const byId = (suffix) =>
       document.getElementById(`${settings.ns}-${suffix}`);

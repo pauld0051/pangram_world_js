@@ -6,16 +6,13 @@
  * See LICENSE for usage permissions.
  */
 
-// Handlebars Script - Every Page Requires.. //
+// Shared header and footer loader
 // Function to load and render a template   //
 function loadTemplate(id, url, target, callback) {
   fetch(url)
     .then((response) => response.text())
     .then((templateSource) => {
-      const html = templateSource.includes("{{")
-        ? Handlebars.compile(templateSource)()
-        : templateSource;
-      document.getElementById(target).innerHTML = html;
+      document.getElementById(target).innerHTML = templateSource;
       if (callback) callback(); // Call the callback function if provided
     })
     .catch((error) => console.error("Error loading template:", error));
