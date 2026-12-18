@@ -177,7 +177,7 @@ function latexNumber(value) {
 }
 const group = value => "\\left(" + value + "\\right)";
 const precision = n => String(Number(n.toPrecision(16)));
-const num = n => latexNumber(precision(n));
+const num = n => latexNumber(scientificInput(precision(n)));
 const quantity = (n, kind) => num(n) + "\\," + UNITS[kind][baseUnits[kind]].latex;
 const aligned = lines => "\\begin{aligned}\n" + lines.join("\\\\\n") + "\n\\end{aligned}";
 
@@ -419,6 +419,13 @@ export function initialise() {
     function formatted(n, digits) {
         return scientificInput(sig.checked && digits > 0 ? formatToSigFigs(n, digits) : formatPlainNumber(n));
     }
+    function finalNumber(n, digits) {
+        return latexNumber(formatted(n, digits));
+    }
+    function finalQuantity(n, kind, digits) {
+        const unit = UNITS[kind][baseUnits[kind]].latex;
+        return finalNumber(n, digits) + (unit ? "\\," + unit : "");
+    }
     function appendResult(parent, label, n, kind, unit, digits) {
         const code = unit || baseUnits[kind], u = UNITS[kind][code];
         const converted = checked(n / u.factor);
@@ -437,7 +444,7 @@ export function initialise() {
         const final = appendResult(container, label, value, kind, outCode, digits);
         lines.push(symbol + "&=" + substitution);
         if (outCode === baseUnits[kind]) lines.push("&\\approx" + final);
-        else lines.push("&\\approx" + quantity(value, kind), "&\\approx" + final);
+        else lines.push("&\\approx" + finalQuantity(value, kind, digits), "&\\approx" + final);
     }
     function showWork(lines) {
         const p = $("relWorked"); p.replaceChildren();
@@ -468,17 +475,21 @@ export function initialise() {
             const { gamma, beta, v, deltaGamma } = motion;
             const e = read("motion");
             const motionDigits = Math.min(15, calculateSigFigs(e.raw) || 15);
-            // Do not round the shared summary to a misleading 1 at relativistic thresholds.
-            $("relGamma").textContent = precision(gamma);
-            $("relBeta").textContent = precision(beta);
-            $("relSI").textContent = precision(v);
+            // Shared motion readouts and final approximations use the selected display precision.
+            $("relGamma").textContent = formatted(gamma, motionDigits);
+            $("relBeta").textContent = formatted(beta, motionDigits);
+            $("relSI").textContent = formatted(v, motionDigits);
+            for (const id of ["relGamma", "relBeta", "relSI"]) {
+                $(id).title = "Display rounding only; the calculation uses unrounded values.";
+            }
             const lines = [];
             if (motionInput === "speed") {
-                lines.push("\\beta&=\\frac{v}{c}=\\frac{" + num(v) + "}{" + C + "}\\approx" + num(beta));
-                lines.push("\\gamma&=\\frac{1}{\\sqrt{1-\\beta^2}}=\\frac{1}{\\sqrt{1-" + group(num(beta)) + "^2}}\\approx" + num(gamma));
+                lines.push("v&\\approx" + finalQuantity(v, "speed", motionDigits));
+                lines.push("\\beta&=\\frac{v}{c}=\\frac{" + num(v) + "}{" + num(C) + "}\\approx" + finalNumber(beta, motionDigits));
+                lines.push("\\gamma&=\\frac{1}{\\sqrt{1-\\beta^2}}=\\frac{1}{\\sqrt{1-" + group(num(beta)) + "^2}}\\approx" + finalNumber(gamma, motionDigits));
             } else {
-                lines.push("\\gamma&=" + num(gamma), "\\beta&=\\sqrt{1-\\frac{1}{" + group(num(gamma)) + "^2}}\\approx" + num(beta),
-                    "v&=\\beta c\\approx" + quantity(v, "speed"));
+                lines.push("\\gamma&=" + finalNumber(gamma, motionDigits), "\\beta&=\\sqrt{1-\\frac{1}{" + group(num(gamma)) + "^2}}\\approx" + finalNumber(beta, motionDigits),
+                    "v&=\\beta c\\approx" + finalQuantity(v, "speed", motionDigits));
             }
             const p = $("relResults"), m = mode.value;
             const digits = (...entries) => Math.min(motionDigits, ...entries.map(f => calculateSigFigs(f.raw) || 15));
@@ -505,7 +516,7 @@ export function initialise() {
                 const values = solveEnergy(modeTarget.value, known.si, motion);
                 const f = energyFields[modeTarget.value];
                 const a = group(num(known.si));
-                const c2 = group(String(C)) + "^2", dg = group(num(deltaGamma));
+                const c2 = group(num(C)) + "^2", dg = group(num(deltaGamma));
                 const massFormula = { mass: a, rest: "\\frac{E_0}{c^2}=\\frac{" + a + "}{" + c2 + "}",
                     total: "\\frac{E}{\\gamma c^2}=\\frac{" + a + "}{" + g + c2 + "}",
                     kinetic: "\\frac{K}{(\\gamma-1)c^2}=\\frac{" + a + "}{" + dg + c2 + "}",
@@ -516,7 +527,7 @@ export function initialise() {
                 resultLine(lines, p, "Rest energy", "E_0", "energy", values.rest, "energy", d, "m_0c^2=" + mn + c2);
                 resultLine(lines, p, "Total energy", "E", "energy", values.total, "energy", d, "\\gamma E_0=" + g + rest);
                 // Rationalised delta gamma is used rather than subtracting rounded displayed gamma.
-                lines.push("\\gamma-1&\\approx" + num(deltaGamma));
+                lines.push("\\gamma-1&\\approx" + finalNumber(deltaGamma, motionDigits));
                 resultLine(lines, p, "Kinetic energy", "K", "energy", values.kinetic, "energy", d, "(\\gamma-1)E_0=" + dg + rest);
                 resultLine(lines, p, "Signed momentum", "p", "momentum", values.momentum, "momentum", d, "\\gamma m_0v=" + g + mn + vv);
             } else {
@@ -529,7 +540,7 @@ export function initialise() {
                     const r = transformEvent(xv.si, tv.si, motion, inverse, classical);
                     const x = group(num(xv.si)), t = group(num(tv.si));
                     const xsub = x + sign + vv + t;
-                    const tsub = t + sign + "\\frac{" + vv + x + "}{" + group(String(C)) + "^2}";
+                    const tsub = t + sign + "\\frac{" + vv + x + "}{" + group(num(C)) + "^2}";
                     resultLine(lines, p, "Position (x" + outPrime + ")", "x" + outPrime, "length", r.x, "x", digits(xv, tv),
                         classical ? "x" + prime + sign + "vt" + prime + "=" + xsub : "\\gamma(x" + prime + sign + "vt" + prime + ")=" + g + group(xsub));
                     resultLine(lines, p, "Time coordinate (t" + outPrime + ")", "t" + outPrime, "time", r.t, "t", digits(xv, tv),
@@ -549,7 +560,7 @@ export function initialise() {
                 }
             }
             showWork(lines);
-            $("relResultHint").textContent = "Calculated using the unrounded internal values. Copy any result or the complete worked LaTeX.";
+            $("relResultHint").textContent = "Calculated using unrounded internal values. Substitutions retain guard digits; displayed results follow the selected formatting. Copy any result or the complete worked LaTeX.";
             setStatus("Calculation complete. Change a known value or unit to recalculate.");
         } catch (error) {
             // Remove partial results rather than display a stale or incomplete solution.
