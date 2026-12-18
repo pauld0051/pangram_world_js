@@ -41,6 +41,7 @@
     "alphabets.html",
     "physics_equations.html",
     "physics_calculators.html",
+    "worksheets.html",
   ];
 
   if (!enabled) return;
