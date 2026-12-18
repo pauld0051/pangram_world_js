@@ -12,20 +12,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Radioactive Decay Equation Builder and Worksheet Generator | Pangram-World</title>
-  <meta name="description" content="Generate and practise balanced nuclear decay equations from evaluated nuclear data. Alpha, beta minus, beta plus, gamma, neutron and proton emission, electron capture and beta-delayed neutron emission. Copy LaTeX, export PNG and print worksheets with answers.">
-  <meta name="keywords" content="radioactive decay equation generator, nuclear equation balancer, missing isotope, alpha decay, beta decay, gamma decay, neutron emission, electron capture, nuclear notation, isotope worksheet, IB physics E3">
+  <meta name="description" content="Generate and practise balanced nuclear decay equations from evaluated nuclear data. Alpha, beta minus, beta plus, gamma, neutron and proton emission, electron capture and beta-delayed neutron emission. Copy LaTeX, export PNG and print worksheets with answers. Free printable nuclear decay equation worksheets with answer keys.">
+  <meta name="keywords" content="radioactive decay equation generator, nuclear equation balancer, missing isotope, alpha decay, beta decay, gamma decay, neutron emission, electron capture, nuclear notation, isotope worksheet, IB physics E3, free printable worksheets, worksheet generator, practice questions, answer key, answer sheet, PDF, classroom resources, nuclear decay worksheet, alpha beta gamma equations, missing nuclide, balancing nuclear equations">
   <meta name="robots" content="index, follow">
   <meta name="author" content="P. S. Davis">
   <link rel="canonical" href="https://www.pangram-world.com/tools_pages/radioactive_decay.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pangram-World">
   <meta property="og:title" content="Radioactive Decay Equation Builder">
-  <meta property="og:description" content="Build real nuclear decay equations, hide missing terms and generate printable practice worksheets with answers.">
+  <meta property="og:description" content="Build real nuclear decay equations, hide missing terms and generate printable practice worksheets with answers. Free printable nuclear decay equation worksheets with answer keys.">
   <meta property="og:url" content="https://www.pangram-world.com/tools_pages/radioactive_decay.html">
   <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Radioactive Decay Equation Builder">
-  <meta name="twitter:description" content="Build real nuclear decay equations, copy LaTeX and print practice worksheets.">
+  <meta name="twitter:description" content="Build real nuclear decay equations, copy LaTeX and print practice worksheets. Free printable nuclear decay equation worksheets with answer keys.">
   <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
   <link rel="stylesheet" href="../styles/bootstrap.css">
   <link rel="stylesheet" href="../styles/main.css">
@@ -41,8 +41,26 @@
   <script defer src="../scripts/main.js?v=20261217-native"></script>
   <script defer src="../scripts/tools/radioactive_decay.js"></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Radioactive Decay Equation Builder","url":"https://www.pangram-world.com/tools_pages/radioactive_decay.html","description":"Generate nuclear equations from evaluated decay data, hide terms for practice, copy LaTeX and print worksheets with answer keys.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Pangram-World"}}
-  </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Radioactive Decay Equation Builder and Worksheet Generator",
+  "url": "https://www.pangram-world.com/tools_pages/radioactive_decay.html",
+  "description": "Generate nuclear equations from evaluated decay data, hide terms for practice, copy LaTeX and print worksheets with answer keys. Free printable nuclear decay equation worksheets with answer keys.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangram-World"
+  }
+}
+    </script>
   <style>
     #decayPage [hidden]{display:none!important}
     #decayPage .rd-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:1.25rem;align-items:start}
@@ -149,7 +167,7 @@
           </section>
         </div>
         <section id="rd-worksheet-panel" class="rd-panel pw-tool-panel mb-4" aria-labelledby="rd-sheet-heading">
-          <h2 id="rd-sheet-heading">Worksheet generator</h2>
+          <h2 id="rd-sheet-heading">Free printable nuclear decay equation worksheet generator</h2>
           <p>Generate distinct practice equations from the selected library and decay type. The missing-part and neutrino settings above also apply to the worksheet.</p>
           <div class="row g-2 align-items-end mb-3">
             <div class="col-12 col-sm-4"><label for="rd-length" class="form-label">Number of questions (1–30)</label><input id="rd-length" class="form-control" type="number" min="1" max="30" step="1" value="10"></div>
@@ -160,7 +178,12 @@
             <label class="rd-options"><input class="form-check-input" id="rd-show-key" type="checkbox"> Show and print answer key</label>
             <p id="rd-sheet-feedback" class="rd-status" role="status"></p>
           </div>
-          <div id="rd-print" hidden>
+          <div class="border rounded-3 p-3 my-3" data-worksheet-example>
+                <h3 class="h6 mb-2">Example nuclear decay equation worksheet question</h3>
+                <p class="mb-2">Complete the alpha decay equation: <sup>238</sup><sub>92</sub>U → ? + <sup>4</sup><sub>2</sub>He.</p>
+                <details><summary class="fw-semibold">Show answer and working</summary><p class="mt-2 mb-0">Conserve nucleon number: 238 − 4 = 234. Conserve atomic number: 92 − 2 = 90. The daughter is <strong><sup>234</sup><sub>90</sub>Th</strong>.</p></details>
+            </div>
+            <div id="rd-print" hidden>
             <h3>Radioactive decay equations</h3>
             <p>Name: ______________________________ &nbsp; Date: __________________</p>
             <p>Complete each equation. Conserve nucleon number and electric charge.</p>

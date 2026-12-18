@@ -434,7 +434,7 @@ function pageLastmod(page) {
       // Exclude shared libraries and general site scripts.
 
       const pageScript =
-        /^scripts\/(tools|calculators|equations|symbols|alphabet_pages|font_pages)\/.+\.js$/i;
+        /^scripts\/(tools|calculators|equations|symbols|alphabet_pages|font_pages|worksheets)\/.+\.js$/i;
 
       if (
         pageScript.test(file) &&
@@ -567,6 +567,11 @@ console.log("==========================================");
 // ==========================================
 {
   const aliases = {
+    "worksheets.html": "free printable physics science chemistry worksheet generator worksheets answer key answer sheet PDF homework classroom practice revision IB physics",
+    "phys_pages/b.3.1_ideal_gas.html": "ideal gas law worksheets PV nRT Boyle Charles Gay-Lussac Avogadro combined gas law pressure particles printable worksheet answers PDF",
+    "phys_pages/b.3.2_gas_laws.html": "Boyle Charles Gay-Lussac Avogadro combined gas law two states calculator worksheets answer key",
+    "phys_pages/e.3.1_half_life.html": "half life half-life radioactive decay worksheet generator activity exponential decay practice answers PDF",
+    "phys_pages/x0_uncertainty.html": "measurement uncertainty propagation absolute fractional percentage uncertainty worksheet experimental data worksheet answers PDF",
     "tools_pages/character_name_generator.html":
       "fantasy names character names surnames worldbuilding author writer novel nordic names baltic names street names place names fictional cultures",
     "tools_pages/qr_generator.html":
@@ -670,6 +675,7 @@ console.log("==========================================");
   }
 
   function searchCategory(file) {
+    if (file === 'worksheets.html') return 'Worksheet generators';
 
     if (file === 'tools_pages/character_name_generator.html') {
       return 'Author tools';
