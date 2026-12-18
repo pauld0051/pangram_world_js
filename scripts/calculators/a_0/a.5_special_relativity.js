@@ -181,12 +181,449 @@ const num = n => latexNumber(scientificInput(precision(n)));
 const quantity = (n, kind) => num(n) + "\\," + UNITS[kind][baseUnits[kind]].latex;
 const aligned = lines => "\\begin{aligned}\n" + lines.join("\\\\\n") + "\n\\end{aligned}";
 
+// The simple relativistic relationships are invertible. A time, length or
+// legacy mass ratio determines speed magnitude, never its direction.
+const PAIRS = {
+    time: { low: "t0", high: "t", title: "Time dilation", ratio: "\\frac{\\Delta t}{\\Delta t_0}" },
+    length: { low: "L", high: "L0", title: "Length contraction", ratio: "\\frac{L_0}{L}" },
+    mass: { low: "m0", high: "mrel", title: "Relativistic mass (legacy)", ratio: "\\frac{m_{\\mathrm{rel}}}{m_0}" }
+};
+const LINKED_FIELDS = {
+    speed: ["Relative velocity / speed (v)", "speed", "c", "v"],
+    factor: ["Lorentz factor (\u03b3)", "scalar", "none", "\\gamma"],
+    t0: ["Proper time (\u0394t\u2080)", "time", "s", "\\Delta t_0"],
+    t: ["Observed time (\u0394t)", "time", "s", "\\Delta t"],
+    L0: ["Proper length (L\u2080)", "length", "m", "L_0"],
+    L: ["Contracted length (L)", "length", "m", "L"],
+    m0: ["Invariant mass (m\u2080)", "mass", "kg", "m_0"],
+    mrel: ["Relativistic mass (legacy)", "mass", "kg", "m_{\\mathrm{rel}}"],
+    rest: ["Rest energy (E\u2080)", "energy", "j", "E_0"],
+    total: ["Total energy (E)", "energy", "j", "E"],
+    kinetic: ["Kinetic energy (K)", "energy", "j", "K"],
+    momentum: ["Momentum (p)", "momentum", "si", "p"]
+};
+const BASIC_KEYS = ["speed", "factor", "t0", "t", "L0", "L", "m0", "mrel"];
+const ENERGY_KEYS = ["speed", "factor", "m0", "rest", "total", "kinetic", "momentum"];
+function entryDigits(e) { return Math.min(15, calculateSigFigs(e.raw) || 15); }
+function minDigits(...entries) { return Math.min(15, ...entries.map(entryDigits)); }
+function halfRelative(e) {
+    // Decimal last-significant-digit allowance, not a physical uncertainty.
+    const n = Math.abs(Number(e.raw));
+    if (!n || !Number.isFinite(n)) return 0;
+    const mantissa = Number(n.toExponential().split("e")[0]);
+    return 0.5 * 10 ** (1 - entryDigits(e)) / mantissa;
+}
+function deltaMotion(delta, direction = 1) {
+    if (!Number.isFinite(delta) || delta < 0) throw new Error("The Lorentz factor must be at least 1.");
+    const gamma = checked(1 + delta);
+    const beta = direction * Math.sqrt((delta / gamma) * (1 + 1 / gamma));
+    if (Math.abs(beta) >= 1) throw new Error("This motion is too close to the speed of light to represent reliably.");
+    return { gamma, beta, v: checked(beta * C), deltaGamma: delta };
+}
+function logGammaFromBeta(b) {
+    if (b >= 1) return Infinity;
+    return -0.5 * Math.log1p(-b * b);
+}
+function ratioBounds(high, low) {
+    const centre = Math.log(high.si) - Math.log(low.si);
+    return [
+        Math.max(0, centre + Math.log1p(-halfRelative(high)) - Math.log1p(halfRelative(low))),
+        Math.max(0, centre + Math.log1p(halfRelative(high)) - Math.log1p(-halfRelative(low)))
+    ];
+}
+function motionCandidate(motion, source, entries, bounds, signed = false, details = {}) {
+    return { motion, source, digits: minDigits(...entries), bounds, signed, details };
+}
+function explicitMotion(entries) {
+    const candidates = [];
+    if (entries.speed) {
+        const e = entries.speed;
+        const motion = fromBeta(e.beta);
+        const b = Math.abs(e.beta), h = halfRelative(e);
+        candidates.push(motionCandidate(motion, "speed", [e],
+            [logGammaFromBeta(b * (1 - h)), logGammaFromBeta(b * (1 + h))], true));
+    }
+    if (entries.factor) {
+        const e = entries.factor, motion = fromGamma(e.si), h = halfRelative(e);
+        candidates.push(motionCandidate(motion, "factor", [e],
+            [Math.log(Math.max(1, e.si * (1 - h))), Math.log(e.si) + Math.log1p(h)]));
+    }
+    return candidates;
+}
+function chooseMotion(candidates, entries) {
+    if (!candidates.length) return null;
+    const min = Math.max(...candidates.map(c => c.bounds[0]));
+    const max = Math.min(...candidates.map(c => c.bounds[1]));
+    if (min > max + 1e-12) {
+        throw new Error("The known quantities imply different relative speeds or Lorentz factors. Check the units or clear a conflicting value.");
+    }
+    const chosen = candidates[0];
+    const signed = candidates.find(c => c.signed && c.motion.beta !== 0);
+    if (entries.speed && entries.momentum && Math.sign(entries.speed.beta) !== Math.sign(entries.momentum.si) &&
+        entries.speed.beta !== 0 && entries.momentum.si !== 0) {
+        throw new Error("Velocity and momentum must have the same direction for a positive invariant mass.");
+    }
+    const direction = entries.speed ? Math.sign(entries.speed.beta) || 1 : signed ? Math.sign(signed.motion.beta) || 1 : 1;
+    const b = direction * Math.abs(chosen.motion.beta);
+    const motion = { ...chosen.motion, beta: b, v: checked(b * C) };
+    const rounded = candidates.some(c => Math.abs(Math.log1p(c.motion.deltaGamma) - Math.log1p(chosen.motion.deltaGamma)) > 1e-12);
+    return { ...chosen, motion, signed: !!entries.speed || !!entries.momentum || !!signed, rounded };
+}
+function validatePair(low, high, kind) {
+    if (low.si === 0 && high.si === 0) return false;
+    if (low.si === 0 || high.si === 0 || high.si < low.si) {
+        if (kind === "time") throw new Error("Observed time must be at least the proper time. A non-zero interval cannot correspond to a zero interval.");
+        if (kind === "length") throw new Error("Contracted length must not exceed proper length. A non-zero length cannot correspond to a zero length.");
+        throw new Error("Relativistic mass under the legacy convention must be at least invariant mass.");
+    }
+    return true;
+}
+function derived(key, value, digits, formula, magnitude = false) {
+    return { key, value: checked(value), digits, formula, magnitude };
+}
+function pairDerivation(pair, kind, entries, motionInfo) {
+    const { gamma } = motionInfo.motion, low = entries[pair.low], high = entries[pair.high];
+    const g = group(num(gamma));
+    if (!low && high) {
+        const symbol = LINKED_FIELDS[pair.high][3];
+        return derived(pair.low, checked(high.si / gamma), Math.min(motionInfo.digits, entryDigits(high)),
+            "\\frac{" + symbol + "}{\\gamma}=\\frac{" + group(num(high.si)) + "}{" + g + "}");
+    }
+    if (!high && low) {
+        const symbol = LINKED_FIELDS[pair.low][3];
+        return derived(pair.high, checked(low.si * gamma), Math.min(motionInfo.digits, entryDigits(low)),
+            "\\gamma " + symbol + "=" + g + group(num(low.si)));
+    }
+    return null;
+}
+export function solveLinkedRelativity(entries) {
+    for (const key of BASIC_KEYS) {
+        if (!entries[key] || key === "speed" || key === "factor") continue;
+        if (key === "m0" || key === "mrel") positive(entries[key].si, LINKED_FIELDS[key][0]);
+        else nonnegative(entries[key].si, LINKED_FIELDS[key][0]);
+    }
+    const candidates = explicitMotion(entries);
+    for (const [kind, pair] of Object.entries(PAIRS)) {
+        const low = entries[pair.low], high = entries[pair.high];
+        if (!low || !high || !validatePair(low, high, kind)) continue;
+        const delta = checked((high.si - low.si) / low.si);
+        candidates.push(motionCandidate(deltaMotion(delta), kind, [low, high], ratioBounds(high, low),
+            false, { high: high.si, low: low.si, ratio: pair.ratio }));
+    }
+    const info = chooseMotion(candidates, entries), results = [];
+    if (info) for (const [kind,pair] of Object.entries(PAIRS)) {
+        const step = pairDerivation(pair, kind, entries, info);
+        if (step) {
+            if (kind === "mass" && step.value <= 0) throw new Error("The resulting mass is too small to represent.");
+            if (step.value === 0 && (entries[pair.low]?.si > 0 || entries[pair.high]?.si > 0)) throw new Error("The resulting interval or length is too small to represent.");
+            results.push(step);
+        }
+    }
+    return { info, results, indeterminateZero: Object.values(PAIRS).some(p => entries[p.low]?.si === 0 && entries[p.high]?.si === 0) };
+}
+
+// Energy mode also permits motion to be inferred from two independent quantities.
+// Work in rest-energy units where possible; preserve gamma-1 for small speeds.
+function energyBounds(value, uncertainty) {
+    const log = Math.log1p(value.deltaGamma);
+    // Compare the nominal result with a conservative last-digit allowance.
+    return [Math.max(0, log - uncertainty), log + uncertainty];
+}
+function energyCandidate(motion, source, known, details = {}, signed = false) {
+    const uncertainty = Math.min(100, 4 * known.reduce((sum,e) => sum + halfRelative(e), 0));
+    return motionCandidate(motion, source, known, energyBounds(motion, uncertainty), signed, details);
+}
+function nearEntry(actual, expected, allowance) {
+    if (actual === expected) return true;
+    if (actual === 0 || expected === 0) return false;
+    if (Math.sign(actual) !== Math.sign(expected)) return false;
+    return Math.abs(actual - expected) / Math.max(Math.abs(actual),Math.abs(expected)) <= Math.max(1e-12, allowance);
+}
+export function solveLinkedEnergy(entries) {
+    for (const key of ["m0","rest","total"]) if (entries[key]) positive(entries[key].si, LINKED_FIELDS[key][0]);
+    if (entries.kinetic) nonnegative(entries.kinetic.si, "Kinetic energy");
+    const candidates = explicitMotion(entries), results = [], notes = [];
+    const given = key => entries[key]?.si;
+    const magnitudeP = entries.momentum ? Math.abs(given("momentum")) : null;
+    const signedP = entries.momentum ? Math.sign(given("momentum")) || 1 : 1;
+    const rs = [];
+    if (entries.m0) rs.push({ value: positive(checked(given("m0") * C2),"Rest energy"), digits: entryDigits(entries.m0), deps: [entries.m0], formula: "m_0c^2=" + group(num(given("m0"))) + group(num(C)) + "^2" });
+    if (entries.rest) rs.push({ value: given("rest"), digits: entryDigits(entries.rest), deps: [entries.rest], formula: num(given("rest")) });
+    if (entries.total && entries.kinetic && !entries.m0 && !entries.rest) {
+        const value = positive(given("total") - given("kinetic"), "Rest energy E-K");
+        rs.push({ value, digits: minDigits(entries.total,entries.kinetic), deps: [entries.total,entries.kinetic],
+            formula: "E-K=" + group(num(given("total"))) + "-" + group(num(given("kinetic"))) });
+    }
+    let rest = rs[0] || null;
+    if (rest && entries.total) {
+        if (given("total") < rest.value) throw new Error("Total energy must be at least the rest energy.");
+        candidates.push(energyCandidate(deltaMotion((given("total") - rest.value)/rest.value), "energyTotal", [...rest.deps,entries.total],
+            { total:given("total"), rest:rest.value }));
+    }
+    if (rest && entries.kinetic) {
+        candidates.push(energyCandidate(deltaMotion(given("kinetic")/rest.value), "energyKinetic", [...rest.deps,entries.kinetic],
+            { kinetic:given("kinetic"), rest:rest.value }));
+    }
+    if (rest && entries.momentum) {
+        const q = checked((magnitudeP / rest.value) * C);
+        const beta = q / Math.hypot(1,q);
+        candidates.push(energyCandidate(fromBeta(signedP * beta), "energyMomentum", [...rest.deps,entries.momentum],
+            { momentum:given("momentum"), rest:rest.value }, true));
+    }
+    if (!rest && entries.total && entries.momentum) {
+        const beta = checked(given("momentum") / given("total") * C);
+        candidates.push(energyCandidate(fromBeta(beta), "energyTotalP", [entries.total,entries.momentum],
+            { momentum:given("momentum"), total:given("total") }, true));
+    }
+    if (!rest && entries.kinetic && entries.momentum) {
+        const K = given("kinetic");
+        if ((K === 0) !== (magnitudeP === 0)) throw new Error("For a massive particle, zero kinetic energy and zero momentum must occur together.");
+        if (K > 0) {
+            const z = checked(K / magnitudeP / C);
+            if (z >= 1) throw new Error("For a massive particle, kinetic energy must be less than |p|c.");
+            candidates.push(energyCandidate(fromBeta(signedP * (2*z/(1+z*z))), "energyKineticP", [entries.kinetic,entries.momentum],
+                { kinetic:K, momentum:given("momentum"), z }, true));
+        }
+    }
+    if (given("kinetic") === 0 || magnitudeP === 0) {
+        candidates.push(motionCandidate(fromBeta(0), "energyRest", [entries.kinetic?.si === 0 ? entries.kinetic : entries.momentum],
+            [0,0], true));
+    }
+    if (entries.m0 && entries.rest) {
+        const a = rs[0].value, b = entries.rest.si;
+        if (Math.abs(a-b) > Math.max(1e-12*Math.max(a,b), a*halfRelative(entries.m0)+b*halfRelative(entries.rest))) {
+            throw new Error("The invariant mass and rest energy are inconsistent.");
+        }
+    }
+    const idxK = candidates.findIndex(c=>c.source==="energyKinetic");
+    const idxE = candidates.findIndex(c=>c.source==="energyTotal");
+    if (idxK>=0 && idxE>=0 && idxK>idxE) {
+        const k=candidates.splice(idxK,1)[0]; candidates.splice(idxE,0,k);
+    }
+    const info = chooseMotion(candidates, entries);
+    if (info) {
+        if (info.motion.beta !== 0 && (given("kinetic") === 0 || magnitudeP === 0)) throw new Error("Non-zero speed requires non-zero kinetic energy and momentum.");
+        if (info.motion.beta === 0 && (given("kinetic") > 0 || magnitudeP > 0)) throw new Error("Zero speed requires zero kinetic energy and momentum.");
+    }
+    if (info && !rest) {
+        const { gamma, deltaGamma, beta } = info.motion;
+        if (entries.total) rest = { value: positive(given("total")/gamma,"Rest energy"), digits: Math.min(info.digits,entryDigits(entries.total)),
+            deps: [entries.total], formula: "\\frac{E}{\\gamma}=\\frac{" + group(num(given("total"))) + "}{" + group(num(gamma)) + "}" };
+        else if (entries.kinetic && deltaGamma > 0) rest = { value: positive(given("kinetic")/deltaGamma,"Rest energy"), digits: Math.min(info.digits,entryDigits(entries.kinetic)),
+            deps: [entries.kinetic], formula:"\\frac{K}{\\gamma-1}=\\frac{" + group(num(given("kinetic"))) + "}{" + group(num(deltaGamma)) + "}" };
+        else if (entries.momentum && beta !== 0) rest = { value: positive(checked(magnitudeP / Math.abs(beta) / gamma * C),"Rest energy"), digits: Math.min(info.digits,entryDigits(entries.momentum)),
+            deps: [entries.momentum], formula:"\\frac{|p|c}{\\gamma|\\beta|}=\\frac{" + group(num(magnitudeP)) + group(num(C)) + "}{" + group(num(gamma)) + group(num(Math.abs(beta))) + "}" };
+    }
+    // A conservative rounding allowance catches incompatible redundant energy
+    // measurements without rejecting ordinary teacher-rounded inputs.
+    const allowance = Math.min(0.25, 2 * Object.values(entries).reduce((sum,e)=>sum+halfRelative(e),0));
+    let rounded = false;
+    function addOrCheck(key,value,digits,formula,magnitude = false) {
+        if (entries[key]) {
+            if (!nearEntry(entries[key].si,value,allowance)) throw new Error("The entered " + LINKED_FIELDS[key][0] + " is inconsistent with the other quantities.");
+            if (!nearEntry(entries[key].si,value,1e-12)) rounded = true;
+        } else results.push(derived(key,value,digits,formula,magnitude));
+    }
+    if (rest) {
+        const R = rest.value, mass = positive(checked(R/C2),"Invariant mass"), c2 = group(num(C)) + "^2";
+        addOrCheck("rest",R,rest.digits,rest.formula);
+        addOrCheck("m0",mass,rest.digits,"\\frac{E_0}{c^2}=\\frac{" + group(num(R)) + "}{" + c2 + "}");
+        if (info) {
+            const { gamma, deltaGamma, v } = info.motion;
+            const digits = Math.min(info.digits,rest.digits);
+            const g = group(num(gamma)), r = group(num(R));
+            addOrCheck("total",checked(gamma*R),digits,"\\gamma E_0=" + g + r);
+            addOrCheck("kinetic",checked(deltaGamma*R),digits,"(\\gamma-1)E_0=" + group(num(deltaGamma)) + r);
+            addOrCheck("momentum",checked((mass * gamma) * v),digits,"\\gamma m_0" + (info.signed ? "v=" : "|v|=") + g + group(num(mass)) + group(num(v)),!info.signed);
+        }
+    } else if (info && info.motion.beta === 0) {
+        addOrCheck("kinetic",0,info.digits,"(\\gamma-1)E_0=0");
+        addOrCheck("momentum",0,info.digits,"\\gamma m_0v=0");
+        notes.push("At rest, zero momentum and kinetic energy cannot determine invariant mass.");
+    }
+    if (info?.rounded || rounded) notes.push("Redundant inputs agree within the rounding allowance; calculated quantities use the chosen known inputs.");
+    return { info, results, notes };
+}
+
 export function initialise() {
     const $ = id => document.getElementById(id);
     const mode = $("relMode"), source = $("relSource"), sig = $("sigFigCheckbox");
     const fields = new Map(), outputUnits = new Map();
     let motionInput = "speed";
     let modeTarget = null;
+    const isLinked = () => mode.value === "basic" || mode.value === "energy";
+    const modeSaved = new Map();
+    const shared = {};
+    let previousMode = mode.value;
+    function addLinkedInput(parent, key) {
+        const [label, kind, unit] = LINKED_FIELDS[key];
+        const f = addInput(parent, key, label, kind, unit, "Leave blank to calculate");
+        f.linked = true;
+        f.status = element("div", "small fw-semibold mt-1", "");
+        f.status.id = "relFieldStatus_" + key;
+        f.input.setAttribute("aria-describedby", f.status.id);
+        parent.append(f.status);
+        return f;
+    }
+    function linkedSection(parent, heading, keys) {
+        const card = box(parent);
+        card.append(element("h3", "h6 mb-3", heading));
+        keys.forEach((key, index) => {
+            if (index) card.append(element("div", "mt-3"));
+            addLinkedInput(card, key);
+        });
+    }
+    function buildLinkedParameters(parent) {
+        if (mode.value === "basic") {
+            linkedSection(parent, "Time dilation", ["t0","t"]);
+            linkedSection(parent, "Length contraction", ["L0","L"]);
+            const details = element("details", "border rounded-3 bg-light p-3");
+            details.append(element("summary", "fw-bold", "Relativistic mass (legacy convention)"));
+            const inside = element("div", "mt-3");
+            inside.append(element("p", "small text-muted", "Invariant mass does not change with speed. The older relativistic-mass convention is E/c\u00b2."));
+            addLinkedInput(inside,"m0"); inside.append(element("div","mt-3")); addLinkedInput(inside,"mrel");
+            details.append(inside); parent.append(details);
+        } else {
+            linkedSection(parent, "Mass and energies", ["m0","rest","total","kinetic","momentum"]);
+        }
+    }
+    function resetLinkedReadouts() {
+        for (const f of fields.values()) {
+            if (!f.linked) continue;
+            f.input.placeholder = "Leave blank to calculate";
+            delete f.input.dataset.result;
+            f.input.classList.remove("border-primary");
+            f.status.textContent = "";
+        }
+    }
+    function captureFields() {
+        const state = {};
+        for (const [key,f] of fields) {
+            state[key] = { text:f.input.value, unit:f.unit, cache:f.cache };
+        }
+        modeSaved.set(previousMode,state);
+        if (previousMode === "basic" || previousMode === "energy") {
+            shared.speed = state.speed;
+            shared.factor = state.factor;
+        } else if (state.motion) {
+            shared.speed = state.motion;
+        }
+    }
+    function restoreField(key, state) {
+        const f = fields.get(key);
+        if (!f || !state) return;
+        f.input.value = state.text;
+        if (f.unitEl && Object.hasOwn(UNITS[f.kind],state.unit)) {
+            f.unit = state.unit; f.unitEl.value = state.unit;
+        }
+        f.cache = state.cache || null;
+    }
+    function switchCalculation() {
+        captureFields();
+        previousMode = mode.value;
+        rebuildSpeed();
+        rebuildParameters();
+        for (const [key,state] of Object.entries(modeSaved.get(previousMode) || {})) restoreField(key,state);
+        if (isLinked()) {
+            restoreField("speed",shared.speed);
+            restoreField("factor",shared.factor);
+        } else {
+            // Only a genuinely entered signed velocity may be used for a
+            // reference-frame transformation; inferred magnitudes stay separate.
+            restoreField("motion",shared.speed);
+        }
+        calculate();
+    }
+    function linkedOutput(key, value, digits, magnitude = false) {
+        const f = fields.get(key);
+        const shown = formatted(checked(value / UNITS[f.kind][f.unit].factor),digits);
+        const label = magnitude && key === "speed" ? "Relative speed magnitude (|v|)"
+            : magnitude && key === "momentum" ? "Momentum magnitude (|p|)" : LINKED_FIELDS[key][0];
+        f.input.dataset.result = shown;
+        f.input.placeholder = shown;
+        f.input.classList.add("border-primary");
+        f.status.textContent = "Calculated" + (magnitude ? " magnitude" : "") + ": " + shown + (UNITS[f.kind][f.unit].label ? " " + UNITS[f.kind][f.unit].label : "");
+        f.status.classList.add("text-primary");
+        return appendResult($("relResults"),label,value,f.kind,f.unit,digits);
+    }
+    function linkedWorkMotion(info, entries, lines) {
+        const { gamma, beta, v, deltaGamma } = info.motion, d=info.digits;
+        const b = group(num(beta)), g = group(num(gamma)), c = group(num(C));
+        const source = info.source, details = info.details;
+        if (source === "speed") {
+            lines.push("v&=" + quantity(v,"speed"), "\\beta&=\\frac{v}{c}=\\frac{" + group(num(v)) + "}{" + num(C) + "}\\approx" + finalNumber(beta,d));
+        } else if (["time","length","mass"].includes(source)) {
+            lines.push("\\gamma&=" + details.ratio + "=\\frac{" + num(details.high) + "}{" + num(details.low) + "}\\approx" + finalNumber(gamma,d));
+        } else if (source === "factor") {
+            lines.push("\\gamma&=" + finalNumber(gamma,d));
+        } else if (source === "energyTotal") {
+            if (!entries.rest && !entries.m0 && entries.total && entries.kinetic) lines.push("E_0&=E-K=" + group(num(entries.total.si)) + "-" + group(num(entries.kinetic.si)) + "\\approx" + quantity(details.rest,"energy"));
+            lines.push("\\gamma&=\\frac{E}{E_0}=\\frac{" + num(details.total) + "}{" + num(details.rest) + "}\\approx" + finalNumber(gamma,d));
+        } else if (source === "energyKinetic") {
+            if (!entries.rest && !entries.m0 && entries.total && entries.kinetic) lines.push("E_0&=E-K=" + group(num(entries.total.si)) + "-" + group(num(entries.kinetic.si)) + "\\approx" + quantity(details.rest,"energy"));
+            lines.push("\\gamma&=1+\\frac{K}{E_0}=1+\\frac{" + num(details.kinetic) + "}{" + num(details.rest) + "}\\approx" + finalNumber(gamma,d));
+        } else if (source === "energyMomentum") {
+            lines.push("\\gamma&=\\sqrt{1+\\left(\\frac{pc}{E_0}\\right)^2}");
+            lines.push("&=\\sqrt{1+\\left(\\frac{" + group(num(details.momentum)) + c + "}{" + num(details.rest) + "}\\right)^2}\\approx" + finalNumber(gamma,d));
+        } else if (source === "energyTotalP") {
+            lines.push("\\beta&=\\frac{pc}{E}=\\frac{" + group(num(details.momentum)) + c + "}{" + num(details.total) + "}\\approx" + finalNumber(beta,d));
+        } else if (source === "energyKineticP") {
+            lines.push("z&=\\frac{K}{|p|c}=\\frac{" + num(details.kinetic) + "}{" + group(num(Math.abs(details.momentum))) + c + "}\\approx" + num(details.z));
+            lines.push("|\\beta|&=\\frac{2z}{1+z^2}=\\frac{2" + group(num(details.z)) + "}{1+" + group(num(details.z)) + "^2}\\approx" + finalNumber(Math.abs(beta),d));
+        } else {
+            lines.push("\\beta&=0","\\gamma&=1");
+        }
+        if (["speed","energyTotalP","energyKineticP"].includes(source)) {
+            lines.push("\\gamma&=\\frac{1}{\\sqrt{1-\\beta^2}}=\\frac{1}{\\sqrt{1-" + b + "^2}}\\approx" + finalNumber(gamma,d));
+        } else if (source !== "energyRest") {
+            // The rationalised expression preserves small nonzero gamma-1.
+            lines.push("|\\beta|&=\\sqrt{\\frac{(\\gamma-1)(\\gamma+1)}{\\gamma^2}}");
+            lines.push("&=\\sqrt{\\frac{" + group(num(deltaGamma)) + "}{" + g + "}\\left(1+\\frac{1}{" + g + "}\\right)}\\approx" + finalNumber(Math.abs(beta),d));
+        }
+        const symbol = info.signed ? "v" : "|v|";
+        lines.push(symbol + "&=" + (info.signed ? "\\beta c" : "|\\beta|c") + "=" + group(num(info.signed ? beta : Math.abs(beta))) + c + "\\approx" + finalQuantity(v,"speed",d));
+        if (!entries.factor) linkedOutput("factor",gamma,d);
+        if (!entries.speed) {
+            const answer = linkedOutput("speed",v,d,!info.signed);
+            if (fields.get("speed").unit !== "ms") lines.push("&\\approx" + answer);
+        }
+        $("relGamma").textContent = formatted(gamma,d);
+        $("relBeta").textContent = formatted(beta,d);
+        $("relSI").textContent = formatted(v,d);
+        $("relSpeedSummaryLabel").textContent = info.signed ? "Velocity in m/s" : "Speed magnitude in m/s";
+        $("relBetaSummaryLabel").textContent = info.signed ? "v/c (\u03b2)" : "|v|/c (|\u03b2|)";
+    }
+    function calculateLinked() {
+        const entries = {};
+        for (const [key,f] of fields) {
+            if (!f.linked) continue;
+            const e = read(key);
+            if (e) entries[key] = e;
+        }
+        const solution = mode.value === "basic" ? solveLinkedRelativity(entries) : solveLinkedEnergy(entries);
+        const lines = [];
+        if (solution.info) linkedWorkMotion(solution.info,entries,lines);
+        for (const step of solution.results) {
+            const f = fields.get(step.key);
+            const symbol = step.magnitude && step.key === "momentum" ? "|p|" : LINKED_FIELDS[step.key][3];
+            const answer = linkedOutput(step.key,step.value,step.digits,step.magnitude);
+            lines.push(symbol + "&=" + step.formula);
+            if (f.unit === baseUnits[f.kind]) lines.push("&\\approx" + answer);
+            else lines.push("&\\approx" + finalQuantity(step.value,f.kind,step.digits),"&\\approx" + answer);
+        }
+        if (lines.length) showWork(lines);
+        let message = solution.info ? "Relative motion determined. Enter any additional known quantities to calculate their linked values."
+            : "Enter a speed, Lorentz factor or two independent related quantities.";
+        if (solution.results.length || (solution.info && (!entries.speed || !entries.factor))) {
+            $("relResultHint").textContent = "Calculated readouts remain separate from entered data. Intermediate values retain their precision; final answers follow both formatting settings.";
+        }
+        if (solution.info && !solution.info.signed) message += " Speed is a magnitude; direction cannot be inferred.";
+        if (solution.indeterminateZero && !solution.info) message += " Two zero intervals do not determine the Lorentz factor.";
+        if (solution.info?.rounded && mode.value === "basic") message += " Redundant inputs agree within their rounding precision; calculations use the first independent motion source.";
+        if (solution.notes?.length) message += " " + solution.notes.join(" ");
+        setStatus(message);
+    }
+
 
     function element(tag, classes, text) {
         const el = document.createElement(tag);
@@ -235,6 +672,21 @@ export function initialise() {
     function refreshEquations() {
         const p = $("relEquations"); p.replaceChildren();
         const m = mode.value;
+        if (isLinked()) {
+            equation(p,gammaEquation);
+            equation(p,inverseGammaEquation);
+            if (m === "basic") {
+                equation(p,"\\Delta t=\\gamma\\Delta t_0,\\quad L=\\frac{L_0}{\\gamma}");
+                equation(p,"m_{\\mathrm{rel}}=\\gamma m_0");
+                $("relDefinition").textContent = "Time dilation, length contraction and the legacy relativistic-mass relationship can be solved in either direction. A ratio determines speed magnitude, not direction.";
+            } else {
+                equation(p,"E_0=m_0c^2,\\quad E=\\gamma E_0");
+                equation(p,"K=E-E_0=(\\gamma-1)E_0");
+                equation(p,"p=\\gamma m_0v,\\quad E^2=E_0^2+p^2c^2");
+                $("relDefinition").textContent = definitions.energy;
+            }
+            return;
+        }
         if (m !== "galilean") equation(p, source.value === "factor" ? inverseGammaEquation : gammaEquation);
         if (m === "time") equation(p, modeTarget.value === "observed" ? "\\Delta t=\\gamma\\Delta t_0" : "\\Delta t_0=\\frac{\\Delta t}{\\gamma}");
         if (m === "length") equation(p, modeTarget.value === "observed" ? "L=\\frac{L_0}{\\gamma}" : "L_0=\\gamma L");
@@ -317,8 +769,17 @@ export function initialise() {
         el.addEventListener("change", calculate);
     }
     function rebuildSpeed(previousMotion = null, reset = false) {
-        const p = $("relSpeedFields"); p.replaceChildren(); fields.delete("motion");
-        motionInput = source.value;
+        const p = $("relSpeedFields"); p.replaceChildren();
+        for (const key of ["motion","speed","factor"]) fields.delete(key);
+        source.value = "speed";
+        motionInput = "speed";
+        if (isLinked()) {
+            addLinkedInput(p,"speed");
+            p.append(element("div","mt-3"));
+            addLinkedInput(p,"factor");
+            $("relSpeedHint").textContent = "Enter a speed or Lorentz factor, or leave both blank and enter a pair of related quantities below.";
+            return;
+        }
         const f = motionInput === "speed"
             ? addInput(p, "motion", "Relative velocity (v)", "speed", "c", "e.g. 0.8")
             : addInput(p, "motion", "Lorentz factor (γ)", "scalar", "none", "e.g. 2");
@@ -337,10 +798,11 @@ export function initialise() {
 
     function rebuildParameters() {
         const p = $("relParameters"); p.replaceChildren();
-        for (const key of [...fields.keys()]) if (key !== "motion") fields.delete(key);
+        for (const key of [...fields.keys()]) if (!["motion","speed","factor"].includes(key)) fields.delete(key);
         outputUnits.clear();
         modeTarget = null;
         const m = mode.value, directional = ["lorentz", "velocity", "galilean"].includes(m);
+        if (isLinked()) { buildLinkedParameters(p); refreshEquations(); calculate(); return; }
         source.options[1].disabled = directional;
         if (directional && motionInput === "factor") {
             let previous = null; try { previous = currentMotion(); } catch {}
@@ -460,6 +922,9 @@ export function initialise() {
         $("relLatexPanel").classList.remove("d-none");
     }
     function resetResult() {
+        resetLinkedReadouts();
+        $("relSpeedSummaryLabel").textContent = "Velocity in m/s";
+        $("relBetaSummaryLabel").textContent = "v/c (\u03b2)";
         $("relResults").replaceChildren();
         $("relWorked").replaceChildren(); $("relWorked").classList.add("d-none");
         $("relLatex").value = ""; $("relLatexPanel").classList.add("d-none");
@@ -470,6 +935,7 @@ export function initialise() {
     function calculate() {
         resetResult();
         try {
+            if (isLinked()) { calculateLinked(); return; }
             const motion = currentMotion();
             if (!motion) { setStatus("Enter a relative velocity or Lorentz factor."); return; }
             const { gamma, beta, v, deltaGamma } = motion;
@@ -564,6 +1030,7 @@ export function initialise() {
             setStatus("Calculation complete. Change a known value or unit to recalculate.");
         } catch (error) {
             // Remove partial results rather than display a stale or incomplete solution.
+            if (isLinked()) resetResult();
             $("relResults").replaceChildren();
             $("relWorked").classList.add("d-none"); $("relLatexPanel").classList.add("d-none"); $("relLatex").value = "";
             setStatus(error.message, true);
@@ -571,7 +1038,7 @@ export function initialise() {
     }
     rebuildSpeed();
     rebuildParameters();
-    mode.addEventListener("change", rebuildParameters);
+    mode.addEventListener("change", switchCalculation);
     source.addEventListener("change", () => {
         let previous = null; try { previous = currentMotion(); } catch {}
         rebuildSpeed(previous); refreshEquations(); calculate();
@@ -580,7 +1047,8 @@ export function initialise() {
     $("relForm").addEventListener("submit", event => { event.preventDefault(); calculate(); });
     $("relCopyLatex").addEventListener("click", () => copy($("relLatex").value));
     $("clearButton").addEventListener("click", () => {
-        $("relForm").reset(); source.value = "speed"; mode.value = "gamma";
-        rebuildSpeed(null, true); rebuildParameters(); fields.get("motion").input.focus();
+        modeSaved.clear(); delete shared.speed; delete shared.factor;
+        for (const f of fields.values()) { f.input.value = ""; f.cache = null; }
+        calculate(); (fields.get("speed") || fields.get("motion"))?.input.focus();
     });
 }

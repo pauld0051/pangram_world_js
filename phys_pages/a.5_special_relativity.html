@@ -54,7 +54,7 @@
     </script>
     <script type="module">
         try {
-            const { initialise } = await import("../scripts/calculators/a_0/a.5_special_relativity.js");
+            const { initialise } = await import("../scripts/calculators/a_0/a.5_special_relativity.js?v=20261218-linked");
             initialise();
         } catch (error) {
             document.getElementById("relStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
@@ -79,7 +79,7 @@
                     <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
                         <div>
                             <h2 class="h4 mb-1">Calculator inputs</h2>
-                            <p class="text-muted mb-0">Choose a calculation, then enter your known quantities.</p>
+                            <p class="text-muted mb-0">Enter the known values and leave the unknowns blank. Choose a separate mode for reference-frame transformations.</p>
                         </div>
                         <a class="btn btn-help calculator-help-btn" href="#relativity-help"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</a>
                     </div>
@@ -90,10 +90,7 @@
                         </div>
                         <label for="relMode" class="form-label fw-bold">Calculation</label>
                         <select id="relMode" class="form-select mb-3">
-                            <option value="gamma">Lorentz factor (γ) / speed</option>
-                            <option value="time">Time dilation</option>
-                            <option value="length">Length contraction</option>
-                            <option value="mass">Mass (invariant and relativistic convention)</option>
+                            <option value="basic">Time dilation, length contraction and Lorentz factor</option>
                             <option value="energy">Energy and momentum</option>
                             <option value="lorentz">Lorentz coordinate transformation</option>
                             <option value="velocity">Relativistic velocity transformation</option>
@@ -101,18 +98,14 @@
                         </select>
                         <div class="border rounded-3 bg-light p-3 mb-3">
                             <h3 class="h6 mb-3">Relative motion</h3>
-                            <label for="relSource" class="form-label">Known quantity</label>
-                            <select class="form-select mb-3" id="relSource">
-                                <option value="speed">Relative velocity (v)</option>
-                                <option value="factor">Lorentz factor (γ)</option>
-                            </select>
+                            <div class="d-none"><label for="relSource">Motion source</label><select id="relSource"><option value="speed">Speed</option><option value="factor">Lorentz factor</option></select></div>
                             <div id="relSpeedFields"></div>
                             <p class="small text-muted mb-0 mt-2" id="relSpeedHint">Enter a fraction of c, e.g. 0.8, or choose another velocity unit.</p>
                             <div class="border-top mt-3 pt-3">
                                 <dl class="row mb-0">
                                     <dt class="col-5">Lorentz factor γ</dt><dd class="col-7 text-break" id="relGamma">—</dd>
-                                    <dt class="col-5">v/c (β)</dt><dd class="col-7 text-break" id="relBeta">—</dd>
-                                    <dt class="col-5">Velocity in m/s</dt><dd class="col-7 text-break mb-0" id="relSI">—</dd>
+                                    <dt class="col-5" id="relBetaSummaryLabel">v/c (&#946;)</dt><dd class="col-7 text-break" id="relBeta">—</dd>
+                                    <dt class="col-5" id="relSpeedSummaryLabel">Velocity in m/s</dt><dd class="col-7 text-break mb-0" id="relSI">—</dd>
                                 </dl>
                                 <p class="small text-muted mt-2 mb-0">c = 299,792,458 m/s (exact).</p>
                             </div>
@@ -154,10 +147,13 @@
             <div class="card-body p-4 p-lg-5">
                 <h2 class="h4 mb-3">How to use the special relativity calculator</h2>
                 <ol>
-                    <li>Choose a calculation from the menu. The velocity is shared when you change calculation.</li>
-                    <li>Enter the relative velocity in a unit such as c, m/s or km/h, or enter γ directly. For transformations, enter the signed velocity: positive means S′ moves along the positive x-axis of S.</li>
-                    <li>Choose which quantity you want to determine and enter the remaining known values. Scientific notation (e.g. 1.25e8) and decimal commas are accepted.</li>
-                    <li>Choose output units and optionally use significant figures or scientific notation. Copy the full worked LaTeX or individual results.</li>
+                    <li>In the first mode, enter any known speed, Lorentz factor, proper and observed time, or proper and contracted length. You can also use the optional legacy relativistic-mass relationship.</li>
+                    <li>Enter two measured times or lengths to determine the Lorentz factor and speed magnitude. A speed inferred from these ratios has no known direction; the speed of light c is fixed.</li>
+                    <li>Once motion is determined, all other entered single quantities can determine their partners. Calculated fields are readouts, not new known inputs. Type into a readout to enter a value yourself, or clear a known field to calculate it.</li>
+                    <li>Energy and momentum accepts known invariant mass, rest energy, total energy, kinetic energy or momentum. Two independent quantities may determine motion as well as mass; some combinations do not provide enough information.</li>
+                    <li>For reference-frame transformations, enter the signed relative velocity and choose the transformation direction. Only explicitly entered speed is carried across to directional modes.</li>
+                    <li>Scientific notation and decimal commas are accepted, and every linked quantity has its own unit selector. Changing the unit of an entered value converts it, while selecting the unit of an empty field changes its calculated output.</li>
+                    <li>Use significant figures or scientific notation to format results. Redundant inputs are checked with a rounding allowance, not a physical uncertainty calculation. Copy individual results or the full worked LaTeX.</li>
                 </ol>
                 <h3 class="h5 mt-4">Proper time and proper length</h3>
                 <p>Proper time Δt₀ is the interval recorded by a clock present at both events. An inertial frame in which that clock moves measures Δt = γΔt₀. Proper length L₀ is measured in the object's rest frame; an observer moving relative to the object measures L = L₀/γ parallel to the motion, with the two ends measured simultaneously in that observer's frame.</p>
@@ -172,7 +168,7 @@
         <section class="card shadow-sm border-0 seo-card mb-4">
             <div class="card-body p-4 p-lg-5">
                 <h2 class="h4 mb-3">Worked example</h2>
-                <p>A spacecraft travels at 0.80c. Its onboard clock records 6.00 s, and its proper length is 10.0 m. The Lorentz factor is 5/3; an observer in the other inertial frame measures 10.0 s and 6.00 m respectively (before applying any speed-input significant-figure limit).</p>
+                <p>A spacecraft clock records 6.00 s of proper time, while an observer measures 10.0 s. Enter these two times to obtain a Lorentz factor of 5/3 and a speed magnitude of 0.800c (three significant figures). If the proper length is 10.0 m, the calculated contracted length is 6.00 m.</p>
                 <p class="mb-0">Related: <a href="/equations/A5_galilean_special_relativity.html">Galilean and special relativity equations</a> · <a href="https://openstax.org/books/university-physics-volume-3/pages/5-key-equations" target="_blank" rel="noopener noreferrer">OpenStax reference equations</a> · <a href="/physics_calculators.html">All physics calculators</a>.</p>
             </div>
         </section>
