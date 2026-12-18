@@ -46,12 +46,13 @@
 <script src="../scripts/bootstrap.bundle.js"></script>
 <script defer="" src="../scripts/main.js?v=20261217-native"></script>
 <script type="module">
-    try { await import("../scripts/calculators/x_0/x0_uncertainty.js"); }
+    try { await import("../scripts/calculators/x_0/x0_uncertainty.js?v=20261218-worksheets"); }
     catch (error) {
         document.getElementById("uncStartup").hidden = false;
         console.error(error);
     }
 </script>
+<script type="module" src="/scripts/worksheets/uncertainty_worksheet.js?v=20261218"></script>
 </head>
 <body>
 <div id="header-container"></div>
@@ -69,7 +70,7 @@
                 <div class="hero-badges" aria-label="Page features">
                     <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">calculate</span> Uncertainty propagation</span>
                     <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">quiz</span> Randomised practice</span>
-                    <span class="hero-badge"><span class="material-symbols-outlined" aria-hidden="true">print</span> Printable worksheets</span>
+                    <a class="hero-badge" href="#uncertaintyWorksheet"><span class="material-symbols-outlined" aria-hidden="true">print</span> Printable worksheets</a>
                 </div>
             </div>
         </div>
@@ -181,9 +182,8 @@
                         <div class="col-sm-6"><label for="uncAnswerMode" class="form-label">Answer format</label><select id="uncAnswerMode" class="form-select"><option value="mc">Multiple choice</option><option value="typed">Enter a numerical answer</option></select></div>
                         <div class="col-sm-6"><label for="uncSession" class="form-label">Session</label><select id="uncSession" class="form-select"><option value="0">Unlimited practice</option><option value="10">10-question assessment</option><option value="20">20-question assessment</option><option value="30">30-question assessment</option></select></div>
                     </div>
-                    <div class="d-flex flex-wrap gap-2 mb-3"><button id="uncStart" class="btn btn-primary" type="button">Start / restart</button><button id="uncPrint" class="btn btn-outline-secondary" type="button">Print new worksheet</button></div>
-                    <p class="small text-muted">Choose settings, then Start / restart. Printing generates a separate numerical worksheet (10 questions in unlimited mode) and answer sheet.</p>
-                    <p id="uncPrintNote" class="small" role="status"></p>
+                    <div class="d-flex flex-wrap gap-2 mb-3"><button id="uncStart" class="btn btn-primary" type="button">Start / restart</button><a class="btn btn-outline-secondary" href="#uncertaintyWorksheet">Worksheet generator</a></div>
+                    <p class="small text-muted">Choose settings, then Start / restart. The worksheet generator below is independent of your quick practice.</p>
                     <div class="bg-light border rounded p-3 mb-3"><h3 class="h6 mb-1">Progress</h3><p class="mb-0" id="uncScore" aria-live="polite">0 / 0</p></div>
                     <div id="uncQuizArea">
                         <p id="uncQuestion" class="fw-bold text-break"></p>
@@ -216,6 +216,63 @@
         <p>Half-range estimates the spread of repeated measurements, not the standard error of the mean. Instrument specifications and your experimental method may require additional uncertainty estimates. Repeated or correlated variables in combined equations need special care.</p>
         <p class="mb-0"><a href="/phys_pages/x0_sig_fig.html">Significant Figure Calculator</a> · <a href="/physics_calculators.html">All physics calculators</a> · <a href="/physics_equations.html">Physics equations</a></p>
     </div></section>
+    <section id="uncertaintyWorksheet" class="card shadow-sm border-0 seo-card mb-4" aria-labelledby="uwHeading">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h2 class="h4 mb-2" id="uwHeading">Measurement uncertainty worksheet generator</h2>
+                    <p class="mb-0">Generate a worksheet on a specific topic or a mixed set of questions. Download separate A4 question and worked-answer PDFs.</p>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/worksheets.html">All worksheets</a>
+            </div>
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-12 col-md-8">
+                    <label class="form-label fw-bold" for="uwTopic">Question topic</label>
+                    <select class="form-select" id="uwTopic">
+                        <option value="mixed">Mixed topics</option>
+                        <option value="basics">1. Absolute, fractional and percentage</option>
+                        <option value="add">2. Addition and subtraction</option>
+                        <option value="mul">3. Multiplication and division</option>
+                        <option value="powers">4. Powers and roots</option>
+                        <option value="data">5. Experimental data and instruments</option>
+                        <option value="applied">6. Applied physics and combined operations</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label fw-bold" for="uwCount">Number of questions</label>
+                    <select class="form-select" id="uwCount">
+                        <option value="10" selected>10</option><option value="20">20</option><option value="30">30</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+                <button class="btn btn-primary" type="button" id="uwGenerate">Generate worksheet</button>
+                <button class="btn btn-outline-primary" type="button" id="uwWorksheetPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download worksheet PDF</button>
+                <button class="btn btn-outline-secondary" type="button" id="uwAnswersPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download answer key PDF</button>
+            </div>
+            <p class="small mt-3 mb-3" role="status" id="uwStatus">Choose your topic and number of questions, then generate a worksheet.</p>
+            <details class="border rounded-3 p-3 mb-3">
+                <summary class="fw-semibold">Help and worksheet topics</summary>
+                <ul class="mt-3 mb-2">
+                    <li>Absolute, fractional and percentage: calculate and rearrange uncertainty conversions.</li>
+                    <li>Addition and subtraction: add absolute uncertainty magnitudes, including when subtracting measured quantities.</li>
+                    <li>Multiplication and division: add relative uncertainties; convert to absolute uncertainty where required. Exact factors introduce no extra relative uncertainty.</li>
+                    <li>Powers and roots: use the magnitude of the exponent, including fractional and negative powers.</li>
+                    <li>Experimental data and instruments: calculate means, half-ranges and instrument resolution uncertainty; report a mean with its correctly rounded absolute uncertainty.</li>
+                    <li>Applied physics: work with density, kinetic energy, volume, pendulums, pressure, circuits, resistivity and combined operations.</li>
+                </ul>
+                <p>Mixed worksheets draw a balanced selection from all six groups, moving from basic conversions to applied physics. Questions use first-order classroom propagation rules, rather than combining independent random uncertainties statistically. Instrument questions specify the resolution convention to use. Half-range estimates the spread of repeated readings, not the standard error of the mean.</p>
+                <p class="mb-0">Numerical answers are given to three significant figures for calculation practice, except when a question explicitly asks for a reported measurement. In that case, round the uncertainty first and the measurement to the same decimal place. All amounts are generated locally in your browser. The answer key always matches the most recently generated worksheet.</p>
+            </details>
+            <div id="uwPreview" hidden>
+                <h3 class="h5">Worksheet preview</h3>
+                <p class="small text-muted" id="uwInfo"></p>
+                <p>Show your working. Give answers to three significant figures, unless stated otherwise.</p>
+                <ol class="ps-4 mb-0" id="uwQuestions"></ol>
+            </div>
+            <noscript><p class="alert alert-warning">JavaScript is required to generate worksheets.</p></noscript>
+        </div>
+    </section>
     <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
 </div>
 </main>
