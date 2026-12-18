@@ -54,7 +54,7 @@
     </script>
     <script type="module">
         try {
-            const { initialise } = await import("../scripts/calculators/d_0/d.1.1_newtons_gravitation.js?v=20261218-linked");
+            const { initialise } = await import("../scripts/calculators/d_0/d.1.1_newtons_gravitation.js?v=20261218-pairs");
             initialise();
         } catch (error) {
             document.getElementById("gravStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
@@ -96,15 +96,34 @@
                             </select>
                             <p class="small text-muted mb-0 mt-2">Units: N m&#178; kg&#8315;&#178;. G is a measured universal constant, not the local field strength g.</p>
                         </div>
-                        <details class="border rounded-3 bg-light p-3 mb-3">
-                            <summary class="fw-bold">Optional celestial body and local gravity presets</summary>
+                        <details class="border rounded-3 bg-light p-3 mb-3" open>
+                            <summary class="fw-bold">Optional celestial body presets</summary>
                             <div class="mt-3">
-                                <label class="form-label fw-bold" for="gravBody">Celestial body (mass and mean radius)</label>
-                                <select class="form-select" id="gravBody"><option value="">Enter your own values</option></select>
-                                <p class="small text-muted mt-2">Loads M and r for a calculation at the surface. For an orbit, change the distance from the centre.</p>
-                                <label class="form-label fw-bold" for="gravLocal">Local gravitational field strength</label>
-                                <select class="form-select" id="gravLocal"><option value="">Enter your own value of g</option></select>
-                                <p class="small text-muted mb-0 mt-2">Loads an independent reference g. Other entered values are retained; clear any that do not belong to this scenario.</p>
+                                <label class="form-label fw-bold" for="gravBody">
+                                    Source body (M)
+                                </label>
+                                <select class="form-select" id="gravBody">
+                                    <option value="">Enter a custom mass below</option>
+                                </select>
+                                
+                                <label class="form-label fw-bold mt-3" for="gravSecond">
+                                    Second body (m) — optional
+                                </label>
+                                <select class="form-select" id="gravSecond">
+                                    <option value="">No preset selected</option>
+                                </select>
+                                
+                                <p class="small text-muted mt-2 mb-0">
+                                    Select one body to calculate its gravitational field, or
+                                    two bodies to calculate their mutual gravitational force.
+                                    Alternatively, enter any known quantities in the fields below.
+                                </p>
+                                <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="gravSwap">Swap source and second body</button>
+                                <div id="gravSeparationPanel" class="mt-3 d-none">
+                                    <label class="form-label fw-bold" for="gravSeparation">Separation preset (r)</label>
+                                    <select class="form-select" id="gravSeparation"><option value="">Enter or calculate separation</option></select>
+                                    <p class="small text-muted mb-0 mt-2" id="gravSeparationHint"></p>
+                                </div>
                             </div>
                         </details>
                         <div id="gravInputs" class="calculator-inputs"></div>
@@ -146,9 +165,11 @@
                 <h2 class="h4 mb-3">How to use the gravitation calculator</h2>
                 <ol>
                     <li>Enter any known values in the five fields. Leave unknown quantities blank. The calculator determines every quantity that has enough independent information.</li>
-                    <li>For example, enter M and r to determine g; add m to determine F as well. Or enter F and m to obtain g. Enter g and M to find r.</li>
+                    <li>For example, enter M and r to determine g; add m to determine F as well. Or enter F and m to obtain g. Enter g and M (leaving r blank) to find r.</li>
+                    <li>Choose a source body to load its mass and mean radius and immediately calculate its idealised surface field. Choose a second body to load its mass. Sun–planet and Earth–Moon pairs use an approximate orbital separation; other pairs ask for a separation. You can choose a model distance, enter a known distance, or leave r blank to solve backwards.</li>
+                    <li>Changing a body replaces its preset mass and any previous preset separation; manually entered measurements are retained so you can solve backwards in any order. If these conflict, clear a known value. Editing r directly retains the selected bodies; editing a mass directly returns that body to a custom mass. Swapping named bodies keeps the separation (or the known force) and recalculates the field due to the new source.</li>
                     <li>The calculated values appear in the blank fields and the results panel. They do not become inputs. Type into a calculated field to supply your own value; clear a known field if you want to calculate it instead.</li>
-                    <li>Choose a unit beside any field, and select the IB or CODATA value of G. Decimal commas and scientific notation such as 5.97e24 are accepted.</li>
+                    <li>Choose a unit beside any field, and select the IB or CODATA value of G. Preset values are converted when their unit changes; for custom inputs, choose the unit that applies to the entered number. Decimal commas and scientific notation such as 5.97e24 are accepted.</li>
                     <li>The significant-figure option uses the least precise input involved in each answer, including G where applicable. Intermediate values are not rounded. Scientific notation changes the presentation, not the underlying calculation.</li>
                     <li>If redundant entered values disagree with the equations, the calculator asks you to check them. Small differences consistent with rounding of the supplied significant digits are allowed and identified; this is not uncertainty analysis.</li>
                     <li>Copy individual calculated values or the complete worked LaTeX solution.</li>
@@ -161,7 +182,8 @@
                 <p>Always use the distance from the centre of a spherical source, not the distance above its surface. At altitude h above a body with radius R, the distance you enter is r = R + h. At the surface, h = 0 and r = R.</p>
                 <p>For example, a satellite at 400 km altitude above a planet of radius 6371 km is 6771 km from its centre.</p>
                 <h3 class="h5 mt-4">Planetary presets and model limits</h3>
-                <p>The body presets use approximate masses and volumetric mean radii, modelling each body as spherical. Rotation, oblateness, other bodies, relativistic effects and the variation of gravity inside extended bodies are not included. Gas giants do not have a solid surface; their presets use their reference mean radii. These idealised values may differ from measured or tabulated surface gravity. The local gravity presets for force per unit mass are independent reference values.</p>
+                <p>The body presets use approximate masses and volumetric mean radii, modelling each body as spherical. Rotation, oblateness, other bodies, relativistic effects and the variation of gravity inside extended bodies are not included. Gas giants do not have a solid surface; their presets use their reference mean radii. These idealised values may differ from measured or tabulated surface gravity. The source field is always derived from the same source mass and separation unless it is supplied manually as a known measurement. There are no independent planetary gravity presets. The field at the second body is due to the source alone, not the second body’s surface gravity.</p>
+                <p>Orbital separations are reference values, not live positions. The same-side and opposite-side settings use the difference or sum of the tabulated orbital radii, assuming circular orbits in one plane. These are illustrative configurations, not the true minimum or maximum distances. The touching option is hypothetical and assumes spherical bodies. See the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener noreferrer">NASA metric planetary fact sheet</a> and <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">NASA Moon facts</a>.</p>
                 <p>All masses and centre-to-centre distances must be strictly positive. Force and field results are magnitudes, not signed vectors. A local calculation using F, m and g allows zero force or zero field strength, but zero force in a zero field cannot determine the mass. Zero field strength cannot describe the inverse-square field of a positive finite source mass at a finite distance. The inverse-square model assumes point masses or non-overlapping spherical masses; it cannot describe the field inside a real planet.</p>
                 <p class="mb-0">References: <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST/CODATA physical constants</a>, <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener noreferrer">NASA/JPL planetary physical parameters</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener noreferrer">NASA Moon fact sheet</a> and <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener noreferrer">NASA Sun fact sheet</a>.</p>
             </div>

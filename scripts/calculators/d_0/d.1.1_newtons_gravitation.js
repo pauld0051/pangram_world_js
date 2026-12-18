@@ -9,7 +9,6 @@
 import { calculateSigFigs, formatToSigFigs, formatPlainNumber } from "../../utils/sig_fig_util.js";
 import { scientificInput, scientificText } from "../../utils/scientific_notation.js";
 import { latexNumber } from "../../utils/worked_latex.js";
-import { gravityByCode } from "../../utils/gravity_presets.js";
 
 const U = (label, factor, latex) => ({ label, factor, latex });
 export const UNITS = {
@@ -85,6 +84,51 @@ export const BODIES = {
     Neptune: ["1.024092e26", "24622"],
     Pluto: ["1.30246e22", "1188.3"]
 };
+
+/* Reference orbital separations from NASA's metric planetary fact sheet.
+   Values in km are idealised orbital radii, not current ephemerides. */
+export const ORBIT_KM = {
+    Mercury:"57.9e6", Venus:"108.2e6", Earth:"149.6e6", Mars:"228.0e6",
+    Jupiter:"778.5e6", Saturn:"1432.0e6", Uranus:"2867.0e6", Neptune:"4515.0e6", Pluto:"5906.4e6"
+};
+function place(raw) {
+    return Math.floor(Math.log10(Number(raw))) - significantDigits([raw]) + 1;
+}
+function addDistances(a,b,subtract=false) {
+    const n = subtract ? Math.abs(Number(a)-Number(b)) : Number(a)+Number(b);
+    const digits = Math.max(1,Math.floor(Math.log10(n))-Math.max(place(a),place(b))+1);
+    return n.toPrecision(digits);
+}
+export function separationOptions(source, second) {
+    const options = [];
+    if (!Object.hasOwn(BODIES,source)) return options;
+    if (!Object.hasOwn(BODIES,second)) {
+        return [{id:"surface",label:"At the source body's mean radius",raw:BODIES[source][1],
+            hint:"The source's spherical mean radius is used. Change r to model altitude or enter a known field to solve for r."}];
+    }
+    if (source===second) return options;
+    const pair = [source,second];
+    const other = source==="Sun" ? second : second==="Sun" ? source : "";
+    if (other && Object.hasOwn(ORBIT_KM,other)) {
+        options.push({id:"mean",label:"Approximate orbital separation",raw:ORBIT_KM[other],
+            hint:"Uses the tabulated orbital radius around the Sun, not the instantaneous distance."});
+    } else if (pair.includes("Earth") && pair.includes("Moon")) {
+        options.push({id:"mean",label:"Mean Earth–Moon separation",raw:"3.844e5",
+            hint:"Uses the mean Earth–Moon separation, not the instantaneous distance."});
+    } else if (Object.hasOwn(ORBIT_KM,source) && Object.hasOwn(ORBIT_KM,second)) {
+        options.push({id:"same",label:"Same side of Sun (idealised circular orbits)",raw:addDistances(ORBIT_KM[source],ORBIT_KM[second],true),
+            hint:"Approximation: both bodies are on the same radial line in circular, coplanar orbits. This is not their actual or minimum separation."});
+        options.push({id:"opposite",label:"Opposite sides of Sun (idealised circular orbits)",raw:addDistances(ORBIT_KM[source],ORBIT_KM[second]),
+            hint:"Approximation: the Sun lies between the bodies in circular, coplanar orbits. This is not their actual or maximum separation."});
+    }
+    options.push({id:"contact",label:"Surfaces touching (idealised spherical bodies)",raw:addDistances(BODIES[source][1],BODIES[second][1]),
+        hint:"Hypothetical contact at the sum of the mean radii, not an actual orbit. The bodies are treated as non-overlapping spheres."});
+    return options;
+}
+export function minimumSeparation(source,second) {
+    return ((Object.hasOwn(BODIES,source)?Number(BODIES[source][1]):0) +
+            (Object.hasOwn(BODIES,second)?Number(BODIES[second][1]):0))*1000;
+}
 
 const normalise = text => String(text).trim().replace(/\u2212/g, "-").replace(/,/g, ".");
 function positive(n, label) {
@@ -400,19 +444,102 @@ export function initialise() {
         if (sig.checked) footer.append(element("span", "small text-muted", entry.digits + (entry.digits === 1 ? " significant figure" : " significant figures")));
         card.append(footer); $("gravResults").append(card);
     }
+    const source = $("gravBody"), second = $("gravSecond"), separation = $("gravSeparation");
+    const sepPanel = $("gravSeparationPanel"), sepHint = $("gravSeparationHint");
+    let activeOptions = [];
+    let lastSeparation = null;
+    // Presets are canonical input data. Changing their display unit must not
+    // change the identity, mass or separation of a body.
+    function selectedPreset(key) {
+        if (key==="M" && Object.hasOwn(BODIES,source.value)) return {raw:BODIES[source.value][0],unit:"kg"};
+        if (key==="m" && Object.hasOwn(BODIES,second.value)) return {raw:BODIES[second.value][0],unit:"kg"};
+        if (key==="r") {
+            const item=activeOptions.find(item=>item.id===separation.value);
+            if (item) return {raw:item.raw,unit:"km"};
+        }
+        return null;
+    }
+    function displayPreset(key) {
+        const preset=selectedPreset(key), f=fields.get(key);
+        if (!preset || !f) return;
+        const kind=FIELDS[key].kind;
+        f.input.value=f.unit.value===preset.unit ? preset.raw :
+            formatToSigFigs(convert(Number(preset.raw),kind,preset.unit,f.unit.value),significantDigits([preset.raw]));
+    }
+    function updatePairOptions(preferred="") {
+        for (const o of source.options) if(o.value) o.disabled=o.value===second.value;
+        for (const o of second.options) if(o.value) o.disabled=o.value===source.value;
+        activeOptions=separationOptions(source.value,second.value);
+        separation.replaceChildren();
+        option(separation,"","Enter or calculate separation");
+        for (const item of activeOptions) option(separation,item.id,item.label);
+        separation.value=activeOptions.some(item=>item.id===preferred)?preferred:"";
+        sepPanel.classList.toggle("d-none",activeOptions.length===0);
+        $("gravSwap").classList.toggle("d-none",!source.value||!second.value||source.value===second.value);
+        updateSeparationHint();
+    }
+    function updateSeparationHint() {
+        const item=activeOptions.find(i=>i.id===separation.value);
+        sepHint.textContent=item ? item.hint :
+            "Enter a centre-to-centre distance yourself, or leave it blank to solve from the other known quantities. There is no single fixed separation between independently orbiting planets.";
+        $("gravPairHint").textContent=source.value && second.value ?
+            "The field g is due to "+source.value+" at "+second.value+"'s centre. The force F has the same magnitude on both bodies." :
+            source.value ? "The field g is due to "+source.value+" at distance r." :
+            second.value ? "The selected second body supplies only m. Enter or calculate the source mass and separation." :
+            "Choose either body to load its mass, or enter your own values.";
+    }
+    function applySeparation(id) {
+        separation.value=id;
+        const item=activeOptions.find(i=>i.id===id);
+        if(item) put("r",item.raw,"km");
+        else fields.get("r").input.value="";
+        updateSeparationHint();
+    }
+    function bodyChanged(key) {
+        const name=key==="M"?source.value:second.value;
+        const mass=Object.hasOwn(BODIES,name)?BODIES[name][0]:"";
+        // Respect manually entered measurements, whichever order the student
+        // provides them in. Only a previous automatic separation is replaced.
+        const manualDistance=!separation.value && !!fields.get("r").input.value.trim();
+        const manualMeasurement=["g","F"].some(k=>fields.get(k).input.value.trim());
+        put(key,mass,"kg");
+        updatePairOptions();
+        if (!manualDistance) {
+            const defaultOption=!manualMeasurement && activeOptions.find(i=>i.id==="surface"||i.id==="mean");
+            applySeparation(defaultOption?.id||"");
+        }
+        calculate();
+    }
+    function validateSeparation(solution) {
+        if(source.value && source.value===second.value) throw Error("Choose two different named bodies, or enter a custom mass for an identical hypothetical body.");
+        const r=solution.entries.r?.si;
+        const minimum=minimumSeparation(source.value,second.value);
+        // The adopted spherical radii are approximate. Allow the last-digit
+        // rounding of the preset contact distance, not materially overlapping bodies.
+        if(r!==undefined && minimum>0 && r<minimum*(1-1e-5) && separation.value!=="contact") {
+            throw Error("The centre-to-centre separation is smaller than the selected "+(source.value&&second.value?"bodies' combined mean radii.":"body's mean radius.")+
+                " The non-overlapping spherical-body model requires at least "+formatToSigFigs(minimum/1000,6)+" km.");
+        }
+    }
+
     function calculate() {
+        lastSeparation=null;
         resetReadouts();
         const known = {};
         try {
             for (const [key, f] of fields) {
-                const raw = normalise(f.input.value);
+                const preset = selectedPreset(key);
+                const raw = preset ? preset.raw : normalise(f.input.value);
                 if (!raw) continue;
                 const value = readPositive(raw, FIELDS[key].label, key === "g" || key === "F");
                 const kind = FIELDS[key].kind;
-                known[key] = { raw, unit: f.unit.value, si: convert(value, kind, f.unit.value, BASE[kind]) };
+                const inputUnit = preset ? preset.unit : f.unit.value;
+                known[key] = { raw, unit: inputUnit, si: convert(value, kind, inputUnit, BASE[kind]) };
             }
             const c = CONSTANTS[constant.value];
             const solution = solveLinked(known, c);
+            validateSeparation(solution);
+            lastSeparation=solution.entries.r||null;
             const lines = [];
             for (const step of solution.steps) {
                 const f = fields.get(step.key);
@@ -459,7 +586,8 @@ export function initialise() {
             if (resetUnits) f.unit.value = BASE[FIELDS[key].kind];
         }
         $("gravBody").value = "";
-        $("gravLocal").value = "";
+        $("gravSecond").value = "";
+        updatePairOptions();
     }
     function put(key, value, unit) {
         const f = fields.get(key);
@@ -489,13 +617,15 @@ export function initialise() {
             if (key === "r") box.append(element("p", "small text-muted mb-0 mt-1", "Centre-to-centre separation, not altitude above the surface."));
             host.append(box);
             fields.set(key, { input, unit, status });
-            const recalc = () => {
-                if (key === "M" || key === "r") $("gravBody").value = "";
-                if (key === "g") $("gravLocal").value = "";
+            input.addEventListener("input", () => {
+                // Editing a known mass releases its named preset. Editing r
+                // releases only the separation preset, not either mass.
+                if (key === "M") { const old = separation.value; source.value = ""; updatePairOptions(old); }
+                if (key === "m") { const old = separation.value; second.value = ""; updatePairOptions(old); }
+                if (key === "r") { separation.value = ""; updateSeparationHint(); }
                 calculate();
-            };
-            input.addEventListener("input", recalc);
-            unit.addEventListener("change", recalc);
+            });
+            unit.addEventListener("change", () => { displayPreset(key); calculate(); });
         }
     }
     function equations() {
@@ -510,18 +640,25 @@ export function initialise() {
             block.append(math, details); host.append(block);
         }
     }
-    for (const name of Object.keys(BODIES)) option($("gravBody"), name, name);
-    for (const [code, [name, value]] of Object.entries(gravityByCode)) option($("gravLocal"), code, name + " (" + value + " m s\u207b\u00b2)");
-    $("gravBody").addEventListener("change", () => {
-        const name = $("gravBody").value;
-        if (!Object.hasOwn(BODIES, name)) return;
-        const [mass, radius] = BODIES[name];
-        put("M", mass, "kg"); put("r", radius, "km"); calculate();
+    for (const name of Object.keys(BODIES)) {
+        option(source,name,name); option(second,name,name);
+    }
+    source.addEventListener("change", () => bodyChanged("M"));
+    second.addEventListener("change", () => bodyChanged("m"));
+    separation.addEventListener("change", () => {
+        applySeparation(separation.value);
+        calculate();
     });
-    $("gravLocal").addEventListener("change", () => {
-        const code = $("gravLocal").value;
-        if (!Object.hasOwn(gravityByCode, code)) return;
-        put("g", gravityByCode[code][1], "ms2"); calculate();
+    $("gravSwap").addEventListener("click", () => {
+        if(!source.value || !second.value) return;
+        const a=source.value,b=second.value,old=separation.value;
+        source.value=b; second.value=a;
+        put("M",BODIES[b][0],"kg"); put("m",BODIES[a][0],"kg");
+        fields.get("g").input.value="";
+        if (!fields.get("r").input.value.trim() && !fields.get("F").input.value.trim() && lastSeparation) {
+            put("r",formatToSigFigs(lastSeparation.si,lastSeparation.digits),"m");
+        }
+        updatePairOptions(old); calculate();
     });
     constant.addEventListener("change", calculate);
     sig.addEventListener("change", calculate); // shared scientific-notation toggle dispatches this same event
@@ -533,5 +670,5 @@ export function initialise() {
         calculate();
     });
     $("gravCopyLatex").addEventListener("click", () => copy($("gravLatex").value, $("gravLatex")));
-    buildFields(); equations(); calculate();
+    buildFields(); updatePairOptions(); equations(); calculate();
 }
