@@ -11,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Half-life and Radioactive Decay Calculator | Activity, decay constant and nuclei | Pangram World</title>
-    <meta name="description" content="Calculate half-life, decay constant, elapsed time, activity and undecayed nuclei using exponential radioactive decay and worked LaTeX.">
+    <meta name="description" content="Calculate half-life, decay constant, activity, mass, moles and undecayed nuclei. Generate randomised half-life worksheets with separate worked answer PDFs.">
     <meta name="keywords" content="half-life calculator, radioactive decay, decay constant, nuclear activity, exponential decay, becquerel, IB physics E.3">
     <meta name="author" content="Pangram World">
     <meta name="robots" content="index, follow">
@@ -54,13 +54,14 @@
     </script>
     <script type="module">
         try {
-            const { initialise } = await import("../scripts/calculators/e_0/e.3.1_half_life.js?v=20261218");
+            const { initialise } = await import("../scripts/calculators/e_0/e.3.1_half_life.js?v=20261218-mass-moles");
             initialise();
         } catch (error) {
             document.getElementById("decayStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
             console.error(error);
         }
     </script>
+    <script type="module" src="/scripts/worksheets/half_life_worksheet.js?v=20261218"></script>
 </head>
 <body>
 <div id="header-container"></div>
@@ -70,7 +71,8 @@
         <div class="card-body p-4 p-lg-5">
             <p class="eyebrow mb-2">Physics calculator &middot; E.3 Radioactive decay</p>
             <h1 class="mb-3">E.3.1 Half-life and Radioactive Decay Calculator</h1>
-            <p class="lead mb-0">Calculate half-life, decay constant, elapsed time, activity and the number of undecayed nuclei.</p>
+            <p class="lead mb-0">Calculate half-life, decay constant, elapsed time, activity, and the remaining number, mass or amount of undecayed nuclei.</p>
+            <a class="btn btn-outline-secondary mt-3" href="#halfLifeWorksheet"><span class="material-symbols-outlined align-middle" aria-hidden="true">assignment</span> Worksheet generator</a>
         </div>
     </section>
     <section class="controls-grid calculator-layout mb-4" aria-label="Radioactive decay calculator and worked solution" data-book-ad-after>
@@ -87,8 +89,12 @@
                 <h3 class="h6 mb-2">Half-life, decay constant and time</h3>
                 <p class="small text-muted mb-2">Half-life and decay constant determine one another.</p>
                 <div id="decayTime" class="calculator-inputs"></div>
-                <h3 class="h6 mb-2 mt-4">Number of undecayed nuclei (optional)</h3>
+                <h3 class="h6 mb-2 mt-4">Amount of undecayed isotope (optional)</h3>
+                <p class="small text-muted mb-2">Use nuclei, moles or mass. Select the input and result units independently.</p>
                 <div id="decayCounts" class="calculator-inputs"></div>
+                <h3 class="h6 mb-2 mt-4">Molar mass (optional)</h3>
+                <p class="small text-muted mb-2">Needed only to link mass to nuclei, moles or activity. Leave blank for mass-to-mass decay or mole-to-nucleus conversions.</p>
+                <div id="decayMolar" class="calculator-inputs"></div>
                 <h3 class="h6 mb-2 mt-4">Activity (optional)</h3>
                 <p class="small text-muted mb-2">Activity in becquerels (decays per second).</p>
                 <div id="decayActivities" class="calculator-inputs"></div>
@@ -100,20 +106,80 @@
             <h2 class="h4 mb-2">Calculated results</h2><p class="text-muted mb-3">Calculated values appear in the blank fields and here.</p>
             <p id="decaySummary" class="fw-semibold text-break" aria-live="polite"></p><div id="decayResults" aria-live="polite"></div>
             <hr class="my-4"><h2 class="h4 mb-2">Equations used</h2>
-            <div id="decayEq1" class="calculator-equation overflow-auto"></div><div id="decayEq2" class="calculator-equation overflow-auto"></div><div id="decayEq3" class="calculator-equation overflow-auto"></div>
-            <hr class="my-4"><h2 class="h4 mb-2">Your worked solution</h2><p class="text-muted mb-3">Calculations use seconds, inverse seconds and becquerels before conversion to the selected units. Intermediate results retain their precision.</p>
+            <div id="decayEq1" class="calculator-equation overflow-auto"></div><div id="decayEq2" class="calculator-equation overflow-auto"></div><div id="decayEq3" class="calculator-equation overflow-auto"></div><div id="decayEq4" class="calculator-equation overflow-auto"></div><div id="decayEq5" class="calculator-equation overflow-auto"></div>
+            <hr class="my-4"><h2 class="h4 mb-2">Your worked solution</h2><p class="text-muted mb-3">Calculations use seconds, inverse seconds, becquerels and numbers of nuclei, with grams and g/mol for mass conversions. Intermediate results retain their precision.</p>
             <div id="decayWorked" aria-live="polite"></div><div id="decayLatexPanel" class="d-none mt-3"><label for="decayLatex" class="form-label fw-bold">Raw LaTeX</label><textarea id="decayLatex" class="form-control font-monospace mb-2" rows="8" readonly spellcheck="false"></textarea><button class="btn btn-outline-secondary btn-sm" type="button" id="decayCopyLatex">Copy LaTeX</button></div>
             <div class="small text-muted mt-2 text-break" role="status" id="decayCopyFeedback"></div>
         </div></div>
     </section>
     <section id="decay-help" class="card shadow-sm border-0 seo-card mb-4"><div class="card-body p-4 p-lg-5">
         <h2 class="h4 mb-3">How to use the half-life calculator</h2>
-        <ul><li>Enter the half-life or decay constant to calculate the other.</li><li>Enter an initial or remaining count or activity, elapsed time and half-life (or decay constant) to calculate the other values.</li><li>Enter both initial and remaining counts or activities with elapsed time to determine the decay constant and half-life.</li><li>Enter the initial and remaining values and a half-life or decay constant to calculate elapsed time.</li><li>Enter an activity and corresponding number of nuclei to find the decay constant; activity alone cannot determine the count without the decay constant.</li><li>Some mixed inputs require extra information or have multiple possible solutions. The calculator links direct rearrangements rather than choosing an arbitrary nonlinear root.</li></ul>
+        <ul><li>Enter the half-life or decay constant to calculate the other.</li><li>Enter an initial or remaining count, mass, amount in moles or activity, elapsed time and half-life (or decay constant) to calculate the other values.</li><li>Enter both initial and remaining amounts or activities with elapsed time to determine the decay constant and half-life.</li><li>Enter the initial and remaining values and a half-life or decay constant to calculate elapsed time.</li><li>Enter an activity and corresponding number of nuclei to find the decay constant; activity alone cannot determine the count without the decay constant.</li><li>Some mixed inputs require extra information or have multiple possible solutions. The calculator links direct rearrangements rather than choosing an arbitrary nonlinear root.</li></ul>
+        <h3 class="h5 mt-4">Mass, moles and activity</h3><p>Mass and amount of substance decrease by the same fraction as the number of undecayed nuclei. For example, 8.00 mg becomes 1.00 mg after three half-lives, no molar mass required. To link mass with activity or nuclei, enter the molar mass of the radioactive isotope (not the whole sample or compound). The Avogadro constant is exactly 6.02214076 × 10<sup>23</sup> mol<sup>−1</sup>, so moles and nuclei can always be converted directly. If independent mass and nucleus information determine molar mass, the calculator can calculate it. Mass here refers only to the undecayed radionuclide, not the combined mass of parent and decay products.</p>
         <h3 class="h5 mt-4">Assumptions and precision</h3><p>This model describes one radioactive nuclide with a constant, positive decay constant. It gives the expected number of undecayed nuclei, which can be fractional. Radioactive decay is random for an individual nucleus. At finite time the expected number and activity are positive, not exactly zero. The initial activity is at t = 0. Use an activity with any background radiation already subtracted.</p>
         <p>Elapsed time may be zero. A half-life and a decay constant must be positive. Decimal commas and scientific notation are accepted. When requested, results follow the least significant figures of contributing inputs as a classroom convention; logarithmic inversions near equal initial and remaining values can be particularly sensitive to measurement uncertainty. Rounded redundant values are checked with an approximate rounding allowance, not a full uncertainty analysis. One year is treated as exactly 365.25 days for unit conversion.</p>
         <h3 class="h5 mt-4">Worked example</h3><p>A sample with a half-life of 6.00 h has an initial activity of 8.00 MBq. After 18.0 h, three half-lives have elapsed. The remaining activity is 1.00 MBq (12.5% of its initial activity). Select Load example to see the linked calculations.</p>
         <p class="mb-0">Related: <a href="/equations/E3_radioactive_decay.html">E.3 radioactive decay equations</a> &middot; <a href="/tools_pages/radioactive_decay.html">Radioactive decay equation builder</a> &middot; <a href="/physics_calculators.html">All physics calculators</a>.</p>
     </div></section>
+    <section id="halfLifeWorksheet" class="card shadow-sm border-0 seo-card mb-4" aria-labelledby="hlwHeading">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h2 class="h4 mb-2" id="hlwHeading">Half-life worksheet generator</h2>
+                    <p class="mb-0">Generate unique calculation practice using <strong id="hlwBankCount">46</strong> real radionuclides. Download a student worksheet and its matching worked answer key as separate A4 PDFs.</p>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="/worksheets.html">All worksheets</a>
+            </div>
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-12 col-md-7">
+                    <label class="form-label fw-bold" for="hlwMode">Question level</label>
+                    <select class="form-select" id="hlwMode">
+                        <option value="basic">Whole half-lives (foundation)</option>
+                        <option value="advanced">Exponential decay and activity (higher level)</option>
+                        <option value="mixed" selected>Mixed foundation and higher level</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-5">
+                    <label class="form-label fw-bold" for="hlwCount">Number of questions</label>
+                    <select class="form-select" id="hlwCount">
+                        <option value="10" selected>10</option><option value="20">20</option><option value="30">30</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+                <button class="btn btn-primary" type="button" id="hlwGenerate">Generate worksheet</button>
+                <button class="btn btn-outline-primary" type="button" id="hlwWorksheetPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download worksheet PDF</button>
+                <button class="btn btn-outline-secondary" type="button" id="hlwAnswersPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download answer key PDF</button>
+            </div>
+            <p class="small mt-3 mb-3" role="status" id="hlwStatus">Choose your level and number of questions, then generate a worksheet.</p>
+            <details class="border rounded-3 p-3 mb-3">
+                <summary class="fw-semibold">Help, question types and isotope data</summary>
+                <ul class="mt-3">
+                    <li>Foundation: whole numbers of half-lives, initial or remaining quantities, elapsed time, half-life and percentages. Questions use mass, amount of substance, nuclei or activity, each of which halves over one half-life for a single radionuclide.</li>
+                    <li>Higher level: non-integer numbers of half-lives, rearranging the exponential decay equation, finding the decay constant or half-life, and linking activity to nuclei. Some questions supply the decay constant instead of half-life.</li>
+                    <li>Mixed: foundation questions followed by higher-level questions. Units vary between questions and may need conversion within a question. Calculate answers to three significant figures using the supplied values; intermediate calculations retain precision. One year is 365.25 days.</li>
+                    <li>When the half-life itself is unknown, the isotope is unnamed. Quantities describe hypothetical samples of a single parent isotope; activity is parent activity with background subtracted, and mass is only the undecayed isotope. They are mathematical exercises, not experimental or handling instructions.</li>
+                </ul>
+                <p>Approximate physical half-lives are taken from IAEA references and rounded for classroom calculations. Every required half-life is supplied unless it is the unknown. The answer key uses the values printed in the questions.</p>
+                <ul class="mb-0">
+                    <li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/te_1000_prn.pdf" target="_blank" rel="noopener noreferrer">IAEA-TECDOC-1000, Table II</a></li>
+                    <li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/trs465_web.pdf" target="_blank" rel="noopener noreferrer">IAEA Technical Reports Series 465, Tables 2.4 and 7.1</a></li>
+                    <li><a href="https://analytical-reference-materials.iaea.org/iaea-465" target="_blank" rel="noopener noreferrer">IAEA-465 radionuclide reference values</a></li>
+                    <li><a href="https://nucleus.iaea.org/Pages/livechart-of-nuclides-av.aspx" target="_blank"
+                            rel="noopener noreferrer">IAEA LiveChart of Nuclides</a></li>
+                    <li><a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1824_web.pdf" target="_blank" rel="noopener noreferrer">IAEA-TECDOC-1824</a></li>
+                    <li><a href="https://www-pub.iaea.org/MTCD/publications/PDF/PUB2031_web.pdf" target="_blank" rel="noopener noreferrer">IAEA Radioisotopes and Radiopharmaceuticals Series 8, Table 1</a></li>
+                </ul>
+            </details>
+            <div id="hlwPreview" hidden>
+                <h3 class="h5">Worksheet preview</h3>
+                <p class="small text-muted" id="hlwInfo"></p>
+                <p>Show your working. Give answers to three significant figures, with units where applicable.</p>
+                <ol class="ps-4 mb-0" id="hlwQuestions"></ol>
+            </div>
+            <noscript><p class="alert alert-warning">JavaScript is required to generate worksheets.</p></noscript>
+        </div>
+    </section>
     <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
 </div>
 </main><div id="footer-container"></div>

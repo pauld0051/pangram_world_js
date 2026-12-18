@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright (c) 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Gas, Pressure and Particle Number Calculator | Pangram World</title>
+    <meta name="description" content="Calculate pressure, force, area, volume, temperature, moles and particle number using the ideal gas law, Avogadro constant and pressure equation. Reverse calculations and worked LaTeX.">
+    <meta name="keywords" content="ideal gas law, gas laws, Avogadro constant, pressure, Boyle, Charles, Gay-Lussac, combined gas law, IB Physics B.3">
+    <meta name="author" content="Pangram World">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7b2d39">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/b.3.1_ideal_gas.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ideal Gas, Pressure and Particle Number Calculator">
+    <meta property="og:description" content="Calculate pressure, force, area, volume, temperature, moles and particle number using the ideal gas law, Avogadro constant and pressure equation. Reverse calculations and worked LaTeX.">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/b.3.1_ideal_gas.html">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:site_name" content="Pangram World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ideal Gas, Pressure and Particle Number Calculator">
+    <meta name="twitter:description" content="Calculate pressure, force, area, volume, temperature, moles and particle number using the ideal gas law, Avogadro constant and pressure equation. Reverse calculations and worked LaTeX.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/katex.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/katex.js"></script>
+    <script defer src="../scripts/main.js?v=20261217-native"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ideal Gas, Pressure and Particle Number Calculator",
+  "url": "https://www.pangram-world.com/phys_pages/b.3.1_ideal_gas.html",
+  "description": "Calculate pressure, force, area, volume, temperature, moles and particle number using the ideal gas law, Avogadro constant and pressure equation. Reverse calculations and worked LaTeX.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/b_0/b.3_gas_calculators.js?v=20261218");
+            initialise("single");
+        } catch (error) {
+            document.getElementById("gasStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
+            console.error(error);
+        }
+    </script>
+</head>
+<body><div id="header-container"></div><main><div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+<section class="constants-hero card shadow-sm border-0 mb-4"><div class="card-body p-4 p-lg-5">
+<p class="eyebrow mb-2">Physics calculator &middot; B.3 Gas laws</p><h1 class="mb-3">B.3.1 Ideal Gas, Pressure and Particles</h1><p class="lead mb-0">Calculate any unknown quantity using PV = nRT, n = N/Nₐ and P = F/A, with linked quantities and flexible metric units.</p>
+</div></section>
+<section class="controls-grid calculator-layout mb-4" aria-label="Gas calculator and worked solution" data-book-ad-after>
+<div class="card shadow-sm border-0 control-card" style="min-width:0"><div class="card-body p-4 p-lg-5">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap"><div><h2 class="h4 mb-1">Calculator inputs</h2><p class="text-muted mb-0">Enter any known quantities and leave the unknowns blank. Use each equation independently or combine them for the same gas.</p></div><a class="btn btn-help calculator-help-btn" href="#gas-help"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</a></div>
+<form id="gasForm" class="calculator-form" novalidate><div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+<div class="calculator-toggle"><input class="form-check-input" id="sigFigCheckbox" type="checkbox"><label for="sigFigCheckbox" class="form-check-label">Use significant figures</label></div>
+<div class="calculator-toggle"><input class="form-check-input" id="scientificNotationCheckbox" type="checkbox"><label for="scientificNotationCheckbox" class="form-check-label">Scientific notation</label></div>
+</div>
+<div class="border rounded-3 bg-light p-3 mb-3"><label for="gasConstants" class="form-label fw-bold">Physical constants</label><select class="form-select" id="gasConstants"><option value="exact">Exact SI constants (recommended)</option><option value="rounded">Rounded classroom constants (3 significant figures)</option></select><p class="small text-muted mt-2 mb-0">R = 8.31446261815324 J mol<sup>−1</sup> K<sup>−1</sup>; N<sub>A</sub> = 6.02214076 × 10<sup>23</sup> mol<sup>−1</sup>. Rounded option: R = 8.31 and N<sub>A</sub> = 6.02 × 10<sup>23</sup>.</p></div>
+<h3 class="h6 mb-2">Ideal gas law (shared pressure)</h3><p class="small text-muted mb-2">Use absolute pressure and kelvin or Celsius. Enter any three related quantities to find the fourth.</p><div id="gasCore" class="calculator-inputs"></div>
+<h3 class="h6 mb-2 mt-4">Particle number (optional)</h3><p class="small text-muted mb-2">One mole contains exactly the Avogadro constant number of specified particles.</p><div id="gasParticles" class="calculator-inputs"></div>
+<h3 class="h6 mb-2 mt-4">Force and area (optional)</h3><p class="small text-muted mb-2">Use either equation alone. To link this group to the gas law, the force must be the gas pressure's own force on the surface, not the net force after subtracting outside pressure.</p><div id="gasPressure" class="calculator-inputs"></div>
+<div id="gasStatusBox" class="border rounded-3 p-3 bg-light mt-3" aria-live="polite"><h3 id="gasStatusHeading" class="h6 mb-2">Solution status</h3><p id="gasStatus" class="mb-0">Enter the known quantities.</p></div>
+<div class="calculator-actions mt-4 flex-wrap gap-2"><button class="bulk-btn" type="button" id="gasClear"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button><button class="btn btn-outline-secondary" type="button" id="gasExample">Load example</button></div></form></div></div>
+<div class="card shadow-sm border-0 selected-card" style="min-width:0"><div class="card-body p-4 p-lg-5">
+<h2 class="h4 mb-2">Calculated results</h2><p class="text-muted mb-3">Calculated values appear in the blank fields and here.</p><div id="gasResults" aria-live="polite"></div>
+<hr class="my-4"><h2 class="h4 mb-2">Equations used</h2><div id="gasEqIdeal" class="calculator-equation overflow-auto"></div><div id="gasEqParticles" class="calculator-equation overflow-auto"></div><div id="gasEqPressure" class="calculator-equation overflow-auto"></div>
+<hr class="my-4"><h2 class="h4 mb-2">Your worked solution</h2><p class="text-muted mb-3">Known values are converted to SI units. Intermediate results retain their precision; final values follow the selected formatting and units.</p>
+<div id="gasWorked" aria-live="polite"></div><div id="gasLatexPanel" class="d-none mt-3"><label for="gasLatex" class="form-label fw-bold">Raw LaTeX</label><textarea id="gasLatex" class="form-control font-monospace mb-2" rows="8" readonly spellcheck="false"></textarea><button class="btn btn-outline-secondary btn-sm" type="button" id="gasCopyLatex">Copy LaTeX</button></div><div class="small text-muted mt-2 text-break" role="status" id="gasCopyFeedback"></div></div></div></section>
+<section id="gas-help" class="card shadow-sm border-0 seo-card mb-4"><div class="card-body p-4 p-lg-5"><h2 class="h4 mb-3">How to use the ideal gas and pressure calculator</h2><ul><li>Pressure only: enter two of pressure, force and area.</li><li>Particles only: enter the amount of substance or number of particles to calculate the other.</li><li>Ideal gas law: enter any three of pressure, volume, amount of substance and absolute temperature. Particle number can supply the amount of substance; force and area can supply pressure.</li><li>For example, enter absolute pressure, volume, temperature and area to calculate moles, particle number and the force acting on the surface. Not all sets of inputs are independent.</li></ul><h3 class="h5 mt-4">Temperature, pressure and precision</h3><p>Gas-law temperatures must be absolute: T(K) = T(°C) + 273.15. Pressure must also be absolute. If a gauge reads pressure above atmospheric pressure, add the surrounding absolute pressure first. Decimal commas and scientific notation are accepted. When selected, significant figures follow the contributing measurements. Celsius conversion retains the equivalent absolute-temperature decimal-place precision. Rounded redundant values are checked with a rounding allowance, not a full uncertainty analysis.</p><h3 class="h5 mt-4">Assumptions</h3><p>The ideal gas law assumes an ideal gas: negligible particle volume and interactions, in thermal equilibrium. Real gases may deviate, especially near condensation or at high pressure. N counts specified particles, such as molecules or atoms. For pressure, the force is the perpendicular force spread uniformly over the area. A net force on a piston exposed to another pressure determines the pressure difference, not absolute gas pressure. Zero pressure and zero force may be used for pressure-only calculations, but the ideal gas model requires positive pressure, volume, amount and temperature.</p><h3 class="h5 mt-4">Worked example</h3><p>A gas at 100. kPa occupies 24.0 L at 20.0 °C. Its amount is approximately 0.985 mol, and it exerts 100 N on a 10.0 cm² surface (ignoring external opposing pressure). Load the example to see the calculations.</p><p class="mb-0">Related: <a href="/phys_pages/b.3.2_gas_laws.html">Two-state gas laws calculator</a> &middot; <a href="/equations/B3_gas_laws.html">B.3 gas law equations</a> &middot; <a href="/physics_calculators.html">All physics calculators</a>.</p></div></section>
+<button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button></div></main><div id="footer-container"></div></body></html>
