@@ -6,6 +6,19 @@
     See LICENSE for usage permissions.
 -->
 
+<!-- PW: standalone-template-noindex -->
+<script>
+(() => {
+    // Never apply indexing rules to pages that include this template.
+    if (!/^\/footer(?:\.html)?\/?$/i.test(window.location.pathname)) return;
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, follow';
+    document.head.appendChild(robots);
+})();
+</script>
+
+
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
