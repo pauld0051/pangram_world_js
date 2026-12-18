@@ -14,21 +14,16 @@ export const UNITS={
     charge:{C:U("C",1,"\\mathrm{C}"),mC:U("mC",1e-3,"\\mathrm{mC}"),uC:U("µC",1e-6,"\\mu\\mathrm{C}"),nC:U("nC",1e-9,"\\mathrm{nC}"),pC:U("pC",1e-12,"\\mathrm{pC}"),fC:U("fC",1e-15,"\\mathrm{fC}"),e:U("e (elementary charge)",1.602176634e-19,"e")},
     distance:{m:U("m",1,"\\mathrm{m}"),cm:U("cm",1e-2,"\\mathrm{cm}"),mm:U("mm",1e-3,"\\mathrm{mm}"),um:U("µm",1e-6,"\\mu\\mathrm{m}"),nm:U("nm",1e-9,"\\mathrm{nm}"),pm:U("pm",1e-12,"\\mathrm{pm}"),fm:U("fm",1e-15,"\\mathrm{fm}"),km:U("km",1e3,"\\mathrm{km}")},
     force:{N:U("N",1,"\\mathrm{N}"),kN:U("kN",1e3,"\\mathrm{kN}"),mN:U("mN",1e-3,"\\mathrm{mN}"),uN:U("µN",1e-6,"\\mu\\mathrm{N}"),nN:U("nN",1e-9,"\\mathrm{nN}"),pN:U("pN",1e-12,"\\mathrm{pN}"),fN:U("fN",1e-15,"\\mathrm{fN}")},
-    field:{NC:U("N/C",1,"\\mathrm{N\\,C^{-1}}"),Vm:U("V/m",1,"\\mathrm{V\\,m^{-1}}"),kNC:U("kN/C",1e3,"\\mathrm{kN\\,C^{-1}}"),kVm:U("kV/m",1e3,"\\mathrm{kV\\,m^{-1}}"),MVm:U("MV/m",1e6,"\\mathrm{MV\\,m^{-1}}"),Vcm:U("V/cm",1e2,"\\mathrm{V\\,cm^{-1}}")},
-    voltage:{V:U("V",1,"\\mathrm{V}"),mV:U("mV",1e-3,"\\mathrm{mV}"),uV:U("µV",1e-6,"\\mu\\mathrm{V}"),kV:U("kV",1e3,"\\mathrm{kV}"),MV:U("MV",1e6,"\\mathrm{MV}")}
+    field:{NC:U("N/C",1,"\\mathrm{N\\,C^{-1}}"),Vm:U("V/m",1,"\\mathrm{V\\,m^{-1}}"),kNC:U("kN/C",1e3,"\\mathrm{kN\\,C^{-1}}"),kVm:U("kV/m",1e3,"\\mathrm{kV\\,m^{-1}}"),MVm:U("MV/m",1e6,"\\mathrm{MV\\,m^{-1}}"),Vcm:U("V/cm",1e2,"\\mathrm{V\\,cm^{-1}}")}
 };
 const FIELDS={
     Q:{label:"Source charge (q₁)",symbol:"|q_1|",kind:"charge",base:"C",def:"uC",signed:true},
     q:{label:"Second charge (q₂)",symbol:"|q_2|",kind:"charge",base:"C",def:"uC",signed:true},
     r:{label:"Separation (r)",symbol:"r",kind:"distance",base:"m",def:"m",positive:true},
     F:{label:"Electric force magnitude (F)",symbol:"F",kind:"force",base:"N",def:"N"},
-    E:{label:"Electric field magnitude (E)",symbol:"E",kind:"field",base:"NC",def:"NC"},
-    V:{label:"Potential difference magnitude (V)",symbol:"|\\Delta V|",kind:"voltage",base:"V",def:"V"},
-    d:{label:"Plate separation (d)",symbol:"d",kind:"distance",base:"m",def:"m"},
-    uniformE:{label:"Uniform electric field magnitude (E)",symbol:"E",kind:"field",base:"Vm",def:"Vm"}
+    E:{label:"Electric field magnitude (E)",symbol:"E",kind:"field",base:"NC",def:"NC"}
 };
-FIELDS.d.positive=true;
-const MAIN=["Q","q","r","F","E"], UNIFORM=["V","d","uniformE"];
+const MAIN=["Q","q","r","F","E"];
 const norm=s=>String(s).trim().replace(/\u2212/g,"-").replace(/,/g,".");
 const digits=raw=>Math.min(15,calculateSigFigs(raw)||15);
 const guard=n=>Number(n.toPrecision(15)).toString();
@@ -98,7 +93,6 @@ const RULES=[
     {name:"Point-charge field",keys:["E","Q","r"],p:{E:1,Q:-1,r:2},kp:-1,out:"E",factors:["Q"]},
     {name:"Force in an electric field",keys:["F","q","E"],p:{F:1,q:-1,E:-1},kp:0,out:"F",factors:["q","E"]}
 ];
-const UNIFORM_RULE={name:"Uniform electric field",keys:["uniformE","V","d"],p:{uniformE:1,V:-1,d:1},kp:0,out:"uniformE",factors:["V"]};
 function bounds(n,d,raw=n) {
     const mantissa=Number(Math.abs(raw).toExponential().split("e")[0]);
     const half=.5*10**(1-d)/mantissa, log=Math.log(n);
@@ -123,9 +117,9 @@ function validate(rule,entries,k,kb) {
     if(b[0]>1e-10||b[1]<-1e-10)throw Error("The known quantities disagree with "+rule.name+". Check the units or clear a value to calculate it instead.");
     return true;
 }
-export function solveLinked(known,constant,uniform=false){
-    const rules=uniform?[UNIFORM_RULE]:RULES, keys=uniform?UNIFORM:MAIN;
-    const k=uniform?1:constant.k,kd=uniform?15:constant.kdigits;
+export function solveLinked(known,constant){
+    const rules=RULES, keys=MAIN;
+    const k=constant.k,kd=constant.kdigits;
     if(!Number.isFinite(k)||k<=0)throw Error("Coulomb constant must be positive.");
     const kb=bounds(k,kd),entries={},steps=[];
     for(const key of keys){
@@ -176,7 +170,7 @@ export function forceDirection(entries) {
     if(entries.F)return "Force magnitude determined; attraction or repulsion needs both charge signs.";
     return "";
 }
-const symbols={Q:"|q_1|",q:"|q_2|",r:"r",F:"F",E:"E",V:"|\\Delta V|",d:"d",uniformE:"E"};
+const symbols={Q:"|q_1|",q:"|q_2|",r:"r",F:"F",E:"E"};
 const num=(x,group=false)=>latexNumber(typeof x==="number"?guard(x):x,group);
 const frac=(a,b)=>"\\frac{"+a+"}{"+b+"}";
 const times=a=>a.length?a.join("\\times "):"1";
@@ -346,15 +340,6 @@ export function initialise(){
             workPanel(p,constantLines(c));status(p,e.message,true);
         }
     }
-    function calculateUniform(){
-        const p="uniform";reset(UNIFORM,p);
-        try{
-            const solution=solveLinked(read(UNIFORM),null,true),lines=[];
-            for(const step of solution.steps)lines.push(...addResult(step,p,1));
-            if(lines.length)workPanel(p,lines);
-            status(p,solution.remaining.length?(lines.length?"Calculated the available unknown.":"Enter two known quantities, or leave the output blank."):"All three quantities are determined."+(solution.rounded?" Entered values agree within their rounding precision.":""));
-        }catch(e){reset(UNIFORM,p);status(p,e.message,true);}
-    }
     function clear(keys){
         for(const key of keys){const c=fields.get(key);c.input.value="";c.unit.value=FIELDS[key].def;}
     }
@@ -362,18 +347,14 @@ export function initialise(){
     for(const [code,[label,value]] of Object.entries(MEDIA))option($("coulombMedium"),code,code==="vacuum"?label:label+" (εᵣ ≈ "+Number(value)+")");
     for(const [code,label] of [["customRelative","Custom relative permittivity"],["customAbsolute","Custom absolute permittivity"],["customK","Custom Coulomb constant"]])option($("coulombMedium"),code,label);
     setupFields(MAIN,$("coulombInputs"),calculateMain);
-    setupFields(UNIFORM,$("uniformInputs"),calculateUniform);
     $("coulombMedium").addEventListener("change",()=>{$("coulombCustom").value="";calculateMain();});
     $("coulombReference").addEventListener("change",calculateMain);$("coulombCustom").addEventListener("input",calculateMain);
-    sig.addEventListener("change",()=>{calculateMain();calculateUniform();});
+    sig.addEventListener("change",calculateMain);
     $("coulombForm").addEventListener("submit",e=>e.preventDefault());
-    $("uniformForm").addEventListener("submit",e=>e.preventDefault());
     $("coulombClear").addEventListener("click",()=>{clear(MAIN);calculateMain();fields.get("Q").input.focus();});
-    $("uniformClear").addEventListener("click",()=>{clear(UNIFORM);calculateUniform();fields.get("V").input.focus();});
     $("coulombExample").addEventListener("click",()=>{clear(MAIN);$("coulombReference").value="ib";$("coulombMedium").value="vacuum";$("coulombCustom").value="";put("Q","3.00","uC");put("q","-2.00","uC");put("r","0.200","m");calculateMain();});
-    $("uniformExample").addEventListener("click",()=>{clear(UNIFORM);put("V","120.","V");put("d","3.00","cm");calculateUniform();});
-    for(const prefix of ["coulomb","uniform"])$(prefix+"CopyLatex").addEventListener("click",()=>copy($(prefix+"Latex").value,$(prefix+"CopyFeedback"),$(prefix+"Latex")));
+    for(const prefix of ["coulomb"])$(prefix+"CopyLatex").addEventListener("click",()=>copy($(prefix+"Latex").value,$(prefix+"CopyFeedback"),$(prefix+"Latex")));
     $("coulombCopyK").addEventListener("click",()=>copy($("coulombK").dataset.result,$("coulombCopyFeedback")));
-    for(const [host,formula] of [[$("coulombEquation"),"F=k\\frac{|q_1q_2|}{r^2}"],[$("coulombFieldEquation"),"E=\\frac{F}{|q_2|}=k\\frac{|q_1|}{r^2}"],[$("uniformEquation"),"E=\\frac{|\\Delta V|}{d}"]])render(host,formula);
-    calculateMain();calculateUniform();
+    for(const [host,formula] of [[$("coulombEquation"),"F=k\\frac{|q_1q_2|}{r^2}"],[$("coulombFieldEquation"),"E=\\frac{F}{|q_2|}=k\\frac{|q_1|}{r^2}"]])render(host,formula);
+    calculateMain();
 }

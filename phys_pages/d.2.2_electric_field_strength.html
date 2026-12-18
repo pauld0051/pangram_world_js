@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright c 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Field Strength Calculator | E = V/d and E = F/q | Pangram World</title>
+    <meta name="description" content="Calculate electric field strength, force, test charge, potential difference or plate separation. Solve E = V/d and E = F/q in either direction, in N/C or V/m, with worked LaTeX.">
+    <meta name="keywords" content="electric field strength calculator, E=V/d, E=F/q, electric force, potential difference, parallel plates, uniform electric field, volts per metre, newtons per coulomb, IB Physics D.2">
+    <meta name="author" content="Pangram World">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7b2d39">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/d.2.2_electric_field_strength.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Electric Field Strength Calculator">
+    <meta property="og:description" content="Linked calculations of electric field, force, charge, voltage and plate separation.">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/d.2.2_electric_field_strength.html">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:site_name" content="Pangram World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Electric Field Strength Calculator">
+    <meta name="twitter:description" content="Solve E = V/d and E = F/q with worked solutions.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/katex.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/katex.js"></script>
+    <script defer src="../scripts/main.js?v=20261217-native"></script>
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"WebApplication",
+      "name":"Electric Field Strength Calculator",
+      "url":"https://www.pangram-world.com/phys_pages/d.2.2_electric_field_strength.html",
+      "description":"Solve E = V/d and E = F/q using linked quantities and worked LaTeX.",
+      "applicationCategory":"EducationalApplication",
+      "operatingSystem":"Any",
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+    }
+    </script>
+    <script type="module">
+        try {
+            const { initialise } = await import("../scripts/calculators/d_0/d.2.2_electric_field_strength.js?v=20261218");
+            initialise();
+        } catch (error) {
+            document.getElementById("electricStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
+            console.error(error);
+        }
+    </script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+    <div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+        <section class="constants-hero card shadow-sm border-0 mb-4">
+            <div class="card-body p-4 p-lg-5">
+                <p class="eyebrow mb-2">Physics calculator &middot; D.2 Electric and magnetic fields</p>
+                <h1 class="mb-3">D.2.2 Electric Field Strength Calculator</h1>
+                <p class="lead mb-0">Calculate electric field strength from force and charge or from voltage and separation in a uniform field.</p>
+            </div>
+        </section>
+        <section class="controls-grid calculator-layout mb-4" aria-label="Electric field strength calculator and worked solution" data-book-ad-after>
+            <div class="card shadow-sm border-0 control-card" style="min-width:0">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                        <div>
+                            <h2 class="h4 mb-1">Calculator inputs</h2>
+                            <p class="text-muted mb-0">Enter any known quantities. Use either group independently, or both for a test charge in the same uniform field.</p>
+                        </div>
+                        <a class="btn btn-help calculator-help-btn" href="#electric-help"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</a>
+                    </div>
+                    <form id="electricForm" class="calculator-form" novalidate>
+                        <div class="d-flex flex-wrap gap-2 mb-4 align-items-start">
+                            <div class="calculator-toggle"><input class="form-check-input" id="sigFigCheckbox" type="checkbox"><label for="sigFigCheckbox" class="form-check-label">Use significant figures</label></div>
+                            <div class="calculator-toggle"><input class="form-check-input" id="scientificNotationCheckbox" type="checkbox"><label for="scientificNotationCheckbox" class="form-check-label">Scientific notation</label></div>
+                        </div>
+                        <div id="electricShared" class="calculator-inputs"></div>
+                        <p class="small text-muted mb-4 mt-2">N/C and V/m are equivalent units. Choose either unit for E.</p>
+                        <h3 class="h6 mb-1">Voltage and separation (optional)</h3>
+                        <p class="small text-muted mb-2">For a uniform electric field, such as between parallel plates.</p>
+                        <div id="electricPlates" class="calculator-inputs"></div>
+                        <h3 class="h6 mb-1 mt-4">Force and charge (optional)</h3>
+                        <p class="small text-muted mb-2">For a test charge in an electric field.</p>
+                        <div id="electricForce" class="calculator-inputs"></div>
+                        <div id="electricStatusBox" class="border rounded-3 p-3 bg-light mt-3" aria-live="polite">
+                            <h3 id="electricStatusHeading" class="h6 mb-2">Solution status</h3>
+                            <p id="electricStatus" class="mb-0">Enter the known quantities.</p>
+                        </div>
+                        <div class="calculator-actions mt-4 flex-wrap gap-2">
+                            <button class="bulk-btn" type="button" id="electricClear"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button>
+                            <button class="btn btn-outline-secondary" type="button" id="electricExample">Load example</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0 selected-card" style="min-width:0">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-2">Calculated results</h2>
+                    <p class="text-muted mb-3">The calculated values appear in the blank fields and here.</p>
+                    <p class="fw-semibold text-break" id="electricEquivalence" aria-live="polite"></p>
+                    <div id="electricResults" aria-live="polite"></div>
+                    <p class="small text-muted mt-3 mb-0" id="electricDirection" aria-live="polite"></p>
+                    <hr class="my-4">
+                    <h2 class="h4 mb-2">Equations used</h2>
+                    <div id="electricPlateEquation" class="calculator-equation overflow-auto"></div>
+                    <div id="electricForceEquation" class="calculator-equation overflow-auto"></div>
+                    <div id="electricUnitEquation" class="calculator-equation overflow-auto"></div>
+                    <p class="small text-muted mb-0">E = |ΔV|/d requires a uniform field. E = F/|q| describes the field at the position of a non-zero test charge, using the electric force alone.</p>
+                    <hr class="my-4">
+                    <h2 class="h4 mb-2">Your worked solution</h2>
+                    <p class="text-muted mb-3">Known values are converted to SI units. Intermediate values retain their precision; final results follow the selected formatting and units.</p>
+                    <div id="electricWorked" aria-live="polite"></div>
+                    <div id="electricLatexPanel" class="d-none mt-3">
+                        <label for="electricLatex" class="form-label fw-bold">Raw LaTeX</label>
+                        <textarea id="electricLatex" class="form-control font-monospace mb-2" rows="8" readonly spellcheck="false"></textarea>
+                        <button class="btn btn-outline-secondary btn-sm" type="button" id="electricCopyLatex">Copy LaTeX</button>
+                    </div>
+                    <div class="small text-muted mt-2" role="status" id="electricCopyFeedback"></div>
+                </div>
+            </div>
+        </section>
+        <section id="electric-help" class="card shadow-sm border-0 seo-card mb-4">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4 mb-3">How to use the electric field strength calculator</h2>
+                <ol>
+                    <li>Enter the field strength or two known quantities in either equation. Leave the unknown quantities blank. You do not need to use both groups.</li>
+                    <li>Enter potential difference and separation to find the uniform field, or enter electric force and non-zero test charge to determine the field from the force.</li>
+                    <li>Once E is determined, enter one independent known quantity from the other equation to calculate its partner. For example, V, d and q determine both E and F. Three independent known quantities are generally needed to determine all five; not every set of two or three values is sufficient.</li>
+                    <li>Use the force and potential difference magnitudes. Charge can be positive or negative. A positive charge experiences an electric force along the field and a negative charge experiences a force in the opposite direction. A charge inferred from magnitudes has no known sign.</li>
+                    <li>Select the units that match the entered numbers. Decimal commas and scientific notation are accepted. Calculated fields are readouts, not new known inputs. Clear a known value if you want to calculate it.</li>
+                    <li>Significant figures and scientific notation apply to results and worked LaTeX. Redundant entered values are checked with a rounding allowance, not a physical uncertainty calculation.</li>
+                </ol>
+                <h3 class="h5 mt-4">Why the units are equivalent</h3>
+                <p>A volt equals one joule per coulomb, and a joule equals one newton metre. Therefore one volt per metre is exactly one newton per coulomb.</p>
+                <h3 class="h5 mt-4">When can the equations be linked?</h3>
+                <p>The field between ideal parallel plates is uniform if edge effects are neglected. The magnitude of the field equals the magnitude of the potential difference divided by the plate separation. Its direction is from higher to lower electric potential. A test charge in that same field experiences the electric force F = |q|E. In a non-uniform field, E = F/|q| is still valid at the charge's position, but the simple voltage-to-distance relationship is generally not valid locally. Use the <a href="/phys_pages/d.2.1_coulombs_law.html">Coulomb's law calculator</a> for the radial field from a point charge.</p>
+                <p class="mb-0">Separation must be positive. Force, field strength and potential difference can be zero. A zero test charge cannot reveal a field by its force; zero force in a zero field cannot determine the charge.</p>
+            </div>
+        </section>
+        <section class="card shadow-sm border-0 seo-card mb-4">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4 mb-3">Worked example: a charge between parallel plates</h2>
+                <p>A potential difference of 120 V across a separation of 3.00 cm produces an electric field of 4.00 × 10³ N/C, or 4.00 × 10³ V/m. A −2.00 µC test charge in this field experiences a force of magnitude 8.00 × 10⁻³ N, opposite to the field direction (three significant figures). Select Load example to see both calculations.</p>
+                <p class="mb-0">Related: <a href="/phys_pages/d.2.1_coulombs_law.html">D.2.1 Coulomb's law calculator</a> &middot; <a href="/equations/D2_electric_and_magnetic_fields.html">D.2 electric and magnetic field equations</a> &middot; <a href="/physics_calculators.html">All physics calculators</a>.</p>
+            </div>
+        </section>
+        <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    </div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>

@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coulomb's Law Calculator | Electric Force, Field and Permittivity | Pangram World</title>
     <meta name="description" content="Calculate electric force, signed charges, separation, electric field strength and Coulomb's constant in a dielectric medium. Includes inverse calculations, units, significant figures and worked LaTeX.">
-    <meta name="keywords" content="Coulomb's law calculator, electric force, electrostatic force, electric field strength, Coulomb constant, permittivity, dielectric constant, charge, uniform electric field, IB Physics D.2">
+    <meta name="keywords" content="Coulomb's law calculator, electric force, electrostatic force, electric field strength, Coulomb constant, permittivity, dielectric constant, charge, IB Physics D.2">
     <meta name="author" content="Pangram World">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#7b2d39">
@@ -45,7 +45,7 @@
       "@type":"WebApplication",
       "name":"Coulomb's Law Calculator",
       "url":"https://www.pangram-world.com/phys_pages/d.2.1_coulombs_law.html",
-      "description":"Calculate electrostatic force, point-charge fields, permittivity and uniform electric fields.",
+      "description":"Calculate electrostatic force, point-charge fields and permittivity.",
       "applicationCategory":"EducationalApplication",
       "operatingSystem":"Any",
       "isAccessibleForFree":true,
@@ -54,7 +54,7 @@
     </script>
     <script type="module">
         try {
-            const { initialise } = await import("../scripts/calculators/d_0/d.2.1_coulombs_law.js?v=20261218");
+            const { initialise } = await import("../scripts/calculators/d_0/d.2.1_coulombs_law.js?v=20261218-point");
             initialise();
         } catch (error) {
             document.getElementById("coulombStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
@@ -153,32 +153,7 @@
                 </div>
             </div>
         </section>
-        <details class="card shadow-sm border-0 seo-card mb-4">
-            <summary class="card-body p-4 p-lg-5 h4 mb-0">Uniform electric field between parallel plates (optional)</summary>
-            <div class="card-body pt-0 px-4 px-lg-5 pb-4">
-                <p>Use this separate calculator for a uniform field. Enter two of the three magnitudes. The medium selector above does not change E for a specified potential difference and separation.</p>
-                <div id="uniformEquation" class="calculator-equation overflow-auto"></div>
-                <div class="row g-4 mt-2">
-                    <form id="uniformForm" class="col-12 col-lg-6" novalidate>
-                        <div id="uniformInputs"></div>
-                        <div id="uniformStatusBox" class="border rounded-3 bg-light p-3 mb-3" aria-live="polite">
-                            <h3 id="uniformStatusHeading" class="h6 mb-2">Solution status</h3><p id="uniformStatus" class="mb-0"></p>
-                        </div>
-                        <div class="d-flex gap-2 flex-wrap"><button type="button" id="uniformClear" class="bulk-btn">Clear</button><button type="button" id="uniformExample" class="btn btn-outline-secondary">Load example</button></div>
-                    </form>
-                    <div class="col-12 col-lg-6" style="min-width:0">
-                        <h3 class="h5">Results and working</h3>
-                        <div id="uniformResults" aria-live="polite"></div><div id="uniformWorked"></div>
-                        <div id="uniformLatexPanel" class="d-none mt-3">
-                            <label class="form-label fw-bold" for="uniformLatex">Raw LaTeX</label>
-                            <textarea id="uniformLatex" class="form-control font-monospace mb-2" rows="5" readonly spellcheck="false"></textarea>
-                            <button id="uniformCopyLatex" type="button" class="btn btn-outline-secondary btn-sm">Copy LaTeX</button>
-                        </div>
-                        <div id="uniformCopyFeedback" class="small text-muted mt-2" role="status"></div>
-                    </div>
-                </div>
-            </div>
-        </details>
+        
         <section id="coulomb-help" class="card shadow-sm border-0 seo-card mb-4">
             <div class="card-body p-4 p-lg-5">
                 <h2 class="h4 mb-3">How to use the Coulomb's law calculator</h2>
@@ -189,13 +164,13 @@
                     <li>To work backwards, supply the known quantities and leave the unknown field blank. For example, enter both charges and the force to find the separation. A force or field magnitude cannot determine an unknown charge's sign.</li>
                     <li>Select each input's unit to match the number you enter. Calculated fields are readouts, not new known inputs; typing into one supplies a known value. Clear any conflicting or no longer known quantities.</li>
                     <li>Use significant figures and scientific notation to format results. Redundant entries are checked against the precision of the supplied values with a rounding allowance, not a physical uncertainty calculation.</li>
-                    <li>For a uniform field between parallel plates, open the independent calculator above and enter any two of V, d and E.</li>
+                    <li>For a uniform field between parallel plates, use the separate <a href="/phys_pages/d.2.2_electric_field_strength.html">electric field strength calculator</a>.</li>
                 </ol>
                 <h3 class="h5 mt-4">Permittivity and the Coulomb constant</h3>
                 <p>In a homogeneous, linear, isotropic dielectric, ε = εᵣε₀ and k = 1/(4πε) = k₀/εᵣ. Vacuum has relative permittivity 1. The rounded IB vacuum constant implies a correspondingly rounded vacuum permittivity; the CODATA option derives k₀ from the 2022 recommended ε₀ value.</p>
                 <p>Dielectric presets are approximate static values; real materials depend on temperature, composition and frequency. The point-charge model does not include screening by mobile ions, conductors, boundaries, or non-uniform media. Water is an illustrative dielectric, not a model of charge transport through water.</p>
-                <h3 class="h5 mt-4">Point-charge and uniform-field models</h3>
-                <p>Coulomb's inverse-square law applies to stationary point charges in this idealised medium. It gives the same force magnitude on each charge in opposite directions. A single charge creates a radial electric field; calculating field strength does not require a second charge. E = F/|q| requires a non-zero test charge. E = |ΔV|/d models a uniform field between ideal parallel plates, neglecting edge effects.</p>
+                <h3 class="h5 mt-4">Point-charge model</h3>
+                <p>Coulomb's inverse-square law applies to stationary point charges in this idealised medium. It gives the same force magnitude on each charge in opposite directions. A single charge creates a radial electric field; calculating field strength does not require a second charge. E = F/|q| requires a non-zero test charge.</p>
                 <p class="mb-0">References: <a href="https://physics.nist.gov/cgi-bin/cuu/Value?ep0" target="_blank" rel="noopener noreferrer">NIST/CODATA vacuum permittivity</a> and <a href="https://openstax.org/books/physics/pages/a-reference-tables" target="_blank" rel="noopener noreferrer">OpenStax Physics, dielectric constants (Table A22)</a>.</p>
             </div>
         </section>
@@ -203,7 +178,7 @@
             <div class="card-body p-4 p-lg-5">
                 <h2 class="h4 mb-3">Worked example: attractive force</h2>
                 <p>In vacuum, charges +3.00 µC and −2.00 µC are separated by 0.200 m. Using the IB constant, the force is approximately 1.35 N (attractive), and the source field at the second charge is approximately 6.74 × 10⁵ N/C (three significant figures). Select Load example to see the calculations.</p>
-                <p class="mb-0">Related: <a href="/equations/D2_electric_and_magnetic_fields.html">D.2 electric and magnetic field equations</a> &middot; <a href="/phys_pages/d.1.1_newtons_gravitation.html">D.1.1 Newton's law of gravitation</a> &middot; <a href="/physics_calculators.html">All physics calculators</a>.</p>
+                <p class="mb-0">Related: <a href="/phys_pages/d.2.2_electric_field_strength.html">D.2.2 Electric field strength calculator</a> &middot; <a href="/equations/D2_electric_and_magnetic_fields.html">D.2 electric and magnetic field equations</a> &middot; <a href="/phys_pages/d.1.1_newtons_gravitation.html">D.1.1 Newton's law of gravitation</a> &middot; <a href="/physics_calculators.html">All physics calculators</a>.</p>
             </div>
         </section>
         <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
