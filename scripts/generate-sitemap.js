@@ -572,6 +572,8 @@ console.log("==========================================");
     "phys_pages/b.3.2_gas_laws.html": "Boyle Charles Gay-Lussac Avogadro combined gas law two states calculator worksheets answer key",
     "phys_pages/e.3.1_half_life.html": "half life half-life radioactive decay worksheet generator activity exponential decay practice answers PDF",
     "phys_pages/x0_uncertainty.html": "measurement uncertainty propagation absolute fractional percentage uncertainty worksheet experimental data worksheet answers PDF",
+    "tools_pages/word_frequency_counter.html":
+      "word frequency counter analyser word count repeated phrases repetition checker overused crutch words manuscript novel author writing editing word usage word occurrence non AI private text analysis",
     "tools_pages/character_name_generator.html":
       "fantasy names character names surnames worldbuilding author writer novel nordic names baltic names street names place names fictional cultures",
     "tools_pages/qr_generator.html":
@@ -677,7 +679,7 @@ console.log("==========================================");
   function searchCategory(file) {
     if (file === 'worksheets.html') return 'Worksheet generators';
 
-    if (file === 'tools_pages/character_name_generator.html') {
+    if (file === 'tools_pages/character_name_generator.html' || file === 'tools_pages/word_frequency_counter.html') {
       return 'Author tools';
     }
 

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright c 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Free Word Frequency Counter &amp; Repeated Phrase Finder | Pangram-World</title>
+    <meta name="description" content="Find overused words, crutch words and repeated phrases in your manuscript with a free, private word frequency counter. Analyse text locally without uploading or using generative AI.">
+    <meta name="keywords" content="word frequency counter, word frequency analyser, word repetition checker, repeated phrase finder, crutch words, manuscript editing, word usage, non AI writing tool, word count">
+    <meta name="author" content="P. S. Davis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.pangram-world.com/tools_pages/word_frequency_counter.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Word Frequency Counter &amp; Repeated Phrase Finder | Pangram-World">
+    <meta property="og:description" content="Find overused words, crutch words and repeated phrases in your manuscript with a free, private word frequency counter. Analyse text locally without uploading or using generative AI.">
+    <meta property="og:url" content="https://www.pangram-world.com/tools_pages/word_frequency_counter.html">
+    <meta property="og:site_name" content="Pangram-World">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Word Frequency Counter &amp; Repeated Phrase Finder | Pangram-World">
+    <meta name="twitter:description" content="Find overused words, crutch words and repeated phrases in your manuscript with a free, private word frequency counter. Analyse text locally without uploading or using generative AI.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/tools_pages/word_frequency_counter.css">
+    <link rel="stylesheet" href="../styles/tools_pages/tool_headings.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="shortcut icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/main.js?v=20261217-native"></script>
+    <script defer src="../scripts/tools/word_frequency_counter.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "@id": "https://www.pangram-world.com/tools_pages/word_frequency_counter.html#application",
+      "name": "Word Frequency Counter and Repeated Phrase Finder",
+      "url": "https://www.pangram-world.com/tools_pages/word_frequency_counter.html",
+      "description": "Count repeated words and phrases, check a custom crutch-word list, inspect occurrences in context and export frequency reports. All manuscript analysis runs locally in the browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Modern browser with JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-GB",
+      "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+      "publisher": {"@type": "Organization", "name": "Pangram-World", "url": "https://www.pangram-world.com/"},
+      "featureList": ["Word frequency analysis", "Repeated two-, three- and four-word phrases", "Custom crutch-word list", "Occurrences in context", "Common English word filter", "Plain-text file import", "CSV export", "Local manuscript processing without generative AI"]
+    }
+    </script>
+</head>
+<body>
+    <div id="header-container"></div>
+    <main id="wordFrequencyPage">
+        <div class="outer-container mx-auto my-5"><div class="container my-4" id="pw-tool-shell">
+            <section class="pw-tool-hero">
+                <div class="pw-tool-icon" aria-hidden="true"><span class="material-symbols-outlined">query_stats</span></div>
+                <div class="pw-tool-intro">
+                    <p class="pw-tool-kicker">Pangram-World · Free author tools</p>
+                    <h1>Word Frequency Counter &amp; Repeated Phrase Finder</h1>
+                    <p class="pw-tool-description mb-0">Find repeated words, habits and phrases in your novel, article or essay. Check your writing without uploading your manuscript or using a generative AI service.</p>
+                </div>
+            </section>
+            <section class="wf-panel pw-tool-panel mb-4" aria-labelledby="wf-input-title" data-book-ad-after>
+                <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                    <h2 id="wf-input-title">Your manuscript</h2>
+                    <a class="btn wf-secondary" href="#wf-help">Help &amp; instructions</a>
+                </div>
+                <p class="wf-note"><span class="material-symbols-outlined align-middle" aria-hidden="true">lock</span> Your text is processed in this browser. The tool does not upload it, store it in local storage or send it to an AI service.</p>
+                <label for="wf-text" class="form-label fw-bold">Paste or type your text</label>
+                <textarea class="form-control wf-manuscript" id="wf-text" rows="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" placeholder="Paste a chapter, a complete manuscript or a sample of your writing here…"></textarea>
+                <div class="row g-3 align-items-end mt-1">
+                    <div class="col-12 col-md-7">
+                        <label class="form-label fw-bold" for="wf-file">Or open a plain-text file (.txt)</label>
+                        <input class="form-control" id="wf-file" type="file" accept=".txt,text/plain" aria-describedby="wf-file-help">
+                        <div id="wf-file-help" class="form-text">UTF-8 text files only. Copy and paste from Word or another writing app.</div>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <label class="wf-check"><input class="form-check-input" id="wf-case" type="checkbox"> Count uppercase and lowercase separately</label>
+                    </div>
+                </div>
+                <div class="wf-actions mt-3">
+                    <button class="btn wf-primary" type="button" id="wf-analyse">Analyse text</button>
+                    <button class="btn wf-secondary" type="button" id="wf-example">Load example</button>
+                    <button class="btn wf-secondary" type="button" id="wf-clear">Clear manuscript</button>
+                </div>
+                <p class="wf-status mb-0 mt-3" id="wf-status" role="status" aria-live="polite">Paste text or open a file to begin.</p>
+            </section>
+            <div id="wf-results" hidden>
+                <section class="wf-panel pw-tool-panel mb-4" aria-labelledby="wf-summary-title">
+                    <h2 id="wf-summary-title">Manuscript overview</h2>
+                    <div class="wf-stat-grid">
+                        <div class="wf-stat"><span>Total words</span><strong id="wf-total">0</strong></div>
+                        <div class="wf-stat"><span>Distinct words</span><strong id="wf-unique">0</strong></div>
+                        <div class="wf-stat"><span>Distinct word percentage</span><strong id="wf-diversity">0%</strong></div>
+                    </div>
+                    <p class="wf-note mt-3 mb-0">These totals include common words. The distinct word percentage depends on text length and is not a quality score.</p>
+                </section>
+                <section class="wf-panel pw-tool-panel mb-4" aria-labelledby="wf-frequency-title">
+                    <h2 id="wf-frequency-title">Word &amp; phrase frequencies</h2>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6 col-lg-3"><label for="wf-size" class="form-label fw-bold">Analyse</label><select class="form-select" id="wf-size"><option value="1">Single words</option><option value="2">Two-word phrases</option><option value="3">Three-word phrases</option><option value="4">Four-word phrases</option></select></div>
+                        <div class="col-12 col-sm-6 col-lg-3"><label for="wf-min" class="form-label fw-bold">Minimum occurrences</label><select class="form-select" id="wf-min"><option value="1">1 or more</option><option value="2" selected>2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option><option value="10">10 or more</option></select></div>
+                        <div class="col-12 col-sm-6 col-lg-3"><label for="wf-sort" class="form-label fw-bold">Sort by</label><select class="form-select" id="wf-sort"><option value="desc">Most frequent first</option><option value="asc">Least frequent first</option><option value="az">Alphabetical (A–Z)</option></select></div>
+                        <div class="col-12 col-sm-6 col-lg-3"><label for="wf-search" class="form-label fw-bold">Filter results</label><input id="wf-search" class="form-control" type="search" autocomplete="off" spellcheck="false" placeholder="Find a word or phrase"></div>
+                    </div>
+                    <label class="wf-check mt-3"><input type="checkbox" class="form-check-input" id="wf-stop" checked> Hide common English words (or phrases made entirely of them)</label>
+                    <div class="wf-actions mt-3 mb-2"><button type="button" class="btn wf-secondary" id="wf-copy">Copy filtered results</button><button type="button" class="btn wf-secondary" id="wf-csv">Download CSV</button></div>
+                    <p class="wf-note">Select a word or phrase to inspect its occurrences below. Rate is occurrences per 1,000 words in the full manuscript.</p>
+                    <p id="wf-frequency-status" class="wf-note mb-2" role="status"></p>
+                    <div class="table-responsive"><table class="table table-hover align-middle wf-table"><thead><tr><th scope="col">Word / phrase</th><th scope="col">Count</th><th scope="col">Per 1,000 words</th><th scope="col">Relative frequency</th></tr></thead><tbody id="wf-rows"></tbody></table></div>
+                    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                        <div class="d-flex gap-2 align-items-center"><button type="button" class="btn wf-secondary" id="wf-prev">Previous</button><span id="wf-page" aria-live="polite"></span><button type="button" class="btn wf-secondary" id="wf-next">Next</button></div>
+                        <div class="d-flex gap-2 align-items-center"><label for="wf-page-size">Rows</label><select class="form-select" id="wf-page-size"><option>25</option><option selected>50</option><option>100</option><option>250</option></select></div>
+                    </div>
+                </section>
+                <section class="wf-panel pw-tool-panel mb-4" aria-labelledby="wf-watch-title">
+                    <h2 id="wf-watch-title">Your crutch words &amp; phrases</h2>
+                    <p>Keep an eye on personal writing habits. Edit the example list below, adding any words and short phrases you want to check. A high count is not necessarily a problem.</p>
+                    <label for="wf-watch" class="form-label fw-bold">Watch list (one item per line or separated by commas)</label>
+                    <textarea id="wf-watch" class="form-control" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" data-gramm="false">just, really, very, actually, suddenly, somehow, almost, quite, realised, realized, sighed, nodded, shrugged, began to, seemed to, looked at, for a moment, a little</textarea>
+                    <div class="wf-actions mt-3"><button type="button" class="btn wf-primary" id="wf-check">Check watch list</button><button type="button" class="btn wf-secondary" id="wf-watch-csv">Download watch list CSV</button></div>
+                    <p class="wf-note mt-3" id="wf-watch-status" role="status"></p>
+                    <div class="table-responsive"><table class="table table-hover align-middle wf-table"><thead><tr><th scope="col">Word / phrase</th><th scope="col">Count</th><th scope="col">Per 1,000 words</th></tr></thead><tbody id="wf-watch-rows"></tbody></table></div>
+                </section>
+                <section class="wf-panel pw-tool-panel mb-4" aria-labelledby="wf-context-title" id="wf-context" tabindex="-1">
+                    <h2 id="wf-context-title">Occurrences in context</h2>
+                    <p id="wf-context-status" class="wf-note" role="status">Choose a word or phrase from either table to see how it is used.</p>
+                    <ol id="wf-context-rows" class="wf-context-list"></ol>
+                    <div class="wf-actions" id="wf-context-controls" hidden><button type="button" class="btn wf-secondary" id="wf-context-more">Show next 50 occurrences</button><button type="button" class="btn wf-secondary" id="wf-context-back">Back to selected results</button></div>
+                </section>
+            </div>
+            <noscript><p class="alert alert-warning">JavaScript is required for local text analysis.</p></noscript>
+            <section class="wf-panel pw-tool-panel mt-4" id="wf-help" aria-labelledby="wf-help-title">
+                <h2 id="wf-help-title">How to use the word frequency counter</h2>
+                <ol>
+                    <li>Paste a chapter or manuscript, or open a UTF-8 .txt file. For a Word document, copy the text or export it as plain text first.</li>
+                    <li>Select Analyse text. Hide common English words such as “the”, “and” and “of” to concentrate on more distinctive vocabulary, or display every word.</li>
+                    <li>Switch to two-, three- or four-word phrases to find repeated expressions. Search, sort or change the minimum occurrence count.</li>
+                    <li>Check your personal crutch-word list, select a result to inspect its context and download a CSV report if useful.</li>
+                </ol>
+                <h3>How words and phrases are counted</h3>
+                <p>By default, uppercase and lowercase are counted together. Curly and straight apostrophes are equivalent; contractions and hyphenated words count as one word. Inflections such as “look”, “looks” and “looked” are separate, and numbers without letters are ignored. Phrase counts include overlapping occurrences, but do not cross punctuation or blank-line paragraph boundaries. Single line breaks are treated as spaces. The common-word filter hides results, not words within phrases, and does not change the manuscript totals or your watch list.</p>
+                <p>The tool works best with languages that separate words using spaces or punctuation. It is not a grammatical analyser or an automatic editor. The English common-word list and example crutch words are optional; repetition can be intentional and effective.</p>
+                <h3>Manuscript privacy and limits</h3>
+                <p>All counting and context matching use programmed JavaScript rules. AI assisted in developing the code, but no generative AI service analyses your text. The tool does not transmit your manuscript or deliberately save it in browser storage. Clearing the manuscript removes it from the tool; clipboard copies, downloads, browser features and extensions are outside its control. Ordinary site resources still load over the internet. This tool accepts up to five million UTF-16 code units (roughly several novels in English); for slower devices, analyse a chapter at a time.</p>
+                <p class="mb-0">Related tools: <a href="/tools_pages/character_name_generator.html">Character &amp; Fantasy Name Generator</a> · <a href="/tools_pages/pangram_generator.html">Pangram Generator</a> · <a href="/tools.html">All tools</a>.</p>
+            </section>
+        </div></div>
+    </main>
+    <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button>
+    <div id="footer-container"></div>
+</body>
+</html>
