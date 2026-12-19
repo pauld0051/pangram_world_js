@@ -11,11 +11,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="SUVAT Kinematics Calculator | Pangram-World">
-    <meta property="og:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
+    <meta property="og:title" content="SUVAT Kinematics Calculator &amp; Free Worksheet Generator | Pangram-World">
+    <meta property="og:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions. Generate printable kinematics worksheets with 10, 20 or 30 randomised questions, free fall, two-stage motion and matching worked answers.">
     <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" />
     <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.1_kinematics.html">
-    <title>SUVAT Kinematics Calculator | Pangram-World</title>
+    <title>SUVAT Kinematics Calculator &amp; Free Worksheet Generator | Pangram-World</title>
 
     <link rel="stylesheet" href="../styles/bootstrap.css">
     <link rel="stylesheet" href="../styles/katex.css">
@@ -49,13 +49,49 @@
         }
     </script>
     <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.1_kinematics.html">
-    <meta name="description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
+    <meta name="description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions. Generate printable kinematics worksheets with 10, 20 or 30 randomised questions, free fall, two-stage motion and matching worked answers.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pangram-World">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SUVAT Kinematics Calculator | Pangram-World">
-    <meta name="twitter:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions.">
+    <meta name="twitter:title" content="SUVAT Kinematics Calculator &amp; Free Worksheet Generator | Pangram-World">
+    <meta name="twitter:description" content="Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions. Generate printable kinematics worksheets with 10, 20 or 30 randomised questions, free fall, two-stage motion and matching worked answers.">
     <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta name="keywords" content="SUVAT calculator, kinematics calculator, kinematics worksheet generator, SUVAT worksheet, free fall worksheets, constant acceleration, velocity, displacement, acceleration, time, two-stage motion, printable PDF with answers">
+    <script type="module" src="/scripts/worksheets/kinematics_worksheet.js?v=20261220"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://www.pangram-world.com/phys_pages/a.1_kinematics.html#application",
+  "name": "SUVAT Kinematics Calculator and Worksheet Generator",
+  "url": "https://www.pangram-world.com/phys_pages/a.1_kinematics.html",
+  "description": "Solve all ten SUVAT input combinations for displacement, initial and final velocity, acceleration and time. Free calculator with units, significant figures and multiple solutions. Generate printable kinematics worksheets with 10, 20 or 30 randomised questions, free fall, two-stage motion and matching worked answers.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Modern browser with JavaScript",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "P. S. Davis",
+    "url": "https://www.psdavisbooks.com/"
+  },
+  "featureList": [
+    "One-dimensional constant-acceleration calculator",
+    "Randomised SUVAT kinematics worksheet generator",
+    "10, 20 or 30 questions",
+    "Single-step and two-part motion problems",
+    "Earth and planetary free fall",
+    "Metric unit conversions",
+    "Separate A4 question and worked-answer PDF downloads"
+  ]
+}
+    </script>
 </head>
 <body>
     <div id="header-container"></div>
@@ -74,6 +110,7 @@
                             <p class="mb-0 hero-note">
                                 Enter any three known values. The calculator finds the physically valid solutions and lets you choose between them when there are two.
                             </p>
+                            <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-outline-secondary" href="#kinematicsWorksheet"><span class="material-symbols-outlined align-middle" aria-hidden="true">assignment</span> Worksheet generator</a></div>
                         </div>
 
                         <div class="hero-badges" aria-label="Page features">
@@ -353,6 +390,52 @@
                 </div>
             </section>
 
+
+            <section id="kinematicsWorksheet" class="card shadow-sm border-0 seo-card mb-4" aria-labelledby="kwHeading">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div><h2 class="h4 mb-2" id="kwHeading">Free printable SUVAT kinematics worksheet generator</h2><p class="mb-0">Generate original, randomised constant-acceleration practice questions with a matching worked-answer PDF.</p></div>
+                        <a class="btn btn-outline-secondary btn-sm" href="/worksheets.html">All worksheets</a>
+                    </div>
+                    <fieldset id="kwTopics" class="border rounded-3 p-3 mb-3">
+                        <legend class="h6 fw-bold float-none w-auto px-2 mb-2">Motion contexts</legend>
+                        <div class="d-flex gap-2 mb-3"><button class="btn btn-outline-secondary btn-sm" type="button" id="kwAll">Select all</button><button class="btn btn-outline-secondary btn-sm" type="button" id="kwNone">Clear selection</button></div>
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="kwHorizontal" value="horizontal" checked><label class="form-check-label" for="kwHorizontal">Everyday horizontal motion and transport</label></div></div>
+                            <div class="col-12 col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="kwEarth" value="earth" checked><label class="form-check-label" for="kwEarth">Vertical motion and free fall on Earth</label></div></div>
+                            <div class="col-12 col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="kwWorlds" value="worlds" checked><label class="form-check-label" for="kwWorlds">Gravity on other planets and moons</label></div></div>
+                            <div class="col-12 col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" id="kwWow" value="wow" checked><label class="form-check-label" for="kwWow">High-speed, engineering and space motion</label></div></div>
+                        </div>
+                    </fieldset>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-4"><label class="form-label fw-bold" for="kwCount">Number of questions</label><select class="form-select" id="kwCount"><option>10</option><option>20</option><option>30</option></select></div>
+                        <div class="col-12 col-md-8"><label class="form-label fw-bold" for="kwMode">Question level</label><select class="form-select" id="kwMode"><option value="single">Single-step questions</option><option value="two">Two-part questions (linked or two-stage motion)</option><option value="mixed" selected>Mix of single-step and two-part questions</option></select></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="kwMixedUnits" checked><label class="form-check-label" for="kwMixedUnits">Include metric unit conversions (e.g. km/h, cm, ms)</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="kwHints"><label class="form-check-label" for="kwHints">Include equation hints</label></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary" type="button" id="kwGenerate">Generate worksheet</button>
+                        <button class="btn btn-outline-primary" type="button" id="kwWorksheetPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download worksheet PDF</button>
+                        <button class="btn btn-outline-secondary" type="button" id="kwAnswersPdf" disabled><span class="material-symbols-outlined align-middle" aria-hidden="true">download</span> Download answer key PDF</button>
+                    </div>
+                    <p class="small mt-3" role="status" id="kwStatus">Choose your motion contexts and question level, then generate a worksheet.</p>
+                    <details class="border rounded-3 p-3 mb-3">
+                        <summary class="fw-semibold">Help and worksheet conventions</summary>
+                        <p class="mt-3">The generator uses all five SUVAT equations, varying the unknown quantity, numerical values, units and scenario. Selected motion contexts are represented as evenly as possible. Single-step questions involve one unknown; two-part questions either link two unknowns in the same interval or describe two consecutive motion stages. A single-step question may occasionally require solving a quadratic equation for time.</p>
+                        <p>Every question concerns one-dimensional motion with constant acceleration within each interval. Upward is positive in vertical questions and forward is positive in horizontal questions. Velocity and displacement are signed. Free-fall questions specify the necessary information; surface gravity values are approximate, and air resistance is neglected where stated. There are no horizontal or angled projectile problems and no average-speed-only exercises.</p>
+                        <p class="mb-0">Final numerical answers are given to three significant figures, using unrounded intermediate values. The separate A4 answer key shows equations, rearrangements, substitutions, conversions and the direction/sign of calculated quantities. Worksheet questions and answers are generated locally by programmed rules. The two PDFs always match the most recently generated worksheet.</p>
+                    </details>
+                    <div class="border rounded-3 p-3 my-3" data-worksheet-example>
+                        <h3 class="h6 mb-2">Example two-stage kinematics worksheet question</h3>
+                        <p class="mb-2">A car travelling at 6.00 m s<sup>-1</sup> accelerates uniformly at 2.00 m s<sup>-2</sup> for 5.00 s. It then brakes at -4.00 m s<sup>-2</sup> until it stops. Take forward as positive. (a) Calculate the velocity just before braking. (b) Calculate the displacement during braking.</p>
+                        <details><summary class="fw-semibold">Show answer and working</summary><p class="mt-2 mb-0">(a) v = u + at = 6.00 + 2.00 &times; 5.00 = <strong>16.0 m s<sup>-1</sup></strong>. (b) v<sup>2</sup> = u<sup>2</sup> + 2as, so s = (0<sup>2</sup> - 16.0<sup>2</sup>)/(2 &times; (-4.00)) = <strong>32.0 m</strong>.</p></details>
+                    </div>
+                    <div id="kwPreview" hidden><h3 class="h5">Worksheet preview</h3><p class="small text-muted" id="kwInfo"></p><p>Show your working. Give answers to three significant figures.</p><ol class="ps-4 mb-0" id="kwQuestions"></ol></div>
+                    <noscript><p class="alert alert-warning">JavaScript is required to generate worksheets.</p></noscript>
+                </div>
+            </section>
 
             <button onclick="scrollToTop()" id="scrollToTopButton" class="scroll-button" aria-label="Scroll to top">
                 <span class="material-symbols-outlined">arrow_upward</span>

@@ -618,7 +618,7 @@ console.log("==========================================");
     "equations/B5_current_and_circuits.html":
       "ohm ohms law voltage current resistance electrical circuits power emf",
     "phys_pages/a.1_kinematics.html":
-      "suvat kinematics acceleration displacement velocity free fall motion calculator",
+      "suvat kinematics acceleration displacement velocity free fall motion calculator worksheets worksheet generator printable practice PDF answer key two stage motion planetary gravity",
     "phys_pages/a.1.0_average_velocity.html":
       "average speed velocity distance displacement time calculator",
     "phys_pages/a.2.3_hookes_law.html":

@@ -43,12 +43,16 @@ const line=(x,y,x2,y2,w=.6)=>n2(w)+' w '+n2(x)+' '+n2(y)+' m '+n2(x2)+' '+n2(y2)
 function pages(sheet,answers){
  const chunks=[];let page=[],used=0;
  for(const [idx,q] of sheet.questions.entries()){
-  const prompt=wrap(q.prompt,11,R-M-30),work=answers?wrap(q.working,10,R-M-30):[];
+  const extended=Number.isInteger(q.writingLines);
+  const prompt=extended?String(q.prompt).split(/\r?\n/).flatMap(p=>wrap(p,11,R-M-30)):wrap(q.prompt,11,R-M-30);
+  const work=answers?(extended?String(q.working).split(/\r?\n/).flatMap(p=>wrap(p,10,R-M-30)):wrap(q.working,10,R-M-30)):[];
+  const answer=answers?(extended?String(q.answer).split(/\r?\n/).flatMap(p=>wrap(p,11,R-M-80)):[q.answer]):[];
+  const writingLines=Number.isInteger(q.writingLines)?Math.max(3,Math.min(7,q.writingLines)):3;
   // Same numbering and question text on both documents. Student pages reserve
   // three writing lines. Teacher pages contain the result and working.
-  const height=answers?prompt.length*15+work.length*14+45:prompt.length*15+89;
+  const height=answers?prompt.length*15+work.length*14+45+Math.max(0,answer.length-1)*15:prompt.length*15+26+writingLines*21;
   if(used+height>630&&page.length){chunks.push(page);page=[];used=0;}
-  page.push({idx,q,prompt,work,height});used+=height;
+  page.push({idx,q,prompt,work,answer,writingLines,height});used+=height;
  }
  if(page.length)chunks.push(page);return chunks;
 }
@@ -62,15 +66,15 @@ function pageStream(sheet,answers,items,index,total,config){
  p+=text(answers?config.answerNote:config.studentNote,M,H-134,10);
  p+=text(config.method,M,H-148,10);
  let y=H-178;
- for(const {idx,q,prompt,work,height} of items){
+ for(const {idx,q,prompt,work,answer,writingLines,height} of items){
   p+=text((idx+1)+'.',M,y,11,true);
   prompt.forEach((s,i)=>p+=text(s,M+26,y-i*15,11));
   let b=y-prompt.length*15-5;
   if(answers){
-   p+=text('Answer:',M+26,b,11,true);p+=text(q.answer,M+73,b,11);b-=17;
+   p+=text('Answer:',M+26,b,11,true);answer.forEach((s,i)=>p+=text(s,M+73,b-i*15,11));b-=17+Math.max(0,answer.length-1)*15;
    work.forEach((s,i)=>p+=text(s,M+26,b-i*14,10));
   } else {
-   p+='0.68 0.71 0.74 RG\n';for(let i=0;i<3;i++)p+=line(M+26,b-11-i*21,R,b-11-i*21,.45);p+='0.12 0.16 0.20 RG\n';
+   p+='0.68 0.71 0.74 RG\n';for(let i=0;i<writingLines;i++)p+=line(M+26,b-11-i*21,R,b-11-i*21,.45);p+='0.12 0.16 0.20 RG\n';
   }
   y-=height;
  }
