@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright c 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torque Calculator | Moments, Force, Lever Arm and Angle | Pangram World</title>
+    <meta name="description" content="Calculate torque, force, distance from a pivot or angle using tau = Fr sin theta with clockwise and anticlockwise directions, interactive diagrams and worked LaTeX. Generate free printable torque worksheets with answers.">
+    <meta name="keywords" content="torque calculator, moments calculator, rigid body equilibrium, balancing beam, bridge reaction forces, bicycle wheel loads, free printable torque worksheets with answers, IB Physics A.4">
+    <meta name="author" content="Pangram World">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7b2d39">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.4.1_torque.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Torque Calculator | Moments, Force, Lever Arm and Angle">
+    <meta property="og:description" content="Calculate torque, force, distance from a pivot or angle using tau = Fr sin theta with clockwise and anticlockwise directions, interactive diagrams and worked LaTeX. Generate free printable torque worksheets with answers.">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.4.1_torque.html">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:site_name" content="Pangram World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Torque Calculator | Moments, Force, Lever Arm and Angle">
+    <meta name="twitter:description" content="Calculate torque, force, distance from a pivot or angle using tau = Fr sin theta with clockwise and anticlockwise directions, interactive diagrams and worked LaTeX. Generate free printable torque worksheets with answers.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/katex.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/katex.js"></script>
+    <script defer src="../scripts/main.js?v=20261217-native"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"A.4.1 Torque and Moments Calculator","url":"https://www.pangram-world.com/phys_pages/a.4.1_torque.html","description":"Calculate torque, force, distance from a pivot or angle using tau = Fr sin theta with clockwise and anticlockwise directions, interactive diagrams and worked LaTeX. Generate free printable torque worksheets with answers.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+ <script type="module">
+ try { const { initialise } = await import("../scripts/calculators/a_0/rigid_ui.js?v=20261220"); initialise(); }
+ catch(error){document.getElementById("rigidStatus").textContent="The calculator could not start. Reload the page and check that its JavaScript files are present.";console.error(error);}
+ </script>
+ </head>
+ <body data-rigid="torque">
+ <div id="header-container"></div><main><div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+ <section class="constants-hero card shadow-sm border-0 mb-4"><div class="card-body p-4 p-lg-5">
+ <p class="eyebrow mb-2">Physics calculator · A.4 Rigid body mechanics</p><h1 class="mb-3">A.4.1 Torque and Moments Calculator</h1>
+ <p class="lead mb-0">Solve the moment of a force about a pivot, including non-perpendicular forces.</p>
+ <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-outline-secondary" href="/phys_pages/a.4.2_equilibrium.html">Beam equilibrium calculator</a><a class="btn btn-outline-secondary" href="/phys_pages/a.4.2_equilibrium.html#rigidWorksheet"><span class="material-symbols-outlined align-middle" aria-hidden="true">assignment</span> Worksheet generator</a></div>
+ </div></section>
+ <section class="controls-grid calculator-layout mb-4" data-book-ad-after aria-label="Calculator and worked solution">
+ <div class="card shadow-sm border-0 control-card" style="min-width:0"><div class="card-body p-4 p-lg-5">
+ <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap"><div><h2 class="h4 mb-1">Calculator inputs</h2><p class="text-muted mb-0">Enter three known quantities. Leave the unknown blank.</p></div><a class="btn btn-help calculator-help-btn" href="#rigid-help"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</a></div>
+ <form id="rigidForm" class="calculator-form" novalidate><div class="d-flex flex-wrap gap-2 mb-4"><div class="calculator-toggle"><input class="form-check-input" type="checkbox" id="sigFigCheckbox"><label class="form-check-label" for="sigFigCheckbox">Use significant figures</label></div><div class="calculator-toggle"><input class="form-check-input" type="checkbox" id="scientificNotationCheckbox"><label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label></div></div>
+ 
+ <div id="rigidInputs"></div>
+ <label for="torqueDirection" class="form-label fw-bold">Turning direction</label>
+ <select id="torqueDirection" class="form-select"><option value="ccw">Anticlockwise (+)</option><option value="cw">Clockwise (−)</option></select>
+ <p class="small text-muted mt-2">Use magnitudes above. Select the turning direction separately. The angle is measured between the radius vector (pivot to load) and the force, not between the force and the vertical.</p>
+ <div class="border rounded-3 p-3 bg-light mt-3" id="rigidStatusBox" aria-live="polite"><h3 class="h6">Solution status</h3><p id="rigidStatus" class="mb-0">Enter known quantities.</p></div><div class="calculator-actions mt-4 flex-wrap gap-2"><button class="bulk-btn" type="button" id="rigidClear"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button><button class="btn btn-outline-secondary" type="button" id="rigidExample">Load example</button></div></form></div></div>
+ <div class="card shadow-sm border-0 selected-card" style="min-width:0"><div class="card-body p-4 p-lg-5"><h2 class="h4 mb-2">Force diagram</h2><div class="border rounded-3 bg-light p-2 mb-3" id="rigidDiagram" aria-live="polite"></div><h2 class="h4 mb-2">Calculated results</h2><div id="rigidResults" aria-live="polite"></div><hr class="my-4"><h2 class="h4">Equations used</h2><p class="fs-5 fw-semibold">τ = Fr sin θ</p><p class="small text-muted">For a perpendicular force, τ = Fr. The perpendicular lever arm is r sin θ.</p><hr class="my-4"><h2 class="h4">Your worked solution</h2><p class="small text-muted">Values are converted to SI units before calculation. The results can be copied as LaTeX.</p><div id="rigidWorked" class="d-grid gap-2" aria-live="polite"></div></div></div>
+ </section>
+ <section class="card shadow-sm border-0 seo-card mb-4" id="rigid-help"><div class="card-body p-4 p-lg-5"><h2 class="h4">How to use this calculator</h2>
+ <p>Torque (also called moment of a force) measures the rotational effect of a force. The vector from pivot to point of application and the force form the angle θ. A force acting through the pivot creates zero torque, regardless of its magnitude.</p><ul><li>Enter the torque magnitude, force magnitude, lever length or angle and leave one blank to solve backwards.</li><li>θ is between 0° and 180°. If you calculate an angle, both θ and 180° − θ can be valid. The diagram shows the first possible angle.</li><li>A force at 90° gives the maximum turning effect. At 0° or 180° the moment is zero. Select clockwise or anticlockwise independently of the angle.</li><li>Torque is measured in N m, not joules, despite equivalent dimensions.</li></ul><h3 class="h5">Example</h3><p>A 120 N force acts on a 25.0 cm spanner at 60.0° to its length. The torque magnitude is 120 × 0.250 × sin(60°) = 26.0 N m (three significant figures). Use Load example to investigate.</p>
+ <p>Decimal commas and e notation are accepted. Significant-figure mode uses the least number of significant figures among the supplied numerical data as a classroom display convention; it is not a full uncertainty analysis. Scientific notation affects the display and worked solutions.</p><p class="mb-0">Related: <a href="/equations/A4_rigid_body_mechanics.html">A.4 rigid body mechanics equations</a> · <a href="/phys_pages/a.4.2_equilibrium.html">Rigid body equilibrium</a> · <a href="/physics_calculators.html">All physics calculators</a>.</p></div></section>
+ 
+ <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button></div></main><div id="footer-container"></div></body></html>

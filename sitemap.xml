@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/A4_rigid_body_mechanics.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/equations/A5_galilean_special_relativity.html</loc>
@@ -485,6 +485,14 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.4.1_torque.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pangram-world.com/phys_pages/a.4.2_equilibrium.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://www.pangram-world.com/phys_pages/a.5_special_relativity.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
@@ -554,7 +562,7 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/physics_calculators.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.pangram-world.com/physics_equations.html</loc>
@@ -786,6 +794,6 @@
   </url>
   <url>
     <loc>https://www.pangram-world.com/worksheets.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

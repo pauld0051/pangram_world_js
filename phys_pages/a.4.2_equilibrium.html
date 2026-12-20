@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright c 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rigid Body Equilibrium Calculator | Beams, Bridges, Bicycle Torque | Pangram World</title>
+    <meta name="description" content="Explore balancing beams, bridge support reactions, cantilevers, bicycle wheel loads, handlebar couples and pedal torque with live free-body diagrams, worked LaTeX and free printable worksheets with answers.">
+    <meta name="keywords" content="torque calculator, moments calculator, rigid body equilibrium, balancing beam, bridge reaction forces, bicycle wheel loads, free body diagrams, force couples, bicycle pedal torque, cantilever moments, free printable torque worksheets with answers, IB Physics A.4">
+    <meta name="author" content="Pangram World">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7b2d39">
+    <link rel="canonical" href="https://www.pangram-world.com/phys_pages/a.4.2_equilibrium.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rigid Body Equilibrium Calculator | Beams, Bridges, Bicycle Torque">
+    <meta property="og:description" content="Explore balancing beams, bridge support reactions, cantilevers, bicycle wheel loads, handlebar couples and pedal torque with live free-body diagrams, worked LaTeX and free printable worksheets with answers.">
+    <meta property="og:url" content="https://www.pangram-world.com/phys_pages/a.4.2_equilibrium.html">
+    <meta property="og:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <meta property="og:site_name" content="Pangram World">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rigid Body Equilibrium Calculator | Beams, Bridges, Bicycle Torque">
+    <meta name="twitter:description" content="Explore balancing beams, bridge support reactions, cantilevers, bicycle wheel loads, handlebar couples and pedal torque with live free-body diagrams, worked LaTeX and free printable worksheets with answers.">
+    <meta name="twitter:image" content="https://www.pangram-world.com/images/pangram-world-title-trsp.png">
+    <link rel="stylesheet" href="../styles/bootstrap.css">
+    <link rel="stylesheet" href="../styles/katex.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/equations/equations.css">
+    <link rel="stylesheet" href="../styles/calculators.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script defer src="../scripts/bootstrap.bundle.js"></script>
+    <script defer src="../scripts/katex.js"></script>
+    <script defer src="../scripts/main.js?v=20261217-native"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"A.4.2 Rigid Body Equilibrium Calculator","url":"https://www.pangram-world.com/phys_pages/a.4.2_equilibrium.html","description":"Explore balancing beams, bridge support reactions, cantilevers, bicycle wheel loads, handlebar couples and pedal torque with live free-body diagrams, worked LaTeX and free printable worksheets with answers.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+ <script type="module">
+ try { const { initialise } = await import("../scripts/calculators/a_0/rigid_equilibrium_ui.js?v=20261220-live-fbd"); initialise(); }
+ catch(error){document.getElementById("rigidStatus").textContent="The calculator could not start. Reload the page and check that its JavaScript files are present.";console.error(error);}
+ </script>
+<script type="module" src="../scripts/worksheets/rigid_worksheet.js?v=20261220"></script>
+ <style>
+.eq-live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem;align-items:start}
+.eq-visual{min-width:0;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+#rigidDiagram svg{display:block;width:100%;height:auto;color:#182636}
+.eq-load-row{min-width:0}
+.eq-legend-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.3rem .8rem;list-style:none;padding:0;margin:0}
+#eqLegend{overflow-wrap:anywhere}
+@media(max-width:991px){.eq-live-grid{grid-template-columns:1fr}.eq-visual{position:static;grid-row:1;max-height:none;overflow:visible}}
+</style>
+ </head>
+ <body data-rigid="equilibrium">
+ <div id="header-container"></div><main><div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+ <section class="constants-hero card shadow-sm border-0 mb-4"><div class="card-body p-4 p-lg-5">
+ <p class="eyebrow mb-2">Physics calculator · A.4 Rigid body mechanics</p><h1 class="mb-3">A.4.2 Rigid Body Equilibrium Calculator</h1>
+ <p class="lead mb-0">Explore rotational and translational equilibrium, balancing beams, bridge supports, handlebars and bicycle pedals with a live free-body diagram.</p>
+ <div class="d-flex flex-wrap gap-2 mt-3"><a class="btn btn-outline-secondary" href="/phys_pages/a.4.1_torque.html">Torque calculator</a><a class="btn btn-outline-secondary" href="#rigidWorksheet"><span class="material-symbols-outlined align-middle" aria-hidden="true">assignment</span> Worksheet generator</a></div>
+ </div></section>
+ <section id="eqScenarioCard" class="card shadow-sm border-0 mb-4"><div class="card-body p-4 p-lg-5">
+<div class="d-flex justify-content-between gap-2 flex-wrap"><h2 class="h4">Choose a scenario</h2><a class="btn btn-help calculator-help-btn" href="#rigid-help"><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</a></div>
+<label for="eqScenario" class="form-label fw-bold">What would you like to investigate?</label><div class="d-flex flex-wrap gap-2"><select id="eqScenario" class="form-select flex-grow-1" style="width:auto;min-width:0"><optgroup label="Beams and supports"><option value="seesaw">Seesaw (balance two people)</option><option value="lever">Lever (balance forces)</option><option value="bridge">Bridge with two supports</option><option value="multi">Bridge with three or more supports</option><option value="shelf">Cantilever shelf (fixed to a wall)</option><option value="bike">Bicycle at rest (weight on each wheel)</option><option value="custom">Custom beam</option></optgroup><optgroup label="Turning effects"><option value="bars">Bicycle handlebars (push and pull)</option><option value="pedal">Bicycle pedal and crank</option></optgroup></select><button id="eqReset" type="button" class="btn btn-outline-secondary">Reset example</button></div><p id="eqDescription" class="mt-3 mb-0"></p></div></section>
+<section class="eq-live-grid mb-4" data-book-ad-after aria-label="Interactive equilibrium calculator">
+<div class="card shadow-sm border-0 eq-controls"><div class="card-body p-4"><h2 class="h4">Calculator inputs</h2><p class="text-muted">Change any value and watch the force diagram update.</p>
+<form id="rigidForm" class="calculator-form" novalidate>
+<div class="d-flex flex-wrap gap-2 mb-3"><div class="calculator-toggle"><input class="form-check-input" type="checkbox" id="sigFigCheckbox"><label class="form-check-label" for="sigFigCheckbox">Use significant figures</label></div><div class="calculator-toggle"><input class="form-check-input" type="checkbox" id="scientificNotationCheckbox"><label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label></div></div>
+<div id="eqBeam"><label for="eqMode" class="form-label fw-bold">Support arrangement</label><select class="form-select mb-3" id="eqMode"><option value="single">One pivot (free to turn)</option><option value="two">Two supports</option><option value="multi">Three or more supports</option><option value="fixed">Fixed support (clamp or wall)</option></select><p id="eqModeNote" class="small"></p>
+<div class="border rounded-3 bg-light p-3 mb-3"><h3 class="h6">Geometry</h3><label for="eqUnit" class="form-label">Distance unit (all beam positions)</label><select id="eqUnit" class="form-select mb-2"><option>m</option><option>cm</option><option>mm</option><option>km</option></select>
+<label for="eqLength" class="form-label">Beam length</label><input id="eqLength" class="form-control mb-2" inputmode="decimal" autocomplete="off"><label for="eqA" class="form-label">Support A position from left end</label><input id="eqA" class="form-control mb-2" inputmode="decimal" autocomplete="off"><div id="eqBWrap"><label for="eqB" class="form-label">Support B position from left end</label><input id="eqB" class="form-control" inputmode="decimal" autocomplete="off"></div>
+<div id="eqExtraWrap" class="mt-3" hidden><h3 class="h6">Additional supports</h3><p class="small">Enter a measured or specified upward reaction for each extra support. Equilibrium alone cannot determine all three or more reactions.</p><div id="eqExtra"></div><button id="eqAddSupport" type="button" class="btn btn-outline-secondary btn-sm">+ Add support</button></div></div>
+<details class="border rounded-3 bg-light p-3 mb-3"><summary class="fw-semibold">Gravity (for converting mass to weight)</summary><label for="beamPlanet" class="form-label mt-2">Celestial body</label><select id="beamPlanet" class="form-select mb-2"><option value="">Custom gravity</option></select><label for="beamG" class="form-label">Gravitational field strength (N/kg)</label><input id="beamG" class="form-control" inputmode="decimal" value="9.807"></details>
+<h3 class="h5">Applied loads</h3><p class="small text-muted">Positions are measured from the left end. A mass always produces a downward weight. For a force, choose its direction. Include the beam's own weight at its centre of mass if relevant.</p><div id="eqLoads"></div><button id="eqAddLoad" type="button" class="btn btn-outline-secondary">+ Add load</button></div>
+<div id="eqBars" hidden><p>Imagine looking down at the handlebars. One hand pushes forwards and the other pulls backwards, perpendicular to a straight bar.</p><label for="eqBarWidth" class="form-label fw-bold">Distance between grips (m)</label><input id="eqBarWidth" class="form-control mb-3" inputmode="decimal" value="0.60"><label for="eqLeftForce" class="form-label fw-bold">Left hand force (N)</label><input id="eqLeftForce" class="form-control mb-2" inputmode="decimal" value="40.0"><label for="eqLeftDir" class="form-label">Left hand direction</label><select id="eqLeftDir" class="form-select mb-3"><option value="1">Push forwards</option><option value="-1">Pull backwards</option></select><label for="eqRightForce" class="form-label fw-bold">Right hand force (N)</label><input id="eqRightForce" class="form-control mb-2" inputmode="decimal" value="40.0"><label for="eqRightDir" class="form-label">Right hand direction</label><select id="eqRightDir" class="form-select mb-3"><option value="-1">Pull backwards</option><option value="1">Push forwards</option></select></div>
+<div id="eqPedal" hidden><p>Side view of a crank. The applied force is vertically downwards. The crank angle is measured anticlockwise from the right-hand horizontal.</p><label for="eqCrank" class="form-label fw-bold">Crank length (m)</label><input id="eqCrank" class="form-control mb-3" inputmode="decimal" value="0.170"><label for="eqPedalForce" class="form-label fw-bold">Downward pedal force (N)</label><input id="eqPedalForce" class="form-control mb-3" inputmode="decimal" value="200"><label for="eqAngle" class="form-label fw-bold">Crank angle (degrees)</label><input id="eqAngle" class="form-control mb-2" inputmode="decimal" value="0"><label for="eqAngleSlider" class="form-label small">Move the crank</label><input type="range" id="eqAngleSlider" class="form-range" min="0" max="360" step="1" value="0"></div>
+<div class="mt-3"><button id="rigidClear" type="button" class="btn btn-outline-secondary">Clear inputs</button></div></form></div></div>
+<div class="eq-visual"><div class="card shadow-sm border-0"><div class="card-body p-4"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="h4 mb-0">Live free-body diagram</h2>
+
+    <a href="#calculatedResults" class="btn btn-outline-primary btn-sm">
+        View calculated results ↓
+    </a>
+</div><p class="small text-muted mb-2">Positions are proportional where known. Arrow lengths are schematic, not to scale.</p><div id="rigidDiagram" class="border rounded-3 bg-light p-2"></div><div id="eqLegend" class="small mt-3"></div><div id="rigidStatusBox" class="border rounded-3 p-3 mt-3 bg-light" role="status"><h3 class="h6">What is happening?</h3><p id="rigidStatus" class="mb-0">Preparing diagram...</p></div></div></div></div></section>
+<section class="card shadow-sm border-0 mb-4"><div class="card-body p-4 p-lg-5"><h2 class="h4" id="calculatedResults" style="scroll-margin-top: 5rem;">
+    Calculated results
+</h2><div id="rigidResults"></div><hr class="my-4"><h2 class="h4">Worked solution</h2><p class="small text-muted">Anticlockwise torque is positive. Calculations use SI units and unrounded intermediate values. Copy the worked equations as LaTeX.</p><div id="rigidWorked" class="d-grid gap-2"></div></div></section>
+ <section class="card shadow-sm border-0 seo-card mb-4" id="rigid-help"><div class="card-body p-4 p-lg-5"><h2 class="h4">How to use this calculator</h2>
+ <p>Static equilibrium means both the resultant force and the resultant moment are zero. Translational equilibrium permits constant linear velocity; in planar rotation about a fixed axis, rotational equilibrium permits constant angular velocity. A turning moment alone does not determine angular acceleration without a moment of inertia. This tool is a simplified planar rigid-body model, not structural engineering software or a full bicycle dynamics simulation.</p>
+<ul><li><strong>Seesaw or lever:</strong> enter the known loads and positions from the left end. Leave one magnitude or position blank to find the balancing value. The pivot cannot provide a resisting moment.</li><li><strong>Bridge with two supports:</strong> enter all loads. The calculator takes moments about A to find B, then uses vertical force balance to find A.</li><li><strong>Bridge with additional supports:</strong> there are more unknown vertical reactions than independent equilibrium equations. Specify every additional reaction to calculate A and B. Actual load distribution depends on stiffness, geometry and deformation.</li><li><strong>Cantilever:</strong> a fixed support provides both a vertical reaction and a counter-moment.</li><li><strong>Bicycle at rest:</strong> the two wheels share the weight of the bicycle and rider. This is separate from braking, acceleration and steering.</li><li><strong>Handlebars:</strong> look from above; pushing forwards on the left and pulling backwards on the right creates clockwise moments. Equal opposite forces form a couple with torque equal to force times grip separation. The axis reaction and counter-torque describe what is needed if the handlebars are held still.</li><li><strong>Pedal:</strong> the angle is measured anticlockwise from the right-hand horizontal. A downward force produces maximum torque with the crank horizontal and zero torque when it is vertical. The opposing moment is what is needed to hold the crank. For example, a 200 N downward force on a horizontal 0.170 m crank gives 34 N m.</li></ul>
+<p>Include a uniform beam's own weight at its midpoint, or a non-uniform beam's weight at its centre of mass. A negative reaction at an unanchored contact support indicates that it would lift or tip; that support cannot pull down. On the diagrams, arrow lengths are schematic and the adjacent force list gives exact magnitudes and directions. A dashed arrow shows an unknown force, not an actual measured reaction. If loads act at the same position, their arrows may overlap; the force list identifies every load.</p>
+<h3 class="h5">Example: balancing two masses</h3><p>A seesaw pivots at 2.00 m. A 50.0 kg mass sits at 0.50 m from the left. A second mass at 3.50 m must also be 50.0 kg. On Earth, the pivot supports their combined weight of approximately 981 N.</p>
+ <p>Decimal commas and e notation are accepted. Significant-figure mode uses the least number of significant figures among the supplied numerical data as a classroom display convention; it is not a full uncertainty analysis. Scientific notation affects the display and worked solutions.</p><p class="mb-0">Related: <a href="/equations/A4_rigid_body_mechanics.html">A.4 rigid body mechanics equations</a> · <a href="/phys_pages/a.4.1_torque.html">Torque and moments</a> · <a href="/physics_calculators.html">All physics calculators</a>.</p></div></section>
+ 
+ <section id="rigidWorksheet" class="card shadow-sm border-0 seo-card mb-4" aria-labelledby="rwHeading" data-book-ad-after>
+ <div class="card-body p-4 p-lg-5"><div class="d-flex justify-content-between gap-3 flex-wrap mb-3"><div><h2 class="h4" id="rwHeading">Free printable torque and equilibrium worksheet generator</h2><p>Generate original A.4 rigid body mechanics practice with matching worked answer PDFs.</p></div><a href="/worksheets.html" class="btn btn-outline-secondary btn-sm align-self-start">All worksheets</a></div>
+ <fieldset id="rwTopics" class="border rounded-3 p-3 mb-3"><legend class="h6 float-none w-auto px-2">Choose topics</legend>
+ <div class="form-check"><input class="form-check-input" type="checkbox" id="rw-torque" value="torque" checked><label class="form-check-label" for="rw-torque">Torque, force, lever arm and angles</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="rw-balance" value="balance" checked><label class="form-check-label" for="rw-balance">Seesaws, levers and balancing moments</label></div><div class="form-check"><input class="form-check-input" type="checkbox" id="rw-reactions" value="reactions" checked><label class="form-check-label" for="rw-reactions">Bridges, beams and bicycle wheel reactions</label></div></fieldset>
+ <div class="row g-3 mb-3"><div class="col-sm-6"><label class="form-label" for="rwCount">Questions</label><select id="rwCount" class="form-select"><option>10</option><option>20</option><option>30</option></select></div><div class="col-sm-6"><label class="form-label" for="rwMode">Question type</label><select id="rwMode" class="form-select"><option value="mixed">Mixed</option><option value="single">Single-step</option><option value="two">Two-part</option></select></div></div>
+ <div class="form-check mb-2"><input type="checkbox" id="rwUnits" class="form-check-input" checked><label for="rwUnits" class="form-check-label">Mixed metric units</label></div><div class="form-check mb-3"><input type="checkbox" id="rwHints" class="form-check-input"><label for="rwHints" class="form-check-label">Include equation hints</label></div>
+ <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" id="rwGenerate">Generate worksheet</button><button type="button" class="btn btn-outline-primary" id="rwStudent" disabled>Download worksheet PDF</button><button type="button" class="btn btn-outline-primary" id="rwAnswers" disabled>Download worked answers PDF</button></div>
+ <p id="rwStatus" role="status" class="small mt-3"></p>
+ <details class="border rounded-3 p-3 mb-3"><summary class="fw-semibold">Worksheet conventions</summary><p class="mb-0 mt-2">Questions are generated in your browser. Use anticlockwise as positive, g = 9.81 N/kg wherever specified, and give answers to three significant figures, retaining unrounded intermediate values. The matching answer PDF includes numerical substitutions. Questions specify their geometry and forces in words.</p></details>
+ <div id="rwPreview" hidden><h3 class="h5">Worksheet preview</h3><p id="rwInfo" class="small text-muted"></p><ol id="rwQuestions" class="ps-4"></ol></div><noscript>JavaScript is required to generate worksheets.</noscript>
+ </div></section>
+ <button aria-label="Scroll to top" class="scroll-button" id="scrollToTopButton" onclick="scrollToTop()"><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span></button></div></main><div id="footer-container"></div>
+<script>
+    window.addEventListener("load", () => {
+        if (window.location.hash === "#rigidWorksheet") {
+            setTimeout(() => {
+                document.getElementById("rigidWorksheet")
+                    ?.scrollIntoView({
+                        behavior: "instant",
+                        block: "start"
+                    });
+            }, 500);
+        }
+    });
+</script>
+</body>
+</html>
