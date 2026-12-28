@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doppler Effect Calculator (SL) &amp; Worksheet Generator | Pangram-World</title>
+<meta content="Free IB Physics C.5 Doppler effect calculator and printable worksheet generator. Calculate redshift, blueshift, radial velocity, emitted and observed frequency or wavelength with worked answers and unit conversions." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Pangram World" name="author"/>
+<meta content="#7b2d39" name="theme-color"/>
+<link href="https://www.pangram-world.com/phys_pages/c.5.0_doppler_effect.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Doppler Effect Calculator (SL) and Worksheet Generator" property="og:title"/>
+<meta content="Free IB Physics C.5 Doppler effect calculator and printable worksheet generator. Calculate redshift, blueshift, radial velocity, emitted and observed frequency or wavelength with worked answers and unit conversions." property="og:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" property="og:image"/>
+<meta content="https://www.pangram-world.com/phys_pages/c.5.0_doppler_effect.html" property="og:url"/>
+<meta content="Pangram-World" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Doppler Effect Calculator (SL) and Worksheet Generator" name="twitter:title"/>
+<meta content="Free IB Physics C.5 Doppler effect calculator and printable worksheet generator. Calculate redshift, blueshift, radial velocity, emitted and observed frequency or wavelength with worked answers and unit conversions." name="twitter:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" name="twitter:image"/>
+<!-- Existing website styles -->
+<link href="../styles/bootstrap.css" rel="stylesheet"/>
+<link href="../styles/katex.css" rel="stylesheet"/>
+<link href="../styles/main.css" rel="stylesheet"/>
+<link href="../styles/equations/equations.css" rel="stylesheet"/>
+<link href="../styles/calculators.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Favicons -->
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../favicon-16x16.png" rel="shortcut icon" sizes="16x16" type="image/png"/>
+<link href="../favicon-32x32.png" rel="shortcut icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../android-chrome-192x192.png" rel="shortcut icon" sizes="192x192" type="image/png"/>
+<link href="../android-chrome-512x512.png" rel="shortcut icon" sizes="512x512" type="image/png"/>
+<!-- Scripts -->
+<script src="../scripts/bootstrap.bundle.js"></script>
+<script defer="" src="../scripts/katex.js"></script>
+<script defer="" src="../scripts/main.js?v=20261217-native"></script>
+<meta name="keywords" content="Doppler effect calculator, Doppler shift, redshift, blueshift, radial velocity, wavelength shift, frequency shift, IB physics C.5, free printable Doppler effect worksheet with answers, Doppler effect practice questions">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Doppler effect calculator and worksheet generator (SL)", "url": "https://www.pangram-world.com/phys_pages/c.5.0_doppler_effect.html", "description": "Free IB Physics C.5 Doppler effect calculator and printable worksheet generator. Calculate redshift, blueshift, radial velocity, emitted and observed frequency or wavelength with worked answers and unit conversions.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="module">
+    try {
+        const {initialise} = await import("../scripts/calculators/c_0/c.5.0_doppler_effect.js?v=20261228");
+        initialise();
+    } catch (error) {
+        document.getElementById("dopplerStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
+        console.error(error);
+    }
+    try {
+        const {initialiseWorksheet} = await import("../scripts/worksheets/doppler_worksheet.js?v=20261228");
+        initialiseWorksheet();
+    } catch (error) {
+        document.getElementById("dwStatus").textContent = "The worksheet generator could not start.";
+        console.error(error);
+    }
+</script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+    <section class="constants-hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <p class="eyebrow mb-2">Physics calculator · Standard level</p>
+            <h1 class="mb-3">C.5.0 Doppler Effect (SL)</h1>
+            <p class="lead mb-3">Calculate the wavelength or frequency shift of electromagnetic waves, or work backwards to find the radial velocity of a moving source.</p>
+            <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="/equations/C5_doppler_effect.html">Doppler effect equations</a><a class="btn btn-primary" href="#dopplerWorksheet">Worksheet generator ↓</a></div>
+        </div>
+    </section>
+    <section class="controls-grid calculator-layout mb-4" aria-label="Doppler calculator and equations" data-book-ad-after>
+        <div class="card shadow-sm border-0 control-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div><h2 class="h4 mb-1">Calculator inputs</h2><p class="text-muted mb-0">Enter any two independent known quantities. Leave the others blank to calculate them automatically.</p></div>
+                    <button class="btn btn-help calculator-help-btn" type="button" data-bs-toggle="popover" data-bs-title="Doppler effect help" data-bs-content="Choose wavelength or frequency. A positive velocity means receding; a negative velocity means approaching. Shift is observed minus rest. Enter any two independent quantities. Change mode to start a new calculation. Decimal commas and e notation are accepted."><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <div class="calculator-toggle"><input class="form-check-input" id="sigFigCheckbox" type="checkbox"><label class="form-check-label" for="sigFigCheckbox">Use significant figures</label></div>
+                    <div class="calculator-toggle"><input class="form-check-input" id="scientificNotationCheckbox" type="checkbox"><label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label></div>
+                </div>
+                <div class="border rounded-3 bg-light p-3 mb-3">
+                    <label class="form-label fw-bold" for="dopplerMode">Calculate using</label>
+                    <select class="form-select" id="dopplerMode"><option value="wavelength">Wavelength (redshift / blueshift)</option><option value="frequency">Frequency (radio / light)</option></select>
+                    <small class="text-muted">For electromagnetic waves in vacuum, c = 299,792,458 m/s (exact). Switching modes clears the inputs.</small>
+                </div>
+                <div class="calculator-inputs">
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" id="doppler-rest-label" for="doppler-rest">Rest / emitted wavelength (λ₀)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="doppler-rest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="doppler-note-rest"></div>
+                            <div class="col-5"><select class="form-select" id="doppler-unit-rest" aria-label="Unit of rest"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">The wavelength or frequency measured in the source’s rest frame.</small><small class="text-primary fw-bold d-block" id="doppler-note-rest"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" id="doppler-observed-label" for="doppler-observed">Observed wavelength (λobs)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="doppler-observed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="doppler-note-observed"></div>
+                            <div class="col-5"><select class="form-select" id="doppler-unit-observed" aria-label="Unit of observed"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">The wavelength or frequency measured by the observer.</small><small class="text-primary fw-bold d-block" id="doppler-note-observed"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" id="doppler-shift-label" for="doppler-shift">Signed wavelength shift (Δλ)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="doppler-shift" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="doppler-note-shift"></div>
+                            <div class="col-5"><select class="form-select" id="doppler-unit-shift" aria-label="Unit of shift"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Observed minus rest: use a negative sign if the observed value is smaller.</small><small class="text-primary fw-bold d-block" id="doppler-note-shift"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" id="doppler-velocity-label" for="doppler-velocity">Signed radial velocity (v)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="doppler-velocity" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="doppler-note-velocity"></div>
+                            <div class="col-5"><select class="form-select" id="doppler-unit-velocity" aria-label="Unit of velocity"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Positive = receding; negative = approaching. Only the line-of-sight component.</small><small class="text-primary fw-bold d-block" id="doppler-note-velocity"></small>
+                    </div>
+                </div>
+                <div class="rounded-3 border bg-light p-3 mt-4" aria-live="polite">
+                    <h3 class="h6">Solution status</h3><p class="mb-0" id="dopplerStatus">Enter known quantities.</p>
+                    <p class="text-warning-emphasis mb-0 mt-2" id="dopplerWarning" hidden></p>
+                </div>
+                <div class="calculator-actions mt-4 flex-wrap gap-2">
+                    <button class="bulk-btn" id="dopplerClear" type="button"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button>
+                    <button class="btn btn-outline-secondary" id="dopplerExample" type="button">Load example</button>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0 selected-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4">Equations used</h2>
+                <p class="text-muted">IB SL: low-speed approximation for light, valid when |v| is much smaller than c.</p>
+                <div class="equations-stage">
+                    <div class="equation calculator-equation" data-equation="\frac{|\Delta f|}{f_0}\approx\frac{|\Delta\lambda|}{\lambda_0}\approx\frac{|v|}{c}">Magnitude of fractional shift ≈ |v|/c</div>
+                    <div class="equation calculator-equation" data-equation="\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c},\quad\frac{\Delta f}{f_0}\approx-\frac{v}{c}">Signed wavelength and frequency shifts</div>
+                    <div class="equation calculator-equation" data-equation="\Delta\lambda=\lambda_{\mathrm{obs}}-\lambda_0,\quad\Delta f=f_{\mathrm{obs}}-f_0">Observed minus rest</div>
+                    <details class="small"><summary>Raw LaTeX</summary><code class="text-break">\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c},\quad\frac{\Delta f}{f_0}\approx-\frac{v}{c}</code></details>
+                </div>
+                <div class="border rounded-3 bg-light p-3 mt-4">
+                    <h3 class="h5">What is happening?</h3>
+                    <p class="fw-bold mb-2" id="dopplerDirection" aria-live="polite">Enter known quantities to identify the direction.</p>
+                    <ul class="mb-0"><li>Receding: longer wavelength, lower frequency (redshift).</li><li>Approaching: shorter wavelength, higher frequency (blueshift).</li><li>No radial motion: no first-order shift.</li></ul>
+                </div>
+                <hr class="my-4">
+                <h2 class="h4">Your worked solution</h2>
+                <p class="text-muted">Calculated steps use SI quantities, with copyable LaTeX. Full precision is retained internally before display rounding.</p>
+                <div class="d-grid gap-2" id="dopplerWorked" aria-live="polite"></div>
+                <hr class="my-4">
+                <h2 class="h5">When can I use this?</h2>
+                <p class="mb-0">Both equations use rest-frame quantities in the denominator. This calculator is for electromagnetic waves and speeds much smaller than c. Sound uses different expressions for moving sources and observers. At relativistic speeds the first-order approximation is not sufficiently accurate.</p>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 mb-4" id="dopplerWorksheet" style="scroll-margin-top: 6rem" data-book-ad-after>
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h3">Free Doppler effect worksheet generator (SL)</h2>
+            <p>Generate printable practice questions on wavelength and frequency shifts, radial velocity, redshift and blueshift. Download a student worksheet and a matching worked answer key. Each sheet is generated locally in your browser.</p>
+            <div class="row g-3">
+                <div class="col-12 col-lg-5">
+                    <fieldset class="border rounded-3 p-3" id="dwTopics"><legend class="h6 float-none w-auto px-2 mb-2">Question topics</legend>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="dwWave" value="wavelength" checked><label class="form-check-label" for="dwWave">Wavelength shifts</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="dwFreq" value="frequency" checked><label class="form-check-label" for="dwFreq">Frequency shifts</label></div>
+                    </fieldset>
+                    <div class="mt-3"><label class="form-label fw-bold" for="dwCount">Questions</label><select class="form-select" id="dwCount"><option>10</option><option>20</option><option>30</option></select></div>
+                    <div class="mt-3"><label class="form-label fw-bold" for="dwMode">Question type</label><select class="form-select" id="dwMode"><option value="mixed">Mixed practice</option><option value="single">Single calculation</option><option value="two">Calculation and interpretation</option></select></div>
+                    <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="dwUnits" checked><label class="form-check-label" for="dwUnits">Include varied units</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="dwHints"><label class="form-check-label" for="dwHints">Include hints</label></div>
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                        <button class="btn btn-primary" type="button" id="dwGenerate">Generate worksheet</button>
+                        <button class="btn btn-outline-secondary" type="button" id="dwStudent" disabled>Worksheet PDF</button>
+                        <button class="btn btn-outline-secondary" type="button" id="dwAnswers" disabled>Answer PDF</button>
+                    </div>
+                    <p class="small mt-3 mb-0" id="dwStatus" role="status">Choose options, then generate a worksheet.</p>
+                </div>
+                <div class="col-12 col-lg-7" id="dwPreview" hidden><div class="border rounded-3 p-3"><h3 class="h5">Worksheet preview</h3><p class="small text-muted" id="dwInfo"></p><ol id="dwQuestions" class="mb-0"></ol></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 mb-4"><div class="card-body p-4"><h2 class="h5">Related resources</h2><ul class="mb-0"><li><a href="/physics_calculators.html#wave-behaviour">Wave behaviour calculators</a></li><li><a href="/worksheets.html#worksheets-c">Physics worksheet generators</a></li><li><a href="/equations/C5_doppler_effect.html">Doppler effect equations</a></li></ul></div></section>
+</div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>
