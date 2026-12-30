@@ -46,6 +46,7 @@
 <!-- Scripts -->
 <script src="../scripts/bootstrap.bundle.js"></script>
 <script defer="" src="../scripts/katex.js"></script>
+<script defer src="../scripts/utils/render_static_equations.js?v=20261230"></script>
 <script defer="" src="../scripts/main.js?v=20261217-native"></script>
 <meta name="keywords" content="Doppler effect calculator, Doppler shift, redshift, blueshift, radial velocity, wavelength shift, frequency shift, IB physics C.5, free printable Doppler effect worksheet with answers, Doppler effect practice questions">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Doppler effect calculator and worksheet generator (SL)", "url": "https://www.pangram-world.com/phys_pages/c.5.0_doppler_effect.html", "description": "Free IB Physics C.5 Doppler effect calculator and printable worksheet generator. Calculate redshift, blueshift, radial velocity, emitted and observed frequency or wavelength with worked answers and unit conversions.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -73,9 +74,9 @@
     <section class="constants-hero card shadow-sm border-0 mb-4">
         <div class="card-body p-4 p-lg-5">
             <p class="eyebrow mb-2">Physics calculator · Standard level</p>
-            <h1 class="mb-3">C.5.0 Doppler Effect (SL)</h1>
+            <h1 class="mb-3">C.5.0 Doppler Effect (SL): Light</h1>
             <p class="lead mb-3">Calculate the wavelength or frequency shift of electromagnetic waves, or work backwards to find the radial velocity of a moving source.</p>
-            <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="/equations/C5_doppler_effect.html">Doppler effect equations</a><a class="btn btn-primary" href="#dopplerWorksheet">Worksheet generator ↓</a></div>
+            <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="/phys_pages/c.5.1_doppler_effect_hl.html">HL: Sound and moving objects</a><a class="btn btn-outline-secondary" href="/equations/C5_doppler_effect.html">Doppler effect equations</a><a class="btn btn-primary" href="#dopplerWorksheet">SL worksheet generator ↓</a></div>
         </div>
     </section>
     <section class="controls-grid calculator-layout mb-4" aria-label="Doppler calculator and equations" data-book-ad-after>
@@ -143,10 +144,21 @@
                 <h2 class="h4">Equations used</h2>
                 <p class="text-muted">IB SL: low-speed approximation for light, valid when |v| is much smaller than c.</p>
                 <div class="equations-stage">
-                    <div class="equation calculator-equation" data-equation="\frac{|\Delta f|}{f_0}\approx\frac{|\Delta\lambda|}{\lambda_0}\approx\frac{|v|}{c}">Magnitude of fractional shift ≈ |v|/c</div>
-                    <div class="equation calculator-equation" data-equation="\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c},\quad\frac{\Delta f}{f_0}\approx-\frac{v}{c}">Signed wavelength and frequency shifts</div>
-                    <div class="equation calculator-equation" data-equation="\Delta\lambda=\lambda_{\mathrm{obs}}-\lambda_0,\quad\Delta f=f_{\mathrm{obs}}-f_0">Observed minus rest</div>
-                    <details class="small"><summary>Raw LaTeX</summary><code class="text-break">\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c},\quad\frac{\Delta f}{f_0}\approx-\frac{v}{c}</code></details>
+                    <div>
+                        <p class="small fw-bold mb-1">Magnitude of fractional shift</p>
+                        <div class="equation calculator-equation" data-equation="\frac{|\Delta f|}{f_0}\approx\frac{|\Delta\lambda|}{\lambda_0}\approx\frac{|v|}{c}">|Δf|/f₀ ≈ |Δλ|/λ₀ ≈ |v|/c</div>
+                        <details class="small mt-1 mb-2"><summary>Raw LaTeX</summary><code class="text-break">\frac{|\Delta f|}{f_0}\approx\frac{|\Delta\lambda|}{\lambda_0}\approx\frac{|v|}{c}</code></details>
+                    </div>
+                    <div>
+                        <p class="small fw-bold mb-1">Signed wavelength and frequency shifts</p>
+                        <div class="equation calculator-equation" data-equation="\begin{gathered}\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c}\\\frac{\Delta f}{f_0}\approx-\frac{v}{c}\end{gathered}">Δλ/λ₀ ≈ v/c; Δf/f₀ ≈ −v/c</div>
+                        <details class="small mt-1 mb-2"><summary>Raw LaTeX</summary><code class="text-break">\begin{gathered}\frac{\Delta\lambda}{\lambda_0}\approx\frac{v}{c}\\\frac{\Delta f}{f_0}\approx-\frac{v}{c}\end{gathered}</code></details>
+                    </div>
+                    <div>
+                        <p class="small fw-bold mb-1">Observed minus rest</p>
+                        <div class="equation calculator-equation" data-equation="\begin{gathered}\Delta\lambda=\lambda_{\mathrm{obs}}-\lambda_0\\\Delta f=f_{\mathrm{obs}}-f_0\end{gathered}">Δλ = λobs − λ₀; Δf = fobs − f₀</div>
+                        <details class="small mt-1 mb-2"><summary>Raw LaTeX</summary><code class="text-break">\begin{gathered}\Delta\lambda=\lambda_{\mathrm{obs}}-\lambda_0\\\Delta f=f_{\mathrm{obs}}-f_0\end{gathered}</code></details>
+                    </div>
                 </div>
                 <div class="border rounded-3 bg-light p-3 mt-4">
                     <h3 class="h5">What is happening?</h3>
@@ -159,13 +171,13 @@
                 <div class="d-grid gap-2" id="dopplerWorked" aria-live="polite"></div>
                 <hr class="my-4">
                 <h2 class="h5">When can I use this?</h2>
-                <p class="mb-0">Both equations use rest-frame quantities in the denominator. This calculator is for electromagnetic waves and speeds much smaller than c. Sound uses different expressions for moving sources and observers. At relativistic speeds the first-order approximation is not sufficiently accurate.</p>
+                <p class="mb-0">Both equations use rest-frame quantities in the denominator. This calculator is for electromagnetic waves and speeds much smaller than c. Sound uses different expressions for moving sources and observers. See the <a href="/phys_pages/c.5.1_doppler_effect_hl.html">HL sound calculator</a>. At relativistic speeds the first-order approximation is not sufficiently accurate.</p>
             </div>
         </div>
     </section>
     <section class="card shadow-sm border-0 mb-4" id="dopplerWorksheet" style="scroll-margin-top: 6rem" data-book-ad-after>
         <div class="card-body p-4 p-lg-5">
-            <h2 class="h3">Free Doppler effect worksheet generator (SL)</h2>
+            <h2 class="h3">Free Doppler effect worksheet generator (SL): Light</h2>
             <p>Generate printable practice questions on wavelength and frequency shifts, radial velocity, redshift and blueshift. Download a student worksheet and a matching worked answer key. Each sheet is generated locally in your browser.</p>
             <div class="row g-3">
                 <div class="col-12 col-lg-5">
@@ -188,7 +200,7 @@
             </div>
         </div>
     </section>
-    <section class="card shadow-sm border-0 mb-4"><div class="card-body p-4"><h2 class="h5">Related resources</h2><ul class="mb-0"><li><a href="/physics_calculators.html#wave-behaviour">Wave behaviour calculators</a></li><li><a href="/worksheets.html#worksheets-c">Physics worksheet generators</a></li><li><a href="/equations/C5_doppler_effect.html">Doppler effect equations</a></li></ul></div></section>
+    <section class="card shadow-sm border-0 mb-4"><div class="card-body p-4"><h2 class="h5">Related resources</h2><ul class="mb-0"><li><a href="/phys_pages/c.5.1_doppler_effect_hl.html">HL Doppler effect: sound and moving objects</a></li><li><a href="/phys_pages/c.5.1_doppler_effect_hl.html#dopplerHLWorksheet">HL Doppler effect worksheet generator</a></li><li><a href="/physics_calculators.html#wave-behaviour">Wave behaviour calculators</a></li><li><a href="/worksheets.html#worksheets-c">Physics worksheet generators</a></li><li><a href="/equations/C5_doppler_effect.html">Doppler effect equations</a></li></ul></div></section>
 </div>
 </main>
 <div id="footer-container"></div>
