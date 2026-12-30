@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+    Pangram World
+    Copyright © 2026 Paul S. Davis
+    All rights reserved.
+    https://www.pangram-world.com
+    See LICENSE for usage permissions.
+-->
+
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simple Harmonic Motion Calculator (SL) &amp; Worksheet Generator | Pangram-World</title>
+<meta content="Free IB Physics C.1 simple harmonic motion calculator and printable worksheet generator. Calculate acceleration, displacement, angular frequency, period and frequency in both directions. Includes radians guidance and worked solutions." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Pangram World" name="author"/>
+<meta content="#7b2d39" name="theme-color"/>
+<link href="https://www.pangram-world.com/phys_pages/c.1.1_shm.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Simple Harmonic Motion Calculator (SL) and Worksheet Generator" property="og:title"/>
+<meta content="Free IB Physics C.1 simple harmonic motion calculator and printable worksheet generator. Calculate acceleration, displacement, angular frequency, period and frequency in both directions. Includes radians guidance and worked solutions." property="og:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" property="og:image"/>
+<meta content="https://www.pangram-world.com/phys_pages/c.1.1_shm.html" property="og:url"/>
+<meta content="Pangram-World" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Simple Harmonic Motion Calculator (SL) and Worksheet Generator" name="twitter:title"/>
+<meta content="Free IB Physics C.1 simple harmonic motion calculator and printable worksheet generator. Calculate acceleration, displacement, angular frequency, period and frequency in both directions. Includes radians guidance and worked solutions." name="twitter:description"/>
+<meta content="https://www.pangram-world.com/images/pangram-world-title-trsp.png" name="twitter:image"/>
+<!-- Existing website styles -->
+<link href="../styles/bootstrap.css" rel="stylesheet"/>
+<link href="../styles/katex.css" rel="stylesheet"/>
+<link href="../styles/main.css" rel="stylesheet"/>
+<link href="../styles/equations/equations.css" rel="stylesheet"/>
+<link href="../styles/calculators.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Favicons -->
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../favicon-16x16.png" rel="shortcut icon" sizes="16x16" type="image/png"/>
+<link href="../favicon-32x32.png" rel="shortcut icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../android-chrome-192x192.png" rel="shortcut icon" sizes="192x192" type="image/png"/>
+<link href="../android-chrome-512x512.png" rel="shortcut icon" sizes="512x512" type="image/png"/>
+<!-- Scripts -->
+<script src="../scripts/bootstrap.bundle.js"></script>
+<script defer="" src="../scripts/katex.js"></script>
+<script defer src="../scripts/utils/render_static_equations.js?v=20261230"></script>
+<script defer="" src="../scripts/main.js?v=20261217-native"></script>
+<meta name="keywords" content="simple harmonic motion calculator, SHM acceleration and displacement, angular frequency, radian mode, period frequency calculator, IB physics C.1, SHM worksheet generator, printable worksheets with worked answers">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simple harmonic motion calculator and worksheet generator (SL)", "url": "https://www.pangram-world.com/phys_pages/c.1.1_shm.html", "description": "Free IB Physics C.1 simple harmonic motion calculator and printable worksheet generator. Calculate acceleration, displacement, angular frequency, period and frequency in both directions. Includes radians guidance and worked solutions.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="module">
+    try {
+        const {initialise} = await import("../scripts/calculators/c_0/c.1.1_shm.js?v=20261230");
+        initialise();
+    } catch (error) {
+        document.getElementById("shmStatus").textContent = "The calculator could not start. Reload the page and check that its JavaScript file is present.";
+        console.error(error);
+    }
+    try {
+        const {initialiseWorksheet} = await import("../scripts/worksheets/shm_sl_worksheet.js?v=20261230");
+        initialiseWorksheet();
+    } catch (error) {
+        document.getElementById("shwStatus").textContent = "The worksheet generator could not start.";
+        console.error(error);
+    }
+</script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+<div class="outer-container mx-auto my-5 constants-page-shell calculator-page-shell">
+    <section class="constants-hero card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-lg-5">
+            <p class="eyebrow mb-2">Physics calculator · Standard and higher level</p>
+            <h1 class="mb-3">C.1.1 Simple Harmonic Motion (SL)</h1>
+            <p class="lead mb-3">Calculate signed acceleration and displacement in SHM, together with period, frequency and angular frequency, using the core IB equations.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-secondary" href="/equations/C1_simple_harmonic_motion.html">SHM equations</a>
+                <a class="btn btn-outline-secondary" href="/phys_pages/c.1.2_period.html">Period and frequency calculator</a>
+                <a class="btn btn-primary" href="#shmWorksheet">Worksheet generator ↓</a>
+            </div>
+        </div>
+    </section>
+    <section class="controls-grid calculator-layout mb-4" aria-label="SHM calculator and equations" data-book-ad-after>
+        <div class="card shadow-sm border-0 control-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div><h2 class="h4 mb-1">Calculator inputs</h2><p class="text-muted mb-0">Enter any known quantities. For period, frequency and angular frequency, one known value is enough. Add displacement or acceleration to determine the other, or enter both to calculate the oscillation period.</p></div>
+                    <button class="btn btn-help calculator-help-btn" type="button" data-bs-toggle="popover" data-bs-title="SHM calculator help" data-bs-content="Use signed displacement and acceleration, measured from equilibrium. Leave quantities to calculate blank. Angular frequency must be in rad/s for the equations; you can select other angular rate units and the calculator converts automatically. DEG/RAD mode does not affect basic arithmetic."><span class="material-symbols-outlined" aria-hidden="true">help_outline</span> Help</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <div class="calculator-toggle"><input class="form-check-input" id="sigFigCheckbox" type="checkbox"><label class="form-check-label" for="sigFigCheckbox">Use significant figures</label></div>
+                    <div class="calculator-toggle"><input class="form-check-input" id="scientificNotationCheckbox" type="checkbox"><label class="form-check-label" for="scientificNotationCheckbox">Scientific notation</label></div>
+                </div>
+                <h3 class="h6">Oscillation rate</h3>
+                <div class="calculator-inputs">
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" for="shm-T">Period (T)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="shm-T" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="shm-note-T"></div>
+                            <div class="col-5"><select class="form-select" id="shm-unit-T" aria-label="Unit of Period (T)"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Time for one complete oscillation.</small>
+                        <small class="text-primary fw-bold d-block" id="shm-note-T"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" for="shm-f">Frequency (f)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="shm-f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="shm-note-f"></div>
+                            <div class="col-5"><select class="form-select" id="shm-unit-f" aria-label="Unit of Frequency (f)"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Number of complete oscillations per second.</small>
+                        <small class="text-primary fw-bold d-block" id="shm-note-f"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" for="shm-omega">Angular frequency (ω)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="shm-omega" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="shm-note-omega"></div>
+                            <div class="col-5"><select class="form-select" id="shm-unit-omega" aria-label="Unit of Angular frequency (ω)"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">In the equations, ω must be in radians per second. Other angular-rate units are converted automatically.</small>
+                        <small class="text-primary fw-bold d-block" id="shm-note-omega"></small>
+                    </div>
+                </div>
+                <h3 class="h6 mt-4">Restoring motion</h3>
+                <div class="calculator-inputs">
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" for="shm-x">Displacement from equilibrium (x)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="shm-x" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="shm-note-x"></div>
+                            <div class="col-5"><select class="form-select" id="shm-unit-x" aria-label="Unit of Displacement from equilibrium (x)"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Enter signed displacement, not distance travelled. Choose a positive coordinate direction.</small>
+                        <small class="text-primary fw-bold d-block" id="shm-note-x"></small>
+                    </div>
+                    <div class="border rounded-3 bg-light p-3">
+                        <label class="form-label fw-bold" for="shm-a">Restoring acceleration (a)</label>
+                        <div class="row g-2">
+                            <div class="col-7"><input class="form-control" id="shm-a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank to calculate" aria-describedby="shm-note-a"></div>
+                            <div class="col-5"><select class="form-select" id="shm-unit-a" aria-label="Unit of Restoring acceleration (a)"></select></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">Enter signed acceleration along the oscillation. In SHM its direction is opposite to displacement, unless both are zero.</small>
+                        <small class="text-primary fw-bold d-block" id="shm-note-a"></small>
+                    </div>
+                </div>
+                <div class="rounded-3 border bg-light p-3 mt-4" aria-live="polite">
+                    <h3 class="h6">Solution status</h3><p class="mb-0" id="shmStatus">Enter known quantities.</p>
+                </div>
+                <div class="calculator-actions mt-4 flex-wrap gap-2">
+                    <button class="bulk-btn" id="shmClear" type="button"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> Clear</button>
+                    <button class="btn btn-outline-secondary" id="shmExample" type="button">Load example</button>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0 selected-card" style="min-width:0">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4">Equations used</h2>
+                <p class="text-muted">These core relationships apply to ideal simple harmonic motion (SL and HL).</p>
+                <div class="equations-stage">
+                    <div>
+                        <p class="small fw-bold mb-1">Restoring acceleration</p>
+                        <div class="equation calculator-equation" data-equation="a=-\omega^2x">a = −ω²x</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">a=-\omega^2x</code></details>
+                    </div>
+                    <div>
+                        <p class="small fw-bold mb-1">Period, frequency and angular frequency</p>
+                        <div class="equation calculator-equation" data-equation="T=\frac{1}{f}=\frac{2\pi}{\omega}">T = 1/f = 2π/ω</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">T=\frac{1}{f}=\frac{2\pi}{\omega}</code></details>
+                    </div>
+                </div>
+                <div class="border rounded-3 bg-light p-3 mt-4">
+                    <h3 class="h5">Restoring direction</h3>
+                    <p class="small text-muted">The highlighted region shows the object's signed position, not its motion or the magnitude of the displacement.</p>
+                    <div class="row g-2 text-center" aria-live="polite">
+                        <div class="col-4"><div class="border rounded-3 p-2" id="shmMotion-left"><strong>Negative x</strong><div class="small">Left</div></div></div>
+                        <div class="col-4"><div class="border rounded-3 p-2" id="shmMotion-centre"><strong>x = 0</strong><div class="small">Equilibrium</div></div></div>
+                        <div class="col-4"><div class="border rounded-3 p-2" id="shmMotion-right"><strong>Positive x</strong><div class="small">Right</div></div></div>
+                    </div>
+                    <div class="text-center fs-3 text-primary fw-bold mt-2" aria-label="Restoring acceleration direction" id="shmMotionArrow">?</div>
+                    <p class="mb-0" id="shmMotionText" aria-live="polite">Enter known quantities to identify the restoring direction.</p>
+                </div>
+                <div class="border rounded-3 bg-light p-3 mt-4">
+                    <h3 class="h5">Degrees or radians?</h3>
+                    <p class="mb-2"><strong>Use angular frequency in rad/s.</strong> Neither of the two SL equations above contains a sine or cosine, so switching your calculator between DEG and RAD does not change these arithmetic calculations.</p>
+                    <p class="mb-2">One complete revolution is 360° or 2π radians. Convert angular frequencies expressed in degrees per second, revolutions per second or revolutions per minute before using them in SHM equations.</p>
+                    <div>
+                        <p class="small fw-bold mb-1">Angular-rate conversions</p>
+                        <div class="equation calculator-equation" data-equation="\begin{gathered}\omega_{\mathrm{rad/s}}=\omega_{\mathrm{deg/s}}\frac{\pi}{180}\\\omega=2\pi f\end{gathered}">ω(rad/s) = ω(deg/s) × π/180; ω = 2πf</div>
+                        <details class="small mt-1"><summary>Raw LaTeX</summary><code class="text-break">\begin{gathered}\omega_{\mathrm{rad/s}}=\omega_{\mathrm{deg/s}}\frac{\pi}{180}\\\omega=2\pi f\end{gathered}</code></details>
+                    </div>
+                    <p class="small mb-2 mt-3">Example: 180 deg/s = π rad/s; 60 rev/min = 1 rev/s = 2π rad/s.</p>
+                    <p class="mb-0"><strong>When RAD mode matters:</strong> in later SHM calculations involving sine or cosine, use RAD mode when the phase angle is in radians (for example, when it is calculated as angular frequency in rad/s multiplied by time in seconds). This is not needed to evaluate the SL equations on this page.</p>
+                </div>
+                <hr class="my-4">
+                <h2 class="h4">Your worked solution</h2>
+                <p class="text-muted">Unit conversions, rearrangements and numerical substitutions are shown with copyable LaTeX. Full precision is retained internally before display rounding.</p>
+                <div class="d-grid gap-2" id="shmWorked" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 mb-4" id="shmWorksheet" style="scroll-margin-top: 6rem" data-book-ad-after>
+        <div class="card-body p-4 p-lg-5">
+            <h2 class="h3">Free simple harmonic motion worksheet generator (SL)</h2>
+            <p>Generate printable practice on the SHM equations, including signed acceleration and displacement, period and frequency, linked calculations, angular-unit conversions and calculator angle-mode questions. Download a matching worked answer key. Each sheet is generated locally in your browser.</p>
+            <div class="row g-3">
+                <div class="col-12 col-lg-5">
+                    <fieldset class="border rounded-3 p-3" id="shwTopics"><legend class="h6 float-none w-auto px-2 mb-2">Question topics</legend>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="shwPeriod" value="period" checked><label class="form-check-label" for="shwPeriod">Period, frequency and angular frequency</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="shwRestoring" value="restoring" checked><label class="form-check-label" for="shwRestoring">Signed restoring acceleration and displacement</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="shwLinked" value="linked" checked><label class="form-check-label" for="shwLinked">Linked equations and reverse calculations</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="shwRadians" value="radians" checked><label class="form-check-label" for="shwRadians">Radians and angular-rate conversions</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="shwConcepts" value="concepts"><label class="form-check-label" for="shwConcepts">Conceptual restoring-direction questions</label></div>
+                    </fieldset>
+                    <div class="mt-3"><label class="form-label fw-bold" for="shwCount">Questions</label><select class="form-select" id="shwCount"><option>10</option><option>20</option><option>30</option></select></div>
+                    <div class="mt-3"><label class="form-label fw-bold" for="shwMode">Question length</label><select class="form-select" id="shwMode"><option value="mixed">Mixed practice</option><option value="single">Single-part questions</option><option value="two">Two-part questions</option></select></div>
+                    <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="shwUnits" checked><label class="form-check-label" for="shwUnits">Include varied units</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="shwHints"><label class="form-check-label" for="shwHints">Include hints</label></div>
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                        <button class="btn btn-primary" type="button" id="shwGenerate">Generate worksheet</button>
+                        <button class="btn btn-outline-secondary" type="button" id="shwStudent" disabled>Worksheet PDF</button>
+                        <button class="btn btn-outline-secondary" type="button" id="shwAnswers" disabled>Answer PDF</button>
+                    </div>
+                    <p class="small mt-3 mb-0" id="shwStatus" role="status">Choose options, then generate a worksheet.</p>
+                </div>
+                <div class="col-12 col-lg-7" id="shwPreview" hidden><div class="border rounded-3 p-3"><h3 class="h5">Worksheet preview</h3><p class="small text-muted" id="shwInfo"></p><ol id="shwQuestions" class="mb-0"></ol></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="card shadow-sm border-0 mb-4"><div class="card-body p-4"><h2 class="h5">Related resources</h2><ul class="mb-0"><li><a href="/phys_pages/c.1.2_period.html">Period, frequency and angular frequency calculator</a></li><li><a href="/phys_pages/c.1.3_spring.html">Mass-spring oscillations calculator</a></li><li><a href="/phys_pages/c.1.4_pendulum.html">Simple pendulum calculator</a></li><li><a href="/equations/C1_simple_harmonic_motion.html">SHM equation reference</a></li><li><a href="/physics_calculators.html#wave-behaviour">Wave behaviour calculators</a></li><li><a href="/worksheets.html#worksheets-c">Physics worksheet generators</a></li></ul></div></section>
+</div>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>
